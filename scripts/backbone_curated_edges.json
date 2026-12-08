@@ -1,0 +1,565 @@
+{
+ "_note": "Hand-authored cross-graph links for scripts/build_backbone.py. A link is used only when both endpoints are in the current node pick; the rest are reported as unused, not deleted. Relations must be in ontology/taxonomy.json.",
+ "edges": [
+  {
+   "from": "gold_jewellery_sector_prospect",
+   "to": "thangamayl_stock_prospect",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector earnings and gold-price backdrop set a regional jeweller's outlook."
+  },
+  {
+   "from": "it_services_sector_prospect",
+   "to": "tcs_stock_price",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector demand and deal flow lift the largest IT services name."
+  },
+  {
+   "from": "it_services_sector_prospect",
+   "to": "happstmnds_stock_price",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector demand lifts a mid-cap IT services name."
+  },
+  {
+   "from": "banking_sector_prospect",
+   "to": "hdfcb_stock_price",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector credit and margin backdrop carries the largest private bank."
+  },
+  {
+   "from": "banking_sector_prospect",
+   "to": "icicibank_stock_price",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector credit and margin backdrop carries a large private bank."
+  },
+  {
+   "from": "bank_stock_price",
+   "to": "banking_sector_prospect",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Large-cap banks are the core of the sector index."
+  },
+  {
+   "from": "relative_valuation_vs_hdfc",
+   "to": "relative_valuation_vs_icici",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "A narrowing premium for one bank shifts the relative premium of the other."
+  },
+  {
+   "from": "nbfc_sector_prospect",
+   "to": "debt_servicing_capacity",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector AUM and asset-quality trend feed an NBFC issuer's ability to service debt."
+  },
+  {
+   "from": "durable_liquidity",
+   "to": "nbfc_aum_growth",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "System liquidity funds NBFC borrowing and lending."
+  },
+  {
+   "from": "chemical_sector_prospect",
+   "to": "deepakntr_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector prospect carries a specialty and commodity chemical name."
+  },
+  {
+   "from": "chemical_sector_prospect",
+   "to": "anuras_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector prospect carries a custom-synthesis chemical name."
+  },
+  {
+   "from": "chemical_sector_prospect",
+   "to": "tatachem_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector prospect carries a soda ash and specialty chemical name."
+  },
+  {
+   "from": "custom_synthesis_manufacturing_demand",
+   "to": "revenue_growth_reacceleration",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Contract manufacturing demand is the revenue source for a CRAMS name."
+  },
+  {
+   "from": "auto_ancillary_sector_prospect",
+   "to": "bosch_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector prospect carries an auto-component supplier."
+  },
+  {
+   "from": "domestic_vehicle_volume_growth",
+   "to": "tmcv_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Domestic volume growth is the demand base for commercial vehicles."
+  },
+  {
+   "from": "domestic_vehicle_volume_growth",
+   "to": "tmpv_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Domestic volume growth is the demand base for the India passenger-vehicle unit."
+  },
+  {
+   "from": "tmpv_stock_value",
+   "to": "tmcv_stock_value",
+   "relation": "corroborates",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Demerged siblings share the Tata Motors brand, investor base and auto cycle."
+  },
+  {
+   "from": "ev_content_per_vehicle_uplift",
+   "to": "ev_cv_transition",
+   "relation": "corroborates",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Both track the shift to electric drivetrains in Indian vehicles."
+  },
+  {
+   "from": "realty_sector_prospect",
+   "to": "fincables_earnings_growth",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Construction activity drives wire and cable demand."
+  },
+  {
+   "from": "metal_sector_prospect",
+   "to": "hindcopper_stock_price",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Metal-sector sentiment and prices carry a copper miner."
+  },
+  {
+   "from": "lme_copper_price",
+   "to": "hindcopper_stock_price",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "A miner's revenue is linked to the copper price."
+  },
+  {
+   "from": "urban_demand",
+   "to": "ihcl_stock_price",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Urban spending supports premium hotel demand."
+  },
+  {
+   "from": "urban_demand",
+   "to": "eiha_stock_price",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Urban spending supports hotel demand."
+  },
+  {
+   "from": "ihcl_stock_price",
+   "to": "eiha_stock_price",
+   "relation": "corroborates",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Both move with the Indian hospitality cycle."
+  },
+  {
+   "from": "private_consumption",
+   "to": "fmcg_sector_prospect",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Household consumption is the demand for staples."
+  },
+  {
+   "from": "private_consumption",
+   "to": "gold_jewellery_sector_prospect",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Household spending supports jewellery purchases."
+  },
+  {
+   "from": "private_capex_cycle",
+   "to": "enrin_earnings_growth",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Private capex drives orders for grid and power equipment."
+  },
+  {
+   "from": "private_capex_cycle",
+   "to": "fincables_earnings_growth",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Capex and construction drive cable demand."
+  },
+  {
+   "from": "time_to_power_gap",
+   "to": "enrin_earnings_growth",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "A wider power gap raises demand for grid equipment."
+  },
+  {
+   "from": "fii_equity_flows",
+   "to": "nifty50_index_prospect",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Foreign buying supports the index."
+  },
+  {
+   "from": "india_equity_valuation",
+   "to": "index_pe_multiple",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Market valuation is the index multiple."
+  },
+  {
+   "from": "nifty50_index_prospect",
+   "to": "railtel_stock_price",
+   "relation": "corroborates",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Small-cap PSU stock moves with the broad market."
+  },
+  {
+   "from": "nifty50_index_prospect",
+   "to": "data_patterns_stock_price",
+   "relation": "corroborates",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Defence electronics small cap moves with the broad market."
+  },
+  {
+   "from": "nifty50_index_prospect",
+   "to": "enrin_stock_price",
+   "relation": "corroborates",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Power equipment stock moves with the broad market."
+  },
+  {
+   "from": "derivatives_positioning_read",
+   "to": "nifty_opening_gap",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "F&O positioning gives a read on the next open."
+  },
+  {
+   "from": "derivatives_positioning_read",
+   "to": "nifty50_index_prospect",
+   "relation": "signals",
+   "sign": "±",
+   "confidence": "low",
+   "mechanism": "Positioning is one input to the index outlook."
+  },
+  {
+   "from": "inr_strength",
+   "to": "tcs_margin_trajectory",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "A weaker rupee lifts IT export margins."
+  },
+  {
+   "from": "inr_strength",
+   "to": "tmpv_stock_value",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "A stronger rupee cuts the rupee value of JLR profit."
+  },
+  {
+   "from": "mdr_policy",
+   "to": "paytm_stock_value",
+   "relation": "drives",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Whether MDR applies decides payments revenue; the Sep 2026 notification was ambiguous."
+  },
+  {
+   "from": "mdr_policy",
+   "to": "pine_labs_stock_value",
+   "relation": "drives",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "MDR treatment feeds merchant payments economics."
+  },
+  {
+   "from": "upi_mdr_notification_2026",
+   "to": "paytm_stock_value",
+   "relation": "drives",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "The dated notification moved the stock on the AGM day."
+  },
+  {
+   "from": "financial_stability_mandate",
+   "to": "regulatory_standing",
+   "relation": "oversees",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "The RBI supervises payment entities' standing."
+  },
+  {
+   "from": "ai_capex_cycle_trajectory",
+   "to": "nvda_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Hyperscaler capex is the demand for GPUs."
+  },
+  {
+   "from": "ai_capex_cycle_trajectory",
+   "to": "amd_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Hyperscaler capex is the demand for accelerators."
+  },
+  {
+   "from": "ai_capex_cycle_trajectory",
+   "to": "mu_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "AI servers drive HBM and DRAM demand."
+  },
+  {
+   "from": "ai_capex_cycle_trajectory",
+   "to": "orcl_stock_value",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Capex demand fills Oracle's cloud infrastructure backlog."
+  },
+  {
+   "from": "ai_capex_bubble_risk",
+   "to": "nvda_stock_value",
+   "relation": "exposes",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Concentration in AI demand leaves the stock exposed to a capex reset."
+  },
+  {
+   "from": "ai_capex_bubble_risk",
+   "to": "orcl_stock_value",
+   "relation": "exposes",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Debt-funded capacity leaves the stock exposed to a capex reset."
+  },
+  {
+   "from": "custom_silicon_substitution",
+   "to": "nvda_stock_value",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Custom chips substitute for merchant GPUs."
+  },
+  {
+   "from": "custom_silicon_substitution",
+   "to": "data_center_gpu_revenue",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Custom chips substitute for merchant GPUs."
+  },
+  {
+   "from": "nvidia_customer_investments",
+   "to": "openai_compute_commitments",
+   "relation": "funds",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Nvidia financing supports customers' compute purchases."
+  },
+  {
+   "from": "openai_compute_commitments",
+   "to": "oci_revenue",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Lab compute contracts fill Oracle cloud capacity."
+  },
+  {
+   "from": "google_ai_competitive_position",
+   "to": "ai_competitive_position",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Apple relies on Google's Gemini for Siri."
+  },
+  {
+   "from": "enterprise_ai_adoption_rate",
+   "to": "new_workload_wins",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "AI adoption creates new database workloads."
+  },
+  {
+   "from": "us_treasury_yields",
+   "to": "fico_stock_value",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Higher mortgage rates cut origination volume and score demand."
+  },
+  {
+   "from": "us_services_activity",
+   "to": "americas_comps",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "US consumer activity supports North America comparable sales."
+  },
+  {
+   "from": "americas_comps",
+   "to": "core_turnaround",
+   "relation": "corroborates",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Both track the US apparel demand cycle."
+  },
+  {
+   "from": "aapl_stock_value",
+   "to": "steady_compounder_total_return",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Apple is a top-5 VIG holding (about 4.5%)."
+  },
+  {
+   "from": "orcl_stock_value",
+   "to": "steady_compounder_total_return",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Oracle is a large enterprise-software compounder."
+  },
+  {
+   "from": "gold_price",
+   "to": "domestic_gold_price",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Domestic price is the global price converted to rupees plus duty."
+  },
+  {
+   "from": "india_gold_demand",
+   "to": "jewellery_sector_earnings_growth",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Jewellery volumes feed sector earnings."
+  },
+  {
+   "from": "nri_remittance_gold_demand",
+   "to": "india_gold_demand",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "NRI remittances add to Indian gold demand."
+  },
+  {
+   "from": "fii_equity_flows",
+   "to": "forced_selling_pressure",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Sustained FII cash selling is the forced-selling leg on Indian large caps; FII buying removes it."
+  },
+  {
+   "from": "dash_for_cash",
+   "to": "forced_selling_pressure",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A dash-for-cash drawdown forces selling of liquid index heavyweights regardless of valuation."
+  },
+  {
+   "from": "large_cap_price_position",
+   "to": "india_equity_valuation",
+   "relation": "drives",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A large-cap markdown with flat earnings lowers India's aggregate valuation multiple, the cheapness FII buyers wait for."
+  },
+  {
+   "from": "forced_selling_pressure",
+   "to": "markdown",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Persistent forced selling that domestic absorption fails to hold is the tell of a markdown phase."
+  },
+  {
+   "from": "bubble_fragility",
+   "to": "rolling_over",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "A fragile AI-capex base turning while the broad index holds is the rolling-over tell for AI hardware."
+  },
+  {
+   "from": "markdown",
+   "to": "sif_vs_multi_asset_fund",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "A markdown phase is the test where a long-short allocator's short leg and low beta should out-earn a long-only multi-asset fund."
+  },
+  {
+   "from": "decision_model_compute_impact",
+   "to": "hbm_revenue",
+   "relation": "drives",
+   "sign": "±",
+   "confidence": "low",
+   "mechanism": "Decision models add call volume and escalate to memory-heavy frontier models, but each single-pass decision uses little HBM; the net effect on HBM demand depends on which wins."
+  },
+  {
+   "from": "frontier_model_complementarity",
+   "to": "us_frontier_lab_landscape",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Decision-model routing, gating and escalation make frontier-backed agent pipelines deployable; labs ship their own (OpenAI Decisions API) as a complement to their frontier models."
+  }
+ ]
+}

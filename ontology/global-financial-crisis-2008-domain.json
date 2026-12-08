@@ -1,0 +1,907 @@
+{
+  "meta": {
+    "title": "2008 global financial crisis — ontology graph",
+    "as_of": "2026-09-26",
+    "frame": "A historical causal graph of the 2007-09 financial crisis, from the credit build-up (savings glut, originate-to-distribute, rating inflation, shadow-bank leverage) through the loss-and-run spiral to the terminal systemic_banking_crisis, its real-economy consequences and the policy response. It is closed history, so there is no living watch_next section. US macro and drawdown nodes are imported as external_plug so the 2008 channels merge onto the existing macro graphs.",
+    "terminal_node": "systemic_banking_crisis",
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target; sign is the direction.",
+      "loops": "fire_sales -> mbs_writedowns -> collateral_haircuts -> fire_sales is the loss spiral; great_recession -> mortgage_delinquencies is the second-round feedback."
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "collapses_to": "source, once it fires, discontinuously resets the target to a different valuation regime — a regime switch, not a gradual push",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "dampens": "an increase in the source causally pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "drives": "an increase in the source causally pushes the target",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "exposes": "source creates or widens a structural vulnerability in the target that need not fire immediately but can trigger sharply",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "masks": "source hides the target's true state from an observer, making it look healthier or clearer than it is, without changing the underlying position",
+    "raises": "an increase in the source pushes the target up",
+    "shields": "source is a structural, regulatory or time-limited protective buffer against an otherwise-direct headwind on the target",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "suppresses": "source mechanically dampens the target's normal behaviour (liquidity, price discovery) independent of fundamentals",
+    "transmits_to": "source passes through to the target via a named channel or mechanism",
+    "unlocks": "source makes value in the target visible, separately valued or tradeable that was previously trapped in a bundled, unlisted or obscured form"
+  },
+  "nodes": [
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate",
+      "category": "external_plug",
+      "definition": "US overnight policy rate; 1.0% (2003-04) to 5.25% (2006), cut to 0-0.25% by Dec 2008.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "definition": "US government bond yields; the flight-to-quality destination in 2008.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "corporate_credit_spreads",
+      "label": "Corporate credit spreads",
+      "category": "external_plug",
+      "definition": "Yield premium of corporate debt over Treasuries.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_financial_conditions",
+      "label": "US financial conditions",
+      "category": "external_plug",
+      "definition": "Aggregate ease of US borrowing and risk-taking.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment",
+      "category": "external_plug",
+      "definition": "Market-wide appetite for risk assets.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "em_capital_flows",
+      "label": "EM capital flows",
+      "category": "external_plug",
+      "definition": "Portfolio capital into emerging markets; reversed sharply in late 2008.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_consumer_spending",
+      "label": "US consumer spending",
+      "category": "external_plug",
+      "definition": "US household consumption.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "equity_drawdown",
+      "label": "Equity drawdown",
+      "category": "external_plug",
+      "definition": "A peak-to-trough fall in equity indices; 2008 is the credit-contagion archetype.",
+      "external_plug": "equity-drawdown-classifier-domain.json"
+    },
+    {
+      "id": "global_savings_glut",
+      "label": "Global savings glut",
+      "category": "exogenous",
+      "definition": "Excess EM/oil-exporter savings recycled into US Treasuries and agency debt, 2000-07."
+    },
+    {
+      "id": "lending_standards",
+      "label": "Mortgage lending standards",
+      "category": "credit",
+      "definition": "How strictly lenders underwrite mortgages (income verification, LTV, DTI).",
+      "proxy": "share of low-doc / no-doc and 100% LTV originations"
+    },
+    {
+      "id": "subprime_origination",
+      "label": "Subprime / Alt-A origination",
+      "category": "credit",
+      "definition": "Mortgage lending to borrowers below prime credit quality; peaked ~20% of originations in 2006."
+    },
+    {
+      "id": "teaser_rate_arm",
+      "label": "Teaser-rate ARMs",
+      "category": "instrument",
+      "definition": "Adjustable-rate mortgages with a low initial rate that resets higher after 2-3 years."
+    },
+    {
+      "id": "us_house_prices",
+      "label": "US house prices",
+      "category": "price",
+      "definition": "National US residential property prices.",
+      "proxy": "Case-Shiller 20-city; peak Jul 2006, -~33% to 2012"
+    },
+    {
+      "id": "housing_speculation",
+      "label": "Housing speculation",
+      "category": "sentiment",
+      "definition": "Belief that house prices only rise, driving purchase for resale/refinance rather than occupancy."
+    },
+    {
+      "id": "originate_to_distribute",
+      "label": "Originate-to-distribute",
+      "category": "business_model",
+      "definition": "Lenders originate loans to sell into securitisations rather than hold them, keeping fees but not credit risk."
+    },
+    {
+      "id": "private_label_mbs",
+      "label": "Private-label MBS",
+      "category": "instrument",
+      "definition": "Mortgage-backed securities issued without GSE guarantee, tranched by seniority."
+    },
+    {
+      "id": "cdo_resecuritisation",
+      "label": "CDOs / CDO-squared",
+      "category": "instrument",
+      "definition": "Re-tranched pools of MBS tranches, manufacturing AAA paper from BBB collateral."
+    },
+    {
+      "id": "credit_rating_inflation",
+      "label": "Rating inflation",
+      "category": "governance",
+      "definition": "AAA ratings assigned to structured products under issuer-pays conflicts and correlation assumptions that ignored a national house-price fall."
+    },
+    {
+      "id": "credit_default_swaps",
+      "label": "Credit default swaps",
+      "category": "instrument",
+      "definition": "OTC contracts insuring against default of a bond or tranche; written unhedged in size by AIG FP."
+    },
+    {
+      "id": "search_for_yield",
+      "label": "Search for yield",
+      "category": "demand",
+      "definition": "Investor demand for higher-yielding AAA assets in a low-rate environment."
+    },
+    {
+      "id": "shadow_banking",
+      "label": "Shadow banking system",
+      "category": "funding",
+      "definition": "Bank-like maturity transformation outside deposit insurance: investment banks, SIVs, ABCP conduits, money funds."
+    },
+    {
+      "id": "repo_wholesale_funding",
+      "label": "Repo / wholesale funding",
+      "category": "money_market",
+      "definition": "Overnight collateralised borrowing that funded dealer balance sheets; subject to haircuts."
+    },
+    {
+      "id": "bank_leverage",
+      "label": "Broker-dealer leverage",
+      "category": "balance_sheet",
+      "definition": "Assets / equity of investment banks; ~30-40x by 2007 after the 2004 SEC net-capital change."
+    },
+    {
+      "id": "regulatory_arbitrage",
+      "label": "Regulatory arbitrage",
+      "category": "rule",
+      "definition": "Moving risk off-balance-sheet or into lightly regulated entities (SIVs, AIG FP, thrift charters) to reduce capital held."
+    },
+    {
+      "id": "mortgage_delinquencies",
+      "label": "Mortgage delinquencies & foreclosures",
+      "category": "asset_quality",
+      "definition": "Share of mortgages 90+ days late or in foreclosure."
+    },
+    {
+      "id": "mbs_writedowns",
+      "label": "MBS / CDO writedowns",
+      "category": "asset_quality",
+      "definition": "Mark-to-market losses on mortgage securities held by banks and funds.",
+      "proxy": "ABX index"
+    },
+    {
+      "id": "mark_to_market_accounting",
+      "label": "Mark-to-market accounting",
+      "category": "rule",
+      "definition": "Valuing held assets at current market prices (FAS 157), transmitting price falls into reported capital."
+    },
+    {
+      "id": "bank_capital",
+      "label": "Bank capital",
+      "category": "capital",
+      "definition": "Loss-absorbing equity of banks and dealers."
+    },
+    {
+      "id": "collateral_haircuts",
+      "label": "Repo haircuts",
+      "category": "money_market",
+      "definition": "Discount lenders apply to collateral; rose from ~0% to 40%+ on private-label MBS in 2007-08."
+    },
+    {
+      "id": "fire_sales",
+      "label": "Fire sales / deleveraging",
+      "category": "mechanism",
+      "definition": "Forced asset sales to meet margin or haircut calls, depressing prices further."
+    },
+    {
+      "id": "counterparty_risk",
+      "label": "Counterparty risk",
+      "category": "risk",
+      "definition": "Fear that a trading counterparty will fail before settling.",
+      "proxy": "LIBOR-OIS spread; ~365bp peak Oct 2008"
+    },
+    {
+      "id": "interbank_funding_stress",
+      "label": "Interbank funding stress",
+      "category": "stability",
+      "definition": "Freeze of unsecured interbank lending.",
+      "proxy": "LIBOR-OIS spread; first spike 9 Aug 2007 (BNP Paribas funds)"
+    },
+    {
+      "id": "bear_stearns_rescue",
+      "label": "Bear Stearns rescue",
+      "category": "trigger",
+      "definition": "Mar 2008 Fed-backed sale of Bear Stearns to JPMorgan after a repo run."
+    },
+    {
+      "id": "gse_conservatorship",
+      "label": "Fannie/Freddie conservatorship",
+      "category": "policy_action",
+      "definition": "7 Sep 2008 Treasury takeover of the GSEs."
+    },
+    {
+      "id": "moral_hazard_expectation",
+      "label": "Bailout expectation",
+      "category": "sentiment",
+      "definition": "Market belief that systemically important firms will be rescued."
+    },
+    {
+      "id": "lehman_bankruptcy",
+      "label": "Lehman bankruptcy",
+      "category": "trigger",
+      "definition": "15 Sep 2008 failure of Lehman Brothers without government support."
+    },
+    {
+      "id": "aig_collapse",
+      "label": "AIG collapse",
+      "category": "trigger",
+      "definition": "16 Sep 2008 $85bn Fed rescue of AIG after CDS collateral calls it could not meet."
+    },
+    {
+      "id": "money_market_run",
+      "label": "Money-fund run",
+      "category": "trigger",
+      "definition": "Reserve Primary Fund broke the buck on Lehman paper (16 Sep 2008), triggering redemptions across prime funds."
+    },
+    {
+      "id": "commercial_paper_market",
+      "label": "Commercial paper market",
+      "category": "money_market",
+      "definition": "Short-term unsecured corporate funding; outstanding fell sharply in Sep-Oct 2008."
+    },
+    {
+      "id": "systemic_banking_crisis",
+      "label": "Systemic banking crisis",
+      "category": "regime",
+      "definition": "Simultaneous solvency and liquidity failure of core financial institutions — the terminal state of the graph."
+    },
+    {
+      "id": "credit_crunch",
+      "label": "Credit crunch",
+      "category": "credit",
+      "definition": "Sharp contraction in credit supply to households and firms."
+    },
+    {
+      "id": "household_wealth_effect",
+      "label": "Household wealth loss",
+      "category": "balance_sheet",
+      "definition": "Fall in US household net worth (~$11tn peak-to-trough)."
+    },
+    {
+      "id": "great_recession",
+      "label": "Great Recession",
+      "category": "outcome",
+      "definition": "US recession Dec 2007-Jun 2009; GDP -4.3%, unemployment peak 10%."
+    },
+    {
+      "id": "dollar_funding_shortage",
+      "label": "Offshore dollar shortage",
+      "category": "currency",
+      "definition": "Non-US banks unable to roll dollar funding for their US-asset books."
+    },
+    {
+      "id": "global_trade_collapse",
+      "label": "Global trade collapse",
+      "category": "external",
+      "definition": "World trade volume fell ~12% in 2009."
+    },
+    {
+      "id": "fed_emergency_facilities",
+      "label": "Fed emergency facilities",
+      "category": "policy_action",
+      "definition": "Lender-of-last-resort programs: TAF, PDCF, TSLF, CPFF, AMLF, central-bank swap lines."
+    },
+    {
+      "id": "tarp_recapitalisation",
+      "label": "TARP recapitalisation",
+      "category": "policy_action",
+      "definition": "Oct 2008 $700bn EESA; Capital Purchase Program injected equity into banks."
+    },
+    {
+      "id": "quantitative_easing",
+      "label": "QE1",
+      "category": "policy_action",
+      "definition": "Fed purchases of agency MBS, agency debt and Treasuries from Nov 2008 / Mar 2009."
+    },
+    {
+      "id": "bank_stress_tests",
+      "label": "SCAP stress tests",
+      "category": "policy_action",
+      "definition": "May 2009 supervisory stress test with public results and a backstop for capital shortfalls."
+    },
+    {
+      "id": "fiscal_stimulus",
+      "label": "Fiscal stimulus",
+      "category": "fiscal",
+      "definition": "2008 rebates and the $787bn ARRA (Feb 2009)."
+    },
+    {
+      "id": "post_crisis_regulation",
+      "label": "Post-crisis regulation",
+      "category": "rule",
+      "definition": "Dodd-Frank (2010) and Basel III: higher capital/liquidity, derivatives clearing, orderly liquidation authority."
+    }
+  ],
+  "edges": [
+    {
+      "from": "global_savings_glut",
+      "to": "us_treasury_yields",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Foreign official buying of Treasuries/agencies held long yields down (Greenspan conundrum) even as the Fed hiked."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "teaser_rate_arm",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Low short rates made ARM teaser payments cheap, drawing borrowers into ARMs; the 2004-06 hikes raised reset payments."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "search_for_yield",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Low safe yields pushed investors toward higher-yielding AAA structured paper."
+    },
+    {
+      "from": "search_for_yield",
+      "to": "private_label_mbs",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Demand for AAA yield made private-label securitisation the marginal funder of mortgages."
+    },
+    {
+      "from": "private_label_mbs",
+      "to": "originate_to_distribute",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A deep buyer base for MBS let lenders sell loans on and recycle capital into new origination."
+    },
+    {
+      "from": "originate_to_distribute",
+      "to": "lending_standards",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Lenders who did not retain credit risk had little incentive to verify borrowers."
+    },
+    {
+      "from": "lending_standards",
+      "to": "subprime_origination",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Looser standards expanded the eligible borrower pool into subprime/Alt-A."
+    },
+    {
+      "from": "subprime_origination",
+      "to": "teaser_rate_arm",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Most subprime loans were 2/28 or 3/27 hybrids qualified on the teaser payment."
+    },
+    {
+      "from": "subprime_origination",
+      "to": "us_house_prices",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "New marginal buyers added demand, pushing prices up."
+    },
+    {
+      "from": "us_house_prices",
+      "to": "housing_speculation",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising prices validated the belief prices only rise."
+    },
+    {
+      "from": "housing_speculation",
+      "to": "us_house_prices",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Speculative buying for resale fed back into price gains - a reflexive loop."
+    },
+    {
+      "from": "us_house_prices",
+      "to": "mortgage_delinquencies",
+      "relation": "shields",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "While prices rose, stressed borrowers could refinance or sell; once they fell, that exit shut."
+    },
+    {
+      "from": "teaser_rate_arm",
+      "to": "mortgage_delinquencies",
+      "relation": "exposes",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Payment shock at reset after 2006 hit borrowers who could not refinance."
+    },
+    {
+      "from": "private_label_mbs",
+      "to": "cdo_resecuritisation",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Hard-to-sell mezzanine MBS tranches were re-pooled into CDOs."
+    },
+    {
+      "from": "credit_rating_inflation",
+      "to": "cdo_resecuritisation",
+      "relation": "unlocks",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "AAA ratings on senior CDO tranches made them eligible for bank, money-fund and insurer balance sheets."
+    },
+    {
+      "from": "credit_rating_inflation",
+      "to": "mbs_writedowns",
+      "relation": "masks",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Ratings concealed correlated national-housing risk until mass downgrades in 2007-08."
+    },
+    {
+      "from": "credit_default_swaps",
+      "to": "cdo_resecuritisation",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Synthetic CDOs referenced CDS, multiplying exposure beyond the underlying mortgages."
+    },
+    {
+      "from": "regulatory_arbitrage",
+      "to": "shadow_banking",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Off-balance-sheet vehicles and lightly regulated entities avoided bank capital charges."
+    },
+    {
+      "from": "regulatory_arbitrage",
+      "to": "bank_leverage",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Lower effective capital requirements allowed leverage to rise to 30-40x."
+    },
+    {
+      "from": "shadow_banking",
+      "to": "repo_wholesale_funding",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Shadow banks funded long-dated MBS with overnight repo and ABCP."
+    },
+    {
+      "from": "repo_wholesale_funding",
+      "to": "bank_leverage",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cheap repo financed balance-sheet expansion."
+    },
+    {
+      "from": "mortgage_delinquencies",
+      "to": "mbs_writedowns",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rising defaults cut expected cash flows on mortgage securities."
+    },
+    {
+      "from": "mark_to_market_accounting",
+      "to": "mbs_writedowns",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Illiquid-market price falls were booked as losses immediately, not over the loan life."
+    },
+    {
+      "from": "mbs_writedowns",
+      "to": "bank_capital",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Losses consumed equity at institutions holding the senior tranches."
+    },
+    {
+      "from": "bank_leverage",
+      "to": "bank_capital",
+      "relation": "amplifies",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "At 30x+ leverage, a ~3% asset loss wipes out equity."
+    },
+    {
+      "from": "mbs_writedowns",
+      "to": "collateral_haircuts",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Uncertain collateral value led repo lenders to demand larger haircuts."
+    },
+    {
+      "from": "collateral_haircuts",
+      "to": "repo_wholesale_funding",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher haircuts shrank borrowing capacity against the same collateral - a run on repo."
+    },
+    {
+      "from": "collateral_haircuts",
+      "to": "fire_sales",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Borrowers short of funding sold assets to meet haircuts."
+    },
+    {
+      "from": "fire_sales",
+      "to": "mbs_writedowns",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Forced sales pushed prices down, forcing more writedowns - the loss spiral."
+    },
+    {
+      "from": "bank_capital",
+      "to": "counterparty_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Thinning capital raised doubt about which firms were solvent."
+    },
+    {
+      "from": "counterparty_risk",
+      "to": "interbank_funding_stress",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Opaque exposures made banks hoard liquidity rather than lend unsecured."
+    },
+    {
+      "from": "interbank_funding_stress",
+      "to": "bear_stearns_rescue",
+      "relation": "exposes",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Bear lost repo funding over days in Mar 2008."
+    },
+    {
+      "from": "bear_stearns_rescue",
+      "to": "moral_hazard_expectation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The rescue set expectations that large dealers would be saved."
+    },
+    {
+      "from": "gse_conservatorship",
+      "to": "moral_hazard_expectation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The GSE takeover reinforced bailout expectations days before Lehman."
+    },
+    {
+      "from": "moral_hazard_expectation",
+      "to": "lehman_bankruptcy",
+      "relation": "collapses_to",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Letting Lehman fail invalidated the bailout expectation overnight, repricing every counterparty."
+    },
+    {
+      "from": "lehman_bankruptcy",
+      "to": "money_market_run",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Reserve Primary held Lehman paper and broke the buck."
+    },
+    {
+      "from": "lehman_bankruptcy",
+      "to": "counterparty_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Lehman's derivatives book and prime-brokerage freezes crystallised counterparty fear."
+    },
+    {
+      "from": "credit_default_swaps",
+      "to": "aig_collapse",
+      "relation": "exposes",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "AIG FP had written ~$500bn of CDS without hedges; downgrades triggered collateral calls."
+    },
+    {
+      "from": "lehman_bankruptcy",
+      "to": "aig_collapse",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Post-Lehman downgrades and markdowns forced the collateral calls AIG could not meet."
+    },
+    {
+      "from": "money_market_run",
+      "to": "commercial_paper_market",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Prime-fund redemptions removed the main buyer of commercial paper."
+    },
+    {
+      "from": "interbank_funding_stress",
+      "to": "systemic_banking_crisis",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Frozen funding markets turned solvency doubts into liquidity failures."
+    },
+    {
+      "from": "aig_collapse",
+      "to": "systemic_banking_crisis",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "AIG's counterparties (major global banks) faced large uncollateralised losses."
+    },
+    {
+      "from": "commercial_paper_market",
+      "to": "credit_crunch",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Loss of CP funding cut credit to non-financial corporates."
+    },
+    {
+      "from": "systemic_banking_crisis",
+      "to": "credit_crunch",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Capital-impaired banks cut lending."
+    },
+    {
+      "from": "systemic_banking_crisis",
+      "to": "corporate_credit_spreads",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Spreads widened to record levels in Q4 2008."
+    },
+    {
+      "from": "systemic_banking_crisis",
+      "to": "us_financial_conditions",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Financial conditions tightened to their worst on record."
+    },
+    {
+      "from": "systemic_banking_crisis",
+      "to": "global_risk_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Risk appetite collapsed globally."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "us_treasury_yields",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Flight to quality pushed Treasury yields down as risk sentiment collapsed."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "em_capital_flows",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Risk-off drove record EM outflows in late 2008."
+    },
+    {
+      "from": "systemic_banking_crisis",
+      "to": "equity_drawdown",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "S&P 500 fell ~57% peak-to-trough (Oct 2007-Mar 2009)."
+    },
+    {
+      "from": "systemic_banking_crisis",
+      "to": "dollar_funding_shortage",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "European banks with US-asset books lost their dollar funding sources."
+    },
+    {
+      "from": "us_house_prices",
+      "to": "household_wealth_effect",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Housing was the main household asset; its fall cut net worth."
+    },
+    {
+      "from": "household_wealth_effect",
+      "to": "us_consumer_spending",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Lower wealth and home-equity withdrawal cut consumption."
+    },
+    {
+      "from": "credit_crunch",
+      "to": "great_recession",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Credit contraction cut investment and consumer durables."
+    },
+    {
+      "from": "us_consumer_spending",
+      "to": "great_recession",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Falling consumption drove the contraction."
+    },
+    {
+      "from": "great_recession",
+      "to": "mortgage_delinquencies",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Job losses raised defaults beyond subprime into prime - the second-round feedback."
+    },
+    {
+      "from": "great_recession",
+      "to": "global_trade_collapse",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "US import demand fell sharply."
+    },
+    {
+      "from": "fed_emergency_facilities",
+      "to": "interbank_funding_stress",
+      "relation": "suppresses",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Term lending and dealer facilities replaced lost private funding."
+    },
+    {
+      "from": "fed_emergency_facilities",
+      "to": "commercial_paper_market",
+      "relation": "shields",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "CPFF and AMLF backstopped CP and money funds."
+    },
+    {
+      "from": "fed_emergency_facilities",
+      "to": "dollar_funding_shortage",
+      "relation": "suppresses",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Central-bank swap lines supplied dollars offshore."
+    },
+    {
+      "from": "tarp_recapitalisation",
+      "to": "bank_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Direct equity injections rebuilt capital."
+    },
+    {
+      "from": "bank_stress_tests",
+      "to": "counterparty_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Public results plus a capital backstop resolved solvency uncertainty; marked the turn in bank equity."
+    },
+    {
+      "from": "quantitative_easing",
+      "to": "us_treasury_yields",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Large-scale asset purchases lowered long yields and mortgage rates."
+    },
+    {
+      "from": "quantitative_easing",
+      "to": "us_house_prices",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Lower mortgage rates slowed the house-price decline."
+    },
+    {
+      "from": "fiscal_stimulus",
+      "to": "great_recession",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Transfers and spending offset part of the demand shortfall."
+    },
+    {
+      "from": "systemic_banking_crisis",
+      "to": "post_crisis_regulation",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The crisis produced Dodd-Frank and Basel III."
+    },
+    {
+      "from": "post_crisis_regulation",
+      "to": "bank_leverage",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher capital and leverage-ratio requirements cap balance-sheet leverage."
+    },
+    {
+      "from": "post_crisis_regulation",
+      "to": "regulatory_arbitrage",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Consolidation of off-balance-sheet vehicles and derivatives clearing narrowed arbitrage routes."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "fed_emergency_facilities",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Hitting the zero bound pushed the Fed into balance-sheet tools."
+    }
+  ]
+}

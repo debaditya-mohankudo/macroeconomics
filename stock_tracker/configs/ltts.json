@@ -1,0 +1,54 @@
+{
+  "slug": "ltts",
+  "display_name": "L&T Technology Services",
+  "yf_ticker": "LTTS.NS",
+  "exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=LTTS",
+  "bse_scrip_code": "540115",
+  "db_path": "~/project-companion/data/ltts.db",
+  "knowledge_graph": "stock_knowledge_graphs/ltts-growth-prospects-domain.json",
+  "vault_notes": {
+    "dir": "Finance/Finance by Anthropic/LTTS_Analysis",
+    "run_note_pattern": "05-tracker-run-YYYY-MM-DD.md"
+  },
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "fno": false,
+  "sector": {
+    "name": "IT Services (Engineering R&D)",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "PERSISTENT.NS",
+      "COFORGE.NS",
+      "TATAELXSI.NS",
+      "KPITTECH.NS"
+    ],
+    "benchmark_ticker": "^CNXIT",
+    "cap_tier": "mid",
+    "cap_tier_benchmark_ticker": "NIFTYMIDCAP150.NS"
+  },
+  "news_queries": [
+    "L&T Technology Services news",
+    "LTTS deal win OR order OR TCV 2026",
+    "LTTS block deal OR bulk deal",
+    "LTTS SWC divestiture OR Smart World Communication",
+    "ER&D outsourcing demand auto OEM 2026"
+  ],
+  "watch_level": 3301.55,
+  "watch_level_label": "VPOC / 10DMA (~3301) -- base the 2026-10-13/14 breakout launched from",
+  "invalidation_trigger": "Hard tier: any weekly close below 2976.44 (Wyckoff support = the 52w swing low) breaks the structure. Soft tier: two consecutive weekly closes below watch_level 3301.55 hands the breakout back. Read volume as the break's character, not as a gate.",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": true
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-10-14",
+  "baseline_notes": "First run 2026-10-14. Close 3613.4 (+5.4% on 182k shares, ~3x the prior-month norm of 40-80k) vs Nifty IT +1.1% and Nifty -0.4%; the day follows +3.6% on 10-13 (IT +5.2%), so the sector bounce after TCS Q2 (10-09) is the backdrop and the stock-specific excess is partial. Analyzer reads Distribution-B (score 30, conf 50): downtrend swing 4673.3->2976.44, resistance 3804.99, no Spring/SOS yet. Price has reclaimed 20/50/200DMA (3279/3423/3509) and sits 9.5% above VPOC 3301.55, 0.3% under the 0.382 fib 3624.64. accumulation_watch chosen as a PROVISIONAL stance: this is a relief rally off a low, not a confirmed Spring or SOS; a close above 3804.99 on strong delivery would be the first evidence. Delivery % (403) and F&O bhavcopy (404) were not yet published at run time, so the score is provisional. Q1 FY27 (2026-07-14): +11.5% reported but CC only +1.9% -- see the knowledge graph."
+}

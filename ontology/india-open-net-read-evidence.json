@@ -1,0 +1,47 @@
+{
+  "_note": "Snapshot mapping of india-market-open-signal-domain.json watch_next.current_reads to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated (in the risk-on / gap-up direction its own definition names), 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it. Only nodes with a direct read this run are set; derived sector/outcome nodes are left for BP to infer.",
+  "as_of": "2026-09-28",
+  "source": "watch_next.current_reads (2026-09-28 refresh)",
+  "evidence": {
+    "us_overnight_equity_close": {
+      "state": 1,
+      "why": "Fri 09-25 close: S&P +0.51%, Nasdaq +0.5%, Dow +0.93%"
+    },
+    "us_treasury_yields": {
+      "state": 0,
+      "why": "~5.16% 10y, off the 5.20-5.23% peak -- easing, not the risk-off 'rising' case"
+    },
+    "crude_oil_price": {
+      "state": 1,
+      "why": "Brent $105.76 +1.38% on 09-28 after Trump rejected Iran's 09-26 Hormuz-reopening proposal -- reversed from Friday's cooling read"
+    },
+    "gift_nifty": {
+      "state": 0,
+      "why": "flat-to-slightly-negative early Mon reads (-0.33% to +0.21% depending on source/snapshot time), not the clear gap-up Friday's US close alone would suggest"
+    },
+    "event_volatility_premium": {
+      "state": 1,
+      "why": "India VIX ~12.16-12.69, holding near Thu 09-24's +22.6% spike rather than decaying back down"
+    },
+    "vix_complacency": {
+      "state": 0,
+      "why": "VIX has not decayed to a fresh multi-session low -- the complacency precondition (event premium fully deflated) is not met"
+    },
+    "fii_dii_cash_flow_today": {
+      "state": 0,
+      "why": "09-25 print: FII -3,693.9 Cr, DII +2,838.2 Cr -- net -855.7 Cr, still a net outflow session overall"
+    },
+    "fii_dii_flow_trend": {
+      "state": 1,
+      "why": "09-24 (FII -5,027.4 Cr / DII +4,301.2 Cr) and 09-25 (FII -3,693.9 Cr / DII +2,838.2 Cr) both show DII buying materially offsetting FII selling -- the cushion pattern is holding"
+    },
+    "em_capital_flows": {
+      "state": 0,
+      "why": "trailing FII cash prints are still net sellers even with the DII offset"
+    },
+    "global_risk_sentiment": {
+      "state": 0,
+      "why": "weekend Iran/Hormuz escalation (Trump rejected the reopening proposal 09-26) outweighs Friday's US risk-on close for Monday's open read"
+    }
+  }
+}

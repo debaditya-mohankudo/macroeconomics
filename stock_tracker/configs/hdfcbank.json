@@ -1,0 +1,90 @@
+{
+  "slug": "hdfcbank",
+  "display_name": "HDFC Bank Limited",
+  "yf_ticker": "HDFCBANK.NS",
+"exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=HDFCBANK",
+  "bse_scrip_code": "500180",
+  "db_path": "~/project-companion/data/hdfcbank.db",
+  "knowledge_graph": "stock_knowledge_graphs/hdfc-bank-growth-sentiment-domain.json",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "fno": true,
+  "sector": {
+    "name": "Private Sector Banking",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "ICICIBANK.NS",
+      "KOTAKBANK.NS",
+      "AXISBANK.NS"
+    ],
+    "benchmark_ticker": "^NSEBANK",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "No single promoter -- widely held, institutionally owned private bank (FII/DII/public)",
+    "track_record": "Board/management under an active governance overhang as of 2026-08: the MSRDC deposit-rate scandal (a deliberate bypass of RBI's uniform-interest-rate directive, compliance/legal reportedly sidelined, Rs45Cr differential-interest matter) led to Rs1 lakh RBI-directed penalties on MD&CEO Sashidhar Jagdishan, CFO Srinivasan Vaidyanathan, and Group Head-Retail Assets Arvind Vohra, announced ~2026-07-28. Part-time Chairman Atanu Chakraborty resigned 2026-03-18/19 citing bank practices 'not aligned with my personal values and ethics.' A subsequent 3-month independent legal review (completed ~2026-06) found no evidence supporting Chakraborty's concerns; RBI publicly stated on 2026-03-19 it had 'no material concerns' at the systemic level. Genuinely contested, not settled either direction, and the MSRDC penalty (late July 2026) is the most recent, still-fresh event.",
+    "governance_flags": [
+      "2026-03-18/19: Chairman Atanu Chakraborty resigned citing governance/ethics concerns -- see baseline_notes for how this ties into the price thesis.",
+      "~2026-06: independent legal review (3-month) found no evidence supporting Chakraborty's stated concerns.",
+      "~2026-07-28: RBI-directed Rs1 lakh penalties on MD&CEO Jagdishan, CFO Vaidyanathan, and Group Head-Retail Assets Vohra over the MSRDC (Rs45Cr) deposit-rate compliance breach -- most recent event, still fresh as of this review."
+    ],
+    "last_reviewed": "2026-08-07"
+  },
+  "news_queries": [
+    "HDFC Bank news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "HDFC Bank block deal OR bulk deal",
+    "HDFC Bank promoter stake OR FII holding OR RBI action",
+    "HDFC Bank NIM OR asset quality OR merger integration 2026",
+    "HDFC Bank chairman OR governance OR compliance OR Dubai DFSA",
+    "HDFC Bank MSRDC OR Chakraborty OR governance review 2026"
+  ],
+  "watch_level": 681.9,
+  "watch_level_label": "2026-09-11 Spring low -- the real structural backstop. Demoted Rs715 from watch_level on 2026-10-05: it has been closed below on a weekly basis twice (w/e 09-04 Rs712.10, w/e 09-11 Rs708.25) and breached intraday on 09-29/09-30/10-01 and 10-05, so it is a stress zone, not a floor.",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05; the old 'weekly close below Rs715 on volume > 2x avg' was unfirable -- weekly volume exceeded 2x the 20wk average once in 85 weeks, a ~1% base rate, while the price leg fired twice and was waved off both times). (1) HARD, thesis-dead: any weekly close below Rs681.90, the Spring low -- no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below Rs715. Tier 2 was already met on 09-04/09-11 and later reclaimed.",
+  "baseline_date": "2026-08-04",
+  "baseline_notes": {
+    "wyckoff": {
+      "selling_climax": {"date": "2026-05-29", "price": 725.75, "vol_x_avg": 3.1, "prior_decline_pct": -26.9},
+      "automatic_rally": {"confirmed": "2026-07-07", "price": 843, "pct": 15.1},
+      "phase": "A - Stopping the Downtrend",
+      "score": 35,
+      "confidence_pct": 65,
+      "secondary_test": null,
+      "phase_b_quality": "weak",
+      "note": "2yr weekly chart: true floor is Rs715-725 zone, tested 3x (late Mar, late May, early Jun 2026) without a fresh lower low -- more encouraging than a single SC pick alone"
+    },
+    "catalyst": {
+      "corrected": "2026-08-04",
+      "trigger": "Chairman Atanu Chakraborty's 2026-03-18 resignation over ethics/governance concerns ('not in congruence with my personal values')",
+      "linked_reporting": "Bloomberg, Disruption Banking tied it to a Dubai DFSA regulatory lapse (new-client restriction) + exodus of ~12 execs incl. compliance officer and chief internal auditor",
+      "bank_position": "personal decision, no governance lapse",
+      "compounding_factor": "NIM compression (3.26%, all-time low)",
+      "impact": "plausible joint driver of -20.2% 6mo underperformance vs Bank Nifty (-4.6%) and peers",
+      "asset_quality": "improving separately (GNPA/NNPA both down YoY) -- market concern reads as governance + margin, not credit risk",
+      "mode": "accumulation_watch -- track for ST, Spring, SOS, LPS per standard analyzer vocabulary (Step 4)"
+    },
+    "five_yr_context": {
+      "added": "2026-08-04",
+      "zone_rs650_760_weeks_visited_5yr": 121,
+      "prior_breaches": [{"year": 2022, "low": 601.90}, {"year": 2024, "low": 652.82}],
+      "note": "a break below Rs715 has real historical precedent toward Rs650-680 (tail case Rs600-605), not an undefined/unbounded risk",
+      "resistance_on_recovery": [
+        {"level": "805-807", "tested": "2x, Apr/Jun 2026"},
+        {"level": 843, "label": "AR high / range top -- clearing this on volume is the real SOS confirmation"}
+      ]
+    },
+    "valuation_context": {
+      "note": "a nominal-price reversion to 2022-era levels (~Rs650-700) would NOT represent comparable valuation to 2022",
+      "net_income_cr": {"fy23": 49545, "fy26": 70479, "growth_pct": 42, "vs_pre_merger_fy22_standalone": "~2x"},
+      "stockholders_equity_growth_x": 2.8,
+      "equity_growth_driver": "Jul-2023 HDFC Ltd merger",
+      "current_pe": 16.15,
+      "current_pb": 1.88,
+      "historical_range": {"pe": "20-28x", "pb": "3-4x"},
+      "conclusion": "current PE/PB already toward cheap end of historical range; a 2022-era nominal price today would price in a far deeper valuation discount than 2022 itself saw",
+      "caveat": "raw price-level chart comparisons across the merger boundary are not directly comparable without re-running through current EPS/BVPS"
+    }
+  }
+}

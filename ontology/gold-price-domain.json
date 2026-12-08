@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "title": "Gold price factors — ontology graph",
+    "as_of": "2026-09-07",
+    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), that unpacks the physical demand/supply and positioning side of gold_price beyond the macro-financial drivers (real rates, the dollar, fiscal deficits, geopolitical risk) already mechanised in us-macro-domain.json. Rather than redefine those existing edges into gold_price, this graph imports their sources as external_plug nodes and wires them into NEW local nodes -- ETF flows, mine and scrap supply, futures positioning, and India/China physical demand -- that us-macro-domain.json's compact treatment doesn't cover. gold_price itself is a shared node id: reading this file together with us-macro-domain.json (via merge_graphs.py) unions both sets of edges into the terminal node. Every new term is defined only in terms of other terms in this graph or an explicitly imported plug. Nothing in the codebase consumes this file -- it is reference material, tracked in git; an update needs its own commit.",
+    "seed_terms": [
+      "gold_price", "gold_etf_flows", "central_bank_gold_buying",
+      "gold_mine_supply", "gold_recycling_supply", "comex_futures_positioning",
+      "india_gold_demand", "china_gold_demand"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target. gold_price itself is a shared node id with us-macro-domain.json -- trace the full picture by reading both files together via merge_graphs.py --trace gold_price.",
+      "bullish_signals": [
+        "falling us_real_interest_rate (external plug) feeding rising gold_etf_flows",
+        "accelerating central_bank_gold_buying, itself driven by a strengthening de_dollarization_trend",
+        "rising comex_futures_positioning (momentum chasing) reinforcing an already-rising gold_price",
+        "china_property_sector_stress redirecting household savings into china_gold_demand",
+        "a weakening inr_strength offset by strong agricultural_gva -- rural Indian demand holding up even as the local price rises"
+      ],
+      "bearish_signals": [
+        "gold_price up sharply while gold_recycling_supply (scrap) surges -- an price-elastic supply response dampening further gains",
+        "gold_price up sharply while india_gold_demand and china_gold_demand volumes fall -- a value-driven rally with weakening physical offtake underneath it",
+        "a hike in indian_gold_import_duty or a weak monsoon (via agricultural_gva) suppressing India's price-sensitive jewelry demand",
+        "global_risk_sentiment turning risk-on, reversing gold_etf_flows into redemptions"
+      ]
+    }
+  },
+
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)"
+  },
+
+  "nodes": [
+    { "id": "us_real_interest_rate", "label": "US real rate (imported)", "category": "external_plug", "proxy": "imported from us-macro-domain.json", "definition": "Already drives gold_price directly there; here it also feeds the ETF-specific demand channel via gold_etf_flows.",
+    "external_plug": "us-macro-domain.json" },
+    { "id": "global_risk_sentiment", "label": "Global risk sentiment (imported)", "category": "external_plug", "proxy": "imported from us-macro-domain.json", "definition": "Risk-off conditions drive safe-haven gold_etf_flows independent of the real-rate channel.",
+    "external_plug": "us-macro-domain.json" },
+    { "id": "geopolitical_risk", "label": "Geopolitical risk (imported)", "category": "external_plug", "proxy": "imported from us-macro-domain.json", "definition": "Already raises gold_price directly there; here it is also the trigger for de_dollarization_trend via the sanctions/reserve-freeze channel.",
+    "external_plug": "us-macro-domain.json" },
+    { "id": "central_bank_gold_buying", "label": "Central-bank gold buying (imported)", "category": "external_plug", "proxy": "WGC quarterly official-sector net purchases (tonnes): ~1,080t (2022), ~1,050t (2023), ~1,045t (2024) vs a ~400-500t/yr pace pre-2022; PBoC reported additions plus estimated unreported flows; official gold as % of total FX reserves by country", "definition": "Where its edge into gold_price already lives. Here it is itself explained by de_dollarization_trend. Measured as World Gold Council official-sector demand -- net purchases have run above 1,000t/yr since 2022, roughly double the prior-decade pace, concentrated in EM reserve managers (China, Poland, Turkey, India).",
+    "external_plug": "us-macro-domain.json" },
+    { "id": "inr_strength", "label": "Indian rupee strength (imported)", "category": "external_plug", "proxy": "imported from us-macro-domain.json", "definition": "A weaker rupee raises the local INR gold price independent of the USD price, dampening india_gold_demand volumes.",
+    "external_plug": "us-macro-domain.json" },
+    { "id": "agricultural_gva", "label": "Agricultural GVA / farm output (imported)", "category": "external_plug", "proxy": "imported from india-macro-domain.json", "definition": "Farm income is the classic driver of rural Indian gold-buying around harvest and wedding season.",
+    "external_plug": "india-macro-domain.json" },
+
+    { "id": "india_us_yield_differential", "label": "India-US 10y yield differential", "category": "price", "proxy": "India 10y G-sec minus US 10y Treasury, nominal and inflation-adjusted", "definition": "The extra yield Indian government bonds pay over US Treasuries. A narrow gap leaves little reason for foreign capital to hold rupee assets, weakening inr_strength." },
+    { "id": "india_gold_price_inr", "label": "Gold price in rupees", "category": "price", "proxy": "MCX gold, GOLDBEES NAV (INR per gram)", "definition": "gold_price converted at the rupee rate plus duty; what an Indian holder actually earns, so a weaker rupee raises it even when gold_price is flat." },
+    { "id": "gold_price", "label": "Gold price", "category": "price", "proxy": "USD per troy ounce (XAU/USD)", "definition": "The terminal node, shared with us-macro-domain.json where its macro-financial drivers (real rates, the dollar, fiscal deficit, geopolitical risk) already live. This graph adds the physical demand/supply and positioning side." },
+
+    { "id": "gold_etf_flows", "label": "Gold ETF flows", "category": "flow", "proxy": "SPDR Gold Shares (GLD) and peer ETF holdings, net creations/redemptions", "definition": "Western financial investment demand for gold via exchange-traded funds. Raised by a falling us_real_interest_rate and by risk-off global_risk_sentiment; a mechanical driver of gold_price since ETF creations require physical backing." },
+    { "id": "de_dollarization_trend", "label": "De-dollarization trend", "category": "state", "proxy": "official-sector reserve-composition surveys, share of gold in reserves ex-US", "definition": "The structural shift by reserve managers away from USD/UST holdings, accelerated by the 2022 precedent of Russian FX reserves being frozen. Raised by geopolitical_risk; the main driver behind the post-2022 step-up in central_bank_gold_buying." },
+    { "id": "gold_mine_supply", "label": "Gold mine supply", "category": "supply", "proxy": "annual global mine production, tonnes", "definition": "New gold extracted from mining. Price-inelastic over the one-to-three-year horizon given multi-year project lead times; a slow, low-confidence drag on gold_price when it grows." },
+    { "id": "gold_recycling_supply", "label": "Gold recycling / scrap supply", "category": "supply", "proxy": "scrap gold flows, tonnes", "definition": "Old jewelry and industrial gold sold back into the market. Rises with gold_price itself -- a price-elastic supply response that dampens further rallies -- and is a lowering force on gold_price at the margin." },
+    { "id": "comex_futures_positioning", "label": "COMEX futures positioning", "category": "flow", "proxy": "CFTC Commitment of Traders, managed-money net long/short", "definition": "Speculative futures positioning in gold. Reinforced by a rising gold_price (momentum chasing) and itself amplifies gold_price moves in either direction -- a reflexive, self-reinforcing loop distinct from the physical-demand channels." },
+
+    { "id": "indian_gold_import_duty", "label": "Indian gold import duty", "category": "policy", "proxy": "customs duty rate on gold imports (%)", "definition": "India's tariff on imported gold, a lever the government uses to manage the trade deficit. Raises the effective local cost of gold independent of the USD price, lowering india_gold_demand." },
+    { "id": "india_gold_demand", "label": "Indian gold demand", "category": "demand", "proxy": "India jewelry + investment demand tonnage (WGC data)", "definition": "India's physical gold demand, roughly a quarter of global jewelry demand and highly price- and duty-sensitive. Lowered by a rising gold_price and indian_gold_import_duty; raised by strong agricultural_gva (rural, festival and wedding-season buying) and a firm inr_strength." },
+    { "id": "china_property_sector_stress", "label": "China property-sector stress", "category": "exogenous", "proxy": "China property investment / new-home-price trend, developer distress indicators", "definition": "The multi-year downturn in China's property sector, historically the dominant household savings vehicle. Redirects a share of household savings into china_gold_demand as an alternative store of value." },
+    { "id": "china_gold_demand", "label": "Chinese gold demand", "category": "demand", "proxy": "China jewelry + bar/coin investment demand tonnage (WGC data)", "definition": "China's physical and investment gold demand, the other dominant consumer market alongside India. Raised by china_property_sector_stress savings diversion; lowered by a rising gold_price, though less price-elastic than india_gold_demand given the investment-demand component." }
+  ],
+
+  "edges": [
+    { "from": "us_real_interest_rate", "to": "gold_etf_flows", "relation": "lowers", "sign": "-", "confidence": "high", "mechanism": "A lower real rate cuts the opportunity cost of holding a zero-yield asset, drawing financial investment into gold ETFs." },
+    { "from": "global_risk_sentiment", "to": "gold_etf_flows", "relation": "lowers", "sign": "-", "confidence": "medium", "mechanism": "Risk-off conditions (falling risk sentiment) drive safe-haven ETF creations; risk-on conditions see redemptions as capital rotates back to risk assets." },
+    { "from": "gold_etf_flows", "to": "gold_price", "relation": "raises", "sign": "+", "confidence": "high", "mechanism": "ETF creations require physical gold backing, so net inflows are a direct, mechanical source of demand." },
+
+    { "from": "geopolitical_risk", "to": "de_dollarization_trend", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "Sanctions and reserve-freezing precedent (Russia, 2022) push official reserve managers to diversify away from USD/UST holdings." },
+    { "from": "de_dollarization_trend", "to": "central_bank_gold_buying", "relation": "raises", "sign": "+", "confidence": "high", "mechanism": "Reserve diversification away from the dollar is the primary structural driver behind the post-2022 step-up in official-sector gold purchases." },
+
+    { "from": "gold_mine_supply", "to": "gold_price", "relation": "lowers", "sign": "-", "confidence": "low", "mechanism": "New mine supply is price-inelastic over a one-to-three-year horizon given multi-year project lead times, so it is a slow, weak drag rather than a responsive one." },
+    { "from": "gold_price", "to": "gold_recycling_supply", "relation": "raises", "sign": "+", "confidence": "high", "mechanism": "Higher prices draw more old jewelry and industrial gold back into the market -- the classic price-elastic scrap-supply response." },
+    { "from": "gold_recycling_supply", "to": "gold_price", "relation": "lowers", "sign": "-", "confidence": "medium", "mechanism": "Added scrap supply at the margin dampens further price gains, a natural brake on a rally." },
+
+    { "from": "gold_price", "to": "comex_futures_positioning", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "A rising price draws in momentum-chasing speculative longs -- a reflexive, self-reinforcing loop." },
+    { "from": "comex_futures_positioning", "to": "gold_price", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "Heavy net speculative long positioning amplifies price moves in the direction of the existing trend; a crowded long is also the setup for a sharp unwind." },
+
+    { "from": "gold_price", "to": "india_gold_demand", "relation": "lowers", "sign": "-", "confidence": "high", "mechanism": "India's jewelry-dominated demand is highly price-sensitive; a sharp rally chokes off volume even as value holds up." },
+    { "from": "indian_gold_import_duty", "to": "india_gold_demand", "relation": "lowers", "sign": "-", "confidence": "high", "mechanism": "A higher duty raises the effective local cost of gold independent of the USD price, directly suppressing demand." },
+    { "from": "agricultural_gva", "to": "india_gold_demand", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "Rural India's gold-buying is closely tied to farm income around harvest and the wedding season -- the classic monsoon-to-gold-demand channel." },
+    { "from": "inr_strength", "to": "india_gold_demand", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "A firmer rupee lowers the local INR gold price for a given USD price, supporting volume demand." },
+    { "from": "india_gold_demand", "to": "gold_price", "relation": "raises", "sign": "+", "confidence": "low", "mechanism": "India is roughly a quarter of global jewelry demand, but a price-taker at the margin -- a real but secondary effect on the global price." },
+
+    { "from": "china_property_sector_stress", "to": "china_gold_demand", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "With property no longer a reliable store of value, Chinese households redirect a share of savings into gold bars and coins." },
+    { "from": "gold_price", "to": "china_gold_demand", "relation": "lowers", "sign": "-", "confidence": "low", "mechanism": "Chinese demand is price-sensitive like India's, but less elastic given the investment-demand component riding alongside jewelry." },
+    { "from": "china_gold_demand", "to": "gold_price", "relation": "raises", "sign": "+", "confidence": "low", "mechanism": "China is the other dominant physical consumer market alongside India; a real but secondary effect on the global price." },
+    { "from": "gold_price", "to": "india_gold_price_inr", "relation": "raises", "sign": "+", "confidence": "high", "mechanism": "The rupee price is the dollar price times USD/INR plus duty." },
+    { "from": "inr_strength", "to": "india_gold_price_inr", "relation": "lowers", "sign": "-", "confidence": "high", "mechanism": "Rupee depreciation raises the local gold price for a given dollar price, which is why Indian holders use gold as a rupee hedge (2026-10-03: GOLDBEES 3m +3.8% vs dollar gold +0.1%, rupee near 96)." },
+    { "from": "us_real_interest_rate", "to": "india_us_yield_differential", "relation": "lowers", "sign": "-", "confidence": "high", "mechanism": "Higher US yields narrow the gap unless Indian yields rise as much; the US pool of capital is far larger, so its yield sets the global opportunity cost." },
+    { "from": "india_us_yield_differential", "to": "inr_strength", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "A wide gap draws foreign debt and carry money into rupee assets; a narrow one (2026-09 late: India 10y ~7.17% vs US 10y ~5.2%, ~2pp, near-zero after inflation) lets it leave and weakens the rupee." }
+  ]
+}

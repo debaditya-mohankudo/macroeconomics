@@ -1,0 +1,42 @@
+{
+ "slug": "broadcom",
+ "display_name": "Broadcom Inc.",
+ "yf_ticker": "AVGO",
+ "exchange": "NASDAQ",
+ "nse_url": null,
+ "bse_scrip_code": null,
+ "db_path": "~/project-companion/data/broadcom.db",
+ "knowledge_graph": "stock_knowledge_graphs/broadcom-growth-prospects-domain.json",
+ "wyckoff_period": "1y",
+ "sector": {
+  "name": "Semiconductors",
+  "cyclicality": "cyclical",
+  "peer_tickers": [
+   "NVDA",
+   "AMD",
+   "TSM",
+   "MRVL"
+  ],
+  "benchmark_ticker": "^SOX",
+  "cap_tier": "large",
+  "cap_tier_benchmark_ticker": "^NDX"
+ },
+ "news_queries": [
+  "Broadcom news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+  "Broadcom AVGO stock",
+  "Broadcom earnings OR guidance OR AI revenue",
+  "Broadcom custom AI accelerator XPU OR Google TPU OR OpenAI OR Anthropic",
+  "Broadcom VMware OR analyst upgrade OR downgrade price target"
+ ],
+ "results_history": [],
+ "sector_context": null,
+ "thesis_mode": "distribution_watch",
+ "watch_level": 341.71,
+ "watch_level_label": "Analyzer support 341.71 BROKEN 2026-10-16 (close 328.75), with VPOC 337.73 and 0.786 fib 332.71 also lost on a closing basis; weekly count below 332.71 is 1 of 2. Resistance: 50DMA 365.32, 0.618 fib 367.03, 200DMA 367.06.",
+ "invalidation_trigger": "TWO TIERS, volume is evidence not a gate. (1) SOFT: two consecutive weekly closes below 332.71 (0.786 fib; also under VPOC 337.73 and analyzer support 341.71) = the post-peak range resolved down. (2) HARD: any weekly close below 288.98 (swing low, March base) = the whole 2026 markup retraced. Upside: a daily close above 391.15 (0.5 fib, clear of the 100DMA 384.76) on >=1.5x the 20d avg volume (~35M) = range break / SOS attempt.",
+ "baseline_date": "2026-10-05",
+ "baseline_notes": "Config created 2026-10-06 with the 2026-10-05 settled close as baseline (362.51, vol 21.4M vs 20d avg ~23.3M). No position held. Shape: Mar close 308.5 (swing low 288.98) -> Apr 416 -> May 445 (swing high 493.32 / close high ~480 on 06-02), then lower closes Jun 377, Jul 389, Aug 370, Sep 351; a ~21% pullback from the peak, now a 343-377 range. Analyzer: Accumulation-A 44 / conf 65, no Spring/SOS -- low-information label in a post-markup range (thesis_mode set to distribution_watch from the structure: lower highs, price below 50DMA 371.90 and 200DMA 366.57, above 10/20DMA 353.78). Fib 0.618 367.03 is 1.25% above price. VPOC 337.73 is 7.3% below, weak (6% POC share). Intraday 10-06 was ~377 (+4%), not persisted. Delivery/shareholding/F&O do not apply (US listing); FINRA short-volume unavailable at baseline (403). News pass 2026-10-06 (5 rows in news_events): Q3 FY26 (8-K, 09-02) revenue 29.6B +86%, AI semis 16.7B +221%, Q4 guide 34.8B / AI 21.7B -- but the stock fell -2.7% on 60.2M shares (3x avg) on 09-03, a sell-the-news that pins the 357 low; secondary sources quote Hock Tan FY27/FY28 AI revenue of ~115B/~230B but the 8-K carries no such figure, so treat it as unverified. 08-19 -5% on Marvell winning Google custom-silicon work (Google warrant ~59M MRVL shares) plus a reported up-to-~100B debt package (initial 60B) tied to Anthropic-linked AI infrastructure. Anthropic ~1GW Ironwood TPU in 2026, multi-GW TPU v8i in 2027; Google supply agreement through 2031. Cause of the 10-06 intraday +4% not found. Search results also carried a nonsensical 6,649 price quote, discarded. Knowledge graph built 2026-10-06 (broadcom-growth-prospects-domain.json). FY26-Q4 sector forecast logged bullish (BofA/Deloitte/Manulife; AVGO not on BofA Q4 list). Q4 FY26 (quarter ends 11-01) earnings est. Thu 2026-12-10 after close, unconfirmed; calendar event in market-watch. Baseline derived by re-running the analyzer with data trimmed to 10-05.",
+ "next_watch_dates": {
+  "q4_fy26_earnings": "2026-12-09 after US close, call 17:00 ET = 2026-12-10 03:30 IST (company release of 2026-11-09; calendar event in market-watch)"
+ }
+}

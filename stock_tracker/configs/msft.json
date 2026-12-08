@@ -1,0 +1,43 @@
+{
+ "slug": "msft",
+ "display_name": "Microsoft Corporation",
+ "yf_ticker": "MSFT",
+ "exchange": "NASDAQ",
+ "nse_url": null,
+ "bse_scrip_code": null,
+ "db_path": "~/project-companion/data/msft.db",
+ "knowledge_graph": "stock_knowledge_graphs/microsoft-growth-prospects-domain.json",
+ "wyckoff_period": "1y",
+ "thesis_mode": "distribution_watch",
+ "sector": {
+  "name": "Mega-cap Software / Cloud Infrastructure",
+  "cyclicality": "defensive-growth",
+  "peer_tickers": [
+   "AAPL",
+   "GOOGL",
+   "AMZN",
+   "ORCL",
+   "META"
+  ],
+  "benchmark_ticker": "XLK",
+  "cap_tier": "large",
+  "cap_tier_benchmark_ticker": "^NDX"
+ },
+ "news_queries": [
+  "Microsoft news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+  "Microsoft MSFT stock",
+  "Microsoft Azure growth OR capacity OR capex",
+  "Microsoft OpenAI stake OR Copilot OR Microsoft 365",
+  "Microsoft analyst upgrade OR downgrade price target"
+ ],
+ "results_history": [],
+ "sector_context": null,
+ "watch_level": 500.0,
+ "watch_level_label": "Aug post-print shelf 498-505 with the 50DMA 501.73 (genuine confluence); first support under the 10-12 close. Nearer: 20DMA 511.89, 10DMA 523.53, 10-08 low 518.79. Resistance: 2025-10-28 swing high 549.2 / 52w intraday high 553.72. Deeper: 08-03 post-print low 474.11, 0.786 fib 506.26, 0.618 fib 472.55.",
+ "invalidation_trigger": "TWO TIERS, volume is evidence not a gate. (1) SOFT: two consecutive weekly closes below 500.00 (Aug shelf + 50DMA 501.73) = the post-print markup failed to hold and 474-500 is being re-tested. (2) HARD: any weekly close below 474.11 (08-03 low, the base of the post-print gap-up) = the whole July-October re-rating broken, gap-fill territory toward 450.25 (07-30 close). Upside: a daily close above 553.72 (52w high) on >=33.2M (1.5x the 22.2M 20d avg) = SOS / fresh markup above the prior all-time high, distribution read falsified.",
+ "baseline_date": "2026-10-12",
+ "baseline_notes": "Config created 2026-10-13 with the 2026-10-12 settled close as baseline (541.15, vol 18.3M vs 20d avg ~22.2M, 60d avg ~27.0M; trailing P/E 30.1, forward ~22.9, mkt cap ~$4.02T, 53 analysts mean target ~587.6, mean rating 1.29). No position held. Shape: 2025-10-28 swing high 549.2 -> decline to a 348.54-349.2 low (H1 2026, ~19-23% down YTD by July on AI-return and seat-cannibalisation worries) -> 07-29 close 389.81 -> FQ4 FY26 print gap +15.5% to 450.25 on 110M (~4x avg) -> 08-03 low 474.11 -> Aug shelf 498-505 -> 09-25 516 -> new 52w-high retest 541.15 on 10-12. The last 6 sessions ran on 16-21M, well under the 27M 60d average: a retest of the prior high on contracting volume, not yet an SOS or a confirmed UTAD. Analyzer: Distribution-B 40 / conf 65, support 418.37, no Spring/SOS/BUEC. thesis_mode distribution_watch from that phase plus extension (+37% 3mo vs XLK +8.3% / NDX +3.9% / AAPL +4.2% / META +9.1% / GOOGL -4.8% / AMZN +1.8% / ORCL +4.1%; 25% above the 200DMA 432.99; ~55% above the Jul low). DMAs: 10 523.53, 20 511.89, 50 501.73, 100 450.19, 200 432.99; price above all, 20/50 gap +2.0%. Fib (analyzer reset to 549.2 -> 348.54, direction 'downtrend'): 0.786 506.26 nearest, 6.5% below. VPOC 397.60, 36% below, weak (5.7% POC share). FINRA short volume 50.6% (first row, no baseline). Delivery/shareholding/F&O do not apply (US listing). Fundamentals (secondary except where cited): FQ4 FY26 (reported 2026-07-29) revenue $90.0B +18%, Azure +43% cc, annual Azure >$100B, Microsoft Cloud $59.3B +27%, commercial RPO $678B +84% (ex-OpenAI +25%), 30M paid Copilot seats, capex $41B vs FCF $19.6B, FQ1 Azure guide ~45% cc with capacity constrained, FY27 capex ~$255-260B (one source disputes it was said on the call). OpenAI: ~25% stake (10-K), $24.1B FY26 revenue from OpenAI arrangements, ~32% of RPO (implied). Next print: FQ1 FY27 Wed 2026-10-28 after the close, call 2:30pm PT (Microsoft IR release 10-07) -- same day as the FOMC decision and Oracle's analyst day. Knowledge graph stock_knowledge_graphs/microsoft-growth-prospects-domain.json created 2026-10-13. News: Maia 300 unveiled at OCP (Deutsche Bank target 550 -> 600); no other dated 10-12 news found.",
+ "next_watch_dates": {
+  "fq1_fy27_earnings": "2026-10-28 after close (confirmed by Microsoft IR release 2026-10-07; calendar event added)"
+ }
+}

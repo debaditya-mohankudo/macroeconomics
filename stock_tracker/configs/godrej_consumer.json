@@ -1,0 +1,57 @@
+{
+  "slug": "godrej_consumer",
+  "display_name": "Godrej Consumer Products",
+  "yf_ticker": "GODREJCP.NS",
+"exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=GODREJCP",
+  "bse_scrip_code": 532424,
+  "db_path": "~/project-companion/data/godrej_consumer.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "fno": true,
+  "sector": {
+    "name": "FMCG / Household & Personal Products",
+    "cyclicality": "defensive",
+    "peer_tickers": [
+      "HINDUNILVR.NS",
+      "DABUR.NS",
+      "MARICO.NS"
+    ],
+    "benchmark_ticker": "FMCGIETF.NS",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Godrej Industries Group (Nadir Godrej / Godrej family)",
+    "track_record": "Long-established, professionally run FMCG major; no SEBI actions or fraud history on record. MD & CEO Sudhir Sitapati resigned abruptly on 2026-08-12, effective immediately, days after shareholders approved his reappointment -- CFO Aasif Malbari named interim replacement. Resignation is unexplained in public filings so far and is the proximate cause of the 2026-08-12 crash; not itself a governance-flag event (no fraud/compliance issue alleged) but a real continuity/succession-risk shock given Sitapati was widely credited as architect of the company's recent turnaround.",
+    "governance_flags": [
+      "2026-08-12: MD & CEO Sudhir Sitapati resigned with immediate effect, days after shareholders approved his reappointment. No stated reason in initial disclosures. Not a compliance/fraud flag but a material leadership-continuity event -- monitor for the actual reason to surface and for any successor-transition friction."
+    ],
+    "last_reviewed": "2026-08-12"
+  },
+  "news_queries": [
+    "Godrej Consumer Products news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Godrej Consumer Products Sudhir Sitapati resignation reason",
+    "Godrej Consumer Products CEO successor Aasif Malbari",
+    "Godrej Consumer Products block deal OR bulk deal OR promoter pledge",
+    "Godrej Consumer Products analyst downgrade target price",
+    "Godrej Consumer Products governance OR SEBI OR related party"
+  ],
+  "watch_level": 907.8,
+  "watch_level_label": "2026-08-12 crash-day low (CEO resignation shock)",
+  "invalidation_trigger": "Weekly close below 907.8 on volume > 2x 20-week avg (Sign of Weakness confirming distribution); a durable reclaim of ~1025 (2026-08-11 pre-crash close) with real volume would instead argue the crash was an overreaction [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "baseline_date": "2026-08-12",
+  "baseline_notes": "Prior ~1y range roughly 910-1266 with a slow bleed since early 2026 -- already underperforming FMCG peers/sector meaningfully (GODREJCP -23.5% vs sector index -4.9%, HUL -9.6%, over trailing 6mo even before today). Q1 FY27 results (2026-08-07) were strong (revenue +18-19% YoY, PAT +11.5% YoY, 9% volume growth) -- not an earnings-driven move. On 2026-08-12, MD & CEO Sudhir Sitapati resigned with immediate effect, unexplained, days after shareholder reappointment approval; stock fell ~11% intraday to a fresh 52-week low of 910 on ~22.5M shares (~32x the 20-day average volume of ~696K) -- sharpest one-day decline since Dec 2024. Market read: investors repricing the turnaround narrative Sitapati was seen as architect of, not a fundamentals deterioration. This is a governance/continuity shock layered on top of a stock that was already the sector's weakest performer, not a fresh distribution top forming from strength -- treat with more caution than a typical Buying-Climax-driven distribution_watch case.",
+  "accumulation_trigger": {
+    "status": "not_yet_applicable",
+    "why_not_yet": "Crash day itself (2026-08-12) -- no floor has formed yet. This field exists so future runs know what to watch for once a range starts forming, not because one is imminent.",
+    "sequence_required": [
+      "1. Floor forms -- price stops making new lows for multiple weeks, volume contracts back toward the ~700K 20-day average",
+      "2. Secondary Test (ST) -- a retest of the ~910 low on materially lower volume than 2026-08-12's 22.5M",
+      "3. Spring (optional, strong signal if present) -- a brief false breakdown below the ST low that quickly reclaims it without volume expanding the way a real breakdown would",
+      "4. Sign of Strength (SOS) -- a strong rally off the Spring/ST low on expanding volume, breaking back above range resistance (likely near the pre-crash ~1025-1085 zone)",
+      "5. Last Point of Support (LPS) -- a pullback after the SOS that holds well above the Spring/ST low, on light volume -- the actual entry trigger"
+    ],
+    "update_instructions": "Once step 1 (a floor) is observed, update 'status' to 'range_forming' and start tracking steps 2-5 by date as they occur. Do not backfill -- only log what has actually printed on the chart. Also prioritize surfacing the actual stated reason for Sitapati's resignation once disclosed -- a governance/fraud-adjacent reason would argue for extra caution even through a confirmed Wyckoff sequence; a clean personal/opportunity-driven exit would argue the market's repricing was closer to an overreaction."
+  }
+}

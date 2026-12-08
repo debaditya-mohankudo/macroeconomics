@@ -1,0 +1,43 @@
+{
+  "slug": "silverbees",
+  "display_name": "Nippon India Silver ETF (SilverBeES)",
+  "yf_ticker": "SILVERBEES.NS",
+"exchange": "NSE",
+  "fno": false,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/silverbees.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "news_queries": [
+    "silver price India news site:economictimes.com OR site:moneycontrol.com",
+    "US Federal Reserve interest rate decision silver price",
+    "Fed rate cut OR rate hike silver OR precious metals",
+    "SilverBeES OR \"Nippon India Silver ETF\" news",
+    "MCX silver price outlook",
+    "dollar index DXY silver price",
+    "silver industrial demand AI OR semiconductor OR solar"
+  ],
+  "watch_level": null,
+  "watch_level_label": null,
+  "reference_links": {
+    "comex_silver_yahoo": "https://finance.yahoo.com/quote/SI=F/",
+    "notes": "COMEX silver (world price, USD/oz) vs MCX/SilverBeES (India price, INR) -- compare against USD/INR to gauge the import-parity spread and whether SilverBeES is trading at a premium/discount to global silver"
+  },
+  "invalidation_trigger": "Weekly close below the current Wyckoff SC/support level (dynamic -- re-derived each run from wyckoff_state.support_level, currently ~216.02 from the 2026-06-19 selling climax) on volume > 2x avg [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "Alert when close is within 1% of fib level AND that level is within 1% of Wyckoff support/resistance"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": false,
+    "notes": "No sector peers for a silver ETF -- skip the peer-divergence check, still require fib/Wyckoff confluence"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-08-24",
+  "baseline_notes": "ETF, not a company -- no promoter/management, shareholding pattern, or quarterly results apply; Step 5/5b/management are structurally skipped for this config, not just deferred. Thesis driven by silver spot price + USD/INR + US Fed rate policy (silver is rate-sensitive: lower real rates/weaker USD historically bullish). Actual Wyckoff read on 2026-08-24 (not guessed): Accumulation-A, Selling Climax detected 2026-06-19 at support ~216.02, awaiting Automatic Rally; a prior Distribution-D phase (blow-off top, resolved ~2025-12-29, price fell from ~292 to the current range) is historical, not live risk. Price recovering from the June SC low, currently ~231.9, above 200DMA (~223) but below 20/50DMA cross point as of this date. news_queries include explicit US Fed rate / DXY searches per user request -- Fed policy is a first-order driver for this ETF's thesis, unlike a company stock."
+}

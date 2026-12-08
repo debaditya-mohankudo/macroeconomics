@@ -1,0 +1,23 @@
+{
+ "slug": "ant",
+ "display_name": "Anthropic PBC",
+ "yf_ticker": "ANT",
+ "exchange": "NASDAQ",
+ "nse_url": null,
+ "bse_scrip_code": null,
+ "db_path": "~/project-companion/data/ant.db",
+ "wyckoff_period": "1y",
+ "news_queries": [
+  "Anthropic stock news",
+  "Anthropic ANT stock",
+  "Anthropic earnings OR guidance OR revenue run-rate",
+  "Anthropic lockup OR secondary OR analyst initiation OR price target",
+  "Anthropic Claude compute OR Google TPU OR Amazon OR Nvidia"
+ ],
+ "results_history": [],
+ "sector_context": null,
+ "thesis_mode": null,
+ "watch_level": null,
+ "knowledge_graph": "stock_knowledge_graphs/anthropic-growth-prospects-domain.json",
+ "baseline_notes": "Scaffold only, created 2026-11-20. IPO first session 2026-11-19: open 111.50, high 115.10, low 92.72, close 97.17, volume 847M (yfinance). IPO priced 2026-11-18 at $83 per Class A share (above the 70-78 range), raising ~$81.3B, per press reports (CNBC, Benzinga); not checked against the prospectus. One bar of history, so no Wyckoff, DMA, fib or VPOC read is possible; thesis_mode, watch_level and invalidation_trigger are intentionally unset until a structure prints."
+}

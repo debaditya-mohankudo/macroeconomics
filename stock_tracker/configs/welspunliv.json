@@ -1,0 +1,32 @@
+{
+  "slug": "welspunliv",
+  "display_name": "Welspun Living",
+  "yf_ticker": "WELSPUNLIV.NS",
+  "exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=WELSPUNLIV",
+  "db_path": "~/project-companion/data/welspunliv.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "news_queries": [
+    "\"Welspun Living\" news site:economictimes.com OR site:moneycontrol.com",
+    "\"Welspun Living\" block deal OR bulk deal",
+    "\"Welspun Living\" earnings OR results",
+    "\"Welspun Living\" US tariff OR export OR Walmart",
+    "\"Welspun Living\" promoter governance OR SEBI OR related party"
+  ],
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "sector": {
+    "name": "Home Textiles / Textiles",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "TRIDENT.NS",
+      "KPRMILL.NS",
+      "VTL.NS"
+    ],
+    "benchmark_ticker": "^NSEI",
+    "cap_tier": "small",
+    "cap_tier_benchmark_ticker": null
+  }
+}

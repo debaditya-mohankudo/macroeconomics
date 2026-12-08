@@ -1,0 +1,1 @@
+../../../skills/gold-price-action/SKILL.md

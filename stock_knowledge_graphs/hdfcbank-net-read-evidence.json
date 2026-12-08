@@ -1,0 +1,99 @@
+{
+  "_note": "Snapshot mapping of hdfc-bank-growth-sentiment-domain.json watch_next to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "as_of": "2026-09-24",
+  "source": "watch_next (updated 2026-09-24) of hdfc-bank-growth-sentiment-domain.json + stock_tracker/configs/hdfcbank.json live checkpoint 2026-09-24 (market-sentiment cascade vs Nifty/Bank Nifty selloff, delivery % drag, CEO succession front-runner reversal)",
+  "evidence": {
+    "net_interest_margin": {
+      "state": 0,
+      "why": "~3.26% on total assets (Q1 FY27), a multi-quarter low, -12bps QoQ; trough-and-turn unvalidated until the 2026-10-19 Q2 FY27 print"
+    },
+    "casa_ratio": {
+      "state": 0,
+      "why": "Multi-quarter low, lagging loan_growth (Q1 FY27) -- franchise_premium rebuild has not started, cost_of_funds sticky"
+    },
+    "return_on_assets": {
+      "state": 0,
+      "why": "Multi-quarter low (Q1 FY27)"
+    },
+    "earnings_surprise": {
+      "state": 0,
+      "why": "Q1 FY27 PAT ~Rs19,100Cr +5% YoY, ~5% below consensus -- a rare miss, thinning guidance_credibility"
+    },
+    "loan_growth": {
+      "state": 1,
+      "why": "~12% YoY (Q1 FY27), best since the 2023 merger -- re-acceleration started"
+    },
+    "deposit_growth": {
+      "state": 1,
+      "why": "~14.4-14.7% YoY (Q1 FY27), still outpacing loan_growth"
+    },
+    "gross_npa_ratio": {
+      "state": 0,
+      "why": "Near cycle lows (Q1 FY27) -- asset quality intact, not the market's concern (LOW = good, HIGH means elevated bad loans)"
+    },
+    "credit_cost": {
+      "state": 0,
+      "why": "Low (Q1 FY27), consistent with contained asset quality"
+    },
+    "relative_valuation_vs_icici": {
+      "state": 0,
+      "why": "P/B discount to ICICI and to HDFC Bank's own history stays wide; sector RS (3mo/6mo vs Bank Nifty) still lags despite the September bounce -- discount not yet closing (HIGH would mean the relative premium/discount has closed in HDFC's favour)"
+    },
+    "price_momentum": {
+      "state": 1,
+      "why": "09-24: settled Rs728.90 (-1.13%) on a market-wide selloff (Nifty -1.64%, Bank Nifty -1.85%) -- relative outperformance, not stock-specific weakness; Rs715 floor held comfortably (intraday low Rs722.70), still far above the 2026-09-11 Spring low (Rs681.90)"
+    },
+    "delivery_percentage": {
+      "state": 0,
+      "why": "09-24: fell to 56.29% (-9.28pp vs 10d avg), and near-month F&O OI unwound -19.2% (long_unwinding) -- scored as a mild drag per the hard rule even though plausibly market-wide-selloff mechanics rather than fresh distribution"
+    },
+    "fii_ownership_headroom": {
+      "state": 1,
+      "why": "sentiment_prospect_now: refilling after post-merger foreign selling -- ample headroom, though not freshly re-pulled this run"
+    },
+    "ceo_succession": {
+      "state": 1,
+      "why": "09-24: REVERSED from the 09-13 submission order -- Anup Bagchi (external, MD/CEO ICICI Prudential Life) now clear front-runner over Deputy MD Kaizad Bharucha; RBI reportedly targeting a decision within ~10 days, still unresolved/unconfirmed ahead of Jagdishan's 2026-10-26 exit -- kept HIGH (live uncertainty)"
+    }
+  },
+  "skipped": {
+    "pb_multiple": "flag: not refreshed this snapshot -- pull live multiple before clamping",
+    "msci_foreign_room": "flag: not refreshed this snapshot -- exact FPI % / MSCI band distance not repulled",
+    "index_weight": "flag: not refreshed this snapshot",
+    "cost_of_equity": "derived valuation node -- left for BP to infer from ceo_succession / governance_quality / rbi_supervisory_standing",
+    "sustainable_roe": "derived valuation node -- left for BP to infer",
+    "book_value_growth": "derived valuation node -- left for BP to infer",
+    "franchise_premium": "derived valuation node -- left for BP to infer from casa_ratio / deposit_growth / operating_efficiency",
+    "subsidiary_sotp_value": "HDB Financial now listed but not re-marked this run -- left for BP to infer",
+    "credit_deposit_ratio": "described only directionally (\"falling/normalising\") not as a level -- left for BP to infer from loan_growth/deposit_growth",
+    "cd_ratio_normalisation": "derived from credit_deposit_ratio -- left for BP to infer",
+    "nim_recovery_path": "thesis not yet confirmed by a print (Q2 FY27 due 2026-10-19) -- left for BP to infer rather than hand-clamped",
+    "yield_on_advances": "not directly reported this run -- left for BP to infer",
+    "loan_mix": "not directly reported this run -- left for BP to infer",
+    "merger_integration_drag": "structural, not re-assessed this run -- left for BP to infer",
+    "net_interest_income": "derived earnings node -- left for BP to infer",
+    "fee_income": "not directly reported this run -- left for BP to infer",
+    "operating_efficiency": "not directly reported this run -- left for BP to infer",
+    "ai_led_efficiency": "structural (Neev platform, FY26 headcount cut) but no fresh delta this run -- left for BP to infer",
+    "pre_provision_operating_profit": "derived earnings node -- left for BP to infer",
+    "slippage_ratio": "not directly reported this run -- left for BP to infer",
+    "unsecured_retail_exposure": "not directly reported this run -- left for BP to infer",
+    "capital_adequacy": "described as comfortable but no fresh figure this run -- left for BP to infer",
+    "internal_capital_generation": "derived capital node -- left for BP to infer",
+    "management_stability": "downstream of ceo_succession -- left for BP to infer rather than double-clamped",
+    "governance_quality": "no fresh governance read beyond the standing chairman-exit / trust-deficit narrative -- left for BP to infer",
+    "rbi_supervisory_standing": "no supervisory action reported this run -- left for BP to infer",
+    "guidance_credibility": "derived sentiment node -- left for BP to infer from earnings_surprise",
+    "policy_rate_cycle": "background macro, not re-pulled this run -- left for BP to infer",
+    "system_liquidity": "background macro, not re-pulled this run -- left for BP to infer",
+    "gdp_credit_demand": "background macro, not re-pulled this run -- left for BP to infer",
+    "market_sentiment": "derived sentiment node -- left for BP to infer",
+    "analyst_consensus": "sell-side targets referenced (up to ~40% upside) but not freshly tallied -- left for BP to infer",
+    "news_flow": "aggregate of the events list, not a single observable -- left for BP to infer",
+    "passive_index_flow": "mechanical, gated by msci_foreign_room which is unrefreshed -- left for BP to infer",
+    "fno_positioning": "not reported this run -- left for BP to infer",
+    "fundamental_accounting_value": "external_plug, not pulled this run -- left for BP to infer",
+    "fcnr_b_deposit": "external_plug, not pulled this run -- left for BP to infer",
+    "nonparticipating_bank_spillover": "external_plug, not pulled this run -- left for BP to infer"
+  }
+}

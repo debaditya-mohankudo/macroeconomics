@@ -1,0 +1,60 @@
+{
+  "slug": "lic",
+  "display_name": "Life Insurance Corporation of India",
+  "yf_ticker": "LICI.NS",
+"exchange": "NSE",
+  "fno": true,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=LICI",
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/lic.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "sector": {
+    "name": "Insurance",
+    "cyclicality": "defensive",
+    "peer_tickers": [
+      "SBILIFE.NS",
+      "HDFCLIFE.NS",
+      "ICICIPRULI.NS"
+    ],
+    "benchmark_ticker": "^NSEI",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Government of India (sovereign promoter, majority stake retained post-2022 IPO)",
+    "track_record": "State-controlled since inception; listed via India's largest-ever IPO on 2022-05-17. The core governance question isn't misconduct but structural conflict of interest -- LIC has historically been used by the Government as a buyer of last resort for other PSU/government stake sales and to backstop struggling issues/institutions, which can subordinate minority-shareholder interest to policy goals. A 2021 LIC Act amendment (pre-IPO) formalized government ownership/control. No SEBI enforcement action found; this is a standing, ongoing structural risk, not a dated scandal -- last confirmed active as of the 2022 IPO roadshows where it was a prominent investor concern.",
+    "governance_flags": [
+      "2021: LIC Act amendment formalized government ownership/control ahead of the IPO.",
+      "2022-05-17 (IPO) and ongoing: sovereign promoter has a history of directing LIC's capital toward government policy objectives (bailing out PSU IPOs/institutions) rather than pure shareholder-return optimization -- a structural, ongoing conflict-of-interest risk rather than a one-off event, still relevant today."
+    ],
+    "last_reviewed": "2026-08-07"
+  },
+  "news_queries": [
+    "LIC Life Insurance Corporation India news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "LIC block deal OR bulk deal OR government stake sale",
+    "LIC promoter Government of India stake OR disinvestment",
+    "LIC VNB margin OR embedded value OR APE growth 2026",
+    "life insurance sector outlook India 2026",
+    "LIC governance OR conflict of interest OR government directed investment"
+  ],
+  "watch_level": null,
+  "watch_level_label": null,
+  "invalidation_trigger": "Weekly close below the current Wyckoff SC/support level (dynamic -- re-derived each run from wyckoff_state.support_level) on volume > 2x avg would signal the decline is resuming rather than bottoming [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "Large-cap precision: alert when close is within 1% of fib level AND that level is within 1% of Wyckoff support/resistance"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": true,
+    "notes": "Require ≥10pp above 10d avg AND at a fib/Wyckoff confluence AND divergent from peer trends (SBILIFE, HDFCLIFE, ICICIPRULI) to flag as stock-specific accumulation"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-08-07",
+  "baseline_notes": "Analyzer reads Phase C? (score 15/100, confidence 40) -- 'Possible Spring in progress: 0.3% below SC low, 1 bar unrecovered'. SC/support at 388.80 (2026-08-04); no AR/resistance identified yet. Latest close 387.55 (2026-08-06), sitting just below the SC low -- classic unconfirmed-spring territory: needs the next 1-2 bars to reclaim back above 388.80 to confirm, or it fails and the decline resumes (would flip the phase to Structure-Violated). Market cap ~Rs.49 lakh Cr, PE ~8.5x -- large-cap, statecontrolled (GoI promoter), defensive sector. Earliest possible stage of a potential accumulation structure, not confirmed -- do not treat the C? read as an entry signal yet."
+}

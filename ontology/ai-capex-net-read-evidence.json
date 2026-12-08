@@ -1,0 +1,80 @@
+{
+  "_note": "Snapshot mapping of ai-capex-cycle-domain.json watch_next.net_read to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated (in the node's own defined direction), 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "as_of": "2026-12-04",
+  "source": "Re-judged 2026-12-04 on that day's watch_next rows. US 12-04 session LIVE and unscored; FRED HY 3.48 / IG 0.93 for 12-03. No state changed; refreshed reasons for counterparty_creditworthiness, ai_investor_sentiment, corporate_credit_spreads_ai, equity_issuance_ai. Other states carried from earlier dates.",
+  "evidence": {
+    "counterparty_creditworthiness": {
+      "state": 0,
+      "why": "[12-04 re-judge, run ~22:30 IST; US 12-04 live, price states provisional] Oracle 5y CDS record 385-393bp 12-04 (Markit/ICE via press, secondary); CoreWeave $4.35B loan completed at 98.75, no rating action found -- LOW = deteriorating"
+    },
+    "circular_ai_financing": {
+      "state": 1,
+      "why": "ADDED 11-28: BoE Nov 2026 Financial Stability Report (primary) calls AI financing circular and opaque, suppliers financing customers against revenue commitments -- HIGH"
+    },
+    "ai_agent_deployment": {
+      "state": 1,
+      "why": "Meta's Muse paid AI agent (launched 09-08) reported early adoption success, driving a broad chip rally 09-21/22 (AMD +10% >$1T mkt cap, Intel +12%, Arm +17%, SOX +4.3%, Samsung/SK Hynix +~3.5%, Taiex record); no new dated Nvidia/AMD-specific move found 09-24/25 but nothing counteracting -- held HIGH"
+    },
+    "fed_funds_rate": {
+      "state": 1,
+      "why": "25bp hike delivered 09-16 to 3.75-4.00%, first since 2023; NY Fed's Williams (09-24) called another hike by year-end 'reasonable' -- hawkish tilt reinforced, not reversed"
+    },
+    "us_treasury_yields": {
+      "state": 1,
+      "why": "par 11-20 (Treasury primary): 2y 4.63, 10y 4.92, 30y 5.31; eased from 5.04 on 11-19 while spreads widened, still high; Oct minutes: almost all officials saw further hikes as likely appropriate"
+    },
+    "hyperscaler_capex": {
+      "state": 1,
+      "why": "2026 guidance intact/rising across all four majors (~$720-800B combined depending on tracker vs $410B in 2025); no hyperscaler has guided down -- explicitly re-checked this pass, contrary evidence only. Re-checked 10-30: GOOGL held $195-205B with 2027 up, MSFT CY2027 ~$170B, AMZN held ~$220B. Re-checked 10-31: AMZN IR release capex $77.26B, 2026 ~$220B held; no cut through 10-30"
+    },
+    "hbm_supply": {
+      "state": 0,
+      "why": "all three major suppliers (SK Hynix, Samsung, Micron) sold out through 2026, lead times 20-26 weeks, DRAM spot +52% since January -- LOW = tight/constrained relative to demand; Micron FQ4 (09-30) is the next test, no softening signal found yet"
+    },
+    "ai_accelerator_supply": {
+      "state": 0,
+      "why": "constrained upstream by the HBM/CoWoS bottleneck above; unchanged tight this pass"
+    },
+    "nvidia_datacenter_revenue": {
+      "state": 1,
+      "why": "Q3 FY27 (11-17, primary release) DC revenue $107.6B (+110% y/y) vs ~$101.9B est; Q4 guide $130.0B +/-3%, no customer deferral in the release -- HIGH"
+    },
+    "private_credit_datacenter_lending": {
+      "state": 0,
+      "why": "CRWV unsecured notes ~14.5-15% yield (10-14..16, secondary, carry-forward), CRWV equity at new lows 54.24 on 10-23; the 'repricing cheaper' read no longer holds for the neocloud tier -- LOW = funding closing (judgment call, no fresh financing print)"
+    },
+    "ai_infra_debt_issuance": {
+      "state": 1,
+      "why": "CoreWeave total debt $35B as of 30-Jun-2026, up from $22.7B at Q1-end -- still climbing; Oracle's 09-24 force-majeure notice to Blue Owl is a payment-deferral request on existing project debt, not new issuance, but signals funding strain at the sector's most leveraged operator, consistent with (not counter to) a HIGH debt-issuance/strain read"
+    },
+    "ai_investor_sentiment": {
+      "state": 0,
+      "why": "[12-04 re-judge, run ~22:30 IST; US 12-04 live, price states provisional] LIVE 12-04 ~10:10 ET: SOX 9,316 (-6.9%, under 9,419.72), NVDA -8.5%, CRWV -12.8% (yfinance, secondary, not a close) -- LOW"
+    },
+    "equity_issuance_ai": {
+      "state": 1,
+      "why": "[12-04 re-judge, run ~22:30 IST; US 12-04 live, price states provisional] OpenAI round cut from $30B to up to $20B and unclosed (FT via search); Anthropic raise done, ANT 121.04 on 12-03 -- still HIGH, weaker"
+    },
+    "consumer_ai_promotional_discounting": {
+      "state": 1,
+      "why": "new node, 09-25: Google cut AI Plus $7.99->$4.99/mo (-37%, 06-09) and Premium Ultra $250->$200; OpenAI expanded ChatGPT's free tier to unlimited text chats (08-06) and paused new $200/mo Pro sign-ups (09-10); Anthropic ran a 50%-off-3-months Pro promo plus $100-250 Claude Code credits (09-23); Meta's Muse (09-08) led with a free 100M-tokens/week tier -- HIGH, active discounting across all four major consumer AI providers"
+    },
+    "hyperscaler_free_cash_flow": {
+      "state": 0,
+      "why": "ADDED 10-31: LOW = thin internal cushion. GOOGL Q3 FCF -$9.1B (10-28), AMZN trailing-12-month FCF -$42.4B (10-29 IR release, primary) with 2026 capex held (~$195-205B / ~$220B) and MSFT CY2027 ~$170B; GOOGL -12.64% on 5.43x on the burn. Previously unset, so cash burn never entered this probability."
+    },
+    "corporate_credit_spreads_ai": {
+      "state": 1,
+      "why": "[12-04 re-judge, run ~22:30 IST; US 12-04 live, price states provisional] HY OAS 3.48 on 12-03 is back under the 3.5 line, but Oracle CDS at a record and CoreWeave 2032 bond 15.2% (secondary): AI-issuer spreads HIGH. Broad HY no longer supports this on its own."
+    }
+  },
+  "skipped": {
+    "custom_silicon_share": "the 09-14/15 Marvell/Broadcom selloff itself resolved bullish via the Meta Muse-driven 09-21/22 chip rally, but that rally was broad merchant/memory, not specifically a hyperscaler-in-house-vs-merchant share shift -- the custom_silicon_share metric itself stays genuinely unset",
+    "capex_announcement_reflexivity": "no new data point this pass",
+    "ai_capex_gdp_contribution": "no new data point this pass",
+    "equity_index_ai_concentration": "no new data point this pass",
+    "capex_revenue_coverage": "no new industry-wide coverage-ratio data point this pass",
+    "datacenter_construction_capacity": "no new data point this pass",
+    "ai_borrowing": "macro-plug id; no new directional data point specific to this node this pass"
+  }
+}

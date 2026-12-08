@@ -1,0 +1,46 @@
+{
+  "slug": "lululemon",
+  "display_name": "Lululemon Athletica",
+  "yf_ticker": "LULU",
+  "exchange": "NASDAQ",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/lululemon.db",
+  "knowledge_graph": "stock_knowledge_graphs/lululemon-growth-prospects-domain.json",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "sector": {
+    "name": "Athletic Apparel / Premium Athleisure",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "NKE",
+      "DECK",
+      "GAP"
+    ],
+    "benchmark_ticker": "XRT",
+    "cap_tier": "mid",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "No single promoter/family bloc; widely held. Founder Chip Wilson retains public voice (activist_overhang) but no board control.",
+    "track_record": "New CEO Heidi O'Neill (ex-Nike) started 2026-09-08, succeeding Calvin McDonald. No SEBI-equivalent governance controversy on record. US-listed, so SEBI/BSE-style disclosure regimes (promoter pledge, RPT filings) don't apply -- qualitative-only for LULU.",
+    "governance_flags": [
+      "Founder Chip Wilson public activist-style commentary (activist_overhang); consumer class action (Hagens Berman) over tariff cost pass-through"
+    ],
+    "last_reviewed": "2026-09-05"
+  },
+  "news_queries": [
+    "Lululemon news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "Lululemon earnings OR guidance",
+    "Lululemon Heidi O'Neill CEO turnaround",
+    "Lululemon tariff OR Vietnam sourcing",
+    "Vuori OR Alo Yoga market share Lululemon"
+  ],
+  "watch_level": 97.99,
+  "watch_level_label": "Selling-climax (SC) low, 2026-09-04 -- the base the analyzer is reading Accumulation-A from",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 97.99 on volume > 2x avg' was vetoing a breach that had already happened: the price leg fired at w/e 2026-10-02 (close 94.46, below 97.99) and was waved off on weekly volume of 1.42x the 20-week average. 2x-average weeks ran 10/138 = 7%. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 93.41, the 2026-10-02 low, which is also the 52-week low -- a close below a fresh 52-week low means the markdown is extending with no base at all, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 97.99. ONE OF TWO IS IN (w/e 2026-10-02, close 94.46). A second fires this tier and flips bull_case_intact. Spot is far below the 50DMA (111.93) and the 200DMA (144.95). VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-09-04",
+  "baseline_notes": "Baseline run (2026-09-05, no prior state -- first-ever tracker pass). Q2 FY2026 (reported 2026-09-03) missed on revenue (-4% YoY to $2.4B vs $2.46B consensus) but beat on adjusted EPS ($2.92 vs $1.82); FY2026 guidance cut a second consecutive time to $10.35-10.5B revenue (-5% to -7% YoY) and EPS $9.48-9.73. Stock fell ~15-18% on the print and printed a fresh 52-week low the same day analyzer read as the baseline ($97.99 intraday low, $100.61 settled close 2026-09-04). Wyckoff: Accumulation-A, score 25/100 (weak), confidence 50, support=97.99 (today's SC low), no resistance yet -- 'No Spring/SOS/BUEC yet'. This is the earliest possible stage of a potential accumulation structure (the SC print itself), not a confirmed one; same treatment as tcs.json's early-stage Phase-A read. DMA stack fully bearish: price below 20/50/100/200DMA (100.61 vs 118.9/118.4/124.2/152.8), no crossover. VPOC $170.28 (252-day, weak POC share 7.7%), price 40.9% below it -- context-only, low weight per VPOC confidence rules. Fib: downtrend leg from swing high 225.98 (pre-decline) to swing low 97.99 (today), nearest retracement level 128.20 (23.6%), 27.4% away -- no confluence yet. Sector RS (2026-09-04): LULU -40.9% 6mo / -15.3% 3mo vs peers NKE -31.3%/-13.6%, DECK -17.7%/-24.6%, GAP +3.4%/-2.1%, and sector-cap benchmark XRT (retail ETF) +6.0%/+0.1% -- LULU is the worst 6mo performer of the group by a wide margin and underperforming even NKE (itself in a NA-retail slump), confirming this reads as stock-specific share-loss (Vuori/Alo Yoga per the knowledge graph), not sector-wide weakness; XRT itself is flat-to-up over both windows. Delivery %/shareholding structurally skipped (US-listed, no NSE/BSE equivalent), same as nvda.json. New CEO Heidi O'Neill (ex-Nike) starts 2026-09-08 -- first hard turnaround-credibility test not yet observable. See stock_knowledge_graphs/lululemon-growth-prospects-domain.json (as_of 2026-09-04) for the full growth/risk vocabulary and watch_next triggers (americas_comps direction, merchandising newness, China Mainland growth, tariff/sourcing, O'Neill's first communications, promotional cadence into holiday, analyst revisions, category foot-traffic share vs Alo/Vuori) -- next run should check whether any of those triggers moved before re-deriving a fresh read from price alone.",
+  "results_history": [],
+  "sector_context": null
+}

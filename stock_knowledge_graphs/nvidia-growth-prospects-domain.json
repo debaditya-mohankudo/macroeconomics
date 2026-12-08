@@ -1,0 +1,1262 @@
+{
+  "meta": {
+    "title": "Nvidia (NVDA, NASDAQ) business growth + future-prospects ontology graph",
+    "as_of": "2026-09-23",
+    "frame": "Standalone graph, same schema as us-macro-domain.json and the sibling company graphs (oracle-growth-prospects-domain.json, apple-growth-prospects-domain.json), of the terms that decide Nvidia's growth trajectory and stock outlook. Terminal node is nvda_stock_value; fundamental value = earnings_power x valuation_multiple. Where the thesis is contested is different from the siblings: for Nvidia near-term DEMAND is not the question -- Q2 FY2027 datacenter revenue was $89B, supply-constrained, management said it could have sold roughly twice as much -- the contested points are (1) how DURABLE the AI-capex cycle underneath that demand is (imported wholesale from ontology/ai-capex-cycle-domain.json), (2) whether the ~75% gross margin survives custom_silicon_substitution, amd_competition and a mix shift to lower-margin full-rack systems as the cuda_software_moat is tested, (3) how much of the demand is really circular_ai_financing that Nvidia itself is funding (OpenAI backstop, CoreWeave / xAI stakes), and (4) China as a two-sided option -- china_market_access is upside if H200/H20 licences flow and a tail risk if they are pulled. Reuses nvidia_datacenter_revenue as a SHARED node id with ontology/ai-capex-cycle-domain.json (that graph treats it as the high-frequency signal for the whole buildout; this graph adds the company-internal drivers -- supply, China, ASP, roadmap -- underneath it, so scripts/merge_graphs.py unions both files' edges). Also reuses ai_compute_demand, custom_silicon_share, hbm_supply, cowos_advanced_packaging, leading_edge_foundry_capacity, hyperscaler_capex by id from that graph, and buyback_activity / free_cash_flow / return_on_capital_employed from stock_knowledge_graphs/accounting-fundamentals-domain.json. Imports ai_capex_cycle_trajectory, ai_capex_bubble_risk, circular_ai_financing and gpu_useful_life_assumption as external_plug from ontology/ai-capex-cycle-domain.json, and fed_funds_rate / us_treasury_yields from ontology/us-macro-domain.json. Adds one relation beyond the sibling set: erodes (a competitor / substitute capturing share or margin that would otherwise accrue to the target). Reference material only, tracked in git; an update needs its own commit.",
+    "seed_terms": [
+      "data_center_revenue",
+      "nvidia_datacenter_revenue",
+      "compute_gpu_revenue",
+      "networking_revenue",
+      "gaming_revenue",
+      "pro_viz_auto_revenue",
+      "revenue",
+      "ai_compute_demand",
+      "hyperscaler_capex",
+      "sovereign_ai_spend",
+      "neocloud_offtake",
+      "china_market_access",
+      "inference_demand_shift",
+      "blackwell_rubin_roadmap_cadence",
+      "supply_constraint",
+      "cowos_advanced_packaging",
+      "hbm_supply",
+      "leading_edge_foundry_capacity",
+      "shippable_volume",
+      "average_selling_price",
+      "full_rack_systems_mix",
+      "cuda_software_moat",
+      "networking_attach",
+      "custom_silicon_substitution",
+      "custom_silicon_share",
+      "amd_competition",
+      "pricing_power",
+      "gross_margin",
+      "opex_growth",
+      "operating_margin",
+      "net_income",
+      "non_gaap_eps",
+      "free_cash_flow",
+      "buyback_activity",
+      "return_on_capital_employed",
+      "earnings_power",
+      "valuation_multiple",
+      "cost_of_capital",
+      "customer_concentration_risk",
+      "circular_ai_financing",
+      "nvidia_customer_investments",
+      "ai_capex_bubble_risk",
+      "ai_capex_cycle_trajectory",
+      "gpu_useful_life_assumption",
+      "analyst_consensus",
+      "guidance_credibility",
+      "jensen_leadership",
+      "price_momentum",
+      "market_sentiment",
+      "earnings_surprise",
+      "fed_funds_rate",
+      "us_treasury_yields"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target. Terminal target is nvda_stock_value. Fundamental value = earnings_power x valuation_multiple. Trace paths into earnings_power via data_center_revenue -> revenue and via gross_margin / operating_margin; trace paths into valuation_multiple via guidance_credibility and the cuda_software_moat (the re-rating forces) net of customer_concentration_risk, ai_capex_bubble_risk, custom_silicon_substitution and cost_of_capital (the de-rating forces). The demand chain -- ai_compute_demand / hyperscaler_capex / sovereign_ai_spend / china_market_access -> nvidia_datacenter_revenue -> data_center_revenue -- is the growth engine, but near-term it converts only as fast as shippable_volume allows, which is gated by cowos_advanced_packaging, hbm_supply and leading_edge_foundry_capacity. The margin chain -- cuda_software_moat + networking_attach + pricing_power hold gross_margin up; custom_silicon_substitution, amd_competition and full_rack_systems_mix pull it down -- is the second-order swing factor and the main lever on valuation_multiple. The AI-capex-cycle plugs (ai_capex_cycle_trajectory, ai_capex_bubble_risk, circular_ai_financing, gpu_useful_life_assumption) carry the demand-durability and financing-fragility question; nvidia_customer_investments is Nvidia's own contribution to the circular loop. The Fed-rate channel enters via fed_funds_rate -> us_treasury_yields -> cost_of_capital, compressing valuation_multiple on the long-dated growth -- a lighter channel here than for a debt-funded name like Oracle since Nvidia is net cash.",
+      "state_2026_09": "Q2 FY2027 (ended 2026-07-26): revenue $96.2B (+106% YoY, +18% QoQ), datacenter revenue $89.0B (+117% YoY), of which compute $60B+ and networking a record ~$7.3B; GAAP and non-GAAP gross margin both ~75.0%. Q3 FY2027 guidance $108B revenue (+/-2%) with gross margin guided down to ~74% and management flagging a trough near 71-72% before recovering toward 72-73% in FY2028 as Rubin ramps. Blackwell Ultra (GB300) shipped in volume in Q2; CFO said supply, not demand, capped the quarter and Nvidia could have shipped roughly 2x. Vera Rubin is the next platform (guided to ramp through 2027). China: after H20 was written down and effectively banned in early 2026, the US has since licensed H200 sales to ~10 Chinese firms (Alibaba, Tencent, ByteDance and others) at up to ~75,000 units per customer; Nvidia guidance excludes most China datacenter revenue, so any flow is upside not base case. Custom ASICs: Nvidia still ~70% of AI-accelerator demand, but Broadcom (~60% of merchant ASIC design wins -- Google TPU, Meta MTIA, Microsoft Maia, an OpenAI program) and Google's TPU roadmap are the credible share-erosion threat. Circular financing: Nvidia in reported talks to backstop up to ~$100B+ of OpenAI datacenter obligations and to finance chip purchases, on top of equity stakes in CoreWeave, xAI and others -- >$800B of counterparty-linked arrangements across the complex per analyst tallies. Stock ~$230 on 2026-09-08, market cap ~$5.5T (the largest company in the world); ~53-analyst average 12-month target ~$300-325, range ~$218-500, consensus Buy. A late-July 2026 semiconductor selloff took >$1T off chip-stock market value and left sentiment fragile.",
+      "value_drivers_up": [
+        "ai_compute_demand and hyperscaler_capex staying on the guided path (big-five 2026 capex ~$660-725B, +70-80% YoY) so nvidia_datacenter_revenue keeps compounding and the $108B Q3 guide proves conservative",
+        "supply_constraint easing -- cowos_advanced_packaging and hbm_supply adding capacity faster than expected -- so shippable_volume catches up to the backlog and converts demand that is currently left on the table",
+        "cuda_software_moat plus networking_attach (NVLink / Spectrum-X / InfiniBand pulled through with every GPU) defending pricing_power and holding gross_margin in the mid-70s despite the mix shift to full-rack systems",
+        "blackwell_rubin_roadmap_cadence holding an annual beat -- each generation restoring performance-per-dollar leadership before custom_silicon_substitution can close the gap, resetting ASPs and margin higher",
+        "china_market_access re-opening at scale via H200 / H20 licences -- pure upside because guidance carries little or no China datacenter revenue",
+        "sovereign_ai_spend and neocloud_offtake broadening the customer base so customer_concentration_risk falls even as absolute revenue rises",
+        "free_cash_flow (running >$60B/yr) funding a large buyback_activity that shrinks the share count and supports non_gaap_eps"
+      ],
+      "value_drivers_down": [
+        "a broad ai_capex_bubble_risk de-rating across the AI-infrastructure complex -- capex_revenue_coverage stuck near ~$8-10 spend per $1 of AI revenue -- independent of Nvidia's own execution, compressing valuation_multiple on the whole group",
+        "custom_silicon_substitution accelerating: Google TPU, Meta MTIA, Microsoft Maia, Amazon Trainium and an OpenAI ASIC each moving a slice of the largest customers' workloads off merchant GPUs, eroding both nvidia_datacenter_revenue growth and pricing_power",
+        "gross_margin sliding toward the guided 71-72% trough and not recovering -- full_rack_systems_mix, HBM cost inflation and price concessions to keep hyperscalers on the roadmap compounding",
+        "customer_concentration_risk crystallising -- a handful of hyperscalers plus OpenAI / a few neoclouds are most of datacenter revenue; a capex pause or a single offtaker funding stumble removes a large block at once",
+        "circular_ai_financing unwinding -- if the OpenAI backstop and the CoreWeave / xAI-type arrangements are re-underwritten, a chunk of apparent demand and apparent creditworthiness fall together, and Nvidia is the hub of the loop, not a bystander",
+        "china_market_access pulled again (fresh export controls, or Beijing steering domestic buyers to Huawei) -- removes the option value and can force another inventory write-down",
+        "gpu_useful_life_assumption scrutiny at Nvidia's customers -- if hyperscalers are found to be depreciating GPUs over too long a life, a write-down wave slows the refresh cycle and the reorder rate",
+        "a higher-for-longer fed_funds_rate holding us_treasury_yields up and compressing the multiple on the long-dated growth (a lighter hit than for leveraged peers since Nvidia is net cash)"
+      ],
+      "reflexive_loops": [
+        "nvidia_customer_investments -> neocloud_offtake / model_lab demand -> nvidia_datacenter_revenue -> free_cash_flow -> more nvidia_customer_investments: Nvidia recycling its own cash flow into the customers that buy its chips is positive while it runs and is exactly the circular_ai_financing fragility in reverse -- the same dollars appear as both investment and revenue",
+        "blackwell_rubin_roadmap_cadence -> performance-per-dollar lead -> pricing_power -> gross_margin -> free_cash_flow -> R&D that funds the next generation on time: the execution flywheel that has kept custom_silicon_substitution one step behind for a decade; a single slipped generation weakens every link",
+        "earnings_surprise -> guidance_credibility -> valuation_multiple -> nvda_stock_value -> equity_index_ai_concentration (Nvidia is the largest index weight) -> passive inflows / broad risk appetite -> ai_investor_sentiment -> the capex_announcement_reflexivity that funds hyperscaler_capex -> nvidia_datacenter_revenue: Nvidia's print moves the whole AI complex's cost of capital, which feeds back into its own demand",
+        "supply_constraint -> unmet demand -> customer over-ordering and long-dated purchase commitments -> backlog that looks like durable demand -> capacity investment -> when supply catches up, the question is how much of the backlog was real vs buffer (the classic semiconductor double-order / digestion risk, here at AI scale)"
+      ]
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "redirects": "source shifts demand, volume or share between channels or competitors — toward the target (+) or away from it (-) — without changing the underlying demand"
+  },
+  "nodes": [
+    {
+      "id": "nvda_stock_value",
+      "label": "Nvidia share price / market cap",
+      "category": "outcome",
+      "metric": "NVDA ~$230 on 2026-09-08; market cap ~$5.5T (largest company in the world); ~53-analyst average 12mo target ~$300-325, range ~$218-500",
+      "proxy": "NVDA share price and market capitalisation",
+      "definition": "The outcome node. Fundamental value equals earnings_power times valuation_multiple; market_sentiment and price_momentum move the traded price around that anchor near-term. Raised by data_center_revenue compounding, gross_margin holding and buyback_activity; lowered by custom_silicon_substitution, ai_capex_bubble_risk, customer_concentration_risk and a wider cost_of_capital."
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "proxy": "normalised net income and free cash flow through the AI-capex cycle",
+      "definition": "The through-cycle recurring profit the market capitalises. Built from net_income and non_gaap_eps on a very high gross_margin and operating_margin base. The cash-flow half of nvda_stock_value. The key uncertainty is not the level today but its durability if the AI-capex cycle plateaus or custom_silicon_substitution compresses margin and share."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Forward P/E / EV-to-sales multiple",
+      "category": "valuation",
+      "proxy": "forward P/E and EV/EBITDA vs mega-cap tech and semiconductor peers",
+      "definition": "The multiple the market applies to earnings_power. Reflects how much of the current hypergrowth the market believes is durable. Raised by guidance_credibility and the cuda_software_moat; lowered by customer_concentration_risk, ai_capex_bubble_risk, custom_silicon_substitution and a higher cost_of_capital."
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital / discount rate",
+      "category": "valuation",
+      "proxy": "implied cost of equity; risk-free rate plus equity risk premium on the name",
+      "definition": "The required return used to discount earnings_power. Raised by rising us_treasury_yields and by ai_capex_bubble_risk widening the equity risk premium on the AI complex; a lighter channel for Nvidia than for leveraged peers because the balance sheet is net cash. A higher cost_of_capital compresses valuation_multiple on the long-dated growth."
+    },
+    {
+      "id": "customer_concentration_risk",
+      "label": "Customer-concentration / counterparty risk",
+      "category": "valuation",
+      "proxy": "share of datacenter revenue from the top handful of hyperscalers plus OpenAI and the largest neoclouds",
+      "definition": "The structural risk that a large fraction of data_center_revenue rests on a few buyers -- the four US hyperscalers, OpenAI, and a small set of neoclouds -- several of them also linked to Nvidia through nvidia_customer_investments. A synchronised capex pause or one large offtaker funding stumble removes a big block at once. Lowered by sovereign_ai_spend and neocloud_offtake broadening the base; overhangs valuation_multiple."
+    },
+    {
+      "id": "guidance_credibility",
+      "label": "Management guidance credibility",
+      "category": "sentiment",
+      "proxy": "track record of beating the revenue / margin guide and the next-quarter number",
+      "definition": "How much weight the market puts on Nvidia's forward guide, currently high after a long run of beat-and-raise quarters. Raised by consecutive earnings_surprise beats and by the blackwell_rubin_roadmap_cadence landing on schedule; damaged by any miss to a specifically guided number (revenue or the gross_margin trough). Re_rates valuation_multiple and feeds market_sentiment."
+    },
+    {
+      "id": "data_center_revenue",
+      "label": "Data Center segment revenue",
+      "category": "growth",
+      "metric": "$89.0B in Q2 FY2027 (ended 2026-07-26), +117% YoY, +18% QoQ; ~92% of total revenue",
+      "proxy": "quarterly Data Center segment revenue (compute + networking)",
+      "definition": "Recognised revenue from AI training and inference systems -- GPUs, full-rack systems and the networking attached to them. The overwhelming majority of revenue and the line the whole thesis keys off. Built from compute_gpu_revenue and networking_revenue; its high-frequency proxy is nvidia_datacenter_revenue. Gated near-term by shippable_volume."
+    },
+    {
+      "id": "nvidia_datacenter_revenue",
+      "label": "Nvidia datacenter revenue (buildout signal)",
+      "category": "supply_chain",
+      "metric": "$89.0B Q2 FY2027; Q3 FY2027 total-company guide $108B (+/-2%)",
+      "proxy": "Nvidia datacenter-segment revenue and forward guidance, quarter by quarter",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json, where it is the single cleanest high-frequency proxy for the pace of the whole AI-infrastructure buildout. Here it is the aggregation point for Nvidia's own demand drivers -- ai_compute_demand, hyperscaler_capex, sovereign_ai_spend, neocloud_offtake, china_market_access -- and feeds data_center_revenue. That graph adds the cross-industry read on top of the same node; merge_graphs.py unions both files' edges."
+    },
+    {
+      "id": "compute_gpu_revenue",
+      "label": "Compute (GPU / systems) revenue",
+      "category": "growth",
+      "proxy": "Data Center compute sub-segment revenue -- Hopper, Blackwell, Blackwell Ultra, Rubin",
+      "definition": "Revenue from the accelerators and full-rack systems themselves, the largest part of data_center_revenue. Driven by shippable_volume and average_selling_price; the ASP reset with each new generation in the blackwell_rubin_roadmap_cadence is the main lever on its growth rate."
+    },
+    {
+      "id": "networking_revenue",
+      "label": "Networking revenue",
+      "category": "growth",
+      "metric": "record ~$7.3B in Q2 FY2027",
+      "proxy": "Data Center networking sub-segment revenue -- NVLink, InfiniBand, Spectrum-X Ethernet",
+      "definition": "Revenue from the interconnect that stitches GPUs into a training fabric -- NVLink switches, InfiniBand, Spectrum-X Ethernet. Pulled through with almost every large GPU deployment (networking_attach), a growing share of cluster cost, and higher-margin than raw silicon. A component of data_center_revenue and a support for gross_margin."
+    },
+    {
+      "id": "gaming_revenue",
+      "label": "Gaming segment revenue",
+      "category": "growth",
+      "proxy": "quarterly Gaming segment revenue -- GeForce discrete GPUs",
+      "definition": "The legacy consumer discrete-GPU business. Still a real cash contributor but now a small single-digit share of revenue; a steadier, cyclical line that diversifies the story only marginally."
+    },
+    {
+      "id": "pro_viz_auto_revenue",
+      "label": "Pro Visualization + Automotive + robotics revenue",
+      "category": "growth",
+      "proxy": "combined ProViz, Automotive and embedded / robotics segment revenue",
+      "definition": "Workstation graphics, in-vehicle compute (DRIVE) and robotics / edge (Jetson). Small today relative to data center but the optionality the bull case points to for the next leg once AI-infra growth normalises. A minor component of revenue."
+    },
+    {
+      "id": "revenue",
+      "label": "Total revenue",
+      "category": "earnings",
+      "metric": "$96.2B Q2 FY2027, +106% YoY; Q3 FY2027 guide $108B",
+      "proxy": "consolidated quarterly / annual revenue",
+      "definition": "The sum of data_center_revenue, gaming_revenue and pro_viz_auto_revenue. Data center is ~92% of it, so the consolidated growth rate is essentially the datacenter growth rate. The scale input to operating_margin (via operating leverage) and to earnings_power."
+    },
+    {
+      "id": "ai_compute_demand",
+      "label": "AI training + inference compute demand",
+      "category": "demand",
+      "proxy": "frontier-lab training cluster demand plus production inference workloads",
+      "definition": "Aggregate demand for accelerator compute to train and serve large models. The exogenous-facing pull behind nvidia_datacenter_revenue. Shared id with ontology/ai-capex-cycle-domain.json, where the demand lens (frontier training, inference, agents, efficiency, Jevons) sits underneath it. Raised by ai_capex_cycle_trajectory; expressed for Nvidia through hyperscaler_capex, model-lab commitments and inference_demand_shift."
+    },
+    {
+      "id": "hyperscaler_capex",
+      "label": "Hyperscaler capex",
+      "category": "spender",
+      "metric": "big-five 2026 capex guided ~$660-725B, +~70-80% YoY",
+      "proxy": "combined Microsoft / Alphabet / Amazon / Meta (+ Oracle) capital expenditure directed at AI datacenters",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json. The dominant source of demand for Nvidia's datacenter products -- the four platforms plus Oracle are most of the order book. Raises nvidia_datacenter_revenue directly; a synchronised pause is the single largest demand risk. Its own drivers (free cash flow, debt issuance, reflexivity) live in the AI-capex-cycle graph."
+    },
+    {
+      "id": "sovereign_ai_spend",
+      "label": "Sovereign / national AI spend",
+      "category": "spender",
+      "proxy": "Gulf sovereign compute deals, national compute programmes, strategic-autonomy datacenter projects",
+      "definition": "State-backed accelerator demand largely detached from near-term commercial ROI -- Gulf funds, EU / Asia national programmes. A growing, geographically diversifying slice of nvidia_datacenter_revenue that lowers customer_concentration_risk as it scales."
+    },
+    {
+      "id": "neocloud_offtake",
+      "label": "Neocloud offtake demand",
+      "category": "demand",
+      "proxy": "GPU orders from CoreWeave, Crusoe, Nebius, Lambda and peers, backed by contracted lab / enterprise offtake",
+      "definition": "Demand from GPU-cloud specialists that buy accelerators to rent out, typically debt-funded against contracted offtake. A real demand stream but a lower-quality one -- its durability depends on the neoclouds' own financing and their offtakers' creditworthiness, and several are linked to Nvidia via nvidia_customer_investments. Feeds nvidia_datacenter_revenue and raises customer_concentration_risk."
+    },
+    {
+      "id": "china_market_access",
+      "label": "China market access",
+      "category": "demand",
+      "metric": "H200 licensed to ~10 Chinese firms at up to ~75,000 units each; most China datacenter revenue excluded from guidance",
+      "proxy": "US export-licence status and volumes, Chinese buyer willingness vs domestic alternatives, inventory-writedown risk",
+      "definition": "Whether Nvidia can sell compliant datacenter parts (H20, H200) into China at scale. A two-sided node: current guidance carries little China datacenter revenue, so licence flow is pure upside; a re-tightening or a Beijing push toward Huawei removes the option and risks another inventory write-down. Feeds nvidia_datacenter_revenue with a wide confidence band."
+    },
+    {
+      "id": "inference_demand_shift",
+      "label": "Shift toward inference / agentic serving",
+      "category": "demand",
+      "proxy": "share of datacenter compute going to production inference and agentic workloads vs one-off training",
+      "definition": "The move of the compute mix from frontier training toward always-on inference and multi-step agent workloads -- a larger, more recurring and more price-sensitive demand base. Broadly positive for volume (raises ai_compute_demand) but intensifies custom_silicon_substitution, because inference is the workload hyperscaler ASICs target first."
+    },
+    {
+      "id": "blackwell_rubin_roadmap_cadence",
+      "label": "Product roadmap cadence (Blackwell -> Rubin)",
+      "category": "product",
+      "metric": "Blackwell Ultra (GB300) shipping in volume Q2 FY2027; Vera Rubin guided to ramp through 2027 -- roughly annual cadence",
+      "proxy": "on-time delivery of each new accelerator generation at volume, with a performance-per-dollar step-up",
+      "definition": "Nvidia's ability to ship a materially better accelerator generation every ~12 months. The core of the moat: each generation restores a performance-per-dollar lead before custom_silicon_substitution or amd_competition can close the gap, and resets average_selling_price and gross_margin higher. A slipped generation weakens pricing_power, guidance_credibility and the whole execution flywheel."
+    },
+    {
+      "id": "supply_constraint",
+      "label": "Supply constraint on shippable output",
+      "category": "supply_chain",
+      "metric": "Q2 FY2027: management said it could have shipped ~2x if not supply-limited",
+      "proxy": "gap between order book / demand signals and what Nvidia can actually build and ship in a quarter",
+      "definition": "The degree to which Nvidia is production-limited rather than demand-limited. Currently binding -- unmet demand is a forward revenue cushion. Set by cowos_advanced_packaging, hbm_supply and leading_edge_foundry_capacity. As it eases, backlog converts to revenue but the 'we could sell 2x' cushion disappears and double-ordering in the backlog is exposed."
+    },
+    {
+      "id": "cowos_advanced_packaging",
+      "label": "CoWoS / advanced packaging capacity",
+      "category": "supply_chain",
+      "proxy": "TSMC CoWoS (and successor) capacity allocated to Nvidia",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json. TSMC advanced-packaging capacity that integrates the logic die with HBM stacks -- a recurring hard bottleneck on how many accelerators Nvidia can ship. Gates shippable_volume; adding capacity is a multi-quarter lead-time item."
+    },
+    {
+      "id": "hbm_supply",
+      "label": "High-bandwidth memory supply",
+      "category": "supply_chain",
+      "proxy": "HBM3E / HBM4 stack output from SK Hynix, Samsung, Micron allocated to Nvidia",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json. Output of HBM stacks; each accelerator generation needs more HBM and capacity is booked out well ahead. Gates shippable_volume, and rising HBM content and cost per unit is a direct drag on gross_margin."
+    },
+    {
+      "id": "leading_edge_foundry_capacity",
+      "label": "Leading-edge foundry capacity",
+      "category": "supply_chain",
+      "proxy": "TSMC 3nm / 2nm wafer capacity available to Nvidia",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json. Advanced-node wafer capacity for Nvidia's accelerators, competed for by phones, PCs and -- increasingly -- hyperscaler custom silicon. Gates shippable_volume at the front end; scarcity here also constrains how fast custom_silicon_share can scale."
+    },
+    {
+      "id": "shippable_volume",
+      "label": "Shippable accelerator volume",
+      "category": "supply_chain",
+      "proxy": "units / rack-equivalents Nvidia can manufacture and ship per quarter",
+      "definition": "What Nvidia can actually build in a quarter, the near-term ceiling on compute_gpu_revenue regardless of demand. Gated by cowos_advanced_packaging, hbm_supply and leading_edge_foundry_capacity; raised over time by capacity investment across that supply chain. The binding constraint today."
+    },
+    {
+      "id": "average_selling_price",
+      "label": "Average selling price / content per system",
+      "category": "unit_economics",
+      "proxy": "revenue per GPU-equivalent, and content per rack as systems move from GB200 to GB300 to Rubin",
+      "definition": "The price and silicon+networking content per unit shipped. Reset upward with each generation in the blackwell_rubin_roadmap_cadence and by the shift to full-rack systems (more content per deal). Raises compute_gpu_revenue for a given shippable_volume; the full-rack mix that lifts ASP also carries lower gross_margin (see full_rack_systems_mix)."
+    },
+    {
+      "id": "cuda_software_moat",
+      "label": "CUDA software / ecosystem moat",
+      "category": "moat",
+      "metric": "~25 years, ~6M developers, 300+ acceleration libraries; AMD ROCm-based gross margin ~57% vs Nvidia ~75% -- the gap read as the moat",
+      "proxy": "developer base, framework / library lock-in, switching cost off CUDA",
+      "definition": "The accumulated software stack -- CUDA, cuDNN, libraries, framework integration -- that only runs on Nvidia hardware and raises the switching cost for anyone moving to AMD or a custom ASIC. The structural reason Nvidia sustains a ~75% gross margin against a fabless cost base. Raises pricing_power and re_rates valuation_multiple; eroded slowly by custom_silicon_substitution and open compilers."
+    },
+    {
+      "id": "networking_attach",
+      "label": "Networking attach / full-stack pull-through",
+      "category": "business_model",
+      "proxy": "share of large GPU deployments that also take Nvidia NVLink / InfiniBand / Spectrum-X",
+      "definition": "Nvidia selling the interconnect as well as the compute, so a rack purchase pulls through networking_revenue at higher margin and deepens lock-in. Strengthens pricing_power and supports gross_margin; partly contested by hyperscalers standardising on open Ethernet and by Broadcom's switching silicon."
+    },
+    {
+      "id": "pricing_power",
+      "label": "Pricing power",
+      "category": "moat",
+      "proxy": "ability to hold or raise ASPs and margin without losing volume to alternatives",
+      "definition": "Nvidia's ability to price to value rather than to cost. Held up by the cuda_software_moat, the blackwell_rubin_roadmap_cadence performance lead and networking_attach; eroded by custom_silicon_substitution and amd_competition as credible alternatives reach volume. The proximate driver of gross_margin above the semiconductor norm."
+    },
+    {
+      "id": "custom_silicon_substitution",
+      "label": "Hyperscaler custom-ASIC substitution",
+      "category": "competition",
+      "metric": "Broadcom ~60% of merchant AI-ASIC design wins (Google TPU, Meta MTIA, Microsoft Maia, an OpenAI program); Nvidia still ~70% of accelerator demand",
+      "proxy": "share of the largest customers' workloads running on in-house TPU / Trainium / MTIA / Maia rather than Nvidia GPUs",
+      "definition": "The largest buyers designing and deploying their own accelerators for their own high-volume workloads (especially inference), removing a slice of merchant-GPU demand and capping pricing_power at the top of the market. The single most-cited structural threat. Erodes nvidia_datacenter_revenue growth and gross_margin; its pace is the key long-run swing factor. Feeds the shared custom_silicon_share node."
+    },
+    {
+      "id": "custom_silicon_share",
+      "label": "Custom-silicon share of accelerator demand",
+      "category": "supply_chain",
+      "proxy": "share of total accelerator demand met by hyperscaler in-house chips vs merchant GPUs",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json. The aggregate share of accelerator demand met by TPU / Trainium / MTIA / Maia rather than merchant GPUs. Rises with custom_silicon_substitution; a direct inverse driver of Nvidia's addressable share of nvidia_datacenter_revenue. In the AI-capex-cycle graph it also eases the aggregate accelerator-supply bottleneck."
+    },
+    {
+      "id": "amd_competition",
+      "label": "AMD (and other merchant-GPU) competition",
+      "category": "competition",
+      "proxy": "MI-series accelerator share of merchant AI-GPU deployments, ROCm maturity, price / performance vs Nvidia",
+      "definition": "AMD's Instinct line as the main non-custom alternative, selling to the same buyers with the ROCm software stack. A secondary erosion channel -- smaller than custom_silicon_substitution today -- that caps how far Nvidia can push pricing_power at the margin and gives large buyers a negotiating lever."
+    },
+    {
+      "id": "full_rack_systems_mix",
+      "label": "Full-rack systems mix",
+      "category": "business_model",
+      "proxy": "share of datacenter revenue sold as integrated racks (GB200 / GB300 NVL72, Rubin) vs boards / chips",
+      "definition": "The shift from selling chips and boards to selling integrated, liquid-cooled full racks. Lifts average_selling_price and content per deal but carries a lower gross_margin than merchant silicon because it bundles memory, networking and system integration at thinner incremental margin. The main mechanical reason for the guided margin step-down toward 71-72%."
+    },
+    {
+      "id": "gross_margin",
+      "label": "Gross margin",
+      "category": "earnings",
+      "metric": "~75.0% Q2 FY2027 (GAAP and non-GAAP); guided ~74% Q3, flagged to trough ~71-72% then recover toward 72-73% in FY2028",
+      "proxy": "consolidated gross margin, GAAP and non-GAAP",
+      "definition": "Revenue less cost of goods across all segments, and the single number the market is debating most. Held up by pricing_power, the cuda_software_moat and networking_attach; pressured down by full_rack_systems_mix, rising hbm_supply cost, ramp inefficiency on each new generation and any price concessions to keep hyperscalers on the roadmap. The dominant lever on operating_margin and earnings_power."
+    },
+    {
+      "id": "opex_growth",
+      "label": "Operating-expense growth",
+      "category": "cost",
+      "proxy": "R&D + SG&A growth rate vs revenue growth",
+      "definition": "The pace of R&D (next-generation silicon, software) and SG&A spend. Running well below revenue growth, so operating leverage is strongly positive; a step-up -- e.g. to defend against custom_silicon_substitution or to fund software -- would slow the drop-through from revenue to operating_margin."
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating margin",
+      "category": "earnings",
+      "metric": "~64-65% non-GAAP in recent quarters",
+      "proxy": "operating income / total revenue, GAAP and non-GAAP",
+      "definition": "gross_margin less opex as a share of revenue. Extremely high by any standard because opex_growth trails revenue growth so far. Feeds net_income; the swing factor is whether the gross_margin trough flows through or is offset by operating leverage."
+    },
+    {
+      "id": "net_income",
+      "label": "Net income",
+      "category": "earnings",
+      "proxy": "GAAP and non-GAAP quarterly / annual net income",
+      "definition": "operating_margin applied to revenue, plus interest income on the large cash pile, net of tax. Minimal interest expense (net cash). The direct input to earnings_power and non_gaap_eps."
+    },
+    {
+      "id": "non_gaap_eps",
+      "label": "Non-GAAP earnings per share",
+      "category": "earnings",
+      "proxy": "diluted non-GAAP EPS per quarter / year",
+      "definition": "net_income divided by a share count that buyback_activity is slowly shrinking. The headline number the Street models and the basis for earnings_surprise. The per-share input to earnings_power."
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "cash_flow",
+      "metric": ">$60B/yr run-rate",
+      "proxy": "operating cash flow less capex",
+      "definition": "Shared id with stock_knowledge_graphs/accounting-fundamentals-domain.json. Very large and asset-light (Nvidia is fabless -- capex is modest relative to earnings). Funds buyback_activity and nvidia_customer_investments with no reliance on debt markets. A rising free_cash_flow is what lets Nvidia be the hub of the circular-financing loop."
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Share buyback activity",
+      "category": "cash_flow",
+      "proxy": "quarterly repurchase dollars and share-count trend",
+      "definition": "Shared id with stock_knowledge_graphs/accounting-fundamentals-domain.json. A large and growing repurchase program funded entirely from free_cash_flow. A steady support for non_gaap_eps and nvda_stock_value; its scale is a signal of management's confidence in the earnings base."
+    },
+    {
+      "id": "nvidia_customer_investments",
+      "label": "Nvidia investments / financing in its own customers",
+      "category": "balance_sheet",
+      "metric": "reported talks to backstop $100B+ of OpenAI obligations; equity stakes in CoreWeave, xAI and others",
+      "proxy": "equity stakes, prepayments, debt backstops and purchase-commitment guarantees Nvidia extends to model labs and neoclouds",
+      "definition": "Nvidia recycling free_cash_flow into the customers that buy its chips -- stakes in CoreWeave and xAI, a reported OpenAI backstop, neocloud prepayments. Raises near-term nvidia_datacenter_revenue and neocloud_offtake, but is precisely the mechanism of circular_ai_financing and raises customer_concentration_risk: the same dollars show up as both investment and revenue."
+    },
+    {
+      "id": "return_on_capital_employed",
+      "label": "Return on capital employed",
+      "category": "returns",
+      "proxy": "operating profit / (net debt + equity); very high given the asset-light model and net-cash balance sheet",
+      "definition": "Shared id with stock_knowledge_graphs/accounting-fundamentals-domain.json. Structurally very high because Nvidia is fabless and earnings dwarf the capital base; the swelling cash pile and nvidia_customer_investments dilute it slightly. A supporting signal for earnings_power quality."
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI-infrastructure capex cycle trajectory",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "Does aggregate AI-infrastructure investment keep expanding, plateau, or draw down over the next 4-8 quarters -- the source graph's terminal node. The demand-side backdrop for essentially all of Nvidia's growth: sustained expansion keeps ai_compute_demand and hyperscaler_capex firm; a plateau or drawdown hits nvidia_datacenter_revenue directly. That graph carries the drivers underneath it -- capex_revenue_coverage, financing, power, unit economics.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI-infrastructure overbuild / bubble risk",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "The sector-wide risk that AI-infrastructure capacity is built faster than durable paying demand, so returns on the collective capex disappoint (same node id as the source graph). Independent of Nvidia's own execution -- a de-rating force on the whole complex, and Nvidia is its largest single constituent. Here it overhangs valuation_multiple, raises cost_of_capital and lowers market_sentiment.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "circular_ai_financing",
+      "label": "Circular / vendor AI-financing concern",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "AI-infrastructure demand that is partly self-referential, capacity providers and chip vendors funding the customers whose spending returns to them as revenue (same node id as the source graph). Nvidia is the hub of this loop, not a bystander -- nvidia_customer_investments is its contribution. Locally it lowers the quality the market assigns to nvidia_datacenter_revenue growth and overhangs valuation_multiple.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "gpu_useful_life_assumption",
+      "label": "GPU depreciation-life assumption (at customers)",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "The useful life over which Nvidia's hyperscaler and neocloud customers depreciate the accelerators they buy (same node id as the source graph). If it is longer than the hardware stays economically useful, customer earnings are flattered now and a later write-down wave would slow the refresh and reorder rate -- a second-order risk to Nvidia's forward nvidia_datacenter_revenue, not to its own accounts.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "analyst_consensus",
+      "label": "Analyst consensus (rating / target / estimates)",
+      "category": "sentiment",
+      "metric": "~53-analyst average 12mo target ~$300-325 vs ~$230 price; range ~$218-500; consensus Buy",
+      "proxy": "mean rating, consensus target price, revenue / EPS estimate revisions",
+      "definition": "Sell-side view of NVDA, well above the traded price -- the Street models years of compounding while the market discounts cycle-durability and margin risk. Moved by earnings_surprise and by changes to the forward guide; re_rates valuation_multiple and is a readout of market_sentiment."
+    },
+    {
+      "id": "jensen_leadership",
+      "label": "Founder-CEO leadership (Jensen Huang)",
+      "category": "sentiment",
+      "proxy": "Huang's strategic direction, roadmap conviction, ecosystem and customer relationships, public commentary",
+      "definition": "Founder-CEO influence over Nvidia's roadmap cadence, ecosystem strategy and its willingness to fund customers to expand the market. Raises guidance_credibility and, while the thesis works, market_sentiment; also a key-man consideration given how central he is -- a mildly sign-ambiguous factor."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum",
+      "category": "positioning",
+      "metric": "~$230 on 2026-09-08, off the 2026 highs after a late-July semis selloff took >$1T off chip-stock value",
+      "proxy": "trend vs 50 / 200-day moving average, distance from 52-week high / low",
+      "definition": "The stock's own trend. Fed by market_sentiment and earnings_surprise; transmits back into market_sentiment and, because NVDA is the largest index weight, into broad equity risk appetite."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "Market sentiment (bull / bear state)",
+      "category": "sentiment",
+      "proxy": "options positioning, short interest, retail / institutional mood on the name and the AI complex",
+      "definition": "The aggregate mood on the stock. Fed by earnings_surprise, analyst_consensus, guidance_credibility and the broader ai_capex_bubble_risk narrative; read out through price_momentum. Re_rates valuation_multiple and moves nvda_stock_value around fundamental value near-term."
+    },
+    {
+      "id": "earnings_surprise",
+      "label": "Earnings surprise (actual vs expected)",
+      "category": "sentiment",
+      "proxy": "reported datacenter revenue, gross margin and the next-quarter guide vs consensus / guidance",
+      "definition": "The gap between the quarterly print and expectations. For Nvidia the market weights the datacenter revenue number, the gross_margin print vs the guided trough, and the size of the next-quarter guide more than headline EPS. Moves analyst_consensus and market_sentiment."
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate",
+      "category": "external_plug",
+      "proxy": "FOMC target range / effective fed funds rate",
+      "definition": "The US overnight policy rate set by the FOMC. Front-end anchor for us_treasury_yields, which is the actual transmission into Nvidia's cost_of_capital. A lighter channel for Nvidia than for leveraged AI-infra names because the balance sheet is net cash; also a secondary drag on the demand complex via ai_capex_bubble_risk.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "The risk-free USD term rate = expected fed_funds_rate path + term premium. The risk-free component of the discount rate applied to Nvidia's long-dated growth; a higher 10y compresses valuation_multiple.",
+      "external_plug": "us-macro-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "nvda_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The cash-flow half: fundamental value is capitalised recurring earnings_power times valuation_multiple."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "nvda_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The re-rating half: the same earnings_power is worth more or less as the multiple the market pays for the durability of the growth changes."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "nvda_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A shrinking share count lifts per-share value for a given earnings base and signals management confidence; funded entirely from free cash flow."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "nvda_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sentiment moves the traded price around fundamental value in the near term, ahead of fundamentals confirming a turn either way."
+    },
+    {
+      "from": "net_income",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Normalised net income is the direct base of sustainable earnings power."
+    },
+    {
+      "from": "non_gaap_eps",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Per-share earnings is what the market ultimately capitalises into a per-share valuation."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "earnings_power",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Near-total conversion of earnings to cash confirms the quality of the reported earnings base."
+    },
+    {
+      "from": "return_on_capital_employed",
+      "to": "earnings_power",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "An extremely high return on the capital employed marks the earnings as high-quality and hard to compete away -- while it lasts."
+    },
+    {
+      "from": "operating_margin",
+      "to": "net_income",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Operating income applied to revenue, plus interest income on the cash pile, net of tax, is the direct build to net income."
+    },
+    {
+      "from": "gross_margin",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Gross margin is the dominant term; with opex growing slower than revenue it flows almost directly to operating margin."
+    },
+    {
+      "from": "opex_growth",
+      "to": "operating_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Faster operating-expense growth erodes the drop-through from gross profit to operating income."
+    },
+    {
+      "from": "revenue",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Operating leverage: revenue growing far ahead of opex_growth expands operating margin."
+    },
+    {
+      "from": "revenue",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Scale is the top-line input; faster revenue growth compounds into the earnings base the market capitalises."
+    },
+    {
+      "from": "net_income",
+      "to": "non_gaap_eps",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The numerator of the per-share calculation."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "non_gaap_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A lower share count lifts EPS for a given net income."
+    },
+    {
+      "from": "net_income",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "An asset-light, fabless model converts almost all net income to cash after modest capex."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "buyback_activity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Repurchases are paid for entirely out of free cash flow, with no draw on debt."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "nvidia_customer_investments",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The cash Nvidia recycles into stakes, prepayments and backstops for its customers comes from the same free-cash-flow pool."
+    },
+    {
+      "from": "data_center_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "At ~92% of the total, the datacenter line essentially sets the consolidated revenue growth rate."
+    },
+    {
+      "from": "gaming_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A small single-digit-percent weighted component of consolidated revenue."
+    },
+    {
+      "from": "pro_viz_auto_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A minor weighted component of consolidated revenue; the option value for the next leg of growth."
+    },
+    {
+      "from": "compute_gpu_revenue",
+      "to": "data_center_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The largest sub-segment of datacenter revenue -- the accelerators and full-rack systems."
+    },
+    {
+      "from": "networking_revenue",
+      "to": "data_center_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The interconnect sub-segment, a growing and higher-margin share of each datacenter deal."
+    },
+    {
+      "from": "nvidia_datacenter_revenue",
+      "to": "data_center_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The high-frequency reported figure is the datacenter segment revenue; the two are the same quantity read at different cadence."
+    },
+    {
+      "from": "ai_compute_demand",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Aggregate demand for training and inference compute is the fundamental pull behind Nvidia's datacenter orders."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The four US platforms plus Oracle are most of the order book; their capex guidance largely sets Nvidia's forward datacenter revenue."
+    },
+    {
+      "from": "sovereign_ai_spend",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "State-backed compute programmes add demand largely detached from near-term commercial ROI."
+    },
+    {
+      "from": "neocloud_offtake",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "GPU-cloud specialists buying to rent out add a debt-funded, offtake-contingent layer of demand."
+    },
+    {
+      "from": "china_market_access",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Compliant-part sales into China are upside to a guide that carries little China datacenter revenue; a re-tightening removes it and risks a write-down. Wide confidence band by construction."
+    },
+    {
+      "from": "inference_demand_shift",
+      "to": "ai_compute_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Always-on inference and multi-step agent workloads are a larger, more recurring compute base than one-off training."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "ai_compute_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Industry-wide AI investment is the exogenous backdrop that sustains compute demand."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "hyperscaler_capex",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Hyperscaler capex is the largest single component of the AI-capex cycle; the cycle trajectory and the capex path are near-synonymous."
+    },
+    {
+      "from": "nvidia_customer_investments",
+      "to": "neocloud_offtake",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Stakes, prepayments and backstops give neoclouds and model labs the balance sheet to place larger GPU orders."
+    },
+    {
+      "from": "nvidia_customer_investments",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Capital routed to customers that spend it on Nvidia chips returns as Nvidia revenue and backlog -- the circular loop, viewed from the revenue side."
+    },
+    {
+      "from": "shippable_volume",
+      "to": "compute_gpu_revenue",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Recognisable compute revenue in a quarter cannot exceed what Nvidia can manufacture and ship -- the binding constraint today."
+    },
+    {
+      "from": "average_selling_price",
+      "to": "compute_gpu_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Higher price and content per unit lifts revenue for a given shippable volume."
+    },
+    {
+      "from": "cowos_advanced_packaging",
+      "to": "shippable_volume",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Logic-plus-HBM integration capacity is a recurring hard ceiling on how many accelerators can ship."
+    },
+    {
+      "from": "hbm_supply",
+      "to": "shippable_volume",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Each accelerator needs HBM stacks; memory capacity is booked out ahead and caps output."
+    },
+    {
+      "from": "leading_edge_foundry_capacity",
+      "to": "shippable_volume",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Advanced-node wafer capacity is the front-end limit on accelerator production."
+    },
+    {
+      "from": "supply_constraint",
+      "to": "shippable_volume",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "By definition: the more binding the supply constraint, the less Nvidia can ship relative to demand."
+    },
+    {
+      "from": "cowos_advanced_packaging",
+      "to": "supply_constraint",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Added packaging capacity is the main way the constraint eases."
+    },
+    {
+      "from": "hbm_supply",
+      "to": "supply_constraint",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Added HBM output is the second main way the constraint eases."
+    },
+    {
+      "from": "blackwell_rubin_roadmap_cadence",
+      "to": "average_selling_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Each new generation resets price and content per unit upward at launch."
+    },
+    {
+      "from": "full_rack_systems_mix",
+      "to": "average_selling_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Selling an integrated rack bundles far more silicon, memory and networking content per deal than selling boards."
+    },
+    {
+      "from": "cuda_software_moat",
+      "to": "pricing_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "High switching cost off the CUDA software stack lets Nvidia price to value rather than to cost."
+    },
+    {
+      "from": "networking_attach",
+      "to": "pricing_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Selling the full compute+interconnect stack deepens lock-in and supports blended pricing."
+    },
+    {
+      "from": "blackwell_rubin_roadmap_cadence",
+      "to": "pricing_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A performance-per-dollar lead re-established every ~12 months is what lets Nvidia hold price against cheaper alternatives."
+    },
+    {
+      "from": "custom_silicon_substitution",
+      "to": "pricing_power",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A credible in-house alternative at the largest buyers caps how far Nvidia can push price at the top of the market."
+    },
+    {
+      "from": "amd_competition",
+      "to": "pricing_power",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A merchant alternative gives large buyers a negotiating lever even where they do not switch."
+    },
+    {
+      "from": "pricing_power",
+      "to": "gross_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The ability to price above cost on a fabless base is the proximate driver of the ~75% gross margin."
+    },
+    {
+      "from": "networking_revenue",
+      "to": "gross_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Interconnect is higher-margin than raw silicon; a growing networking mix supports the blend."
+    },
+    {
+      "from": "full_rack_systems_mix",
+      "to": "gross_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Integrated racks bundle memory, networking and system integration at thinner incremental margin -- the main mechanical driver of the guided step-down."
+    },
+    {
+      "from": "hbm_supply",
+      "to": "gross_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Rising HBM content and cost per accelerator is a direct COGS drag."
+    },
+    {
+      "from": "blackwell_rubin_roadmap_cadence",
+      "to": "gross_margin",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Each new generation ramps at low yield and margin, then recovers as it matures -- the reason the guide shows a trough then a recovery."
+    },
+    {
+      "from": "custom_silicon_substitution",
+      "to": "gross_margin",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Price concessions to keep the largest buyers on merchant GPUs, plus loss of the highest-margin volume, compress the blend."
+    },
+    {
+      "from": "custom_silicon_substitution",
+      "to": "custom_silicon_share",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Hyperscaler ASIC deployments are what the aggregate custom-silicon share is made of."
+    },
+    {
+      "from": "custom_silicon_share",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "redirects",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Every workload met by an in-house chip is accelerator demand that does not go to Nvidia."
+    },
+    {
+      "from": "amd_competition",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "redirects",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A smaller share-loss channel than custom silicon today, but real at the margin on price-sensitive deployments."
+    },
+    {
+      "from": "inference_demand_shift",
+      "to": "custom_silicon_substitution",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Inference is the high-volume, well-specified workload hyperscaler ASICs target first, so the mix shift toward it accelerates substitution."
+    },
+    {
+      "from": "leading_edge_foundry_capacity",
+      "to": "custom_silicon_share",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Custom silicon competes for the same advanced-node wafers as Nvidia's GPUs; scarce capacity limits how fast in-house chips scale."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A long run of beat-and-raise lets the market pay a higher multiple for the forward growth; a single miss to a guided number would de-rate it hard."
+    },
+    {
+      "from": "cuda_software_moat",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A durable, moated ecosystem justifies a premium multiple versus a commodity-semiconductor business."
+    },
+    {
+      "from": "customer_concentration_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Revenue resting on a few buyers -- several of them Nvidia-financed -- caps how much the market will pay for it, independent of any quarter's results."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A sector-wide overbuild fear compresses multiples across the AI complex regardless of a single company's execution; Nvidia is its largest constituent."
+    },
+    {
+      "from": "circular_ai_financing",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "If a slice of demand is Nvidia's own recycled capital, the market discounts the quality of the growth it is paying a multiple for."
+    },
+    {
+      "from": "custom_silicon_substitution",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A visible structural share-and-margin threat caps the terminal-growth assumptions the multiple can embed."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher discount rate mechanically compresses every forward multiple, more so for a long-duration growth name."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising targets and estimate revisions pull the traded multiple toward the new consensus."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Bullish positioning expands the multiple ahead of fundamentals confirming a turn."
+    },
+    {
+      "from": "circular_ai_financing",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Round-tripped capital inflates reported revenue and backlog, so a rising circular-financing share makes the demand look more organic and diversified than it is."
+    },
+    {
+      "from": "nvidia_customer_investments",
+      "to": "circular_ai_financing",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Vendor-to-customer capital that returns as product revenue is the mechanism of the circular loop; Nvidia is its hub."
+    },
+    {
+      "from": "nvidia_customer_investments",
+      "to": "customer_concentration_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Financing the same customers that are already the biggest buyers deepens, rather than diversifies, the concentration."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "customer_concentration_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The more revenue rides on four capex budgets, the more a synchronised pause matters."
+    },
+    {
+      "from": "sovereign_ai_spend",
+      "to": "customer_concentration_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A geographically and institutionally different demand pool dilutes the hyperscaler share."
+    },
+    {
+      "from": "gpu_useful_life_assumption",
+      "to": "hyperscaler_capex",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "If customers are found to be over-depreciating GPUs, a write-down wave would slow the reorder rate and pull forward a digestion pause in capex."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "nvda_stock_value",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "As the cleanest read on the buildout, the cycle trajectory is a direct sentiment input on the name even before it shows in revenue."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A souring view of the AI-infrastructure trade widens the equity risk premium the market demands on the whole complex."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "market_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "An 'AI overbuild' narrative is a persistent background drag on sentiment for the whole complex, flaring around sector data points."
+    },
+    {
+      "from": "nvidia_datacenter_revenue",
+      "to": "ai_capex_bubble_risk",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Nvidia's datacenter revenue and guidance rolling over would be an early confirmation of the bubble read; while it climbs, it is the main counter-evidence."
+    },
+    {
+      "from": "jensen_leadership",
+      "to": "guidance_credibility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Huang's roadmap conviction and customer relationships are a large part of why the market takes the forward guide seriously."
+    },
+    {
+      "from": "jensen_leadership",
+      "to": "nvda_stock_value",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Founder vision is a support while the thesis works, but the concentration of strategy and ecosystem relationships in one person is also a key-man risk."
+    },
+    {
+      "from": "blackwell_rubin_roadmap_cadence",
+      "to": "guidance_credibility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Landing each generation on schedule at volume is the operational proof behind the forward numbers."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Belief that management will deliver what it guided is a direct input to the bull/bear mood."
+    },
+    {
+      "from": "data_center_revenue",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The datacenter revenue figure is the number the market reacts to most on print day."
+    },
+    {
+      "from": "gross_margin",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "The gross-margin print versus the guided trough is a swing factor: better-than-feared is a positive surprise, a sharper drop a negative one."
+    },
+    {
+      "from": "revenue",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The size of the next-quarter guide relative to consensus is read as heavily as the reported quarter."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "analyst_consensus",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A beat, or a bigger-than-expected guide, directly moves forward estimates and targets."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "How the print lands relative to expectations moves the near-term mood on the name and the complex."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sell-side tone is a major input to the aggregate bull/bear read."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "price_momentum",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Improving or worsening mood feeds directly into the stock's trend."
+    },
+    {
+      "from": "price_momentum",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Reflexive: a stock trending one way attracts positioning and commentary that reinforce the trend."
+    },
+    {
+      "from": "price_momentum",
+      "to": "cost_of_capital",
+      "relation": "lowers",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "A strong up-trend lowers the effective cost of equity for the AI complex Nvidia anchors; a sustained down-trend raises it."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The expected policy path anchors the curve; the term premium sits on top. Mirrors the same edge in us-macro-domain.json, kept local so the rate channel is traceable within this graph."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The risk-free term rate is the base of the discount rate applied to Nvidia's long-dated growth."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "ai_capex_bubble_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Higher-for-longer policy tightens financial conditions for the debt-funded edge of the buildout, raising the odds of a demand air-pocket that would reach Nvidia."
+    }
+  ]
+}

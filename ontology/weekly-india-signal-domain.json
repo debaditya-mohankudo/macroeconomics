@@ -1,0 +1,722 @@
+{
+  "meta": {
+    "title": "India weekly signal -- seven-check weekly read of Indian equity",
+    "as_of": "2026-10-18",
+    "frame": "A weekly graph for judging last week's Indian equity move and its lean into the next. Seven checks feed it: Brent, FII positioning, DII positioning, the Nifty Bank index, the Nifty IT index, the AI-rotation trade and the rupee. Terminal node india_weekly_signal. The as_of expires at the next weekly run.",
+    "terminal": "india_weekly_signal",
+    "cadence": "weekly, after the Friday NSE close (Sat or Sun), covering Mon-Fri",
+    "external_plugs_from": [
+      "fii-flows-domain.json",
+      "india-market-open-signal-domain.json",
+      "indian-it-services-sector-signal-domain.json",
+      "rbi-functions-domain.json",
+      "us-macro-domain.json"
+    ],
+    "checks": {
+      "brent": [
+        "brent_weekly_move",
+        "crude_oil_price"
+      ],
+      "fii_positioning": [
+        "fii_weekly_cash_net",
+        "fii_weekly_futures_net_change",
+        "fii_derivative_positioning",
+        "fii_dii_cash_flow_today",
+        "foreign_conviction_weekly"
+      ],
+      "dii_positioning": [
+        "dii_weekly_cash_net",
+        "fii_dii_flow_trend",
+        "domestic_dii_flows"
+      ],
+      "banking_index": [
+        "nifty_bank_weekly_return",
+        "bank_results_print",
+        "bank_rate_sensitivity",
+        "rbi_fx_liquidity_measures",
+        "rbi_policy_rate"
+      ],
+      "it_index": [
+        "nifty_it_weekly_return",
+        "it_results_print",
+        "it_sector_open_beta",
+        "narrative_pessimism_crowding"
+      ],
+      "ai_rotation": [
+        "ai_hardware_weekly_move",
+        "ai_funding_stress_weekly",
+        "ai_trade_rotation"
+      ],
+      "rupee": [
+        "usd_inr_weekly_move",
+        "inr_strength"
+      ]
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "contradicts": "source is evidence inconsistent with the target's stated value, casting doubt on it",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "drives": "an increase in the source causally pushes the target",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "masks": "source hides the target's true state from an observer, making it look healthier or clearer than it is, without changing the underlying position",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "transmits_to": "source passes through to the target via a named channel or mechanism"
+  },
+  "nodes": [
+    {
+      "id": "india_weekly_signal",
+      "label": "India weekly equity signal",
+      "category": "outcome",
+      "proxy": "Nifty 50 weekly close vs prior week, and the lean into next week: constructive / mixed / defensive",
+      "definition": "The terminal node. The week's directional read of Indian equity, judged from how much of the move is backed by flows, breadth and the external backdrop."
+    },
+    {
+      "id": "external_backdrop_weekly",
+      "label": "External backdrop (week)",
+      "category": "state",
+      "proxy": "Brent, USD/INR, US 10y and the AI-hardware tape taken together",
+      "definition": "Whether outside forces helped or hurt Indian equity over the week."
+    },
+    {
+      "id": "domestic_flow_balance_weekly",
+      "label": "FII + DII cash balance (week)",
+      "category": "flow",
+      "proxy": "Sum of weekly FII and DII net cash (Rs crore, NSE provisional)",
+      "definition": "Net institutional cash that actually reached the market over the week, foreign and domestic combined."
+    },
+    {
+      "id": "foreign_conviction_weekly",
+      "label": "Foreign conviction (week)",
+      "category": "state",
+      "proxy": "FII cash and FII index-futures change agreeing or disagreeing",
+      "definition": "Whether foreign activity was cash buying with conviction, or derivatives re-hedging with cash still selling."
+    },
+    {
+      "id": "leadership_breadth_weekly",
+      "label": "Leadership breadth (week)",
+      "category": "signal",
+      "proxy": "Banks, IT and mid/small caps rising together vs one sector carrying the index",
+      "definition": "Whether the week's lift was broad or narrow."
+    },
+    {
+      "id": "earnings_season_backdrop",
+      "label": "Earnings season backdrop (week)",
+      "category": "earnings",
+      "proxy": "Q2 FY27 prints from banks and IT in the week, beat or miss vs consensus",
+      "definition": "The quarterly results that landed in the week, and their read-through to the next."
+    },
+    {
+      "id": "brent_weekly_move",
+      "label": "Brent weekly move",
+      "category": "price",
+      "proxy": "Brent weekly % change and close vs the $100 and $105 lines",
+      "definition": "Weekly change in Brent, with the $100 and $105 lines as reference levels."
+    },
+    {
+      "id": "fii_weekly_cash_net",
+      "label": "FII weekly net cash",
+      "category": "flow",
+      "proxy": "Sum of daily FII net cash, Rs crore (fii_dii.db fii_dii_daily, NSE)",
+      "definition": "Net foreign cash-market buying or selling summed over the week.",
+      "unit": "Rs_crore"
+    },
+    {
+      "id": "fii_weekly_futures_net_change",
+      "label": "FII weekly index-futures change",
+      "category": "positioning",
+      "proxy": "Week-on-week change in FII index-futures net contracts (participant_oi)",
+      "definition": "How much the foreign index-futures net position moved in the week.",
+      "unit": "contracts"
+    },
+    {
+      "id": "dii_weekly_cash_net",
+      "label": "DII weekly net cash",
+      "category": "flow",
+      "proxy": "Sum of daily DII net cash, Rs crore (fii_dii.db fii_dii_daily, NSE)",
+      "definition": "Net domestic institutional cash buying or selling summed over the week.",
+      "unit": "Rs_crore"
+    },
+    {
+      "id": "nifty_bank_weekly_return",
+      "label": "Nifty Bank weekly return",
+      "category": "price",
+      "proxy": "Nifty Bank weekly % change, and vs Nifty 50",
+      "definition": "Weekly return of the Nifty Bank index, absolute and relative to the Nifty 50."
+    },
+    {
+      "id": "bank_results_print",
+      "label": "Bank results print (week)",
+      "category": "earnings",
+      "proxy": "Q2 FY27 profit growth, net interest margin and treasury gains of HDFC Bank, ICICI Bank, Axis Bank, Yes Bank",
+      "definition": "The large banks' quarterly results announced in or just after the week."
+    },
+    {
+      "id": "rbi_fx_liquidity_measures",
+      "label": "RBI FX and liquidity measures",
+      "category": "policy_action",
+      "proxy": "FERR cash margin on hedges, daily CRR minimum 99%, VRRR sizes",
+      "definition": "RBI's rupee-defence and liquidity-tightening measures in force."
+    },
+    {
+      "id": "nifty_it_weekly_return",
+      "label": "Nifty IT weekly return",
+      "category": "price",
+      "proxy": "Nifty IT weekly % change and close vs the 10-13 close",
+      "definition": "Weekly return of the Nifty IT index."
+    },
+    {
+      "id": "it_results_print",
+      "label": "IT results print (week)",
+      "category": "earnings",
+      "proxy": "TCS, HCLTech, Wipro, Infosys Q2 FY27 constant-currency growth, margin, deal wins and FY27 guide",
+      "definition": "The large IT services companies' quarterly results in the week."
+    },
+    {
+      "id": "midsmall_cap_weekly_return",
+      "label": "Mid and small cap weekly return",
+      "category": "price",
+      "proxy": "Nifty Midcap 100 and Smallcap 100 weekly % change",
+      "definition": "Weekly return of mid and small caps, the breadth check against heavyweight-led index moves."
+    },
+    {
+      "id": "ai_hardware_weekly_move",
+      "label": "AI-hardware weekly move",
+      "category": "price",
+      "proxy": "SOX weekly % change; KOSPI and Taiwan weekly % change",
+      "definition": "Weekly move in listed AI-chip makers in the US, Korea and Taiwan."
+    },
+    {
+      "id": "ai_funding_stress_weekly",
+      "label": "AI funding stress (week)",
+      "category": "signal",
+      "proxy": "CoreWeave bond yield and CDS, Oracle CDS, HY OAS vs the 3.5% line",
+      "definition": "Whether the cost of financing AI buildout is rising at the neocloud tier, or at the credit-market level."
+    },
+    {
+      "id": "usd_inr_weekly_move",
+      "label": "USD/INR weekly move",
+      "category": "price",
+      "proxy": "USD/INR weekly change and close vs the 95.0 and 97.05 lines",
+      "definition": "Weekly change in the rupee against the dollar, with 95.0 and 97.05 as reference levels."
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price",
+      "category": "external_plug",
+      "proxy": "Brent / WTI USD per barrel",
+      "definition": "External plug (us-macro-domain.json). Weekly reading in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "inr_strength",
+      "label": "Indian rupee strength",
+      "category": "external_plug",
+      "proxy": "USD/INR (inverted), INR REER",
+      "definition": "External plug (us-macro-domain.json). Weekly reading in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "External plug (us-macro-domain.json). Weekly reading in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment",
+      "category": "external_plug",
+      "proxy": "VIX, credit spreads, equity/EM breadth",
+      "definition": "External plug (us-macro-domain.json). Weekly reading in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "fii_equity_flows",
+      "label": "FII flows into Indian equity",
+      "category": "external_plug",
+      "proxy": "net FPI purchases of Indian listed equity",
+      "definition": "External plug (fii-flows-domain.json). Weekly reading in watch_next.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "fii_derivative_positioning",
+      "label": "FII index derivatives positioning",
+      "category": "external_plug",
+      "proxy": "FII net index futures + options open interest (participant_oi)",
+      "definition": "External plug (india-market-open-signal-domain.json). Weekly reading in watch_next.",
+      "external_plug": "india-market-open-signal-domain.json"
+    },
+    {
+      "id": "fii_dii_cash_flow_today",
+      "label": "FII/DII cash market flow (session)",
+      "category": "external_plug",
+      "proxy": "NSE provisional FII/DII net buy-sell figures",
+      "definition": "External plug (india-market-open-signal-domain.json). Weekly reading in watch_next.",
+      "external_plug": "india-market-open-signal-domain.json"
+    },
+    {
+      "id": "it_sector_open_beta",
+      "label": "Nifty IT open beta to Nasdaq",
+      "category": "external_plug",
+      "proxy": "Nifty IT futures vs Nasdaq overnight move",
+      "definition": "External plug (india-market-open-signal-domain.json). Weekly reading in watch_next.",
+      "external_plug": "india-market-open-signal-domain.json"
+    },
+    {
+      "id": "bank_rate_sensitivity",
+      "label": "Bank/NBFC/realty rate-decision caution",
+      "category": "external_plug",
+      "proxy": "Bank Nifty futures positioning ahead of a rate decision",
+      "definition": "External plug (india-market-open-signal-domain.json). Weekly reading in watch_next.",
+      "external_plug": "india-market-open-signal-domain.json"
+    },
+    {
+      "id": "domestic_dii_flows",
+      "label": "Domestic institutional flows",
+      "category": "external_plug",
+      "proxy": "net DII purchases, monthly SIP run-rate",
+      "definition": "External plug (fii-flows-domain.json). Weekly reading in watch_next.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "ai_trade_rotation",
+      "label": "AI-trade allocation rotation",
+      "category": "external_plug",
+      "proxy": "Taiwan/Korea vs India EM fund positioning; Nifty IT vs Nasdaq divergence",
+      "definition": "External plug (fii-flows-domain.json). Weekly reading in watch_next.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "india_vix",
+      "label": "India VIX",
+      "category": "external_plug",
+      "proxy": "NSE India VIX index",
+      "definition": "External plug (fii-flows-domain.json). Weekly reading in watch_next.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "fii_dii_flow_trend",
+      "label": "FII/DII trailing flow trend",
+      "category": "external_plug",
+      "proxy": "NSE provisional cash net buy/sell, trailing 10 sessions",
+      "definition": "External plug (india-market-open-signal-domain.json). Weekly reading in watch_next.",
+      "external_plug": "india-market-open-signal-domain.json"
+    },
+    {
+      "id": "narrative_pessimism_crowding",
+      "label": "Narrative pessimism crowding (AI will kill IT services)",
+      "category": "external_plug",
+      "proxy": "one-sided bearish narrative on Indian IT",
+      "definition": "External plug (indian-it-services-sector-signal-domain.json). Weekly reading in watch_next.",
+      "external_plug": "indian-it-services-sector-signal-domain.json"
+    },
+    {
+      "id": "rbi_policy_rate",
+      "label": "RBI policy rate",
+      "category": "external_plug",
+      "proxy": "RBI repo rate",
+      "definition": "External plug (rbi-functions-domain.json). Weekly reading in watch_next.",
+      "external_plug": "rbi-functions-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "crude_oil_price",
+      "to": "brent_weekly_move",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The weekly move is the arithmetic change in the Brent series."
+    },
+    {
+      "from": "brent_weekly_move",
+      "to": "external_backdrop_weekly",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A rising Brent widens India's import bill and inflation, weakening the backdrop; a fall relieves it."
+    },
+    {
+      "from": "brent_weekly_move",
+      "to": "inr_strength",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher oil widens the current-account deficit and raises dollar demand, weakening the rupee."
+    },
+    {
+      "from": "fii_equity_flows",
+      "to": "fii_weekly_cash_net",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The month-to-date FII run-rate is the reference the week's cash is judged against: a smaller sale than the run-rate is easing, not buying."
+    },
+    {
+      "from": "fii_derivative_positioning",
+      "to": "fii_weekly_futures_net_change",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The position level (and the -230k line) sets how much a weekly cover means."
+    },
+    {
+      "from": "fii_weekly_cash_net",
+      "to": "foreign_conviction_weekly",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash buying is conviction capital; cash selling is not offset by a derivatives re-hedge."
+    },
+    {
+      "from": "fii_weekly_futures_net_change",
+      "to": "foreign_conviction_weekly",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A cover of index shorts shows de-hedging; read with cash before calling it a turn."
+    },
+    {
+      "from": "fii_weekly_futures_net_change",
+      "to": "fii_weekly_cash_net",
+      "relation": "masks",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A futures-led de-hedge lifts the index while cash is still negative, making the week look healthier than the cash flow says."
+    },
+    {
+      "from": "foreign_conviction_weekly",
+      "to": "india_weekly_signal",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Foreign conviction lifts the multiple; a derivatives-only lift is positioning-led and fades faster."
+    },
+    {
+      "from": "fii_weekly_cash_net",
+      "to": "domestic_flow_balance_weekly",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "FII net cash is one of the two terms in the weekly institutional cash balance."
+    },
+    {
+      "from": "fii_weekly_cash_net",
+      "to": "inr_strength",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Net foreign equity buying brings dollars in and supports the rupee."
+    },
+    {
+      "from": "fii_weekly_cash_net",
+      "to": "nifty_bank_weekly_return",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Financials are the largest weight in foreign holdings, so FII cash lands on banks first."
+    },
+    {
+      "from": "domestic_dii_flows",
+      "to": "dii_weekly_cash_net",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The monthly DII run-rate and SIP base set the weekly floor the week is judged against."
+    },
+    {
+      "from": "dii_weekly_cash_net",
+      "to": "domestic_flow_balance_weekly",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "DII net cash is the other term in the weekly institutional cash balance."
+    },
+    {
+      "from": "fii_dii_flow_trend",
+      "to": "india_weekly_signal",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Persistent DII absorption of FII selling is the structural cushion under the multiple; when it breaks, FII flow sets the price."
+    },
+    {
+      "from": "fii_dii_flow_trend",
+      "to": "dii_weekly_cash_net",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The trailing 10-session absorption pattern is the reference for whether the week's DII buying is normal or fading."
+    },
+    {
+      "from": "fii_dii_cash_flow_today",
+      "to": "fii_weekly_cash_net",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The week's FII cash is the sum of the five daily prints."
+    },
+    {
+      "from": "fii_dii_cash_flow_today",
+      "to": "dii_weekly_cash_net",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The week's DII cash is the sum of the five daily prints."
+    },
+    {
+      "from": "it_sector_open_beta",
+      "to": "nifty_it_weekly_return",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "IT names track the Nasdaq print through the open, so a US tech move lands in the week's IT return."
+    },
+    {
+      "from": "bank_rate_sensitivity",
+      "to": "nifty_bank_weekly_return",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Rate-sensitive financials trade cautiously into rate events, trimming the week's bank return."
+    },
+    {
+      "from": "domestic_flow_balance_weekly",
+      "to": "india_weekly_signal",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Net institutional cash is the direct supply and demand for equity over the week."
+    },
+    {
+      "from": "bank_results_print",
+      "to": "nifty_bank_weekly_return",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Results announced after Friday's close hit the next week's open; margin and asset quality set the direction."
+    },
+    {
+      "from": "bank_results_print",
+      "to": "earnings_season_backdrop",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The big-bank prints are the largest single block of earnings-season evidence."
+    },
+    {
+      "from": "rbi_policy_rate",
+      "to": "nifty_bank_weekly_return",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A hike lifts funding costs and slows credit, weighing on bank margins and multiples."
+    },
+    {
+      "from": "rbi_fx_liquidity_measures",
+      "to": "nifty_bank_weekly_return",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A higher daily CRR minimum drains lendable liquidity and lifts money-market rates."
+    },
+    {
+      "from": "rbi_fx_liquidity_measures",
+      "to": "inr_strength",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Cash margin on hedges and tighter liquidity raise the cost of shorting the rupee."
+    },
+    {
+      "from": "nifty_bank_weekly_return",
+      "to": "leadership_breadth_weekly",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Banks are about a third of the Nifty 50; the index cannot be broad without them."
+    },
+    {
+      "from": "it_results_print",
+      "to": "nifty_it_weekly_return",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Constant-currency growth, margin and the FY27 guide set the sector's re-rating or de-rating."
+    },
+    {
+      "from": "it_results_print",
+      "to": "earnings_season_backdrop",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "IT prints open the season and read through to the US client budget."
+    },
+    {
+      "from": "narrative_pessimism_crowding",
+      "to": "nifty_it_weekly_return",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A crowded bearish narrative scales the price response to an adequate print: a squeeze, not a fundamental re-rating."
+    },
+    {
+      "from": "inr_strength",
+      "to": "nifty_it_weekly_return",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A stronger rupee trims IT margins in translation; weak against the earnings print."
+    },
+    {
+      "from": "nifty_it_weekly_return",
+      "to": "ai_trade_rotation",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Nifty IT against Nasdaq is part of the rotation proxy."
+    },
+    {
+      "from": "nifty_it_weekly_return",
+      "to": "leadership_breadth_weekly",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "IT leading alone, with banks and mid/small caps flat, is a narrow week."
+    },
+    {
+      "from": "midsmall_cap_weekly_return",
+      "to": "leadership_breadth_weekly",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Mid and small caps confirming the index move is the cleanest breadth tell."
+    },
+    {
+      "from": "leadership_breadth_weekly",
+      "to": "india_weekly_signal",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A broad week carries into the next; a narrow one is more likely to reverse."
+    },
+    {
+      "from": "ai_hardware_weekly_move",
+      "to": "global_risk_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "AI hardware is the leading risk-on asset; a weekly fall tightens global risk appetite."
+    },
+    {
+      "from": "ai_funding_stress_weekly",
+      "to": "global_risk_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Rising financing costs at the neocloud tier spread to credit and equity risk appetite."
+    },
+    {
+      "from": "ai_hardware_weekly_move",
+      "to": "ai_trade_rotation",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A hardware sell-off is the trigger for money to leave Taiwan and Korea; where it lands is read from FII cash."
+    },
+    {
+      "from": "ai_trade_rotation",
+      "to": "fii_weekly_cash_net",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "If money rotates into India as the main non-AI market it should show as FII cash buying, not as futures de-hedging."
+    },
+    {
+      "from": "fii_weekly_cash_net",
+      "to": "ai_trade_rotation",
+      "relation": "contradicts",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "FII cash net selling during an AI-hardware sell-off is evidence against rotation into India."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "fii_weekly_cash_net",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Risk-on lifts EM allocations; risk-off cuts them."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "external_backdrop_weekly",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Global risk appetite is the broadest term in the external backdrop."
+    },
+    {
+      "from": "usd_inr_weekly_move",
+      "to": "inr_strength",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A falling USD/INR is a stronger rupee."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "inr_strength",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher US yields raise the carry on dollar assets and draw funds from the rupee."
+    },
+    {
+      "from": "inr_strength",
+      "to": "external_backdrop_weekly",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A stronger rupee eases imported inflation and lifts the dollar return of foreign holders."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "external_backdrop_weekly",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A higher 10y raises the discount rate on EM equity."
+    },
+    {
+      "from": "external_backdrop_weekly",
+      "to": "india_weekly_signal",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Oil, rupee, yields and global risk set the tailwind or headwind for the week."
+    },
+    {
+      "from": "earnings_season_backdrop",
+      "to": "india_weekly_signal",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Results move individual sectors more than the index, so the weight is low."
+    },
+    {
+      "from": "india_vix",
+      "to": "india_weekly_signal",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A fading India VIX is the re-entry tell foreign allocators watch; a rising one is hedging demand."
+    }
+  ]
+}

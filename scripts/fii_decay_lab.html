@@ -1,0 +1,574 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>FII Decay Lab</title>
+<!-- defaults: 19 Oct 2026 session, cash/price and book both as of 19 Oct -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: controls rail on the left, signals first then charts and the P&L table on the right; stacks on phones */
+:root{
+  --bg:#eef1f5; --panel:#ffffff; --panel2:#f6f8fb; --ink:#14202c; --mute:#5b6b7b; --line:#d9e0e8;
+  --fut:#2f62c9; --call:#c4452b; --put:#1f8a68; --accent:#2f62c9;
+  --good:#17794f; --goodbg:#dff3e8; --warn:#9a6700; --warnbg:#fbefcf; --bad:#b3261e; --badbg:#fbe0dd;
+  --grid:#e3e8ee;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e151d; --panel:#16202b; --panel2:#1b2733; --ink:#e6edf4; --mute:#8fa1b3; --line:#2a3947;
+  --fut:#6f9bf0; --call:#f0836b; --put:#4fc79e; --accent:#6f9bf0;
+  --good:#5fd39f; --goodbg:#143a2b; --warn:#f0c15c; --warnbg:#3b2f10; --bad:#ff8f84; --badbg:#47201d;
+  --grid:#25323f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e151d; --panel:#16202b; --panel2:#1b2733; --ink:#e6edf4; --mute:#8fa1b3; --line:#2a3947;
+  --fut:#6f9bf0; --call:#f0836b; --put:#4fc79e; --accent:#6f9bf0;
+  --good:#5fd39f; --goodbg:#143a2b; --warn:#f0c15c; --warnbg:#3b2f10; --bad:#ff8f84; --badbg:#47201d;
+  --grid:#25323f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px;max-width:78ch}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.rail{display:flex;flex-direction:column;gap:12px}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:0 0 10px;font-weight:600}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:12.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)} button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-bottom:9px}
+.ctl label{font-size:12.5px;color:var(--ink)} .ctl .hint{grid-column:1/3;font-size:11px;color:var(--mute);margin-top:-1px}
+.ctl input[type=number]{width:104px;font:500 12.5px var(--mono);text-align:right;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--ink)}
+.ctl input[type=range]{grid-column:1/3;width:100%;accent-color:var(--accent);margin:2px 0 0}
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.sig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+.sig .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:600}
+.sig .v{font:600 22px var(--mono);margin:3px 0 4px;font-variant-numeric:tabular-nums}
+.sig .d{font-size:12px;color:var(--mute)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-bottom:2px}
+.pill.good{background:var(--goodbg);color:var(--good)} .pill.warn{background:var(--warnbg);color:var(--warn)} .pill.bad{background:var(--badbg);color:var(--bad)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+svg{width:100%;height:auto;display:block} svg text{fill:var(--mute);font:11px var(--sans)} svg .ax{stroke:var(--grid)} svg .zero{stroke:var(--mute);stroke-width:1}
+.cap{font-size:12px;color:var(--mute);margin:6px 0 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle;border-radius:2px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left} th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+td{font:500 12.5px var(--mono);font-variant-numeric:tabular-nums} td:first-child{font-family:var(--sans)}
+tr.total td{font-weight:700;border-top:2px solid var(--line)}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.note{font-size:12px;color:var(--mute)}
+select{font:500 12.5px var(--mono);width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--ink)}
+.pulls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pulls .pill{margin:0}
+.rangehead{font:600 21px var(--mono);margin:0 0 2px;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 14px;font-size:13.5px;color:var(--mute)}
+.tabs button[aria-selected="true"]{border-bottom-color:var(--accent);color:var(--ink);font-weight:600}
+.evf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.evf button.off{opacity:.42}
+.hist{display:flex;flex-direction:column;gap:14px}
+.gfilter{max-width:420px;margin-bottom:14px}
+.gfilter input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.gsec{margin:0 0 22px}.gsec>h2{margin-bottom:10px}
+.gdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 13px;min-width:0}
+.term dt{font-weight:600;margin:0 0 3px}.term dd{margin:0;color:var(--mute);font-size:13px}
+.term .where{display:block;margin-top:5px;font-size:11.5px;color:var(--accent)}
+.sessrow{margin-top:10px}.sessrow label{display:block;font-size:12.5px;margin-bottom:4px}
+</style>
+
+<div class="wrap">
+  <h1>FII Decay Lab</h1>
+  <p class="sub">Move the knobs for cash flow, the futures carry, option decay and the FII book. The signals and the P&amp;L table show what foreign investors' positions do as expiry approaches. A teaching model with an assumed single at-the-money strike and flat volatility, not a forecast.</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tb-lab" aria-selected="true" aria-controls="tab-lab">Lab</button>
+    <button type="button" role="tab" id="tb-hist" aria-selected="false" aria-controls="tab-hist">History</button>
+    <button type="button" role="tab" id="tb-gloss" aria-selected="false" aria-controls="tab-gloss">Glossary</button>
+  </div>
+  <div id="tab-lab" role="tabpanel">
+  <div class="layout">
+    <div class="rail">
+      <div class="panel"><h2>Presets</h2>
+        <div class="presets" id="presets"></div>
+        <div class="sessrow"><label for="sess">Stored session</label><select id="sess" disabled><option>Loading stored sessions…</option></select></div>
+        <p class="note" id="dbstat" style="margin:8px 0 0">Built-in presets: NSE participant-wise F&amp;O OI (contracts) and the NSE close.</p>
+      </div>
+      <div class="panel" id="grp-market"><h2>Market and carry</h2></div>
+      <div class="panel" id="grp-time"><h2>Time and scenario</h2></div>
+      <div class="panel" id="grp-walls"><h2>Option-chain levels (max open interest)</h2></div>
+      <div class="panel" id="grp-cash"><h2>Cash market flow</h2></div>
+      <div class="panel" id="grp-book"><h2>FII derivatives book (contracts)</h2></div>
+    </div>
+
+    <div class="main">
+      <div class="panel" id="rangecard"><h2>Nifty range the signals point to</h2>
+        <p class="rangehead" id="rangehead"></p><p class="cap" id="rangesub" style="margin:0 0 8px"></p>
+        <svg id="c-range" viewBox="0 0 1040 250"></svg>
+        <div class="pulls" id="pulls"></div>
+        <p class="cap" id="cap-range"></p></div>
+      <div class="signals" id="signals"></div>
+      <div class="charts">
+        <div class="panel"><h2>Futures basis against days to expiry</h2><svg id="c-basis" viewBox="0 0 520 280"></svg>
+          <p class="cap" id="cap-basis"></p></div>
+        <div class="panel"><h2>At-the-money option value and daily decay</h2><svg id="c-opt" viewBox="0 0 520 280"></svg>
+          <div class="legend"><span><i style="background:var(--call)"></i>call value</span><span><i style="background:var(--put)"></i>put value</span><span><i style="background:var(--mute)"></i>call theta per day (dashed)</span></div>
+          <p class="cap" id="cap-opt"></p></div>
+      </div>
+      <div class="panel"><h2>FII book P&amp;L against Nifty move (₹ crore)</h2><svg id="c-pay" viewBox="0 0 1040 300"></svg>
+        <div class="legend"><span><i style="background:var(--accent)"></i>on the scenario date</span><span><i style="background:var(--mute)"></i>at expiry</span></div>
+        <p class="cap" id="cap-pay"></p></div>
+      <div class="panel tbl"><h2>Where the scenario P&amp;L comes from (₹ crore)</h2><table id="pnl"></table>
+        <p class="note" style="margin:8px 0 0">Time = value change from days passing with price and volatility fixed. Price = Nifty move. Volatility = VIX change. Futures time effect is the basis converging to zero.</p></div>
+    </div>
+  </div>
+  </div>
+
+  <div id="tab-hist" role="tabpanel" hidden>
+    <p class="sub" style="margin-bottom:10px">How the signals moved across the stored sessions, with the dated events that were in play. Dotted lines mark events; hover a dot for its name. Toggle the kinds below.</p>
+    <div class="evf" id="evfilter"></div>
+    <div class="hist">
+      <div class="panel"><h2>Nifty close and option-chain levels</h2><svg id="h-nifty" viewBox="0 0 1040 210"></svg>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Nifty close</span><span><i style="background:var(--call)"></i>call wall</span><span><i style="background:var(--put)"></i>put wall</span><span><i style="background:var(--mute)"></i>max pain</span></div></div>
+      <div class="panel"><h2>FII and DII net cash (₹ crore)</h2><svg id="h-cash" viewBox="0 0 1040 190"></svg>
+        <div class="legend"><span><i style="background:var(--fut)"></i>FII</span><span><i style="background:var(--mute)"></i>DII</span></div></div>
+      <div class="panel"><h2>FII futures, net contracts ('000)</h2><svg id="h-fut" viewBox="0 0 1040 190"></svg>
+        <div class="legend"><span><i style="background:var(--fut)"></i>index futures (negative = short)</span><span><i style="background:var(--mute)"></i>stock futures</span><span><i style="background:var(--warn)"></i>-230k line, where the short counted as exhausted</span></div></div>
+      <div class="panel"><h2>Index futures by participant, net contracts ('000)</h2><svg id="h-part" viewBox="0 0 1040 190"></svg>
+        <div class="legend"><span><i style="background:var(--fut)"></i>FII</span><span><i style="background:var(--call)"></i>Client</span><span><i style="background:var(--put)"></i>DII</span><span><i style="background:var(--mute)"></i>Pro</span></div></div>
+      <div class="panel"><h2>FII index options, net contracts ('000)</h2><svg id="h-opt" viewBox="0 0 1040 190"></svg>
+        <div class="legend"><span><i style="background:var(--call)"></i>calls (negative = sold)</span><span><i style="background:var(--put)"></i>puts (positive = bought)</span></div></div>
+      <div class="panel"><h2>Signal lean per session</h2><svg id="h-lean" viewBox="0 0 1040 160"></svg>
+        <p class="cap">Up pulls minus down pulls, using the Lab's four rules with default knobs (price impact 0.10%, r 5.5%, q 1.2%, 65 units, Tuesday expiry). Sessions with no Nifty close or VIX are blank.</p></div>
+      <div class="panel tbl"><h2>What the signals did around each event</h2><table id="h-evt"></table>
+        <p class="note" style="margin:8px 0 0">The session is the first trading day on or after the event. Changes are against the previous session; contract changes are in thousands.</p></div>
+      <div class="panel"><h2>Upcoming</h2><div id="h-up" class="note"></div><p class="note" id="h-status" style="margin:8px 0 0"></p></div>
+    </div>
+  </div>
+
+  <div id="tab-gloss" role="tabpanel" hidden>
+    <p class="sub" style="margin-bottom:12px">Plain-language meanings of the terms on the Lab tab. Amounts in rupees use crore, where 1 crore is 10 million.</p>
+    <div class="gfilter"><input type="search" id="gq" placeholder="Filter terms, e.g. theta or squeeze" aria-label="Filter glossary terms"></div>
+
+    <section class="gsec"><h2>Who is trading</h2><dl class="gdl">
+      <div class="term"><dt>FII (foreign institutional investor)</dt><dd>Overseas funds investing in Indian markets. Their buying and selling moves the market because the sums are large and they can leave quickly.</dd><span class="where">Cash market card, FII net cash knob</span></div>
+      <div class="term"><dt>DII (domestic institution)</dt><dd>Indian mutual funds, insurers and similar investors. They often buy when FIIs sell, which cushions the fall.</dd><span class="where">DII net cash knob</span></div>
+      <div class="term"><dt>Participant-wise open interest</dt><dd>NSE's daily count of how many futures and options contracts each group (FII, DII, clients, proprietary traders) holds. It shows positions held, not money that moved in a day.</dd><span class="where">FII derivatives book knobs</span></div>
+    </dl></section>
+
+    <section class="gsec"><h2>Cash and futures</h2><dl class="gdl">
+      <div class="term"><dt>Cash market</dt><dd>Buying and selling actual shares. The money really moves in or out of India. Net cash flow is what FIIs bought minus what they sold that day.</dd><span class="where">Cash market flow knobs</span></div>
+      <div class="term"><dt>Futures contract</dt><dd>An agreement to buy or sell at a set price on a future date. You put down a small deposit (margin) instead of the full value, so it is cheap to enter and to reverse.</dd><span class="where">Index futures, net</span></div>
+      <div class="term"><dt>Index futures vs stock futures</dt><dd>Index futures track the Nifty as a whole. Stock futures track single companies. A fund can hold stock futures long and index futures short to bet on stocks beating the market.</dd><span class="where">Index futures, net; Stock futures, net</span></div>
+      <div class="term"><dt>Net long / net short</dt><dd>Long means a position that gains if prices rise. Short gains if prices fall. Net is long minus short.</dd><span class="where">Negative numbers in the FII book mean net short</span></div>
+      <div class="term"><dt>Contract</dt><dd>One unit of a futures or options trade. How many shares or index units one contract stands for is the "units per contract" knob; I assumed 65 and you should check it.</dd><span class="where">Units per contract</span></div>
+      <div class="term"><dt>Open interest (OI)</dt><dd>The number of contracts still open at the end of the day. Rising OI means new positions are being added.</dd><span class="where">Option-chain levels</span></div>
+      <div class="term"><dt>Expiry (weekly and monthly)</dt><dd>The day a contract ends and settles. Nifty has weekly expiries, normally Tuesday. Holidays can move the date.</dd><span class="where">Calendar days to expiry</span></div>
+    </dl></section>
+
+    <section class="gsec"><h2>Futures pricing</h2><dl class="gdl">
+      <div class="term"><dt>Basis</dt><dd>Futures price minus the spot (cash) price. It is positive because holding the index costs interest, and it shrinks to zero at expiry.</dd><span class="where">Futures basis chart and card</span></div>
+      <div class="term"><dt>Cost of carry</dt><dd>The interest you pay to hold something minus the dividends it pays. It is what sets the basis.</dd><span class="where">Interest rate r, dividend yield q</span></div>
+      <div class="term"><dt>Fair value / premium vs fair</dt><dd>Fair value is the futures price the cost of carry implies. If futures trade above it they are rich; below it they are cheap.</dd><span class="where">Futures premium vs fair knob</span></div>
+      <div class="term"><dt>Convergence</dt><dd>The basis shrinking to zero as expiry nears. A short futures holder earns this; a long holder pays it.</dd><span class="where">Time decay card; table's futures time effect</span></div>
+      <div class="term"><dt>Repo rate (r) and dividend yield (q)</dt><dd>r is the interest rate used as the cost of funding (RBI's repo rate here). q is the yearly dividend the index pays. Both feed the basis and option prices.</dd><span class="where">Market and carry knobs</span></div>
+    </dl></section>
+
+    <section class="gsec"><h2>Options</h2><dl class="gdl">
+      <div class="term"><dt>Call option</dt><dd>The right to buy at a fixed price. It gains when the index rises. Selling (shorting) a call earns the premium but loses if the index jumps.</dd><span class="where">Index calls, net</span></div>
+      <div class="term"><dt>Put option</dt><dd>The right to sell at a fixed price. It gains when the index falls, so buying puts is a hedge against a drop.</dd><span class="where">Index puts, net</span></div>
+      <div class="term"><dt>Strike</dt><dd>The fixed price in an option. This page prices one strike near the spot.</dd><span class="where">Option charts</span></div>
+      <div class="term"><dt>At the money (ATM)</dt><dd>A strike equal or very close to the current price. ATM options lose value fastest as expiry nears.</dd><span class="where">At-the-money option value chart</span></div>
+      <div class="term"><dt>Premium / option value</dt><dd>The price of an option, in index points here. It is made of time value and any value from being in the money.</dd><span class="where">Option value chart</span></div>
+      <div class="term"><dt>Theta (time decay)</dt><dd>The value an option loses each day just from time passing. Option sellers earn it; buyers pay it. It speeds up in the last few days.</dd><span class="where">Daily decay chart, Time decay card</span></div>
+      <div class="term"><dt>Delta</dt><dd>How much an option's value moves when the index moves one point. A call has positive delta, a put negative. Option-adjusted delta adds this up across the whole FII book.</dd><span class="where">Option-adjusted index delta card</span></div>
+      <div class="term"><dt>Volatility effect (vega)</dt><dd>The change in option value when expected volatility changes. Rising fear makes options more expensive.</dd><span class="where">Table's Volatility column, VIX change knob</span></div>
+      <div class="term"><dt>India VIX</dt><dd>The market's expected yearly swing of the Nifty, in percent, taken from option prices. A higher VIX means bigger expected moves.</dd><span class="where">Volatility band, India VIX knob</span></div>
+      <div class="term"><dt>1σ and 2σ band</dt><dd>The range the index is expected to stay in about 68% (1σ) and 95% (2σ) of the time, assuming normal-style moves. It is spot plus or minus VIX scaled to the days left.</dd><span class="where">Range card, first row</span></div>
+    </dl></section>
+
+    <section class="gsec"><h2>Option-chain levels</h2><dl class="gdl">
+      <div class="term"><dt>Put wall</dt><dd>The strike with the most put open interest across all participants. Traders often defend it, so it tends to act as support.</dd><span class="where">Put wall knob, range card</span></div>
+      <div class="term"><dt>Call wall</dt><dd>The strike with the most call open interest. It tends to act as resistance.</dd><span class="where">Call wall knob, range card</span></div>
+      <div class="term"><dt>Max pain</dt><dd>The strike where option writers in total lose the least at expiry. Prices sometimes drift toward it near expiry, but that is a tendency, not a rule.</dd><span class="where">Max pain knob, range card</span></div>
+    </dl></section>
+
+    <section class="gsec"><h2>Behaviours and signals</h2><dl class="gdl">
+      <div class="term"><dt>Hedge and de-hedge</dt><dd>A hedge is a position that offsets another to cut risk, such as shorting the index against stocks you hold. De-hedging removes it, which brings the risk back.</dd><span class="where">Range card, option-adjusted delta card</span></div>
+      <div class="term"><dt>Short covering / squeeze</dt><dd>Short covering is buying back a short position. If many short sellers have to cover as prices rise, their buying pushes prices higher still, which is a squeeze.</dd><span class="where">FII P&amp;L if Nifty +2% now</span></div>
+      <div class="term"><dt>Absorption</dt><dd>The share of FII selling that domestic funds buy back. Full absorption keeps the market steady; low absorption lets prices fall.</dd><span class="where">Cash market card</span></div>
+      <div class="term"><dt>Price impact</dt><dd>How much the index moves for each ₹1,000 crore of net cash flow. It is an illustrative setting here, not an estimate from data.</dd><span class="where">Price impact knob, Flow-implied Nifty move card</span></div>
+      <div class="term"><dt>Breakeven</dt><dd>The index level where the FII book's profit or loss changes sign at expiry.</dd><span class="where">Range card, last row</span></div>
+      <div class="term"><dt>Lean</dt><dd>A simple count of how many signals point up versus down. It is a heuristic summary, not a forecast.</dd><span class="where">Range card chips</span></div>
+    </dl></section>
+
+    <section class="gsec"><h2>Page terms</h2><dl class="gdl">
+      <div class="term"><dt>Scenario</dt><dd>A what-if: the Nifty moves by some percent, VIX changes, and some days pass. The table shows the book's profit or loss under it.</dd><span class="where">Time and scenario knobs</span></div>
+      <div class="term"><dt>Stored session</dt><dd>A real past trading day copied from the database, so the knobs fill with that day's actual positions, flows and prices.</dd><span class="where">Presets panel</span></div>
+      <div class="term"><dt>Lean score</dt><dd>For one session, the number of signals pointing up minus the number pointing down. Positive leans up, negative leans down, zero is no clear lean.</dd><span class="where">History tab, signal lean chart</span></div>
+      <div class="term"><dt>Event marker</dt><dd>A dated event such as an expiry, a central bank decision or a data release, drawn as a dotted line so you can see what the signals did around it.</dd><span class="where">History tab</span></div>
+      <div class="term"><dt>Time, Price, Volatility columns</dt><dd>How the scenario profit or loss splits: from days passing, from the Nifty move, and from the VIX change.</dd><span class="where">Where the scenario P&amp;L comes from</span></div>
+    </dl></section>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DEFS=[
+ {g:'market',id:'S',l:'Nifty spot',min:20000,max:26000,step:1,v:22888.95,u:'',h:'close 19 Oct 2026 (yfinance, secondary)'},
+ {g:'market',id:'vix',l:'India VIX (volatility, %)',min:8,max:40,step:0.01,v:14.77,h:'19 Oct close (yfinance)'},
+ {g:'market',id:'r',l:'Interest rate r (%)',min:0,max:9,step:0.05,v:5.5,h:'RBI repo, assumed funding cost'},
+ {g:'market',id:'q',l:'Dividend yield q (%)',min:0,max:3,step:0.05,v:1.2,h:'assumed'},
+ {g:'market',id:'rich',l:'Futures premium vs fair (points)',min:-40,max:40,step:0.5,v:0,h:'above 0 means futures trade rich to cost of carry'},
+ {g:'walls',id:'pw',l:'Put wall (most put OI strike)',min:20000,max:26000,step:50,v:22000,h:'acts as support'},
+ {g:'walls',id:'mp',l:'Max pain strike',min:20000,max:26000,step:50,v:23000,h:'10-27 series, 19 Oct post-close chain; where option writers lose least at expiry'},
+ {g:'walls',id:'cw',l:'Call wall (most call OI strike)',min:20000,max:26000,step:50,v:24000,h:'acts as resistance'},
+ {g:'time',id:'D',l:'Calendar days to expiry',min:1,max:30,step:1,v:8,h:'8 days = the 27 Oct monthly expiry (the 19 Oct weekly has expired)'},
+ {g:'time',id:'el',l:'Days that pass in the scenario',min:0,max:30,step:0.5,v:1},
+ {g:'time',id:'mv',l:'Nifty move in scenario (%)',min:-8,max:8,step:0.05,v:0},
+ {g:'time',id:'dv',l:'VIX change in scenario (points)',min:-8,max:12,step:0.1,v:0},
+ {g:'cash',id:'fii',l:'FII net cash (₹ cr)',min:-15000,max:10000,step:10,v:-1149,h:'NSE exchange cash, 19 Oct (expiry day)'},
+ {g:'cash',id:'dii',l:'DII net cash (₹ cr)',min:-5000,max:15000,step:10,v:3201},
+ {g:'cash',id:'lam',l:'Price impact (% per ₹1,000 cr net)',min:0,max:0.5,step:0.01,v:0.10,h:'illustrative, not estimated'},
+ {g:'cash',id:'useflow',l:'Add flow impact to the scenario move',type:'check',v:0},
+ {g:'book',id:'nf',l:'Index futures, net',min:-600000,max:300000,step:1000,v:-279930,h:'19 Oct position; added 6,931 shorts vs 16 Oct (-272,999)'},
+ {g:'book',id:'nc',l:'Index calls, net',min:-600000,max:300000,step:1000,v:-252661,h:'negative = sold (short)'},
+ {g:'book',id:'np',l:'Index puts, net',min:-300000,max:900000,step:1000,v:573497,h:'positive = bought (long hedge)'},
+ {g:'book',id:'ns',l:'Stock futures, net',min:0,max:1200000,step:1000,v:737481,h:'shown for context, not in the P&L'},
+ {g:'book',id:'un',l:'Units per contract',min:1,max:150,step:1,v:65,h:'assumed lot size; check what NSE counts as one contract'}
+];
+const PRESETS={
+ 'Actual 19 Oct':{},
+ 'Actual 16 Oct':{S:23146.15,vix:14.08,fii:1166,dii:-3661,pw:22000,mp:23050,cw:24000,D:3,nf:-272999,nc:-273675,np:521237,ns:776664},
+ 'Asia-rout de-hedge (15 Oct)':{S:22997.35,vix:14.02,fii:-5285,dii:3319,nf:-279827,nc:-207881,np:447027,ns:786561,pw:22500,mp:22900,cw:24000},
+ 'Before the de-hedge (14 Oct)':{S:22622.7,vix:14.63,fii:-1857,dii:2670,nf:-296697,nc:-332906,np:544765,ns:743986,pw:22000,mp:22600,cw:23000},
+ 'Squeeze: Nifty +3%':{mv:3,el:0,dv:-1.5},
+ 'Calm: 3 days of decay':{el:3,mv:0,dv:0},
+ 'Sell-off: Nifty -3%':{mv:-3,el:1,dv:3}
+};
+const val={};
+DEFS.forEach(d=>val[d.id]=d.v);
+const base=Object.fromEntries(DEFS.map(d=>[d.id,d.v]));
+
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);
+  const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+const N=x=>0.5*(1+erf(x/Math.SQRT2));
+function bs(S,K,Td,sig,r,q){ // Td in days
+  const T=Td/365;
+  if(T<=1e-6){return{c:Math.max(S-K,0),p:Math.max(K-S,0),dc:S>K?1:0,dp:S<K?-1:0,F:S}}
+  const sd=sig*Math.sqrt(T), d1=(Math.log(S/K)+(r-q+sig*sig/2)*T)/sd, d2=d1-sd;
+  const c=S*Math.exp(-q*T)*N(d1)-K*Math.exp(-r*T)*N(d2);
+  const p=K*Math.exp(-r*T)*N(-d2)-S*Math.exp(-q*T)*N(-d1);
+  return{c,p,dc:Math.exp(-q*T)*N(d1),dp:-Math.exp(-q*T)*N(-d1),F:S*Math.exp((r-q)*T)}
+}
+const fmt=(x,d=0)=>(x<0?'−':'')+Math.abs(x).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=(x,d=0)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cls=x=>x>0?'pos':x<0?'neg':'';
+
+// ---- build controls
+DEFS.forEach(d=>{
+  const host=$('grp-'+d.g), row=document.createElement('div'); row.className='ctl';
+  if(d.type==='check'){
+    row.innerHTML=`<label for="n-${d.id}">${d.l}</label><input type="checkbox" id="n-${d.id}">`;
+    host.appendChild(row);
+    $('n-'+d.id).addEventListener('change',e=>{val[d.id]=e.target.checked?1:0;render()});
+    return;
+  }
+  row.innerHTML=`<label for="n-${d.id}">${d.l}</label><input type="number" id="n-${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.v}">
+  <input type="range" id="r-${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.v}" aria-label="${d.l}">${d.h?`<div class="hint">${d.h}</div>`:''}`;
+  host.appendChild(row);
+  const sync=(v,src)=>{if(!isFinite(v))return;val[d.id]=v;if(src!=='n')$('n-'+d.id).value=v;if(src!=='r')$('r-'+d.id).value=v;render()};
+  $('n-'+d.id).addEventListener('input',e=>sync(parseFloat(e.target.value),'n'));
+  $('r-'+d.id).addEventListener('input',e=>sync(parseFloat(e.target.value),'r'));
+});
+function setVals(o){Object.entries(o).forEach(([k,v])=>{val[k]=v;const n=$('n-'+k),r=$('r-'+k);
+  if(n&&n.type==='checkbox')n.checked=!!v;else{if(n)n.value=v;if(r)r.value=v}})}
+Object.keys(PRESETS).forEach((name,i)=>{
+  const b=document.createElement('button');b.textContent=name;b.type='button';
+  b.addEventListener('click',()=>{setVals(base);setVals(PRESETS[name]);document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()});
+  if(i===0)b.classList.add('on');$('presets').appendChild(b)});
+
+// ---- SVG helpers
+function chart(svg,W,H,xr,yr,opt){
+  const m={l:54,r:14,t:12,b:34}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+  const X=x=>m.l+(opt.flipX?(xr[1]-x)/(xr[1]-xr[0]):(x-xr[0])/(xr[1]-xr[0]))*pw;
+  const Y=y=>m.t+(1-(y-yr[0])/(yr[1]-yr[0]))*ph;
+  let s='';
+  const yt=ticks(yr[0],yr[1],5), xt=ticks(xr[0],xr[1],opt.nx||6);
+  yt.forEach(t=>{s+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${m.l-6}" y="${Y(t)+4}" text-anchor="end">${opt.yfmt?opt.yfmt(t):fmt(t)}</text>`});
+  xt.forEach(t=>{s+=`<text x="${X(t)}" y="${H-m.b+16}" text-anchor="middle">${opt.xfmt?opt.xfmt(t):fmt(t)}</text>`});
+  if(yr[0]<0&&yr[1]>0)s+=`<line class="zero" x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">${opt.xl||''}</text>`;
+  return{m,X,Y,s,W,H,pw,ph};
+}
+function ticks(a,b,n){const span=b-a,raw=span/n,p=Math.pow(10,Math.floor(Math.log10(raw)));
+  const st=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=raw)||raw;const o=[];for(let t=Math.ceil(a/st)*st;t<=b+1e-9;t+=st)o.push(+t.toFixed(10));return o}
+const path=(pts,X,Y)=>'M'+pts.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('L');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function render(){
+  const S=val.S,sig0=val.vix/100,r=val.r/100,q=val.q/100,D=val.D,el=Math.min(val.el,D);
+  const K=Math.round(S/50)*50, U=val.un;
+  const flowNet=val.fii+val.dii, flowMove=val.lam*flowNet/1000;
+  const mv=val.mv+(val.useflow?flowMove:0);
+  const S1=S*(1+mv/100), sig1=Math.max(0.03,(val.vix+val.dv)/100), D1=Math.max(D-el,0);
+  const v0=bs(S,K,D,sig0,r,q), vT=bs(S,K,D1,sig0,r,q), vP=bs(S1,K,D1,sig0,r,q), vV=bs(S1,K,D1,sig1,r,q);
+  const toCr=(n,pts)=>n*U*pts/1e7;
+
+  // legs: [name, net, value fn]
+  const legs=[
+   {n:'Index futures',net:val.nf,v:o=>o.F},
+   {n:'Index calls',net:val.nc,v:o=>o.c},
+   {n:'Index puts',net:val.np,v:o=>o.p}];
+  const rows=legs.map(L=>{
+    const time=toCr(L.net,L.v(vT)-L.v(v0)), price=toCr(L.net,L.v(vP)-L.v(vT)), vol=toCr(L.net,L.v(vV)-L.v(vP));
+    return{n:L.n,time,price,vol,tot:time+price+vol}});
+  const tot=rows.reduce((a,x)=>({time:a.time+x.time,price:a.price+x.price,vol:a.vol+x.vol,tot:a.tot+x.tot}),{time:0,price:0,vol:0,tot:0});
+
+  // ---- signals
+  const absorb=val.fii<0?val.dii/Math.abs(val.fii):null;
+  const delta=val.nf+val.nc*v0.dc+val.np*v0.dp, deltaCr=delta*U*S/1e7;
+  const sq=(()=>{const a=bs(S*1.02,K,D,sig0,r,q);return legs.reduce((s,L)=>s+toCr(L.net,L.v(a)-L.v(v0)),0)})();
+  const dn=(()=>{const a=bs(S*0.98,K,D,sig0,r,q);return legs.reduce((s,L)=>s+toCr(L.net,L.v(a)-L.v(v0)),0)})();
+  const fair=v0.F-S, basisAnn=(fair/S)*365/D*100;
+  const th1=bs(S,K,Math.max(D-1,0),sig0,r,q);
+  const thetaCalls=toCr(val.nc,th1.c-v0.c), thetaPuts=toCr(val.np,th1.p-v0.p), thetaFut=toCr(val.nf,th1.F-v0.F);
+  const thetaBook=thetaCalls+thetaPuts+thetaFut;
+
+  const sigs=[];
+  const cashState=val.fii>0?['good','Foreign buying']:flowNet>=0?['warn','Selling absorbed']:['bad','Selling outruns domestic bid'];
+  sigs.push({k:'Cash market',v:sgn(val.fii)+' cr',p:cashState,d:`FII + DII = ${sgn(flowNet)} cr`+(absorb!==null?`. Domestic funds absorb ${(absorb*100).toFixed(0)}% of the foreign selling.`:'')});
+  sigs.push({k:'Flow-implied Nifty move',v:sgn(flowMove,2)+'%',p:Math.abs(flowMove)<0.05?['good','Negligible']:flowMove<0?['bad','Drag']:['good','Support'],d:`Net cash flow times the price impact knob. Tick the box in Cash market flow to add it to the scenario.`});
+  const dp=delta<0?['bad','Net short the index']:['good','Net long the index'];
+  sigs.push({k:'Option-adjusted index delta',v:sgn(delta/1000,0)+'k',p:dp,d:`About ${sgn(deltaCr)} cr of index exposure. Short calls and long puts both add to the short, so options deepen the futures short. Stock futures long (${fmt(val.ns/1000)}k) is the offsetting leg and is not netted here.`});
+  const sqP=sq<-0.12*Math.abs(deltaCr)||sq<-500?['bad','Squeeze exposure high']:sq<0?['warn','Loses in a rally']:['good','Gains in a rally'];
+  sigs.push({k:'FII P&L if Nifty +2% now',v:sgn(sq,0)+' cr',p:sqP,d:`Down 2% instead: ${sgn(dn,0)} cr. A big loss on the up side is the pressure that forces short covering.`});
+  const rp=Math.abs(val.rich)<3?['good','Near fair value']:val.rich>0?['warn','Futures rich']:['warn','Futures cheap'];
+  sigs.push({k:'Futures basis',v:sgn(fair+val.rich,1)+' pts',p:rp,d:`Fair carry ${fair.toFixed(1)} pts (${basisAnn.toFixed(1)}% a year) plus ${sgn(val.rich,1)} pts premium. Converges to 0 by expiry.`});
+  const thP=thetaBook>0?['good','Decay pays the book']:['bad','Decay costs the book'];
+  sigs.push({k:'Time decay, next day',v:sgn(thetaBook,1)+' cr',p:thP,d:`Calls ${sgn(thetaCalls,1)}, puts ${sgn(thetaPuts,1)}, futures basis ${sgn(thetaFut,1)} cr per calendar day at ${D} days to expiry.`});
+  $('signals').innerHTML=sigs.map(s=>`<div class="sig"><div class="k">${s.k}</div><div class="v">${s.v}</div><span class="pill ${s.p[0]}">${s.p[1]}</span><div class="d">${s.d}</div></div>`).join('');
+
+  // ---- table
+  const c=x=>`<td class="${cls(x)}">${sgn(x,1)}</td>`;
+  $('pnl').innerHTML=`<tr><th>Leg</th><th>Contracts</th><th>Time</th><th>Price</th><th>Volatility</th><th>Total</th></tr>`+
+    rows.map((x,i)=>`<tr><td>${x.n}</td><td>${sgn(legs[i].net)}</td>${c(x.time)}${c(x.price)}${c(x.vol)}${c(x.tot)}</tr>`).join('')+
+    `<tr class="total"><td>Book</td><td></td>${c(tot.time)}${c(tot.price)}${c(tot.vol)}${c(tot.tot)}</tr>`;
+
+  // ---- basis chart
+  {const W=520,H=280,maxD=Math.max(30,D),pts=[];for(let d=0;d<=maxD;d+=0.5){const o=bs(S,K,d,sig0,r,q);pts.push([d,o.F-S+(d>0?val.rich*d/D:0)])}
+   const ymax=Math.max(...pts.map(p=>p[1]))*1.1+1, ch=chart(null,W,H,[0,maxD],[Math.min(0,-ymax*0.05),ymax],{flipX:true,xl:'calendar days to expiry',yfmt:v=>fmt(v)});
+   let s=ch.s+`<path d="${path(pts,ch.X,ch.Y)}" fill="none" stroke="var(--fut)" stroke-width="2.4"/>`;
+   const cur=pts.find(p=>Math.abs(p[0]-D)<0.26)||[D,fair+val.rich], sc=bs(S,K,D1,sig0,r,q);
+   s+=`<circle cx="${ch.X(D)}" cy="${ch.Y(fair+val.rich)}" r="5" fill="var(--fut)"/><text x="${ch.X(D)+8}" y="${ch.Y(fair+val.rich)-8}">now ${(fair+val.rich).toFixed(1)}</text>`;
+   if(el>0)s+=`<circle cx="${ch.X(D1)}" cy="${ch.Y(sc.F-S+(D1>0?val.rich*D1/D:0))}" r="5" fill="none" stroke="var(--fut)" stroke-width="2"/>`;
+   $('c-basis').innerHTML=s;
+   $('cap-basis').textContent=`A short futures position earns about ${(fair/D).toFixed(1)} points a day from this convergence at ${D} days. Open circle marks the scenario date.`}
+
+  // ---- option chart
+  {const W=520,H=280,maxD=Math.max(30,D),cp=[],pp=[],th=[];
+   for(let d=maxD;d>=0.2;d-=0.5){const o=bs(S,K,d,sig0,r,q),o2=bs(S,K,Math.max(d-1,0),sig0,r,q);cp.push([d,o.c]);pp.push([d,o.p]);th.push([d,Math.min(o.c-o2.c,o.c)])}
+   const ymax=Math.max(...cp.map(p=>p[1]))*1.08, ch=chart(null,W,H,[0,maxD],[0,ymax],{flipX:true,xl:'calendar days to expiry'});
+   const tmax=Math.max(...th.map(p=>p[1])), Ys=y=>ch.m.t+(1-y/tmax)*ch.ph;
+   let s=ch.s+`<path d="${path(cp,ch.X,ch.Y)}" fill="none" stroke="var(--call)" stroke-width="2.4"/><path d="${path(pp,ch.X,ch.Y)}" fill="none" stroke="var(--put)" stroke-width="2.4"/>`+
+     `<path d="${path(th,ch.X,Ys)}" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="4 3"/>`+
+     `<text x="${W-ch.m.r}" y="${ch.m.t+10}" text-anchor="end">theta scale: 0 to ${tmax.toFixed(0)} pts/day</text>`+
+     `<line x1="${ch.X(D)}" x2="${ch.X(D)}" y1="${ch.m.t}" y2="${H-ch.m.b}" stroke="var(--mute)" stroke-dasharray="2 3"/>`;
+   $('c-opt').innerHTML=s;
+   $('cap-opt').textContent=`Strike ${fmt(K)}. At ${D} days the call is worth ${v0.c.toFixed(0)} and loses ${(v0.c-th1.c).toFixed(1)} points tomorrow; the loss per day keeps rising into expiry.`}
+
+  // ---- payoff chart (₹ cr vs Nifty move)
+  {const W=1040,H=300,xs=[];for(let m=-6;m<=6.001;m+=0.25)xs.push(m);
+   const line=Dleft=>xs.map(m=>{const Sx=S*(1+m/100),o=bs(Sx,K,Dleft,sig1,r,q);return[m,legs.reduce((s,L)=>s+toCr(L.net,L.v(o)-L.v(v0)),0)]});
+   const a=line(D1),b=line(0), all=a.concat(b).map(p=>p[1]), lo=Math.min(...all),hi=Math.max(...all), pad=(hi-lo)*0.08||1;
+   const ch=chart(null,W,H,[-6,6],[lo-pad,hi+pad],{xl:'Nifty move (%)',xfmt:t=>sgn(t)+'%',nx:12});
+   let s=ch.s+`<path d="${path(b,ch.X,ch.Y)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(a,ch.X,ch.Y)}" fill="none" stroke="var(--accent)" stroke-width="2.6"/>`+
+     `<line x1="${ch.X(mv)}" x2="${ch.X(mv)}" y1="${ch.m.t}" y2="${H-ch.m.b}" stroke="var(--accent)" stroke-dasharray="2 3"/>`+
+     `<circle cx="${ch.X(Math.max(-6,Math.min(6,mv)))}" cy="${ch.Y(tot.tot-0)}" r="5" fill="var(--accent)"/>`;
+   $('c-pay').innerHTML=s;
+   $('cap-pay').textContent=`Scenario: Nifty ${sgn(mv,2)}%, VIX ${sgn(val.dv,1)} pts, ${el} days pass. Book P&L ${sgn(tot.tot,0)} cr. The dot is that scenario; the curve flattens or steepens as options approach expiry.`}
+
+  // ---- range card: where each signal points, and where they agree
+  {
+    const band=S*sig0*Math.sqrt(D/365), s1=[S-band,S+band], s2=[S-2*band,S+2*band];
+    const pw=val.pw, cw=val.cw, mp=val.mp, center=S*(1+flowMove/100);
+    const plx=m=>{const o=bs(S*(1+m/100),K,0,sig1,r,q);return legs.reduce((s,L)=>s+toCr(L.net,L.v(o)-L.v(v0)),0)};
+    const roots=[]; let prev=plx(-8);
+    for(let m=-7.9;m<=8.001;m+=0.1){const c=plx(m);if((prev<0)!==(c<0))roots.push(S*(1+(m-0.05)/100));prev=c}
+    const be={lo:roots.filter(x=>x<S).pop(), hi:roots.find(x=>x>=S)};
+    const lo=Math.max(s1[0],pw), hi=Math.min(s1[1],cw), ok=lo<hi;
+    $('rangehead').textContent=ok?`${fmt(lo)} to ${fmt(hi)}`:'The signals do not overlap';
+    $('rangesub').textContent=ok?`where the ${D}-day volatility band (1σ ${fmt(s1[0])} to ${fmt(s1[1])}) and the option walls (${fmt(pw)} to ${fmt(cw)}) agree`
+      :`the ${D}-day volatility band (${fmt(s1[0])} to ${fmt(s1[1])}) and the option walls (${fmt(pw)} to ${fmt(cw)}) do not overlap`;
+
+    const W=1040,H=250,L0=210,R0=W-24, xs=[s2[0],s2[1],pw,cw,mp,center,S].concat(be.lo?[be.lo]:[],be.hi?[be.hi]:[]);
+    const dmin=Math.min(...xs)-band*0.2, dmax=Math.max(...xs)+band*0.2;
+    const X=v=>L0+(v-dmin)/(dmax-dmin)*(R0-L0), rows=[38,88,138,188], rh=26;
+    let s='';
+    ticks(dmin,dmax,8).forEach(t=>{s+=`<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="14" y2="${H-26}"/><text x="${X(t)}" y="${H-10}" text-anchor="middle">${fmt(t)}</text>`});
+    const labels=['Volatility band (VIX)','Option-chain walls','Flow-adjusted centre','FII book breakeven at expiry'];
+    labels.forEach((t,i)=>{s+=`<text x="${L0-12}" y="${rows[i]+4}" text-anchor="end" style="fill:var(--ink)">${t}</text>`});
+    if(ok)s+=`<rect x="${X(lo)}" y="14" width="${X(hi)-X(lo)}" height="${H-40}" fill="var(--good)" opacity=".13"/>`;
+    s+=`<rect x="${X(s2[0])}" y="${rows[0]-rh/2}" width="${X(s2[1])-X(s2[0])}" height="${rh}" rx="4" fill="var(--fut)" opacity=".18"/>`+
+       `<rect x="${X(s1[0])}" y="${rows[0]-rh/2}" width="${X(s1[1])-X(s1[0])}" height="${rh}" rx="4" fill="var(--fut)" opacity=".42"/>`+
+       `<text x="${X(s1[0])}" y="${rows[0]-rh/2-4}" text-anchor="middle">${fmt(s1[0])}</text><text x="${X(s1[1])}" y="${rows[0]-rh/2-4}" text-anchor="middle">${fmt(s1[1])}</text>`;
+    s+=`<rect x="${X(pw)}" y="${rows[1]-rh/2}" width="${Math.max(0,X(cw)-X(pw))}" height="${rh}" rx="4" fill="var(--mute)" opacity=".22"/>`+
+       `<line x1="${X(pw)}" x2="${X(pw)}" y1="${rows[1]-rh/2}" y2="${rows[1]+rh/2}" stroke="var(--put)" stroke-width="3"/><line x1="${X(cw)}" x2="${X(cw)}" y1="${rows[1]-rh/2}" y2="${rows[1]+rh/2}" stroke="var(--call)" stroke-width="3"/>`+
+       `<path d="M${X(mp)},${rows[1]-8}l7,8l-7,8l-7,-8z" fill="var(--ink)"/>`+
+       `<text x="${X(pw)}" y="${rows[1]-rh/2-4}" text-anchor="middle">${fmt(pw)} put wall</text><text x="${X(cw)}" y="${rows[1]-rh/2-4}" text-anchor="middle">${fmt(cw)} call wall</text><text x="${X(mp)}" y="${rows[1]+rh/2+13}" text-anchor="middle">max pain ${fmt(mp)}</text>`;
+    s+=`<line x1="${X(S)}" x2="${X(center)}" y1="${rows[2]}" y2="${rows[2]}" stroke="var(--accent)" stroke-width="2"/><circle cx="${X(center)}" cy="${rows[2]}" r="6" fill="var(--accent)"/>`+
+       `<text x="${X(center)}" y="${rows[2]-12}" text-anchor="middle">${fmt(center)} (${sgn(flowMove,2)}%)</text>`;
+    if(be.lo)s+=`<path d="M${X(be.lo)},${rows[3]-8}l7,8l-7,8l-7,-8z" fill="var(--call)"/><text x="${X(be.lo)}" y="${rows[3]-12}" text-anchor="middle">${fmt(be.lo)}</text>`;
+    if(be.hi)s+=`<path d="M${X(be.hi)},${rows[3]-8}l7,8l-7,8l-7,-8z" fill="var(--call)"/><text x="${X(be.hi)}" y="${rows[3]-12}" text-anchor="middle">${fmt(be.hi)}</text>`;
+    if(!be.lo&&!be.hi)s+=`<text x="${(L0+R0)/2}" y="${rows[3]+4}" text-anchor="middle">no sign change within ±8%</text>`;
+    s+=`<line x1="${X(S)}" x2="${X(S)}" y1="14" y2="${H-26}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${X(S)+5}" y="24" style="fill:var(--ink)">spot ${fmt(S)}</text>`;
+    $('c-range').innerHTML=s;
+
+    const pulls=[], add=(dir,txt)=>pulls.push({dir,txt});
+    const pm=(mp-S)/S*100; add(Math.abs(pm)<0.15?0:pm>0?1:-1,`Max pain ${fmt(mp)} is ${sgn(pm,2)}% from spot`);
+    add(Math.abs(flowMove)<0.05?0:flowMove>0?1:-1,`Net cash flow ${sgn(flowNet)} cr implies ${sgn(flowMove,2)}%`);
+    add(val.fii<0&&flowNet<0?-1:val.fii<0?0:1,val.fii<0?(flowNet<0?'FII selling outruns the domestic bid':'Domestic funds absorb the FII selling'):'FIIs are buying cash');
+    add(delta<0&&sq<0?1:0,delta<0?`FII book net short: +2% costs ${fmt(Math.abs(sq))} cr, a rally forces covering`:'FII book is not net short');
+    const up=pulls.filter(p=>p.dir>0).length, dn2=pulls.filter(p=>p.dir<0).length;
+    const lean=up>dn2?'Lean up':dn2>up?'Lean down':'No clear lean';
+    $('pulls').innerHTML=`<span class="pill ${up>dn2?'good':dn2>up?'bad':'warn'}">${lean}</span>`+pulls.map(p=>`<span class="pill ${p.dir>0?'good':p.dir<0?'bad':'warn'}">${p.dir>0?'↑':p.dir<0?'↓':'↔'} ${p.txt}</span>`).join('');
+    $('cap-range').textContent=`Volatility band: spot ± VIX over ${D} days (dark 1σ, light 2σ). Option walls: strikes with the most open interest, market-wide, not FII only. Breakeven: Nifty levels where the FII book's P&L at expiry changes sign. This is where the signals overlap, not a forecast.`;
+  }
+}
+render();
+
+// ---- history tab: signals across stored sessions, with dated events
+let SESS=[],EVTS=[];
+const evOn={policy:1,macro:1,expiry:1,earnings:1,geo:1};
+const EVC={policy:'var(--accent)',macro:'var(--warn)',expiry:'var(--mute)',earnings:'var(--put)',geo:'var(--call)'};
+const EVN={policy:'Policy',macro:'Macro data',expiry:'Expiry',earnings:'Earnings',geo:'Geopolitics'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nextTuesday=iso=>{const d=new Date(iso+'T00:00:00Z');const n=(2-d.getUTCDay()+7)%7;return n===0?7:n};
+function leanFor(r){
+  if(r.S==null||r.vix==null)return null;
+  const S=r.S,sig=r.vix/100,K=Math.round(S/50)*50,D=nextTuesday(r.date),rr=0.055,qq=0.012,U=65,lam=0.10;
+  const v0=bs(S,K,D,sig,rr,qq),a=bs(S*1.02,K,D,sig,rr,qq);
+  const net=(r.fii||0)+(r.dii||0),fm=lam*net/1000;
+  const delta=r.nf+r.nc*v0.dc+r.np*v0.dp;
+  const sq=[[r.nf,o=>o.F],[r.nc,o=>o.c],[r.np,o=>o.p]].reduce((s,[n,f])=>s+n*U*(f(a)-f(v0))/1e7,0);
+  let sc=0;
+  if(r.mp!=null){const pm=(r.mp-S)/S*100;sc+=Math.abs(pm)<0.15?0:pm>0?1:-1}
+  sc+=Math.abs(fm)<0.05?0:fm>0?1:-1;
+  sc+=(r.fii!=null&&r.fii<0&&net<0)?-1:(r.fii!=null&&r.fii>0?1:0);
+  sc+=(delta<0&&sq<0)?1:0;
+  return sc;
+}
+function hFrame(W,H,n,yr,fy){
+  const L=58,R=16,T=12,B=24,pw=W-L-R,ph=H-T-B;
+  const X=i=>L+(i+0.5)/n*pw, Y=v=>T+(1-(v-yr[0])/(yr[1]-yr[0]))*ph;
+  let s='';
+  ticks(yr[0],yr[1],4).forEach(t=>{s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${(fy||fmt)(t)}</text>`});
+  if(yr[0]<0&&yr[1]>0)s+=`<line class="zero" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  const step=Math.max(1,Math.round(n/9));
+  for(let i=0;i<n;i+=step)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${SESS[i].date.slice(5)}</text>`;
+  return{X,Y,s,T,B,H,W,pw,ph};
+}
+const hRange=(arrs,pad)=>{const a=arrs.flat().filter(v=>v!=null);const lo=Math.min(...a),hi=Math.max(...a),p=(hi-lo)*pad||1;return[lo-p,hi+p]};
+const hLine=(vals,f)=>{let d='',pen=false;vals.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+f.X(i).toFixed(1)+','+f.Y(v).toFixed(1);pen=true});return d};
+function renderHistory(){
+  if(!SESS.length){$('h-status').textContent='No stored sessions yet.';return}
+  const n=SESS.length,g=k=>SESS.map(r=>r[k]==null?null:r[k]),W=1040;
+  $('evfilter').innerHTML=Object.keys(EVN).map(k=>`<button type="button" data-k="${k}" class="${evOn[k]?'':'off'}"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${EVC[k]};margin-right:6px"></span>${EVN[k]}</button>`).join('');
+  document.querySelectorAll('#evfilter button').forEach(b=>{b.onclick=()=>{evOn[b.dataset.k]=evOn[b.dataset.k]?0:1;renderHistory()}});
+  const ev=EVTS.filter(e=>evOn[e.kind]);
+  const marks=f=>ev.map(e=>{const i=SESS.findIndex(x=>x.date>=e.date);if(i<0)return'';
+    return `<g><title>${esc(e.date+'  '+e.label)}</title><line x1="${f.X(i)}" x2="${f.X(i)}" y1="${f.T}" y2="${f.H-f.B}" stroke="${EVC[e.kind]}" stroke-dasharray="3 3" opacity=".65"/><circle cx="${f.X(i)}" cy="${f.T+4}" r="4" fill="${EVC[e.kind]}"/></g>`}).join('');
+  const k=v=>v==null?null:v/1000;
+
+  let f=hFrame(W,210,n,hRange([g('S'),g('pw'),g('cw'),g('mp')],0.05));
+  $('h-nifty').innerHTML=f.s+marks(f)+
+    `<path d="${hLine(g('cw'),f)}" fill="none" stroke="var(--call)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="${hLine(g('pw'),f)}" fill="none" stroke="var(--put)" stroke-width="1.5" stroke-dasharray="5 4"/>`+
+    `<path d="${hLine(g('mp'),f)}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="1 3"/><path d="${hLine(g('S'),f)}" fill="none" stroke="var(--ink)" stroke-width="2.3"/>`;
+
+  const cm=Math.max(...g('fii').concat(g('dii')).filter(v=>v!=null).map(Math.abs),1)*1.08;
+  f=hFrame(W,190,n,[-cm,cm]);const bw=f.pw/n*0.34;
+  let bars='';SESS.forEach((r,i)=>{
+    if(r.fii!=null)bars+=`<rect x="${f.X(i)-bw}" y="${Math.min(f.Y(0),f.Y(r.fii))}" width="${bw}" height="${Math.abs(f.Y(r.fii)-f.Y(0))}" fill="var(--fut)"/>`;
+    if(r.dii!=null)bars+=`<rect x="${f.X(i)}" y="${Math.min(f.Y(0),f.Y(r.dii))}" width="${bw}" height="${Math.abs(f.Y(r.dii)-f.Y(0))}" fill="var(--mute)" opacity=".75"/>`});
+  $('h-cash').innerHTML=f.s+marks(f)+bars;
+
+  f=hFrame(W,190,n,hRange([g('nf').map(k),g('ns').map(k),[-230]],0.08),v=>fmt(v)+'k');
+  $('h-fut').innerHTML=f.s+marks(f)+
+    `<line x1="58" x2="${W-16}" y1="${f.Y(-230)}" y2="${f.Y(-230)}" stroke="var(--warn)" stroke-dasharray="6 4"/>`+
+    `<path d="${hLine(g('ns').map(k),f)}" fill="none" stroke="var(--mute)" stroke-width="2"/><path d="${hLine(g('nf').map(k),f)}" fill="none" stroke="var(--fut)" stroke-width="2.4"/>`;
+
+  const pf=c=>SESS.map(r=>{const v=c==='fii'?r.nf:r.oi_other&&r.oi_other[c]&&r.oi_other[c].nf;return v==null?null:k(v)});
+  const ps=[['fii','--fut'],['client','--call'],['dii','--put'],['pro','--mute']];
+  f=hFrame(W,190,n,hRange(ps.map(([c])=>pf(c)),0.08),v=>fmt(v)+'k');
+  $('h-part').innerHTML=f.s+marks(f)+ps.map(([c,col])=>`<path d="${hLine(pf(c),f)}" fill="none" stroke="var(${col})" stroke-width="2.2"/>`).join('');
+
+  f=hFrame(W,190,n,hRange([g('nc').map(k),g('np').map(k)],0.08),v=>fmt(v)+'k');
+  $('h-opt').innerHTML=f.s+marks(f)+
+    `<path d="${hLine(g('nc').map(k),f)}" fill="none" stroke="var(--call)" stroke-width="2.3"/><path d="${hLine(g('np').map(k),f)}" fill="none" stroke="var(--put)" stroke-width="2.3"/>`;
+
+  const lean=SESS.map(leanFor);
+  f=hFrame(W,160,n,[-4,2]);let lb='';
+  lean.forEach((v,i)=>{if(v==null)return;const y0=f.Y(0),y1=f.Y(v);
+    lb+=`<rect x="${f.X(i)-f.pw/n*0.32}" y="${Math.min(y0,y1)}" width="${f.pw/n*0.64}" height="${Math.max(2,Math.abs(y1-y0))}" fill="${v>0?'var(--good)':v<0?'var(--bad)':'var(--warn)'}" opacity=".85"><title>${SESS[i].date}  lean ${v>0?'+':''}${v}</title></rect>`});
+  $('h-lean').innerHTML=f.s+marks(f)+lb;
+
+  const last=SESS[n-1].date, pct=(a,b)=>a!=null&&b!=null?sgn((a/b-1)*100,2)+'%':'–', dk=(a,b)=>a!=null&&b!=null?sgn((a-b)/1000,1)+'k':'–';
+  const past=EVTS.filter(e=>e.date<=last).sort((a,b)=>a.date<b.date?-1:1);
+  $('h-evt').innerHTML='<tr><th>Event</th><th>Kind</th><th>Session</th><th>Nifty</th><th>FII cash cr</th><th>Index fut</th><th>Calls</th><th>Puts</th><th>Lean</th></tr>'+
+    past.map(e=>{const j=SESS.findIndex(x=>x.date>=e.date);if(j<0)return'';const r=SESS[j],p=j>0?SESS[j-1]:{},l=lean[j];
+      return `<tr><td style="white-space:normal;min-width:220px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${EVC[e.kind]};margin-right:6px"></span>${esc(e.date.slice(5)+'  '+e.label)}</td><td>${EVN[e.kind]||e.kind}</td><td>${r.date.slice(5)}</td><td class="${cls(r.S&&p.S?r.S-p.S:0)}">${pct(r.S,p.S)}</td><td class="${cls(r.fii||0)}">${r.fii==null?'–':sgn(r.fii)}</td><td>${dk(r.nf,p.nf)}</td><td>${dk(r.nc,p.nc)}</td><td>${dk(r.np,p.np)}</td><td class="${cls(l||0)}">${l==null?'–':sgn(l)}</td></tr>`}).join('');
+  const up=EVTS.filter(e=>e.date>last).sort((a,b)=>a.date<b.date?-1:1);
+  $('h-up').innerHTML=up.length?up.map(e=>`<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${EVC[e.kind]};margin-right:6px"></span>${esc(e.date)}  ${esc(e.label)}${e.note?' — '+esc(e.note):''}</div>`).join(''):'No upcoming events stored.';
+  $('h-status').textContent=`${n} sessions (${SESS[0].date} to ${last}), ${EVTS.length} events. Events come from the fii-flows watch_next and calendar.`;
+}
+
+// ---- stored sessions (rows copied from fii_dii.db, participant_oi and graph_metrics; the page only reads)
+(async()=>{
+  const stat=$('dbstat'), sel=$('sess');
+  let db=null;
+  try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+  if(!db){sel.innerHTML='<option>Not available in this view</option>';stat.textContent='Stored sessions are unavailable here, so only the built-in presets work.';return}
+  let rows=[];
+  const FIELDS=['S','vix','fii','dii','nf','nc','np','ns','pw','mp','cw'];
+  const nextTue=iso=>{const d=new Date(iso+'T00:00:00Z');const n=(2-d.getUTCDay()+7)%7;return n===0?7:n};
+  db.collection('sessions').orderBy('date','desc').limit(120).onSnapshot(snap=>{
+    rows=snap.docs.map(d=>d.data());
+    SESS=rows.slice().reverse();renderHistory();
+    if(!rows.length){sel.innerHTML='<option>No sessions stored yet</option>';sel.disabled=true;stat.textContent='No sessions stored yet. Ask Claude to push the latest rows from fii_dii.db.';return}
+    const cur=sel.value;
+    sel.innerHTML='<option value="">Choose a session…</option>'+rows.map(r=>`<option value="${r.date}">${r.date}   FII ${r.fii==null?'n/a':sgn(r.fii)+' cr'}</option>`).join('');
+    sel.disabled=false; if(cur&&rows.some(r=>r.date===cur))sel.value=cur;
+    stat.textContent=`${rows.length} sessions, ${rows[rows.length-1].date} to ${rows[0].date}. Rows are copied from fii_dii.db and graph_metrics.db.`;
+  },e=>{sel.disabled=true;stat.textContent='Could not read stored sessions ('+(e&&e.code||'error')+'). Built-in presets still work.'});
+  db.collection('events').orderBy('date').limit(200).onSnapshot(s=>{EVTS=s.docs.map(d=>d.data());renderHistory()},()=>{});
+  sel.addEventListener('change',()=>{
+    const r=rows.find(x=>x.date===sel.value); if(!r)return;
+    const o={mv:0,dv:0,el:1,D:nextTue(r.date)};
+    FIELDS.forEach(f=>{if(r[f]!=null)o[f]=r[f]});
+    setVals(o);
+    document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('on'));
+    const gaps=FIELDS.filter(f=>r[f]==null);
+    stat.textContent=`Showing ${r.date}. Days to expiry assumes a Tuesday weekly expiry; holiday shifts need a manual change.`+(gaps.length?` Missing for this date (left unchanged): ${gaps.join(', ')}.`:'');
+    render();
+  });
+})();
+
+// ---- tabs and glossary filter
+(()=>{
+  const tabs=[['tb-lab','tab-lab'],['tb-hist','tab-hist'],['tb-gloss','tab-gloss']];
+  tabs.forEach(([b,p])=>$(b).addEventListener('click',()=>{
+    tabs.forEach(([b2,p2])=>{const on=b2===b;$(b2).setAttribute('aria-selected',on);$(p2).hidden=!on});
+  }));
+  $('gq').addEventListener('input',e=>{
+    const q=e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#tab-gloss .term').forEach(t=>{t.hidden=!!q&&!t.textContent.toLowerCase().includes(q)});
+    document.querySelectorAll('#tab-gloss .gsec').forEach(s=>{s.hidden=!!q&&![...s.querySelectorAll('.term')].some(t=>!t.hidden)});
+  });
+})();
+</script>
+
+</body></html>

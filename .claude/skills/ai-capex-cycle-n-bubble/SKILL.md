@@ -1,0 +1,1 @@
+../../../skills/ai-capex-cycle-n-bubble/SKILL.md

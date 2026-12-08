@@ -1,0 +1,27 @@
+{
+  "slug": "piccadily_agro",
+  "display_name": "Piccadily Agro Industries",
+  "yf_ticker": "PICCADIL.NS",
+"exchange": "NSE",
+  "fno": false,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/piccadily_agro.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "watch_level": null,
+  "watch_level_label": null,
+  "invalidation_trigger": "Weekly close below Wyckoff support (573 as of 2026-08-17) invalidates the accumulation thesis; a weekly close below the Aug-12 2026 selling-climax low (638.70) on volume > 2x the 20-week average is the earlier warning that the LPS/markup structure may be failing [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "management": {
+    "promoter_group": "Piccadily Group (Punj family)",
+    "track_record": "Long-standing Haryana-based agro/distillery group; Piccadily Agro Industries listed on NSE/BSE for decades, recently prominent for the Indri single-malt whisky brand. No major governance controversies on record as of 2026-08-18.",
+    "governance_flags": [],
+    "last_reviewed": "2026-08-18"
+  },
+  "news_queries": [
+    "Piccadily Agro Industries news",
+    "Piccadily Agro sugar demerger",
+    "Piccadily Agro Indri whisky",
+    "Piccadily Agro promoter pledge OR SEBI OR governance OR related party"
+  ],
+  "baseline_notes": "2026-08-18: Wyckoff analyzer reads Accumulation-D (score 85, confidence 80) over the 1y window: Spring 2026-04-08 at 545.15, SOS 2026-07-13 at 718.90, one LPS detected. Support 573, resistance 655 (already broken to the upside per SOS). Price ran from ~570 (early April 2026) to a high of 809.70 intraday (2026-08-11), then plunged to 640.70 intraday the very next session (2026-08-12) on ~3.2M shares vs typical 100-300K -- reading this as a sharp pullback/shakeout within the markup, not a fresh breakdown, since price closed 2026-08-17 at 695.45, still above both the 50DMA (667.70) and 200DMA (606.97). Separately, on 2026-04-28 the board approved demerging the sugar business into a new wholly-owned subsidiary, Piccadily Food & Essential Limited (PFEL), via a 1:9 share-exchange scheme of arrangement -- pending SEBI/NCLT/exchange/shareholder approval, expected complete by FY27, no record date fixed yet. Distillery/Indri brand stays with PAIL; sugar business goes to PFEL."
+}

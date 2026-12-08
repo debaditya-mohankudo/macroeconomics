@@ -1,0 +1,705 @@
+{
+  "meta": {
+    "title": "MongoDB (MDB, NASDAQ) business growth + future-prospects ontology graph",
+    "as_of": "2026-10-15",
+    "frame": "Terminal node mdb_stock_value = earnings_power x valuation_multiple. The graph asks whether MongoDB's usage-billed Atlas growth (new_workload_wins x consumption_per_workload x net_revenue_retention) is durable enough for a growth-duration multiple, with ai_workload_capture as the re-rating lever and hyperscaler/Postgres competition as the standing overhang. The 2026-09-28 CEO exit (leadership_transition_risk) is a governance overhang on the multiple, not a cash-flow shock.",
+    "seed_terms": [
+      "mdb_stock_value",
+      "earnings_power",
+      "valuation_multiple",
+      "cost_of_capital",
+      "fundamental_accounting_value",
+      "ai_capex_cycle_trajectory",
+      "fed_funds_rate",
+      "us_treasury_yields",
+      "enterprise_it_budget",
+      "enterprise_ai_adoption",
+      "ai_workload_capture",
+      "new_workload_wins",
+      "relational_migration",
+      "customer_count",
+      "consumption_per_workload",
+      "net_revenue_retention",
+      "atlas_consumption_growth",
+      "enterprise_advanced_revenue",
+      "revenue",
+      "gross_margin",
+      "hyperscaler_infrastructure_cost",
+      "operating_margin",
+      "stock_based_compensation",
+      "free_cash_flow",
+      "operating_cash_flow",
+      "net_cash_position",
+      "buyback_activity",
+      "hyperscaler_native_db_competition",
+      "postgres_ecosystem_threat",
+      "leadership_transition_risk",
+      "guidance_credibility",
+      "analyst_consensus",
+      "market_sentiment",
+      "software_ai_disruption_narrative",
+      "price_momentum",
+      "next_expiry_fno"
+    ],
+    "how_to_read": {
+      "value_up": [
+        "atlas_consumption_growth",
+        "ai_workload_capture",
+        "operating_margin",
+        "guidance_credibility"
+      ],
+      "value_down": [
+        "leadership_transition_risk",
+        "hyperscaler_native_db_competition",
+        "postgres_ecosystem_threat",
+        "stock_based_compensation",
+        "cost_of_capital",
+        "software_ai_disruption_narrative"
+      ],
+      "loops": [
+        "price -> stock_based_compensation dilution -> earnings_power (lower price needs more shares for the same grant value, negative)"
+      ]
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "dampens": "an increase in the source causally pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "dilutes": "growth in the source shifts the mix and pulls the target (a blended margin or return) down without the source itself falling",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "mdb_stock_value",
+      "label": "MongoDB share price / market cap",
+      "category": "outcome",
+      "definition": "The outcome node. Fundamental value = earnings_power x valuation_multiple; market_sentiment and price_momentum move the traded price around that anchor near-term. Raised by atlas_consumption_growth, operating_margin expansion and ai_workload_capture; lowered by leadership_transition_risk, hyperscaler_native_db_competition and a higher cost_of_capital.",
+      "metric": "MDB 410.44 close 2026-09-25; ~310 pre-market 2026-09-28 (-24.5%) on CEO exit",
+      "proxy": "MDB share price and market capitalisation"
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "definition": "Through-cycle recurring profit the market capitalises: non-GAAP operating income and free_cash_flow net of stock_based_compensation dilution. Built from revenue x operating_margin.",
+      "proxy": "non-GAAP operating income / FCF less SBC"
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "EV/sales and EV/FCF multiple",
+      "category": "valuation",
+      "definition": "The multiple applied to earnings_power. For a consumption-model database vendor it is set mostly by the durability of atlas_consumption_growth (a growth-duration bet), re-rated by ai_workload_capture and guidance_credibility, compressed by cost_of_capital, hyperscaler_native_db_competition and leadership_transition_risk.",
+      "proxy": "EV / NTM revenue vs IGV / SNOW / DDOG"
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital / discount rate",
+      "category": "valuation",
+      "definition": "Required return used to discount long-duration earnings_power. MongoDB carries net cash, so this is almost entirely an equity-duration channel fed by us_treasury_yields and fed_funds_rate, not a funding-cost channel.",
+      "proxy": "implied equity discount rate"
+    },
+    {
+      "id": "fundamental_accounting_value",
+      "label": "Fundamental accounting value",
+      "category": "external_plug",
+      "definition": "Terminal node of accounting-fundamentals-domain.json (same id): earnings quality and cash conversion. Here it signals earnings_power -- the SBC-to-FCF gap is the main quality question.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI capex cycle trajectory",
+      "category": "external_plug",
+      "definition": "Terminal read of ai-capex-cycle-domain.json (same id). For MongoDB the transmission is indirect: AI spend becomes applications, which need an operational data layer -- feeds enterprise_ai_adoption.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed funds rate",
+      "category": "external_plug",
+      "definition": "Policy rate from us-macro-domain.json (same id); here raises cost_of_capital via long-duration growth-equity discounting.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "definition": "Long-end yields from us-macro-domain.json (same id); the dominant discount-rate input for a long-duration software multiple.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "enterprise_it_budget",
+      "label": "Enterprise IT budget",
+      "category": "exogenous",
+      "definition": "Aggregate enterprise software and cloud spend; sets the ceiling on new-workload starts and consumption intensity across the customer base."
+    },
+    {
+      "id": "enterprise_ai_adoption",
+      "label": "Enterprise AI application adoption",
+      "category": "demand",
+      "definition": "Rate at which enterprises move AI applications (RAG, agents) into production. Each production AI app needs an operational store for documents, vectors and state -- the demand channel into ai_workload_capture."
+    },
+    {
+      "id": "ai_workload_capture",
+      "label": "AI workload capture (vector search / Voyage AI)",
+      "category": "growth",
+      "definition": "Share of new AI application workloads MongoDB wins: Atlas Vector Search, the Voyage AI embeddings/rerankers acquisition, and document-model fit for unstructured data. The core bull claim that the stock is an AI beneficiary rather than a legacy database."
+    },
+    {
+      "id": "new_workload_wins",
+      "label": "New workload wins",
+      "category": "growth",
+      "definition": "New applications landing on MongoDB (greenfield plus relational migrations). Leading indicator for atlas_consumption_growth 2-4 quarters out, because consumption ramps after launch."
+    },
+    {
+      "id": "relational_migration",
+      "label": "Relational-to-document migration (Relational Migrator)",
+      "category": "growth",
+      "definition": "Legacy Oracle/SQL Server apps rewritten onto MongoDB, now accelerated by AI-assisted code conversion. A modernization tailwind separate from AI-native workloads."
+    },
+    {
+      "id": "customer_count",
+      "label": "Total customers",
+      "category": "growth",
+      "definition": "70,600 at Q2 FY27 (record +2,900 net adds). Breadth signal; the revenue is concentrated in the large-customer cohort.",
+      "metric": "70.6k customers Q2 FY27"
+    },
+    {
+      "id": "consumption_per_workload",
+      "label": "Consumption per workload (usage intensity)",
+      "category": "unit_economics",
+      "definition": "How much existing apps use -- reads, writes, storage. Macro-sensitive: optimisation drives in a slowdown cut it without losing the customer. The cyclical half of the consumption model."
+    },
+    {
+      "id": "net_revenue_retention",
+      "label": "Net ARR / revenue expansion rate",
+      "category": "unit_economics",
+      "definition": "Expansion from existing customers net of churn and down-usage. MongoDB guides it at roughly 120% at the lower end; the compounding engine of the model."
+    },
+    {
+      "id": "atlas_consumption_growth",
+      "label": "Atlas consumption revenue growth",
+      "category": "growth",
+      "definition": "Atlas (managed cloud, usage-billed) ~75% of revenue; +29% YoY in Q2 FY27, with FY27 Atlas growth guided up to ~27%. The single most-watched metric. It is determined by new_workload_wins x consumption_per_workload x net_revenue_retention.",
+      "metric": "+29% YoY Q2 FY27"
+    },
+    {
+      "id": "enterprise_advanced_revenue",
+      "label": "Enterprise Advanced (self-managed) revenue",
+      "category": "growth",
+      "definition": "EA plus other self-managed licenses, +36% in Q2 FY27. Lumpy because of multi-year term-license upfront (ASC 606) recognition, so it swings quarterly beats and misses without changing the thesis."
+    },
+    {
+      "id": "revenue",
+      "label": "Total revenue",
+      "category": "earnings",
+      "definition": "$771.8M in Q2 FY27 (+30% YoY). FY27 guide raised to $2.99-3.03B. Determined by Atlas plus EA.",
+      "metric": "$771.8M Q2 FY27, FY27 guide $2.99-3.03B"
+    },
+    {
+      "id": "gross_margin",
+      "label": "Gross margin",
+      "category": "earnings",
+      "definition": "~72-75% non-GAAP. Structurally diluted as Atlas mix rises, since Atlas carries hyperscaler infrastructure cost that EA does not."
+    },
+    {
+      "id": "hyperscaler_infrastructure_cost",
+      "label": "Hyperscaler infrastructure cost",
+      "category": "cost",
+      "definition": "AWS/Azure/GCP compute and storage that MongoDB pays to run Atlas. The partner/competitor paradox: the same clouds sell Atlas through marketplaces and compete with it (DocumentDB, Cosmos DB)."
+    },
+    {
+      "id": "operating_margin",
+      "label": "Non-GAAP operating margin",
+      "category": "earnings",
+      "definition": "24% in Q2 FY27 vs 15% a year ago; the FY27 guide implies ~21%. The margin-expansion leg under Desai's efficiency push is the second half of the re-rating story.",
+      "metric": "24% Q2 FY27"
+    },
+    {
+      "id": "stock_based_compensation",
+      "label": "Stock-based compensation",
+      "category": "cost",
+      "definition": "Roughly 20%+ of revenue. Real economic cost excluded from non-GAAP. It dilutes earnings_power per share and is the main earnings-quality critique. Retention grants after a CEO change tend to raise it."
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "cash_flow",
+      "definition": "Positive and growing with margin; the pre-SBC figure flatters. 10-Q to 2026-07-31: 6M FCF ~$335M (OCF $343.5M less capex $4.8M and finance-lease principal $3.6M) vs ~$176M a year earlier, but 6M SBC was $286.8M, so FCF less SBC is only ~$48M. Q2 FCF $137.6M (company-reported)."
+    },
+    {
+      "id": "operating_cash_flow",
+      "label": "Operating cash flow",
+      "category": "cash_flow",
+      "definition": "Cash from operations, boosted by upfront annual Atlas commitments and EA prepayments. 6M to 2026-07-31: $343.5M vs $182.0M; receivables collection added $43.7M while deferred revenue fell $24.2M (total $447.7M vs $470.7M at 01-31)."
+    },
+    {
+      "id": "net_cash_position",
+      "label": "Net cash / balance sheet",
+      "category": "balance_sheet",
+      "definition": "$2.41B cash and short-term US Treasuries at 2026-07-31 ($1.00B cash + $1.41B investments; $2.39B at 01-31), no borrowings or convertible notes on the balance sheet (converts retired in FY25), so net cash is the full amount. Total liabilities $798M, mostly deferred revenue, accruals and $28.6M leases; current ratio ~4.9x. No debt-funding risk. It funds buyback_activity and tuck-in AI acquisitions (Voyage AI)."
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Share repurchases",
+      "category": "cash_flow",
+      "definition": "Buyback authorization (first ever, 2025) is partly an SBC-dilution offset. Supports per-share value. 10-Q 6M to 07-31: $200M repurchased (666,452 sh at $300.10 avg), plus $117.7M taxes paid on net share settlement of equity awards (none a year earlier) -- ~$318M against ~$335M FCF; shares outstanding 80.63M vs 80.49M at 01-31, i.e. roughly flat, so the buyback only offsets dilution. $399.7M of the then-$1.0B authorization remained at 07-31. On 2026-09-25 (8-K filed 09-29) the board added $1.0B to the program, to $2.0B in total, with $1,353,700,000 still available -- roughly 4% of market cap against ~$2B+ net cash. The company commits to no timing or pace; actual repurchases first show in the Q3 FY27 10-Q. The 09-29 Investor Day capital-allocation slide frames buybacks only as 'manage dilution by leveraging FCF' (after 'continue to generate strong FCF', before disciplined acquisitions), with no dollar target or timeline in the deck."
+    },
+    {
+      "id": "hyperscaler_native_db_competition",
+      "label": "Hyperscaler-native database competition",
+      "category": "competition",
+      "definition": "AWS DocumentDB, Azure Cosmos DB (Mongo API), Google Firestore, plus Postgres-with-pgvector as the 'good-enough' default for AI apps. It caps pricing and ai_workload_capture, and is the standing bear case."
+    },
+    {
+      "id": "postgres_ecosystem_threat",
+      "label": "Postgres / pgvector default-choice threat",
+      "category": "competition",
+      "definition": "Developer mindshare shifting to Postgres (Neon bought by Databricks, Crunchy Data bought by Snowflake, Supabase) as the default AI-app database. Contests new_workload_wins at the top of the funnel."
+    },
+    {
+      "id": "leadership_transition_risk",
+      "label": "Leadership transition risk (CEO exit)",
+      "category": "governance",
+      "definition": "CEO CJ Desai resigned effective immediately on 2026-09-28 to join Meta as Chief Enterprise Platform Officer, one day before Investor Day. Dev Ittycheria (CEO 2014-2025) is back as interim CEO, and a search firm is retained. The risk is less the interim operator than strategy drift, an exodus of Desai-era hires, and the implied signal of an insider leaving a company whose guidance was just raised."
+    },
+    {
+      "id": "guidance_credibility",
+      "label": "Guidance credibility",
+      "category": "sentiment",
+      "definition": "How far the market trusts forward targets. Q3/FY27 was reaffirmed on 09-28. The live test is whether the 09-29 Investor Day's medium-term targets survive the CEO change."
+    },
+    {
+      "id": "analyst_consensus",
+      "label": "Analyst consensus",
+      "category": "sentiment",
+      "definition": "Price targets and ratings; pre-shock PTs clustered $450-520 (JMP/Citizens $519), so they were not revised for the CEO exit."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "Market sentiment",
+      "category": "sentiment",
+      "definition": "Risk appetite for high-multiple software (IGV), amplified by the 2026 'AI eats SaaS' narrative. It lifts or compresses the valuation_multiple independent of fundamentals."
+    },
+    {
+      "id": "software_ai_disruption_narrative",
+      "label": "\"AI eats SaaS\" narrative",
+      "category": "risk",
+      "definition": "The 2026 market fear that AI agents compress seat-based software. MongoDB is partly shielded, since it is usage-billed infrastructure and not seats. But the narrative still de-rates the whole IGV complex, and the stock trades with it."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum / Wyckoff phase",
+      "category": "positioning",
+      "definition": "Trend and structure. The Apr-2026 spring at 215.68 marked up to 473.10. The analyzer read Distribution-C as of 09-25. The CEO-exit gap to ~310 tests the 0.618 fib (314) / VPOC (327) shelf."
+    },
+    {
+      "id": "next_expiry_fno",
+      "label": "Next-expiry options positioning",
+      "category": "positioning",
+      "definition": "Put and call open interest by strike for the nearest listed MDB expiry, from Nasdaq's chain (prior-close OI, free feed). As of the 10-15 close, 10-23 put OI: 315 (505), 330 (394), 340 (298), 380 (273), 4,732 total. The 330 and 315 strikes sit just under the 334.68 base floor and at the 0.618 fib (314). OI only: buyer vs seller is unknown, so a strike is a level of interest, not proven support. Refresh each session; the expired chain is unrecoverable."
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "mdb_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash-flow half of value."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "mdb_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Re-rating half; dominant for a growth-duration name."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "mdb_stock_value",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Moves traded price around fundamental value near-term."
+    },
+    {
+      "from": "price_momentum",
+      "to": "mdb_stock_value",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Structure/trend read; not a mechanism."
+    },
+    {
+      "from": "fundamental_accounting_value",
+      "to": "earnings_power",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Earnings-quality check on the non-GAAP figure."
+    },
+    {
+      "from": "revenue",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Top line x margin."
+    },
+    {
+      "from": "operating_margin",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Margin leg of earnings."
+    },
+    {
+      "from": "stock_based_compensation",
+      "to": "earnings_power",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "SBC dilution cuts per-share economic earnings."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "earnings_power",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "FCF confirms earnings are cash-backed."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Long-duration growth is rate-sensitive."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Long-end yields set the equity discount rate."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Policy rate feeds short-end and risk appetite."
+    },
+    {
+      "from": "atlas_consumption_growth",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Durability of Atlas growth is what the multiple pays for."
+    },
+    {
+      "from": "ai_workload_capture",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Being seen as an AI winner vs legacy DB swings the multiple."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Trusted targets shrink the discount on out-year growth."
+    },
+    {
+      "from": "leadership_transition_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Standing discount until a permanent CEO is named and Investor Day targets hold."
+    },
+    {
+      "from": "leadership_transition_risk",
+      "to": "guidance_credibility",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Targets set by a departed CEO carry less weight."
+    },
+    {
+      "from": "leadership_transition_risk",
+      "to": "stock_based_compensation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Retention grants typically follow a surprise exit."
+    },
+    {
+      "from": "hyperscaler_native_db_competition",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Standing bear case caps terminal share."
+    },
+    {
+      "from": "hyperscaler_native_db_competition",
+      "to": "ai_workload_capture",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Bundled native DBs contest AI workloads."
+    },
+    {
+      "from": "postgres_ecosystem_threat",
+      "to": "new_workload_wins",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Default-choice drift at the developer funnel."
+    },
+    {
+      "from": "software_ai_disruption_narrative",
+      "to": "market_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Sector-wide de-rating fear."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Risk appetite for software multiples."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "market_sentiment",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Sell-side stance feeds sentiment."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "enterprise_ai_adoption",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Infra build becomes applications downstream."
+    },
+    {
+      "from": "enterprise_ai_adoption",
+      "to": "ai_workload_capture",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Production AI apps need an operational data store."
+    },
+    {
+      "from": "ai_workload_capture",
+      "to": "new_workload_wins",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "AI apps are a growing share of new workloads."
+    },
+    {
+      "from": "relational_migration",
+      "to": "new_workload_wins",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Modernization adds migrated apps."
+    },
+    {
+      "from": "enterprise_it_budget",
+      "to": "new_workload_wins",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Budget sets new-app starts."
+    },
+    {
+      "from": "enterprise_it_budget",
+      "to": "consumption_per_workload",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Optimisation drives in a slowdown cut usage."
+    },
+    {
+      "from": "new_workload_wins",
+      "to": "atlas_consumption_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Workload count leg, lagged 2-4 quarters."
+    },
+    {
+      "from": "consumption_per_workload",
+      "to": "atlas_consumption_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Usage-intensity leg."
+    },
+    {
+      "from": "net_revenue_retention",
+      "to": "atlas_consumption_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Expansion leg."
+    },
+    {
+      "from": "consumption_per_workload",
+      "to": "net_revenue_retention",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Usage growth is expansion."
+    },
+    {
+      "from": "customer_count",
+      "to": "new_workload_wins",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Breadth indicator, weakly tied to revenue."
+    },
+    {
+      "from": "atlas_consumption_growth",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "~75% of revenue."
+    },
+    {
+      "from": "enterprise_advanced_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Self-managed ~25%, lumpy."
+    },
+    {
+      "from": "atlas_consumption_growth",
+      "to": "gross_margin",
+      "relation": "dilutes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Atlas mix carries cloud infra cost."
+    },
+    {
+      "from": "hyperscaler_infrastructure_cost",
+      "to": "gross_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "COGS for Atlas."
+    },
+    {
+      "from": "gross_margin",
+      "to": "operating_margin",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Gross profit flows to opex leverage."
+    },
+    {
+      "from": "revenue",
+      "to": "operating_margin",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Opex leverage on scale."
+    },
+    {
+      "from": "operating_margin",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Profit to cash."
+    },
+    {
+      "from": "operating_cash_flow",
+      "to": "free_cash_flow",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Low capex; FCF ~ OCF."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "net_cash_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash accumulates."
+    },
+    {
+      "from": "net_cash_position",
+      "to": "buyback_activity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash pays for repurchases."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "mdb_stock_value",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A standing $1.35B authorization is a potential bid under a sentiment-driven drawdown, i.e. a soft floor; it cannot lift price on its own and carries no timing or pace commitment."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "stock_based_compensation",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Offsets SBC dilution on share count."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "analyst_consensus",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Reaffirmed targets keep PTs anchored."
+    },
+    {
+      "from": "next_expiry_fno",
+      "to": "price_momentum",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Heavy strike OI near spot can pin or magnetise price into expiry, then unwind after it."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+ "meta": {
+  "title": "Specialised Investment Funds (SIF) in India — ontology graph",
+  "as_of": "2026-10-03",
+  "frame": "A standalone graph, in the same schema as index-inflows-domain.json, on SEBI's Specialised Investment Fund category (Rs 10 lakh minimum ticket, long-short and hybrid strategies, between mutual funds and PMS). Terminal node sif_flows: whether money keeps arriving. It is driven by long-only return drag and launch supply, held up by scheme returns, and dampened by tax-classification and redemption-window terms. Where that money lands by cap tier is read in index-inflows-domain.json, which imports sif_flows from here.",
+  "seed_terms": [
+   "sif_flows",
+   "sif_scheme_leadership",
+   "sif_vs_multi_asset_fund",
+   "sif_tax_classification_risk",
+   "sif_redemption_liquidity"
+  ],
+  "how_to_read": {
+   "convention": "An edge says how an increase in the source moves the target. Read sif_flows against its drivers; scheme-return nodes use fund-house or aggregator figures with the date stated.",
+   "caveat": "SIF data is not in AMFI's monthly category report; it needs AMFI's separate SIF disclosure. Scheme histories are months long, so returns are not track records."
+  }
+ },
+ "relation_types": {
+  "constrains": "source sets a cost, ceiling or floor on the target",
+  "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+  "dampens": "an increase in the source causally pushes the target down (inverse)",
+  "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+  "raises": "an increase in the source pushes the target up"
+ },
+ "nodes": [
+  {
+   "id": "sif_flows",
+   "label": "Specialised Investment Fund (SIF) flows",
+   "category": "flow",
+   "proxy": "SIF net inflow and AUM from AMFI's separate SIF disclosure (not in the monthly category report); folios and average ticket",
+   "definition": "Net money into SEBI's Specialised Investment Fund category (Rs 10 lakh minimum ticket, long-short and hybrid strategies), a high-net-worth route that sits between mutual funds and PMS. Hybrid long-short takes most assets, equity ex-top-100 long-short takes a growing share of inflows. Driven by new launches, wealthy-investor switching and weak long-only returns (long_only_return_drag); inferred, not yet shown to be new money rather than redemptions from mutual funds, PMS or alternative funds."
+  },
+  {
+   "id": "sif_scheme_leadership",
+   "label": "SIF scheme leadership and concentration",
+   "category": "signal",
+   "proxy": "scheme-level 6m return, AUM, beta and net equity exposure from the fund house own factsheet figures as republished by SIF360 (31 Aug 2026) and press rankings; Quant (returns leader) and Altiva (assets leader)",
+   "definition": "Which SIF schemes lead on return and on assets. Quant leads on return, and the leader is its equity ex-top-100 long-short (6m to 2026-08-31: 24.25%, net exposure about 82%, beta 0.41, AUM Rs 765 cr), not its hybrid (11.97%, net equity about 43%, beta 0.17, AUM Rs 298 cr), with equity long-short at 14.33% (net about 73%, AUM Rs 892 cr); returns rank with net equity exposure, which is what a falling-large-cap, rising-mid/small-cap window rewards. Altiva Hybrid Long-Short leads on assets (Rs 5,545 cr as of 2026-07-22, 9.34% since launch), so the biggest flow sits in a scheme, not the category's top returner. Category averages are about 4.8% since launch. A few schemes carry the category's returns and assets, so sif_flows depends on them holding up. A 34.78% Quant hybrid figure circulated by one press source on the same dates is inconsistent with the fund's own exposure and with SIF360's table and is not used. Quant also runs an Active Asset Allocator Long-Short scheme (launched 2026-04-02), which is the closest SIF to a multi-asset fund and is read through sif_tax_classification_risk and sif_redemption_liquidity."
+  },
+  {
+   "id": "sif_vs_multi_asset_fund",
+   "label": "SIF versus long-only multi-asset fund returns",
+   "category": "signal",
+   "proxy": "same-date NAV change of qsif Active Asset Allocator Long-Short (distributor pages, plan matched) against DSP Multi Asset Allocation (AMFI NAV file via mfapi.in)",
+   "definition": "Whether a long-short asset-allocator SIF out-earned a long-only multi-asset fund over the same dates, compared plan to plan. Since 2026-04-24 qsif Regular is +29.4% (Rs 10 launch NAV to Rs 12.9352) against DSP Regular -1.9%; Direct +30.3% against -1.4%. The gap is not skill evidence: qsif is a few months old, average net equity ran ~59% (May), ~45% (Jun), ~36% (Jul), ~40% (Aug) per its monthly factsheets, with Adani-group and infra holdings in July rotated to healthcare and financials in August, so equity beta may explain the early gain; month-end AUM grew Rs 66, 92, 167, 420 cr (May to Aug) and Rs 909.5 cr at 2026-09-30. The official 30 Sep portfolio (qsif.com monthly portfolio file, sheet qSIF4) shows net equity about 36.5% (cash equity 35.9%, futures net +0.56%: long MCX and Coal India, short Nestle and Laurus Labs), TREPS 60.0%, ESDS Software 9.3% and Glenmark 4.2% the top holdings, and the Direct NAV up 13.8% in September alone (11.5362 to 13.1230), so the September gain came from a small-cap, IT-services and pharma book carrying about 9% in one name, not from broad equity beta. October (performance report; no October holdings file yet) gave back part of it: Regular -3.64% and Direct -3.53% against a benchmark -2.09%, AUM Rs 1,109 cr, since launch +25.6% Regular; no usable volatility or drawdown. Feeds sif_scheme_leadership as the category's returns pull."
+  },
+  {
+   "id": "sif_tax_classification_risk",
+   "label": "SIF tax classification risk",
+   "category": "risk",
+   "proxy": "the scheme's equity allocation range and benchmark mix in its Investment Strategy Information Document, against the 65% average-equity test for equity-oriented tax treatment",
+   "definition": "A dynamic-allocation SIF is taxed as equity-oriented only if its equity allocation averages above 65% over the financial year; below that, redemption gains are taxed at debt-fund rates with no equity concession or STT benefit. qsif Active Asset Allocator Long-Short (launched 2026-04-02) allows 0-100% equity, 0-100% debt, up to 30% commodity derivatives and up to 20% InVITs, against a benchmark of 40% NSE 500 TRI, 30% short-term bond index and 30% composite commodity index, so equity-oriented status in any year depends on the manager's calls and is not known in advance. The fund's own document states this risk. Hybrid and equity long-short SIFs with a fixed equity floor do not carry it to the same degree. Inferred: the 40% equity benchmark weight points to non-equity treatment in a normal year; the tax outcome is unconfirmed."
+  },
+  {
+   "id": "sif_redemption_liquidity",
+   "label": "SIF redemption-window liquidity",
+   "category": "risk",
+   "proxy": "redemption frequency, notice period, exit load and minimum-ticket terms in each scheme's Investment Strategy Information Document",
+   "definition": "SIFs set their own dealing days. qsif Active Asset Allocator Long-Short accepts subscriptions daily but redemptions only on Tuesday and Wednesday of each week, pays within about 3 business days, has no notice period or lock-in, charges a 1% exit load only within 15 days of allotment, and has a Rs 10 lakh minimum purchase (Rs 1 lakh for accredited investors) with a Rs 1,000 minimum redemption. Demat holders can also sell on NSE on other days, at the market's depth and with brokerage. Exit is therefore slower than a daily-dealing mutual fund by days, not blocked. Terms differ by scheme and are read from each document."
+  },
+  {
+   "id": "long_only_return_drag",
+   "label": "Long-only index and fund return drag",
+   "category": "external_plug",
+   "proxy": "Nifty 50 trailing 1y, 2y and 3y return (1y -10.5%, 2y -11.8%, 3y about 4.4% a year as of 2026-10-03, from risk-regime-tier-allocation-domain.json), and category fund returns net of fees",
+   "definition": "External plug (index-inflows-domain.json). Poor trailing returns from index funds and long-only active funds, which pushes wealthy investors toward strategies that can short or hedge. Raises the appeal of sif_flows; weakens the case for passive and large-cap fund money. Inferred driver: timing matches the SIF inflow surge but is not separated from new-launch supply or from investors chasing SIF returns.",
+   "external_plug": "index-inflows-domain.json"
+  },
+  {
+   "id": "nfo_supply",
+   "label": "New-fund-offer supply",
+   "category": "external_plug",
+   "proxy": "AMFI NFO mobilisation by category",
+   "definition": "External plug (index-inflows-domain.json). The number and size of new thematic and sectoral fund launches; new supply creates flow into a theme that existing funds would not.",
+   "external_plug": "index-inflows-domain.json"
+  },
+  {
+   "id": "sebi_category_rules",
+   "label": "SEBI categorisation rules",
+   "category": "external_plug",
+   "proxy": "SEBI scheme categorisation circular",
+   "definition": "External plug (index-inflows-domain.json). SEBI scheme-categorisation rules that fix each category's tier mandate, sector concentration and overlap limits.",
+   "external_plug": "index-inflows-domain.json"
+  }
+ ],
+ "edges": [
+  {
+   "from": "nfo_supply",
+   "to": "sif_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "New SIF launches drive the flow: three August launches raised Rs 1,420 cr, and two equity ex-top-100 launches alone raised Rs 1,317 cr."
+  },
+  {
+   "from": "sebi_category_rules",
+   "to": "sif_flows",
+   "relation": "gates",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "SIF exists only because SEBI created the category with a Rs 10 lakh minimum and long-short permission; the rules cap who can buy and what the manager may short."
+  },
+  {
+   "from": "long_only_return_drag",
+   "to": "sif_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Index funds and long-only funds have given weak multi-year returns, so wealthy investors look for long-short and hybrid strategies that can limit drawdowns; flows accelerated during the Nifty drawdown."
+  },
+  {
+   "from": "sif_scheme_leadership",
+   "to": "sif_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Wealthy investors follow the best recent scheme returns (Quant equity ex-top-100 +24.25% on six months to 2026-08-31 against about +1.9% for the Nifty 500 TRI), and new launches borrow the category's reputation; the flow is exposed if the leaders' returns reverse, since few schemes carry the numbers."
+  },
+  {
+   "from": "sif_vs_multi_asset_fund",
+   "to": "sif_scheme_leadership",
+   "relation": "corroborates",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "A second SIF (qsif asset allocator) beating a long-only multi-asset fund by about 32 points since April matches the Quant returns lead already read in sif_scheme_leadership, but both come from the same fund house over a rising mid/small-cap window and neither is checked against exposure for the asset allocator."
+  },
+  {
+   "from": "sif_tax_classification_risk",
+   "to": "sif_flows",
+   "relation": "dampens",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Switching into a dynamic-allocation SIF can move an investor from equity-taxed to possibly debt-taxed gains, which cuts the after-tax return and weighs on flows into asset-allocator schemes in particular; unverified as a flow effect, since AMFI does not report scheme-level switch data."
+  },
+  {
+   "from": "sif_redemption_liquidity",
+   "to": "sif_flows",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Weekly redemption days and a Rs 10 lakh purchase ticket limit who buys and how fast they can leave, which caps the flow from investors who need daily liquidity; flows are mostly from wealthy investors who accept the terms, so the effect is small."
+  }
+ ]
+}

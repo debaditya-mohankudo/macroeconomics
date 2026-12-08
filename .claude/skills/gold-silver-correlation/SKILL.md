@@ -1,0 +1,1 @@
+../../../skills/gold-silver-correlation/SKILL.md

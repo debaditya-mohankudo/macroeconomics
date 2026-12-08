@@ -1,0 +1,1016 @@
+{
+  "meta": {
+    "title": "Advanced Micro Devices (AMD, NASDAQ) business growth + future-prospects ontology graph",
+    "as_of": "2026-09-23",
+    "frame": "Standalone graph, same schema as ontology/*-domain.json and the sibling company graphs (nvidia-growth-prospects-domain.json, oracle-growth-prospects-domain.json), of the terms that decide AMD's growth trajectory and stock outlook. Terminal node is amd_stock_value; fundamental value = earnings_power x valuation_multiple. AMD's thesis is structurally different from Nvidia's: AMD is the #2 merchant-GPU vendor challenging an entrenched CUDA/Nvidia moat from behind, not a supply-constrained near-monopoly -- the contested axes here are (1) whether the newly-signed MI450 hyperscaler backlog (OpenAI, Meta, Oracle) converts to shipped, paid revenue at the guided cadence, (2) whether rocm_software_maturity closes enough of the gap to nvda_competition's CUDA moat to sustain pricing_power and gross_margin as Data Center GPU becomes the dominant mix, (3) whether server_cpu_share_gains (EPYC vs Intel Xeon) keep compounding as a second, less-contested growth leg, and (4) how much of the very large 2026 re-rating (+208.8% 6mo, past $1T market cap) is durable earnings-power growth vs a momentum/consensus-target overshoot that needs to be grown into. Reuses ai_compute_demand, hyperscaler_capex, custom_silicon_share, cowos_advanced_packaging, hbm_supply, leading_edge_foundry_capacity, china_market_access by id from ontology/ai-capex-cycle-domain.json / the NVDA sibling graph (same shared-driver convention), and free_cash_flow, buyback_activity, return_on_capital_employed from stock_knowledge_graphs/accounting-fundamentals-domain.json. Imports ai_capex_cycle_trajectory and ai_capex_bubble_risk as external_plug from ontology/ai-capex-cycle-domain.json, and fed_funds_rate / us_treasury_yields from ontology/us-macro-domain.json. Reference material only, tracked in git; an update needs its own commit.",
+    "seed_terms": [
+      "data_center_revenue",
+      "data_center_gpu_revenue",
+      "data_center_cpu_revenue",
+      "client_revenue",
+      "gaming_revenue",
+      "embedded_revenue",
+      "revenue",
+      "ai_compute_demand",
+      "hyperscaler_capex",
+      "mi400_mi450_hyperscaler_backlog",
+      "second_source_gpu_demand",
+      "rocm_software_maturity",
+      "nvda_competition",
+      "custom_silicon_share",
+      "server_cpu_share_gains",
+      "intel_competition",
+      "x86_client_share",
+      "console_semi_custom_cycle",
+      "china_market_access",
+      "shippable_volume",
+      "cowos_advanced_packaging",
+      "hbm_supply",
+      "leading_edge_foundry_capacity",
+      "data_center_mix_shift",
+      "chip_price_increase",
+      "pricing_power",
+      "gross_margin",
+      "opex_growth",
+      "operating_margin",
+      "net_income",
+      "diluted_eps",
+      "free_cash_flow",
+      "buyback_activity",
+      "return_on_capital_employed",
+      "earnings_power",
+      "valuation_multiple",
+      "cost_of_capital",
+      "customer_concentration_risk",
+      "analyst_consensus",
+      "guidance_credibility",
+      "lisa_su_leadership",
+      "price_momentum",
+      "market_sentiment",
+      "earnings_surprise",
+      "ai_capex_cycle_trajectory",
+      "ai_capex_bubble_risk",
+      "fed_funds_rate",
+      "us_treasury_yields"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target. Terminal target is amd_stock_value. Fundamental value = earnings_power x valuation_multiple. Trace paths into earnings_power via data_center_revenue (split into data_center_gpu_revenue and data_center_cpu_revenue) plus client_revenue / gaming_revenue / embedded_revenue -> revenue, and via gross_margin / operating_margin; trace paths into valuation_multiple via guidance_credibility and rocm_software_maturity/mi400_mi450_hyperscaler_backlog (the re-rating forces) net of customer_concentration_risk, nvda_competition, ai_capex_bubble_risk and cost_of_capital (the de-rating forces). The GPU demand chain -- ai_compute_demand / hyperscaler_capex / second_source_gpu_demand / china_market_access -> mi400_mi450_hyperscaler_backlog -> data_center_gpu_revenue -- is the newest and highest-growth engine, gated near-term by shippable_volume (cowos_advanced_packaging / hbm_supply / leading_edge_foundry_capacity, the same TSMC-ecosystem bottlenecks Nvidia shares). The CPU chain -- server_cpu_share_gains against intel_competition -> data_center_cpu_revenue -- is the steadier, less contested growth leg. The margin chain -- data_center_mix_shift and chip_price_increase raising the blended gross_margin, rocm_software_maturity and pricing_power the second-order lever, nvda_competition and custom_silicon_share the drags -- is what decides whether earnings_power scales with revenue or is diluted by mix and competition. The Fed-rate channel enters via fed_funds_rate -> us_treasury_yields -> cost_of_capital, compressing valuation_multiple on the long-dated growth -- AMD carries more net debt than Nvidia (post-Xilinx-merger goodwill still on the balance sheet) so this channel is a touch heavier than for the net-cash NVDA sibling, though still secondary to the demand/margin story.",
+      "state_2026_09": "Q2 CY2026 (reported 2026-08-05): revenue $11.54B, +50% YoY; Data Center segment ~58% of total revenue, the first quarter it became the clear largest segment. Q3 CY2026 guidance ~$13.0B +/- $300M. At Advancing AI 2026, AMD launched the Instinct MI400 series (MI455X for frontier AI/AI-factory scale, MI430X for sovereign AI/HPC) and disclosed the MI450 hyperscaler backlog: OpenAI committed to a 6GW multi-generation build on MI450 (first 1GW live in 2026), Meta a $60B/5-year supply commitment (co-engineering a custom MI450 variant), and Oracle 50,000 MI450 GPUs starting Q3 2026 -- sell-side reads this as giving revenue visibility through 2027, with the MI400 family alone forecast near $7.2B of 2026 revenue (~25% of Data Center sales, Visible Alpha). Separately AMD notified partners of a ~10% Q4 2026 chip price increase tied to higher TSMC wafer costs -- read as pricing power, not just cost pass-through. Stock: on 2026-09-21 AMD rallied +9.95% to close above $1T market cap for the first time (part of a broader chip-sector rally fuelled by Meta's Muse AI-agent launch), closing 2026-09-22 at $623.77 (fresh 52w/all-time high $624.52 intraday), PE ~158x, RSI ~72.6, 22% above the 20DMA. Sector RS as of 2026-09-22: AMD +208.8% 6mo / +20.5% 3mo vs the ^SOX semiconductor index +70.2%/+0.5% -- a heavily stock-specific move, not sector-wide beta. Analyst consensus has been outrun by the rally: price is now above both the S&P Global average target ($616.51, 55 analysts, Strong Buy) and MarketBeat's consensus target ($565.13, 47 analysts, Moderate Buy) as of 2026-09-19/22 -- near-term upside per the Street now depends on estimate revisions catching up, not further momentum. The stock-tracker config (stock_tracker/configs/amd.json) set thesis_mode=distribution_watch on this baseline given the extension and an early, unconfirmed Wyckoff Distribution-A read alongside these genuinely strong fundamentals.",
+      "value_drivers_up": [
+        "mi400_mi450_hyperscaler_backlog converting to shipped, paid revenue at or ahead of the guided cadence as OpenAI/Meta/Oracle deployments ramp through 2026-2027",
+        "second_source_gpu_demand strengthening structurally -- hyperscalers wanting a credible, second qualified AI-GPU vendor to avoid single-vendor pricing leverage and supply risk with Nvidia, independent of AMD's own product merits",
+        "rocm_software_maturity closing enough of the gap to CUDA that large customers can port workloads without a performance/productivity penalty, unlocking pricing_power and defending gross_margin as Data Center GPU mix rises",
+        "server_cpu_share_gains continuing against intel_competition on EPYC's node/architecture lead, a steadier compounding leg less exposed to the AI-cycle debate",
+        "data_center_mix_shift (GPU + CPU, ~58% of revenue and rising) lifting the blended gross_margin as the lower-margin client_revenue and gaming_revenue shrink as a share of the total",
+        "chip_price_increase (the ~10% Q4 hike) demonstrating real pricing_power rather than AMD being a pure price-taker against Nvidia and Intel",
+        "console_semi_custom_cycle turning up on a new console refresh cycle, and embedded_revenue (Xilinx-derived FPGA/adaptive SoC) recovering from its post-2024 inventory-digestion trough",
+        "china_market_access opening for compliant MI-series parts, pure upside since guidance is conservative on China",
+        "free_cash_flow scaling with the Data Center mix shift, funding buyback_activity and supporting diluted_eps"
+      ],
+      "value_drivers_down": [
+        "mi400_mi450_hyperscaler_backlog disappointing on conversion timing or volume -- these are multi-year commitments, not signed-and-paid contracts, and any hyperscaler capex pause or workload-porting friction pushes recognised data_center_gpu_revenue out",
+        "nvda_competition -- Nvidia's blackwell_rubin_roadmap_cadence and CUDA moat keep resetting the performance-per-dollar bar faster than rocm_software_maturity can close it, capping AMD's addressable share and pricing_power at the high end",
+        "customer_concentration_risk crystallising -- OpenAI, Meta and Oracle are now an outsized share of the incremental Data Center GPU growth story; a single offtaker's funding or workload plans shifting removes a large forward block at once",
+        "custom_silicon_share continuing to rise (Google TPU, Meta MTIA, Microsoft Maia, an OpenAI ASIC) -- the same hyperscaler in-house-silicon trend that erodes Nvidia's TAM also caps AMD's, since AMD competes for the same merchant-GPU dollar Nvidia does",
+        "shippable_volume gated by the same TSMC-ecosystem bottlenecks (cowos_advanced_packaging, hbm_supply, leading_edge_foundry_capacity) Nvidia competes for -- AMD is the smaller buyer in that queue",
+        "ai_capex_bubble_risk -- a broad AI-infrastructure de-rating drags AMD via the same channel as Nvidia and the rest of the semiconductor complex, independent of AMD's own execution",
+        "analyst_consensus already outrun by price (current price above both cited consensus targets) -- the next leg needs estimate revisions, not just continued momentum; a soft Q3 CY2026 print or guide relative to the newly-raised bar would compress valuation_multiple hard given how extended price_momentum already is",
+        "a higher-for-longer fed_funds_rate holding us_treasury_yields up and compressing the multiple on the long-dated growth -- a somewhat heavier channel than for net-cash Nvidia given AMD's residual post-Xilinx-merger debt/goodwill load"
+      ],
+      "reflexive_loops": [
+        "mi400_mi450_hyperscaler_backlog -> analyst_consensus target revisions -> price_momentum -> market_sentiment -> easier access to capital/talent and stronger customer confidence in AMD as a durable second source -> more second_source_gpu_demand -> more backlog: the flywheel behind the 2026 re-rating, and the reason the stock ran so far ahead of trailing earnings",
+        "data_center_mix_shift -> gross_margin -> free_cash_flow -> R&D funding rocm_software_maturity and the next Instinct generation -> better AMD competitiveness vs nvda_competition -> more mi400_mi450_hyperscaler_backlog: the execution flywheel AMD needs to keep spinning to close the gap to Nvidia rather than just keep pace",
+        "earnings_surprise (Q2 CY2026 beat) -> guidance_credibility -> analyst_consensus -> valuation_multiple -> amd_stock_value crossing the $1T-cap threshold -> broader index/media attention and passive-flow inclusion effects -> market_sentiment -> more analyst upgrades: the same reflexive re-rating mechanism as the NVDA sibling graph describes, at an earlier stage",
+        "second_source_gpu_demand is itself partly a product of nvda_competition's own success -- hyperscalers courting AMD harder specifically because Nvidia's pricing_power and lead times are stretched; if Nvidia's own supply_constraint eases, some of that second-source urgency (and the pricing leverage it gives AMD) could soften"
+      ]
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target"
+  },
+  "nodes": [
+    {
+      "id": "amd_stock_value",
+      "label": "AMD share price / market cap",
+      "category": "outcome",
+      "metric": "AMD $623.77 close on 2026-09-22 (fresh 52w/ATH $624.52 intraday); market cap >$1T as of 2026-09-21; PE ~158x",
+      "proxy": "AMD share price and market capitalisation",
+      "definition": "The outcome node. Fundamental value equals earnings_power times valuation_multiple; market_sentiment and price_momentum move the traded price around that anchor near-term. Raised by data_center_revenue compounding, gross_margin expanding and buyback_activity; lowered by nvda_competition, customer_concentration_risk, ai_capex_bubble_risk and a wider cost_of_capital."
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "proxy": "normalised net income and free cash flow through the AI-GPU ramp and the server-CPU cycle",
+      "definition": "The through-cycle recurring profit the market capitalises. Built from net_income and diluted_eps on a rising blended gross_margin as data_center_mix_shift compounds. The cash-flow half of amd_stock_value. The key uncertainty is not whether AMD has real Data Center growth today but whether the MI450 backlog converts at the guided pace and whether rocm_software_maturity lets AMD hold pricing_power once the initial anchor-customer deals mature."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Forward P/E / EV-to-sales multiple",
+      "category": "valuation",
+      "proxy": "forward P/E and EV/EBITDA vs mega-cap semiconductor peers (NVDA, AVGO, TSM)",
+      "definition": "The multiple the market applies to earnings_power. Reflects how much of the newly-disclosed hyperscaler backlog and the server-CPU share-gain story the market believes is durable. Raised by guidance_credibility and mi400_mi450_hyperscaler_backlog visibility; lowered by customer_concentration_risk, nvda_competition, ai_capex_bubble_risk and a higher cost_of_capital."
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital / discount rate",
+      "category": "valuation",
+      "proxy": "implied cost of equity; risk-free rate plus equity risk premium on the name",
+      "definition": "The required return used to discount earnings_power. Raised by rising us_treasury_yields and by ai_capex_bubble_risk widening the equity risk premium on the AI complex; a somewhat heavier channel than for the net-cash NVDA sibling given AMD's residual post-Xilinx-merger debt/goodwill load. A higher cost_of_capital compresses valuation_multiple on the long-dated growth."
+    },
+    {
+      "id": "customer_concentration_risk",
+      "label": "Customer-concentration / counterparty risk",
+      "category": "valuation",
+      "proxy": "share of incremental Data Center GPU growth attributable to OpenAI, Meta and Oracle specifically",
+      "definition": "The structural risk that the newly-disclosed mi400_mi450_hyperscaler_backlog growth is concentrated in three anchor customers, none of it yet signed-and-paid revenue. A funding stumble, workload-porting delay or strategy change at any one of the three removes a large forward block at once. Overhangs valuation_multiple until the backlog broadens or converts."
+    },
+    {
+      "id": "guidance_credibility",
+      "label": "Management guidance credibility",
+      "category": "sentiment",
+      "proxy": "track record of beating the revenue guide and the next-quarter number",
+      "definition": "How much weight the market puts on AMD's forward guide -- currently high after the Q2 CY2026 beat and the Advancing AI 2026 backlog disclosure. Raised by consecutive earnings_surprise beats and the MI400 launch landing on schedule; damaged by any miss to the ~$13.0B Q3 guide or a walked-back backlog timeline. Re_rates valuation_multiple and feeds market_sentiment."
+    },
+    {
+      "id": "data_center_revenue",
+      "label": "Data Center segment revenue",
+      "category": "growth",
+      "metric": "~58% of total revenue in Q2 CY2026, the first quarter it became the clear largest segment",
+      "proxy": "quarterly Data Center segment revenue (EPYC server CPU + Instinct GPU + Pensando networking)",
+      "definition": "Recognised revenue from server CPUs and AI GPUs sold into datacenters. Now the largest and fastest-growing segment. Built from data_center_gpu_revenue and data_center_cpu_revenue; feeds revenue and is the main driver of data_center_mix_shift on gross_margin."
+    },
+    {
+      "id": "data_center_gpu_revenue",
+      "label": "Data Center GPU (Instinct) revenue",
+      "category": "segment",
+      "metric": "MI400-family forecast ~$7.2B of 2026 revenue, ~25% of Data Center sales (Visible Alpha)",
+      "proxy": "quarterly Instinct MI300/MI350/MI400/MI450 accelerator revenue",
+      "definition": "The newest, highest-growth and most contested revenue line -- AMD's AI-GPU business competing directly with Nvidia. Driven near-term by mi400_mi450_hyperscaler_backlog converting to shipments, gated by shippable_volume. The single biggest swing factor in the current re-rating."
+    },
+    {
+      "id": "data_center_cpu_revenue",
+      "label": "Data Center CPU (EPYC) revenue",
+      "category": "segment",
+      "proxy": "quarterly EPYC server-CPU revenue",
+      "definition": "AMD's server-CPU franchise, steadily taking share from Intel Xeon. Less contested and lower-beta than the GPU line -- server_cpu_share_gains compound quarter over quarter largely independent of the AI-GPU debate, and the segment underpins earnings_power even if the GPU ramp disappoints."
+    },
+    {
+      "id": "client_revenue",
+      "label": "Client (Ryzen) segment revenue",
+      "category": "segment",
+      "proxy": "quarterly Ryzen desktop + mobile CPU revenue",
+      "definition": "AMD's PC-CPU business, competing with Intel Core on x86_client_share. Cyclical with the PC refresh cycle; lower margin than Data Center, so a shrinking share of revenue mix supports data_center_mix_shift even as absolute client_revenue can keep growing."
+    },
+    {
+      "id": "gaming_revenue",
+      "label": "Gaming segment revenue",
+      "category": "growth",
+      "proxy": "quarterly Radeon discrete-GPU revenue plus semi-custom console SoC royalties/sales",
+      "definition": "Discrete Radeon GPUs (a distant #2 to Nvidia in gaming) plus semi-custom SoCs supplied to Sony PlayStation and Microsoft Xbox. The console_semi_custom_cycle is the more cyclical, lumpier half of this segment -- new console launches spike it, mid-cycle years trough it."
+    },
+    {
+      "id": "embedded_revenue",
+      "label": "Embedded (Xilinx FPGA) segment revenue",
+      "category": "segment",
+      "proxy": "quarterly Embedded segment revenue -- adaptive SoCs, FPGAs, from the 2022 Xilinx acquisition",
+      "definition": "The smallest and currently softest segment -- industrial, aerospace/defense, comms and auto customers worked through a post-2023 inventory-digestion cycle. Recovery here is optionality on revenue rather than a core driver of the current thesis."
+    },
+    {
+      "id": "revenue",
+      "label": "Total revenue",
+      "category": "earnings",
+      "metric": "$11.54B Q2 CY2026, +50% YoY; Q3 CY2026 guide ~$13.0B +/- $300M",
+      "proxy": "consolidated quarterly / annual revenue",
+      "definition": "The sum of data_center_revenue, client_revenue, gaming_revenue and embedded_revenue. Data Center is now ~58% and rising, so the consolidated growth rate is increasingly the Data Center growth rate. The scale input to operating_margin (via operating leverage) and to earnings_power."
+    },
+    {
+      "id": "ai_compute_demand",
+      "label": "AI training + inference compute demand",
+      "category": "demand",
+      "proxy": "frontier-lab training cluster demand plus production inference workloads",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. Aggregate demand for accelerator compute; the exogenous-facing pull behind mi400_mi450_hyperscaler_backlog, expressed for AMD alongside second_source_gpu_demand and hyperscaler_capex."
+    },
+    {
+      "id": "hyperscaler_capex",
+      "label": "Hyperscaler capex",
+      "category": "spender",
+      "metric": "big-five 2026 capex guided ~$660-725B, +~70-80% YoY",
+      "proxy": "combined Microsoft / Alphabet / Amazon / Meta (+ Oracle) capital expenditure directed at AI datacenters",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. The pool of spending that both Nvidia and AMD compete for; raises data_center_gpu_revenue directly through the specific OpenAI/Meta/Oracle commitments captured in mi400_mi450_hyperscaler_backlog."
+    },
+    {
+      "id": "mi400_mi450_hyperscaler_backlog",
+      "label": "MI400/MI450 hyperscaler backlog",
+      "category": "demand",
+      "metric": "OpenAI 6GW multi-generation build (first 1GW live 2026), Meta $60B/5yr supply commitment with a custom MI450 variant, Oracle 50,000 MI450 GPUs from Q3 2026",
+      "proxy": "disclosed multi-year AI-GPU supply commitments from named hyperscaler/model-lab customers",
+      "definition": "AMD-specific: the newly-disclosed anchor commitments underneath data_center_gpu_revenue, announced at Advancing AI 2026. Gives sell-side revenue visibility through 2027 but is not yet signed-and-paid revenue -- conversion timing and volume are the key near-term watch. The single largest driver of the 2026-09-21/22 re-rating and the main source of customer_concentration_risk."
+    },
+    {
+      "id": "second_source_gpu_demand",
+      "label": "Second-source AI-GPU demand",
+      "category": "demand",
+      "proxy": "hyperscaler willingness to qualify and deploy AMD Instinct specifically to avoid single-vendor dependence on Nvidia",
+      "definition": "A structural demand driver distinct from AMD's own product merits -- large buyers want a credible non-Nvidia AI-GPU supplier for supply-chain and pricing-leverage reasons. Raises mi400_mi450_hyperscaler_backlog and second_source_gpu_demand itself strengthens if Nvidia's own supply_constraint (see NVDA sibling graph) stays binding; would soften if Nvidia's supply eases."
+    },
+    {
+      "id": "china_market_access",
+      "label": "China market access",
+      "category": "demand",
+      "proxy": "US export-licence status for AMD's compliant MI-series datacenter parts, Chinese buyer willingness vs domestic alternatives",
+      "definition": "Shared id with the NVDA sibling graph -- the same geopolitical dynamic (export-control status, licence volumes, Beijing's push toward domestic alternatives) applies to AMD's China-compliant MI-series parts. A two-sided node: current guidance is conservative on China, so licence flow is upside; a re-tightening removes the option."
+    },
+    {
+      "id": "shippable_volume",
+      "label": "Shippable AI-GPU volume",
+      "category": "supply_chain",
+      "proxy": "units AMD can manufacture and ship per quarter, MI300/MI350/MI400/MI450 combined",
+      "definition": "What AMD can actually build and ship in a quarter -- the near-term ceiling on data_center_gpu_revenue regardless of backlog size. Gated by cowos_advanced_packaging, hbm_supply and leading_edge_foundry_capacity, the same TSMC-ecosystem bottlenecks Nvidia competes for; AMD is the smaller buyer in that queue, so allocation share (not just aggregate capacity) matters."
+    },
+    {
+      "id": "cowos_advanced_packaging",
+      "label": "CoWoS / advanced packaging capacity",
+      "category": "supply_chain",
+      "proxy": "TSMC CoWoS (and successor) capacity allocated to AMD",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. TSMC advanced-packaging capacity that integrates the logic die with HBM stacks. Gates shippable_volume; AMD competes with Nvidia and others for the same finite pool."
+    },
+    {
+      "id": "hbm_supply",
+      "label": "High-bandwidth memory supply",
+      "category": "supply_chain",
+      "proxy": "HBM3E / HBM4 stack output from SK Hynix, Samsung, Micron allocated to AMD",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. Gates shippable_volume, and rising HBM content/cost per unit is a direct drag on gross_margin unless offset by chip_price_increase or mix."
+    },
+    {
+      "id": "leading_edge_foundry_capacity",
+      "label": "Leading-edge foundry capacity",
+      "category": "supply_chain",
+      "proxy": "TSMC 3nm / 2nm wafer capacity available to AMD",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. Advanced-node wafer capacity, competed for by phones, PCs and hyperscaler custom silicon as well as Nvidia. Gates shippable_volume at the front end."
+    },
+    {
+      "id": "nvda_competition",
+      "label": "Nvidia competition (CUDA moat + roadmap cadence)",
+      "category": "competition",
+      "metric": "Nvidia still ~70% of AI-accelerator demand per industry estimates",
+      "proxy": "Nvidia's CUDA ecosystem lock-in and Blackwell/Rubin roadmap cadence, read as the bar AMD's Instinct line has to clear",
+      "definition": "AMD's central competitive constraint -- the incumbent's ~25-year software moat and annual-cadence performance-per-dollar resets. Caps how fast rocm_software_maturity can convert second_source_gpu_demand into share, and caps pricing_power at the top end of the market. The mirror-image node of amd_competition in the NVDA sibling graph."
+    },
+    {
+      "id": "rocm_software_maturity",
+      "label": "ROCm software ecosystem maturity",
+      "category": "moat",
+      "proxy": "developer adoption, framework/library support, ease of porting workloads off CUDA onto ROCm",
+      "definition": "AMD's answer to Nvidia's CUDA moat -- improving with each generation and helped by the MI450 co-engineering relationships (especially Meta's custom variant) but still behind. Raises pricing_power and re_rates valuation_multiple as it closes the gap; the main lever AMD controls directly to defend against nvda_competition and erosion from custom_silicon_share."
+    },
+    {
+      "id": "custom_silicon_share",
+      "label": "Custom-silicon share of accelerator demand",
+      "category": "supply_chain",
+      "proxy": "share of total accelerator demand met by hyperscaler in-house chips (TPU/Trainium/MTIA/Maia) vs merchant GPUs (Nvidia + AMD combined)",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. The aggregate share of accelerator demand met by in-house ASICs rather than merchant GPUs. Rises with hyperscaler custom-silicon programs; erodes the total merchant-GPU TAM that Nvidia and AMD both compete for, so it caps data_center_gpu_revenue growth even when AMD is winning share within the merchant-GPU pool."
+    },
+    {
+      "id": "intel_competition",
+      "label": "Intel competition (server + client CPU)",
+      "category": "competition",
+      "proxy": "Intel Xeon (server) and Core (client) roadmap execution and pricing response to AMD's share gains",
+      "definition": "AMD's CPU-side rival. A less existential threat than nvda_competition is on the GPU side -- AMD has been steadily taking share from Intel across both server_cpu_share_gains and x86_client_share for several years -- but Intel's own execution recovery (an 18A-node turnaround, aggressive pricing) is the main risk to that trend continuing at the same pace."
+    },
+    {
+      "id": "server_cpu_share_gains",
+      "label": "Server CPU (EPYC) share gains",
+      "category": "competition",
+      "proxy": "EPYC share of x86 server-CPU unit/revenue shipments vs Intel Xeon",
+      "definition": "AMD's steadiest, least-contested growth leg -- EPYC's architecture and process-node lead over Xeon has compounded share gains for several years. Raises data_center_cpu_revenue against intel_competition; less exposed to the AI-capex-cycle debate than data_center_gpu_revenue, so it is the earnings-power cushion under the higher-beta GPU bet."
+    },
+    {
+      "id": "x86_client_share",
+      "label": "x86 client CPU share",
+      "category": "competition",
+      "proxy": "Ryzen share of desktop/laptop CPU unit shipments vs Intel Core",
+      "definition": "AMD's PC-CPU share against intel_competition. Raises client_revenue; cyclical with the broader PC refresh cycle and a smaller swing factor for earnings_power than the Data Center lines given client's lower margin and smaller mix."
+    },
+    {
+      "id": "console_semi_custom_cycle",
+      "label": "Console semi-custom cycle",
+      "category": "demand",
+      "proxy": "PlayStation / Xbox console unit sell-through and any next-generation refresh timing",
+      "definition": "The cyclicality within gaming_revenue's semi-custom SoC business -- spikes around console launches, troughs mid-cycle. A minor, largely orthogonal swing factor to the core AI-GPU/server-CPU thesis."
+    },
+    {
+      "id": "data_center_mix_shift",
+      "label": "Data Center mix shift",
+      "category": "business_model",
+      "metric": "Data Center ~58% of total revenue in Q2 CY2026, the first quarter it became the clear largest segment",
+      "proxy": "Data Center segment's share of revenue over time",
+      "definition": "The shift of AMD's revenue mix toward the higher-margin Data Center segment (GPU + CPU) and away from lower-margin client_revenue and gaming_revenue. The main mechanical driver of blended gross_margin expansion, independent of any change in per-segment margins."
+    },
+    {
+      "id": "chip_price_increase",
+      "label": "Q4 2026 chip price increase",
+      "category": "product",
+      "metric": "~10% price increase notified to partners for Q4 2026, tied to higher TSMC wafer costs",
+      "proxy": "AMD's list/contract pricing changes communicated to channel and OEM partners",
+      "definition": "A concrete, recent instance of AMD exercising pricing_power rather than purely absorbing rising leading_edge_foundry_capacity and hbm_supply costs. Read by the market as evidence AMD can pass through cost inflation -- a small but real positive data point on margin durability."
+    },
+    {
+      "id": "pricing_power",
+      "label": "Pricing power",
+      "category": "moat",
+      "proxy": "ability to hold or raise ASPs and margin without losing volume to nvda_competition or intel_competition",
+      "definition": "AMD's ability to price to value rather than purely to cost -- structurally weaker than Nvidia's given the CUDA/ROCm gap, but strengthening as rocm_software_maturity improves, server_cpu_share_gains compound, and chip_price_increase demonstrates real pass-through. The proximate driver of gross_margin trajectory alongside data_center_mix_shift."
+    },
+    {
+      "id": "gross_margin",
+      "label": "Gross margin",
+      "category": "earnings",
+      "proxy": "consolidated gross margin, GAAP and non-GAAP",
+      "definition": "Revenue less cost of goods across all segments. Lower than Nvidia's (AMD is not supply-constrained pricing to the same degree and carries a broader, lower-margin product mix) but expanding as data_center_mix_shift compounds and pricing_power strengthens. Pressured by hbm_supply cost inflation, nvda_competition capping high-end GPU pricing, and any need to discount to win or retain the anchor hyperscaler relationships behind mi400_mi450_hyperscaler_backlog. The dominant lever on operating_margin and earnings_power."
+    },
+    {
+      "id": "opex_growth",
+      "label": "Operating-expense growth",
+      "category": "cost",
+      "proxy": "R&D + SG&A growth rate vs revenue growth",
+      "definition": "The pace of R&D (Instinct roadmap, ROCm software, EPYC) and SG&A spend. AMD's R&D intensity is high given it is competing on two fronts (GPU vs Nvidia, CPU vs Intel) simultaneously; a step-up to fund rocm_software_maturity faster would slow the drop-through from revenue growth to operating_margin even as revenue scales."
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating margin",
+      "category": "earnings",
+      "proxy": "operating income / total revenue, GAAP and non-GAAP",
+      "definition": "gross_margin less opex as a share of revenue. Expanding with data_center_mix_shift and revenue scale even as opex_growth stays elevated to fund the roadmap on two competitive fronts. Feeds net_income."
+    },
+    {
+      "id": "net_income",
+      "label": "Net income",
+      "category": "earnings",
+      "proxy": "GAAP and non-GAAP quarterly / annual net income",
+      "definition": "operating_margin applied to revenue, net of interest expense on AMD's residual debt load and tax. The direct input to earnings_power and diluted_eps."
+    },
+    {
+      "id": "diluted_eps",
+      "label": "Diluted earnings per share",
+      "category": "earnings",
+      "proxy": "diluted GAAP and non-GAAP EPS per quarter / year",
+      "definition": "net_income divided by a share count that buyback_activity is slowly shrinking. The headline number the Street models and the basis for earnings_surprise. The per-share input to earnings_power."
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "cash_flow",
+      "proxy": "operating cash flow less capex",
+      "definition": "Shared id with stock_knowledge_graphs/accounting-fundamentals-domain.json. Scaling with the Data Center mix shift and asset-light fabless model (capex is modest relative to revenue since AMD, like Nvidia, does not own fabs). Funds buyback_activity and R&D."
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Share buyback activity",
+      "category": "cash_flow",
+      "proxy": "quarterly repurchase dollars and share-count trend",
+      "definition": "Shared id with stock_knowledge_graphs/accounting-fundamentals-domain.json. A steady support for diluted_eps and amd_stock_value, funded from free_cash_flow; smaller in scale than Nvidia's given AMD's lower absolute cash generation and residual debt service."
+    },
+    {
+      "id": "return_on_capital_employed",
+      "label": "Return on capital employed",
+      "category": "returns",
+      "proxy": "operating profit / (net debt + equity)",
+      "definition": "Shared id with stock_knowledge_graphs/accounting-fundamentals-domain.json. Rising with data_center_mix_shift and operating_margin expansion, but structurally lower than Nvidia's given AMD still carries goodwill and residual debt from the 2022 Xilinx acquisition on the capital base. A supporting signal for earnings_power quality, watched for the trend rather than the absolute level vs the NVDA sibling."
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI-infrastructure capex cycle trajectory",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "Does aggregate AI-infrastructure investment keep expanding, plateau, or draw down over the next 4-8 quarters -- the source graph's terminal node. The demand-side backdrop for mi400_mi450_hyperscaler_backlog and hyperscaler_capex: sustained expansion keeps both firm; a plateau or drawdown hits data_center_gpu_revenue directly, and AMD (as the newer, less-entrenched merchant-GPU vendor) is arguably more exposed to a demand pause than Nvidia is.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI-infrastructure overbuild / bubble risk",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "The sector-wide risk that AI-infrastructure capacity is built faster than durable paying demand, so returns on the collective capex disappoint (same node id as the source graph and the NVDA sibling graph). Independent of AMD's own execution -- a de-rating force on the whole semiconductor complex. Overhangs valuation_multiple, raises cost_of_capital and lowers market_sentiment.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "analyst_consensus",
+      "label": "Analyst consensus (rating / target / estimates)",
+      "category": "sentiment",
+      "metric": "S&P Global: 55 analysts, avg target $616.51, Strong Buy (2026-09-22). MarketBeat: 47 analysts (3 strong buy/33 buy/10 hold/1 sell), avg target $565.13, Moderate Buy (2026-09-19). Current price $623.77 is above both.",
+      "proxy": "mean rating, consensus target price, revenue / EPS estimate revisions",
+      "definition": "Sell-side view of AMD -- unusually, now below the traded price after the 2026-09-21/22 rally, meaning the market has priced in more than the Street's own models. Moved by earnings_surprise and by mi400_mi450_hyperscaler_backlog disclosures; re_rates valuation_multiple and is a readout of market_sentiment. The gap between price and target (negative implied upside) is itself a data point worth tracking each run."
+    },
+    {
+      "id": "lisa_su_leadership",
+      "label": "Founder-era CEO leadership (Lisa Su)",
+      "category": "sentiment",
+      "proxy": "Su's strategic direction since 2014 (the post-2017 Zen/Ryzen/EPYC turnaround), roadmap conviction, hyperscaler relationships",
+      "definition": "CEO influence over AMD's roadmap cadence and the credibility of large customer commitments like the Meta co-engineering relationship. Raises guidance_credibility and, while the thesis works, market_sentiment; no governance flags on record as of this graph's baseline."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum",
+      "category": "positioning",
+      "metric": "+9.95% on 2026-09-21 to a fresh ATH and >$1T market cap; +208.8% 6mo / +20.5% 3mo as of 2026-09-22, both far ahead of the ^SOX semiconductor index (+70.2%/+0.5%)",
+      "proxy": "trend vs 20/50/200-day moving average, distance from 52-week high/low, RSI",
+      "definition": "The stock's own trend, currently extremely extended (RSI ~72.6, 22% above the 20DMA). Fed by market_sentiment and earnings_surprise; transmits back into market_sentiment. The stock-tracker's Wyckoff read (an early, unconfirmed Distribution-A) is the technical-structure counterpart to this node -- see stock_tracker/configs/amd.json, context only per this graph."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "Market sentiment (bull / bear state)",
+      "category": "sentiment",
+      "proxy": "options positioning, short interest, retail / institutional mood on the name and the AI-GPU-challenger narrative",
+      "definition": "The aggregate mood on the stock. Fed by earnings_surprise, analyst_consensus, guidance_credibility and the broader ai_capex_bubble_risk narrative; read out through price_momentum. Re_rates valuation_multiple and moves amd_stock_value around fundamental value near-term."
+    },
+    {
+      "id": "earnings_surprise",
+      "label": "Earnings surprise (actual vs expected)",
+      "category": "sentiment",
+      "proxy": "reported Data Center revenue, gross margin and the next-quarter guide vs consensus",
+      "definition": "The gap between the quarterly print and expectations. For AMD the market weights the Data Center GPU revenue number and any MI450 backlog-conversion commentary alongside headline EPS. Moves analyst_consensus and market_sentiment; the Q2 CY2026 beat plus the backlog disclosure was the proximate driver of the 2026-09-21/22 re-rating."
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate",
+      "category": "external_plug",
+      "proxy": "FOMC target range / effective fed funds rate",
+      "definition": "The US overnight policy rate set by the FOMC. Front-end anchor for us_treasury_yields, which is the transmission into AMD's cost_of_capital -- a somewhat heavier channel than for the net-cash NVDA sibling given AMD's residual debt load, though still secondary to the demand/margin story.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "The risk-free USD term rate = expected fed_funds_rate path + term premium. The risk-free component of the discount rate applied to AMD's long-dated growth; a higher 10y compresses valuation_multiple.",
+      "external_plug": "us-macro-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "amd_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The cash-flow half: fundamental value is capitalised recurring earnings_power times valuation_multiple."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "amd_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The re-rating half: the same earnings_power is worth more or less as the multiple the market pays for the durability of the growth changes."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "amd_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A shrinking share count lifts per-share value for a given earnings base."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "amd_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sentiment moves the traded price around fundamental value in the near term, ahead of fundamentals confirming a turn either way."
+    },
+    {
+      "from": "net_income",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Normalised net income is the direct base of sustainable earnings power."
+    },
+    {
+      "from": "diluted_eps",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Per-share earnings is what the market ultimately capitalises into a per-share valuation."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "earnings_power",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash conversion of reported earnings confirms the quality of the earnings base."
+    },
+    {
+      "from": "return_on_capital_employed",
+      "to": "earnings_power",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A rising return on the capital employed marks the earnings as increasingly high-quality as the Data Center mix scales."
+    },
+    {
+      "from": "operating_margin",
+      "to": "net_income",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Operating income applied to revenue, net of interest expense and tax, is the direct build to net income."
+    },
+    {
+      "from": "gross_margin",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Gross margin is the dominant term flowing to operating income, net of opex_growth."
+    },
+    {
+      "from": "opex_growth",
+      "to": "operating_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Faster operating-expense growth (funding the two-front GPU-and-CPU roadmap) erodes the drop-through from gross profit to operating income."
+    },
+    {
+      "from": "revenue",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Operating leverage: revenue growing ahead of opex_growth expands operating margin."
+    },
+    {
+      "from": "revenue",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Scale is the top-line input; faster revenue growth compounds into the earnings base the market capitalises."
+    },
+    {
+      "from": "net_income",
+      "to": "diluted_eps",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The numerator of the per-share calculation."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "diluted_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A lower share count lifts EPS for a given net income."
+    },
+    {
+      "from": "net_income",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A largely fabless, asset-light model converts most net income to cash after modest capex."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "buyback_activity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Repurchases are paid for out of free cash flow."
+    },
+    {
+      "from": "data_center_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Now ~58% of the total and rising, the datacenter line increasingly sets the consolidated revenue growth rate."
+    },
+    {
+      "from": "client_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A meaningful but shrinking-share component of consolidated revenue."
+    },
+    {
+      "from": "gaming_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A smaller, cyclical component of consolidated revenue, tied to console_semi_custom_cycle."
+    },
+    {
+      "from": "embedded_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The smallest segment, currently soft; optionality for the next leg once the inventory-digestion cycle clears."
+    },
+    {
+      "from": "data_center_gpu_revenue",
+      "to": "data_center_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The newest, fastest-growing sub-segment of datacenter revenue -- Instinct accelerators."
+    },
+    {
+      "from": "data_center_cpu_revenue",
+      "to": "data_center_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The steadier sub-segment -- EPYC server CPUs."
+    },
+    {
+      "from": "ai_compute_demand",
+      "to": "mi400_mi450_hyperscaler_backlog",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Aggregate demand for training and inference compute is the fundamental pull behind hyperscalers signing multi-year AI-GPU commitments with AMD."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "mi400_mi450_hyperscaler_backlog",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "OpenAI, Meta and Oracle's capex plans directly underwrite the disclosed MI450 commitments."
+    },
+    {
+      "from": "second_source_gpu_demand",
+      "to": "mi400_mi450_hyperscaler_backlog",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Hyperscaler desire for a credible non-Nvidia supplier is a structural driver of the backlog independent of AMD's product merits alone."
+    },
+    {
+      "from": "china_market_access",
+      "to": "mi400_mi450_hyperscaler_backlog",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Compliant-part sales into China would be incremental upside to a backlog currently concentrated in US hyperscalers; wide confidence band by construction."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "ai_compute_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Industry-wide AI investment is the exogenous backdrop that sustains compute demand."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "hyperscaler_capex",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Hyperscaler capex is the largest single component of the AI-capex cycle; the cycle trajectory and the capex path are near-synonymous."
+    },
+    {
+      "from": "mi400_mi450_hyperscaler_backlog",
+      "to": "data_center_gpu_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The disclosed backlog converts to recognised revenue as deployments ship and go live -- timing and volume are the main uncertainty, hence medium not high confidence."
+    },
+    {
+      "from": "shippable_volume",
+      "to": "data_center_gpu_revenue",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "AMD cannot recognise GPU revenue faster than it can manufacture and ship units, regardless of backlog size."
+    },
+    {
+      "from": "cowos_advanced_packaging",
+      "to": "shippable_volume",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Advanced-packaging capacity allocated to AMD is a hard ceiling on how many Instinct accelerators it can assemble per quarter."
+    },
+    {
+      "from": "hbm_supply",
+      "to": "shippable_volume",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Each Instinct accelerator needs allocated HBM stacks; supply booked out ahead is a binding constraint."
+    },
+    {
+      "from": "leading_edge_foundry_capacity",
+      "to": "shippable_volume",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "TSMC leading-edge wafer capacity for AMD's dies is the front-end constraint on shippable volume."
+    },
+    {
+      "from": "leading_edge_foundry_capacity",
+      "to": "custom_silicon_share",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "The same scarce leading-edge capacity is also contested by hyperscaler custom-silicon programs; tighter capacity slows how fast custom_silicon_share can rise, indirectly protecting merchant-GPU volume for AMD and Nvidia."
+    },
+    {
+      "from": "nvda_competition",
+      "to": "data_center_gpu_revenue",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Nvidia's CUDA moat and roadmap cadence cap how much of the merchant-GPU market AMD can address even with secured hyperscaler backlog."
+    },
+    {
+      "from": "nvda_competition",
+      "to": "pricing_power",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "As long as Nvidia sets the performance-per-dollar bar, AMD's ability to price Instinct at a premium (rather than a discount) to win volume is capped."
+    },
+    {
+      "from": "rocm_software_maturity",
+      "to": "nvda_competition",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Every workload successfully ported off CUDA onto ROCm without a performance/productivity penalty narrows the moat Nvidia relies on to hold share and pricing."
+    },
+    {
+      "from": "rocm_software_maturity",
+      "to": "pricing_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A more mature, lower-switching-cost software stack lets AMD price closer to value delivered rather than at a forced discount to Nvidia."
+    },
+    {
+      "from": "custom_silicon_share",
+      "to": "data_center_gpu_revenue",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Every workload that moves to an in-house hyperscaler ASIC shrinks the total merchant-GPU pool AMD (and Nvidia) compete for, independent of AMD's own share within that pool."
+    },
+    {
+      "from": "intel_competition",
+      "to": "server_cpu_share_gains",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A stronger Intel Xeon roadmap or more aggressive pricing response slows the rate at which EPYC keeps taking server-CPU share."
+    },
+    {
+      "from": "intel_competition",
+      "to": "x86_client_share",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Intel Core competitiveness caps how fast Ryzen keeps taking client-CPU share."
+    },
+    {
+      "from": "server_cpu_share_gains",
+      "to": "data_center_cpu_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Continued EPYC share gains against Intel Xeon directly compound the CPU sub-segment's growth rate."
+    },
+    {
+      "from": "x86_client_share",
+      "to": "client_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Ryzen share gains against Intel Core directly compound client-segment revenue."
+    },
+    {
+      "from": "console_semi_custom_cycle",
+      "to": "gaming_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Console launch/refresh timing swings the semi-custom SoC half of the Gaming segment materially."
+    },
+    {
+      "from": "data_center_mix_shift",
+      "to": "gross_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Data Center (GPU + CPU) carries a higher gross margin than Client or Gaming; a rising Data Center share of revenue mechanically lifts the blended margin even with flat per-segment margins."
+    },
+    {
+      "from": "chip_price_increase",
+      "to": "pricing_power",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A successful ~10% price increase, passed through to partners without losing volume, is direct evidence AMD can price above pure cost pass-through."
+    },
+    {
+      "from": "hbm_supply",
+      "to": "gross_margin",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Rising HBM content and cost per accelerator is a direct cost-of-goods drag unless offset by chip_price_increase or mix improvement."
+    },
+    {
+      "from": "pricing_power",
+      "to": "gross_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The ability to hold or raise ASPs without losing volume is the proximate lever on margin above the cost-driven baseline."
+    },
+    {
+      "from": "customer_concentration_risk",
+      "to": "gross_margin",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Retaining or expanding a small number of very large anchor customers (OpenAI/Meta/Oracle) may require pricing concessions that pressure margin at the customer level even as volume rises."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Credible forward guidance, especially on the MI450 backlog conversion path, lets the market pay a higher multiple for the same disclosed earnings trajectory."
+    },
+    {
+      "from": "mi400_mi450_hyperscaler_backlog",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Visible, multi-year hyperscaler commitments reduce the market's perceived uncertainty about AMD's growth durability, supporting a higher multiple even before the revenue is recognised."
+    },
+    {
+      "from": "rocm_software_maturity",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A closing software gap to Nvidia is read as durability of AMD's addressable share, supporting a higher multiple on the same earnings base."
+    },
+    {
+      "from": "customer_concentration_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Heavy reliance on a handful of named customers imposes a standing discount versus a broader, more diversified revenue base, independent of current cash flows."
+    },
+    {
+      "from": "nvda_competition",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "As long as Nvidia sets the performance and ecosystem bar, the market prices AMD's Data Center GPU business at a structural discount to a hypothetical undisputed #1."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A sector-wide AI-infrastructure de-rating compresses the multiple the market will pay for AMD's growth regardless of AMD's own execution."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A broad de-rating of the AI-infrastructure complex widens the equity risk premium applied to names like AMD that are priced heavily on the cycle's durability."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher discount rate compresses the present value assigned to long-dated growth, lowering the multiple the market will pay today."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The policy rate anchors the front end of the yield curve and expectations for its path set the medium-term Treasury yield."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The risk-free rate is the base component of the discount rate applied to AMD's future cash flows."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "analyst_consensus",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A beat-and-raise quarter drives sell-side estimate and target-price revisions upward."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A clear beat, especially alongside a backlog disclosure, directly lifts the market's mood on the stock."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "analyst_consensus",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A trusted forward guide anchors sell-side model assumptions and supports higher target prices."
+    },
+    {
+      "from": "lisa_su_leadership",
+      "to": "guidance_credibility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A stable, long-tenured CEO with a credible turnaround track record lends weight to the guidance she delivers, including the large hyperscaler co-engineering relationships."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sell-side target and rating changes shift the multiple the market is willing to underwrite, though as of this baseline price has already outrun the consensus target, an unusual state worth tracking."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "price_momentum",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A bullish mood sustains buying pressure and trend continuation in the near term."
+    },
+    {
+      "from": "price_momentum",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A strong, visible trend (crossing $1T market cap) itself attracts attention and reinforces bullish sentiment -- the reflexive loop described in meta.how_to_read."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "market_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A broad AI-overbuild narrative taking hold would sour sentiment on the whole semiconductor-AI complex including AMD."
+    },
+    {
+      "from": "custom_silicon_share",
+      "to": "ai_capex_bubble_risk",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Rising in-house-silicon adoption is sometimes read as hyperscalers hedging against the durability of merchant-GPU demand, a soft corroborating signal for bubble-risk narratives, not a direct driver."
+    }
+  ]
+}

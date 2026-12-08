@@ -1,0 +1,79 @@
+{
+  "slug": "polycab",
+  "display_name": "Polycab India",
+  "yf_ticker": "POLYCAB.NS",
+  "exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=POLYCAB",
+  "bse_scrip_code": "542652",
+  "db_path": "~/project-companion/data/polycab.db",
+  "wyckoff_period": "2y",
+  "thesis_mode": "distribution_watch",
+  "fno": true,
+  "sector": {
+    "name": "Cables & Wires / Electricals",
+    "cyclicality": "cyclical",
+    "peer_tickers": ["KEI.NS", "RRKABEL.NS", "HAVELLS.NS", "FINCABLES.NS"],
+    "benchmark_ticker": "^NSEI",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Jaisinghani family (Inder T. Jaisinghani, chairman & MD)",
+    "track_record": "<one-line qualitative summary -- fill on first management review>",
+    "governance_flags": [
+      "2023-12: Income Tax Dept search & seizure action on Polycab premises; subsequent press reporting alleged ~Rs2,900cr unaccounted cash sales -- company denied. Stock fell ~20% over the episode. Confirm current status / any assessment order at first management review."
+    ],
+    "last_reviewed": null
+  },
+  "news_queries": [
+    "Polycab India news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Polycab India block deal OR bulk deal",
+    "Polycab India promoter Jaisinghani stake OR pledge",
+    "Polycab India cables wires capacity expansion OR order win 2026",
+    "cables and wires sector India 2026 UltraTech Adani new capacity oversupply",
+    "Polycab India income tax OR SEBI OR governance OR related party"
+  ],
+  "watch_level": 7980,
+  "watch_level_label": "Analyzer's 0.382 fib retracement (Rs7,980.02) of the Rs4,508 -> Rs10,126 up-move, confluent with the Apr-May 2026 consolidation shelf (~Rs7,900-8,200) that preceded the May 2026 breakout leg -- two independent methods in the same ~Rs7,950-8,000 zone. Waypoint above (not part of the confluence, context only): the 200 DMA at ~Rs8,300, which price closed exactly on 2026-09-04. NOTE the analyzer's own Wyckoff support/resistance (Rs4,608 / Rs5,636) is stale 2023-24 base structure and is NOT the watch level.",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 7980 on volume > 2x 20-week avg' could not fire -- 2x-average weeks ran 11/138 = 8%. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 7435.50, the 2026-04-13 swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 7980. NOT MET, but spot (8070 on 2026-10-05) is only 1.1% above it, and price is already below BOTH the 50DMA (8754) and the 200DMA (8420) -- the tightest soft tier in the book. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "Alert when close is within 1% of fib level AND that level is within 1% of Wyckoff support/resistance"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": true,
+    "notes": "Require >=10pp above 10d avg AND at a fib/Wyckoff confluence AND divergent from peer trends"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-09-04",
+  "baseline_notes": "First run. Feb-Jun 2026: strong markup from the Apr 2026 low (~Rs6,660, itself the bottom of a ~22% Mar 2026 selloff from ~Rs8,550) to an all-time high of Rs10,126 on 2026-06-22. Since then a slow grind down through a Jul-Aug range (~Rs8,900-9,600), then a sharp 3-session break: 2026-09-01 close Rs8,895 -> 09-02 Rs8,804 -> 09-04 Rs8,300 (-5.7% on the day, volume 1.56M = ~5-7x recent daily avg, heaviest since the Mar 2026 crash). Trigger is entirely sector-wide, not company-specific: (1) 2026-09-03 Aditya Birla Group / UltraTech launched 'Ultravolt', a Rs1,800cr wires & cables business, positioned as #2 in wires by capacity at launch and targeting #2 in W&C within 3-5 years; (2) 2026-09-02 JM Financial cut Polycab and KEI from Buy to Add (Polycab TP Rs9,550) and RR Kabel to Reduce, citing absent volume growth, new-entrant share loss (UltraTech + Diamond Power ~11-12% share / ~Rs17,000cr revenue by FY29; also Crompton, Bajaj), and C&W valuations ~25% above long-term average P/E with peaking margins. Nuvama kept Polycab and KEI as top picks (limited near-term impact view). No Polycab-specific NSE filing around the move (routine investor-meet intimations + minor management change / SMP demise on 2026-08-17 only). Close is sitting exactly on the 200 DMA (Rs8,301.52), below the 20/50/100 DMA cluster (~Rs9,080-9,180), no 20/50 death cross yet (gap -1.05%). Analyzer reads 'Distribution-C' (score 55, conf 70) -- direction-consistent with the thesis_mode, but its support/resistance (Rs4,608 / Rs5,636) and SOS reference (May 2025) are stale base structure, not usable as levels. This is the classic distribution_watch setup: an extended, expensive large-cap (PE ~44) taking a violent competitive-threat hit on heavy volume. Not yet confirmed distribution -- needs a weekly close below the ~Rs7,980 confluence on 2x volume to confirm markdown, or a weekly reclaim of the ~Rs9,080 DMA cluster with improving delivery to invalidate. Surveillance: verify ASM/GSM status on the first management review (assumed normal EQ series).",
+  "results_history": [
+    {
+      "period": "Q1 FY27",
+      "result_date": "2026-07-16",
+      "note": "Placeholder -- press reporting shows the stock fell ~5% in the two sessions after the mid-Jul 2026 Q1 print. Backfill revenue / PAT / margin / YoY / stock_reaction figures from the BSE 542652 filing on the first full results-history pass."
+    }
+  ],
+  "sector_context": {
+    "last_updated": "2026-09-04",
+    "theme": "structural competitive-intensity de-rating of the cables & wires sector -- large diversified groups (Aditya Birla/UltraTech 'Ultravolt', Adani/Praneetha, Diamond Power; plus Crompton, Bajaj) entering a space that had enjoyed a multi-year demand/margin up-cycle and premium multiples",
+    "entrant_drivers": [
+      "2026-09-03: Aditya Birla Group launched 'Ultravolt' (under UltraTech Cement), Rs1,800cr investment, #2 in wires by capacity at launch, targeting #2 in W&C in 3-5 years -- 18 months after the Jan 2025 statement of intent that first triggered a C&W de-rating scare",
+      "JM Financial (2026-09-02): new entrants (UltraTech + Diamond Power) could take 11-12% market share / ~Rs17,000cr revenue by FY29",
+      "sector was on ~25% premium to long-term average P/E with margins seen peaking and volume growth stalling (JM Financial)"
+    ],
+    "peer_comparison": [
+      {"company": "Polycab India", "reaction_pct_2026_09_04": -5.7, "rs_3mo_pct": -12.7, "note": "worst-in-class 3mo alongside KEI; ~30-31% organized-market share is the biggest target for entrants"},
+      {"company": "KEI Industries", "reaction_pct_2026_09_04": "-8 to -9", "rs_3mo_pct": -9.7},
+      {"company": "RR Kabel", "reaction_pct_2026_09_04": -5, "rs_3mo_pct": 13.5, "note": "JM cut to Reduce; still positive 3mo"},
+      {"company": "Finolex Cables", "reaction_pct_2026_09_04": -5, "rs_3mo_pct": 17.8},
+      {"company": "Havells India", "reaction_pct_2026_09_04": -3, "rs_3mo_pct": 0.0}
+    ],
+    "read": "2026-09-04 is a sector-wide structural-competition hit, not a Polycab-specific event -- KEI fell more. But Polycab's 3-month relative strength is the weakest of the pack (bar KEI) and its dominant ~30% share makes it the primary share-donor as capacity floods in, so it carries more of the medium-term de-rating risk even though today's tape is symmetric."
+  }
+}

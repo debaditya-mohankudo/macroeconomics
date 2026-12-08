@@ -1,0 +1,1467 @@
+{
+  "meta": {
+    "title": "Oracle (ORCL, NYSE) business growth + future-prospects ontology graph",
+    "as_of": "2026-10-07",
+    "frame": "Standalone graph, same schema as us-macro-domain.json and apple-growth-prospects-domain.json, of the terms that decide Oracle's growth trajectory and stock outlook. Terminal node is orcl_stock_value; fundamental value = earnings_power x valuation_multiple. Distinct from the Apple graph in where the thesis is contested: for Oracle the demand side (rpo_backlog, oci_ramp_trajectory) is not in doubt -- the contested half is whether Oracle can FUND and BUILD the capacity fast enough without the balance sheet (capex_intensity, free_cash_flow, net_debt, credit_rating) breaking, and whether a backlog concentrated in one counterparty (stargate_openai_contract) converts to cash on schedule. Three revenue arms feed revenue -- OCI/AI-infrastructure, multicloud database, cloud applications -- with legacy license_support_revenue as the shrinking cash cow that funds the buildout. enterprise_it_budget is the enterprise-demand exogenous plug; ai_capex_cycle_trajectory, ai_capex_bubble_risk and circular_ai_financing are imported as external_plug nodes from ontology/ai-capex-cycle-domain.json (the AI-capex-cycle thematic graph); ai_bubble_verdict is imported from ontology/ai-capex-bubble-domain.json and signals ai_capex_bubble_risk -- ai_capex_cycle_trajectory feeds ai_compute_demand / enterprise_ai_adoption, the other two overhang valuation_multiple; fed_funds_rate / us_treasury_yields / corporate_credit_spreads are imported as external_plug nodes from ontology/us-macro-domain.json and feed cost_of_capital and interest_expense -- the rate channel matters more here than for a typical software name because so much of the buildout is debt-funded. Adds two relations beyond the Apple set: funds (a cash inflow paying for a use of cash) and gates (a hard capacity ceiling). Reference material only, tracked in git; an update needs its own commit.",
+    "seed_terms": [
+      "rpo_backlog",
+      "oci_revenue",
+      "oci_ramp_trajectory",
+      "multicloud_database_revenue",
+      "cloud_applications_revenue",
+      "fusion_erp",
+      "netsuite",
+      "license_support_revenue",
+      "revenue",
+      "datacenter_capacity_mw",
+      "gpu_fleet",
+      "power_availability",
+      "datacenter_buildout_execution",
+      "capex_intensity",
+      "ai_compute_demand",
+      "stargate_openai_contract",
+      "openai_counterparty_creditworthiness",
+      "enterprise_ai_adoption",
+      "hyperscaler_neocloud_competition",
+      "cloud_gross_margin",
+      "gpu_useful_life_assumption",
+      "operating_margin",
+      "net_income",
+      "interest_expense",
+      "non_gaap_eps",
+      "free_cash_flow",
+      "operating_cash_flow",
+      "debt_issuance",
+      "net_debt",
+      "credit_rating",
+      "debt_to_equity",
+      "circular_ai_financing",
+      "buyback_activity",
+      "earnings_power",
+      "valuation_multiple",
+      "cost_of_capital",
+      "rpo_conversion_credibility",
+      "customer_concentration_risk",
+      "ai_capex_bubble_risk",
+      "competitive_moat_database",
+      "analyst_consensus",
+      "guidance_credibility",
+      "founder_leadership",
+      "price_momentum",
+      "market_sentiment",
+      "earnings_surprise",
+      "ai_capex_cycle_trajectory",
+      "enterprise_it_budget",
+      "fed_funds_rate",
+      "us_treasury_yields",
+      "corporate_credit_spreads"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target. The terminal target is orcl_stock_value. Fundamental value = earnings_power x valuation_multiple. Trace paths into earnings_power via revenue (oci_revenue + multicloud_database_revenue + cloud_applications_revenue + license_support_revenue), margin (cloud_gross_margin, operating_margin) and the interest_expense drag; trace paths into valuation_multiple via oci_ramp_trajectory and competitive_moat_database (the re-rating story) net of customer_concentration_risk, ai_capex_bubble_risk and cost_of_capital (the de-rating forces). The RPO chain -- ai_compute_demand / stargate_openai_contract / enterprise_ai_adoption -> rpo_backlog -> oci_ramp_trajectory -> oci_revenue -- is the growth engine, but it only converts as fast as datacenter_capacity_mw, gpu_fleet, power_availability and datacenter_buildout_execution allow (all 'gates' edges), and every dollar of capex_intensity that builds it subtracts from free_cash_flow and adds to net_debt. The Fed-rate channel enters twice: fed_funds_rate -> us_treasury_yields / corporate_credit_spreads -> cost_of_capital (compressing valuation_multiple on the long-dated cash flows) and the same spreads -> interest_expense (raising the cash cost of the ~$40B/yr issuance as debt rolls). AI-capex-cycle plugs: ai_capex_cycle_trajectory (the terminal node of ontology/ai-capex-cycle-domain.json) -> ai_compute_demand / enterprise_ai_adoption is the demand backdrop, and ai_capex_bubble_risk + circular_ai_financing (shared node ids) overhang valuation_multiple; gpu_useful_life_assumption is also a shared id -- run scripts/merge_graphs.py on both files to trace the drivers underneath those plugs.",
+      "state_2026_09": "Q4 FY2026 (ended 2026-05-31): total revenue $19.2B, cloud revenue $9.9B (+47% YoY), OCI/IaaS $5.8B (+93%), SaaS +10%, multicloud database revenue +404%. RPO $638B (+363% YoY), roughly $300B of it attributed to the Stargate/OpenAI contract. Safra Catz guided OCI revenue on a path of ~$18B (FY26) -> $32B -> $73B -> $114B -> $144B (FY30). FY2026 capex $55.7B against operating cash flow $32.0B, so free cash flow was -$23.7B; Oracle raised ~$43B of debt (incl. a record $25B bond) plus ~$5B equity in FY26 and guided ~$40B more financing and ~$70-90B net capex in FY27. The stock closed ~$158.78 on 2026-09-04, down ~59% from its ~Sept-2025 peak (the RPO-pop that briefly made Larry Ellison the world's richest person), even though every operating number is a record. 32 analysts' average target is ~$260. Q1 FY2027 earnings are due 2026-09-10 -- guidance was EPS $1.72-1.76 non-GAAP, revenue +27-29%, cloud revenue +58-64%.",
+      "value_drivers_up": [
+        "rpo_backlog converting to oci_revenue on or ahead of the guided oci_ramp_trajectory, proving the $638B is real cash and not just signed paper -- the single biggest swing factor on valuation_multiple",
+        "datacenter_buildout_execution delivering the ~1GW/quarter capacity adds on time, since capacity -- not demand -- is the binding constraint on recognisable revenue",
+        "free_cash_flow inflecting back toward positive as the FY26-27 capex wave's assets come online and start generating cash at scale, easing the net_debt / credit_rating pressure",
+        "competitive_moat_database pulling AI and enterprise workloads onto OCI via data gravity (Oracle Database@Azure/AWS/Google Cloud), a higher-margin, stickier growth stream than raw GPU rental",
+        "openai_counterparty_creditworthiness improving (OpenAI revenue ramp, fresh funding) so the concentration in stargate_openai_contract reads as a franchise account rather than a single point of failure",
+        "cloud_applications_revenue (Fusion ERP + NetSuite) holding a steady low-teens grow with AI features lifting seat pricing, diversifying the story away from pure infrastructure"
+      ],
+      "value_drivers_down": [
+        "any slip in datacenter_buildout_execution or power_availability that pushes rpo_backlog conversion right, directly hitting rpo_conversion_credibility and the multiple",
+        "capex_intensity guided higher again (FY27 net capex creeping from ~$70B toward ~$90B) while free_cash_flow stays deeply negative, forcing more debt_issuance and a credit_rating downgrade toward the BBB tier",
+        "cloud_gross_margin stepping down more than guided as low-margin GPU-cloud mix and under-utilised new datacenter_capacity_mw during ramp compress the blended margin",
+        "gpu_useful_life_assumption scrutiny -- if Oracle is depreciating GPUs over a longer useful life than the hardware realistically lasts, reported earnings_power is flattered now and exposed to a later writedown",
+        "stargate_openai_contract concentration crystallising as a risk: a renegotiation, delay or funding stumble at OpenAI would remove a large slice of rpo_backlog and force a violent re-rate",
+        "a broad ai_capex_bubble_risk de-rating across the AI-infrastructure complex, independent of Oracle's own execution, driven by fear of industry-wide overbuild and circular_ai_financing",
+        "hyperscaler_neocloud_competition (AWS/Azure/Google own capacity plus CoreWeave/Crusoe/Nebius) turning GPU cloud into a price-competitive commodity before Oracle reaches the scale economics in the ramp model",
+        "a higher-for-longer fed_funds_rate holding us_treasury_yields and corporate_credit_spreads elevated -- a double hit that compresses valuation_multiple on the FY30-dated cash flows and raises interest_expense as the debt stack rolls; rate cuts run the same channel in reverse"
+      ],
+      "reflexive_loops": [
+        "rpo_backlog -> oci_ramp_trajectory -> valuation_multiple -> orcl_stock_value -> cost_of_capital (a higher stock / cheaper equity lowers it) -> capex_intensity affordability -> datacenter_capacity_mw -> oci_revenue -> rpo conversion is positive while it runs and vicious in reverse: the stock down ~59% from peak makes the capital that funds the ramp materially more expensive exactly when the ramp needs the most funding",
+        "capex_intensity -> free_cash_flow (-) -> debt_issuance -> net_debt -> interest_expense -> net_income -> earnings_power -> orcl_stock_value is negative -- the funding drag that runs underneath the growth story until the built capacity starts covering its own cost",
+        "stargate_openai_contract -> rpo_backlog -> growth narrative -> valuation_multiple is positive, while the SAME contract -> customer_concentration_risk -> valuation_multiple is negative: the OpenAI deal is simultaneously the largest bull point and the largest bear point, a genuine sign-ambiguous node",
+        "datacenter_buildout_execution -> rpo_conversion_credibility -> valuation_multiple -> cost_of_capital (lower) -> ability to fund the next tranche of capex -> datacenter_buildout_execution is positive and self-reinforcing: delivering on time earns the cheap capital that funds the next delivery"
+      ]
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level"
+  },
+  "nodes": [
+    {
+      "id": "orcl_stock_value",
+      "label": "Oracle share price / market cap",
+      "category": "outcome",
+      "metric": "ORCL ~$158.78 close 2026-09-04; down ~59% from ~Sept-2025 peak; ~32-analyst average target ~$260",
+      "proxy": "ORCL share price and market capitalisation",
+      "definition": "The outcome node. Fundamental value equals earnings_power times valuation_multiple; market_sentiment and price_momentum move the traded price around that anchor near-term. Raised by rpo_backlog conversion, oci_ramp_trajectory delivery and free_cash_flow inflection; lowered by customer_concentration_risk, ai_capex_bubble_risk, rising net_debt and a wider cost_of_capital."
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "proxy": "normalised net income and free cash flow through the capex cycle",
+      "definition": "The through-cycle recurring profit the market capitalises. Built from net_income and non_gaap_eps, drained by interest_expense and by any gpu_useful_life_assumption catch-up. The cash-flow half of orcl_stock_value; currently understated on a cash basis because capex_intensity is running far ahead of the revenue the new assets will produce. Also read against return_on_capital_employed on the swelling asset base."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Forward P/E / EV-to-sales multiple",
+      "category": "valuation",
+      "proxy": "forward P/E and EV/revenue vs mega-cap software and AI-infrastructure peers",
+      "definition": "The multiple the market applies to earnings_power. Re-rated up over 2024-25 as Oracle shifted from an 'old tech' value name to an AI-infrastructure growth name on the oci_ramp_trajectory story; since the Sept-2025 peak it has de-rated sharply. Raised by rpo_conversion_credibility and competitive_moat_database; lowered by customer_concentration_risk, ai_capex_bubble_risk and a higher cost_of_capital."
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital / discount rate",
+      "category": "valuation",
+      "proxy": "blended cost of debt and equity; credit spread over Treasuries plus implied cost of equity",
+      "definition": "The required return used to discount earnings_power and the rate at which Oracle funds capex_intensity. Raised by a credit_rating downgrade, rising net_debt and ai_capex_bubble_risk; lowered by a higher share price (cheaper equity) and rpo_conversion_credibility. A higher cost_of_capital both compresses valuation_multiple and makes the buildout more expensive to finance."
+    },
+    {
+      "id": "rpo_conversion_credibility",
+      "label": "Backlog-to-revenue conversion credibility",
+      "category": "valuation",
+      "proxy": "market's assessed probability that RPO converts to revenue and cash on the guided schedule",
+      "definition": "How much the market trusts that rpo_backlog becomes recognised oci_revenue and collected cash on time, rather than slipping, being renegotiated or partially cancelled. Raised by datacenter_buildout_execution delivering on schedule, guidance_credibility and openai_counterparty_creditworthiness; lowered by circular_ai_financing concerns and capacity slippage. The main quality lever on valuation_multiple."
+    },
+    {
+      "id": "customer_concentration_risk",
+      "label": "Customer-concentration / counterparty risk",
+      "category": "valuation",
+      "metric": "~$300B of the ~$638B RPO attributed to OpenAI / Stargate",
+      "proxy": "share of RPO and revenue tied to the single largest customer",
+      "definition": "The structural risk that a large fraction of rpo_backlog rests on one counterparty (OpenAI, via the Stargate JV). A single renegotiation, delay or funding stumble at that customer would remove a large slice of the backlog at once. Raised by stargate_openai_contract size; lowered by openai_counterparty_creditworthiness and by diversification into enterprise_ai_adoption and multicloud_database_revenue. Overhangs valuation_multiple."
+    },
+    {
+      "id": "ai_bubble_verdict",
+      "label": "AI capex bubble verdict",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "The terminal state read of ontology/ai-capex-bubble-domain.json (same node id): whether AI-infrastructure spend and valuations are running ahead of the revenue and returns that can support them. A signal, not a settled fact -- it re-reads each run, and lenses such as china_compute_decoupling or a geopolitical easing can flip it; here it signals ai_capex_bubble_risk.",
+      "external_plug": "ai-capex-bubble-domain.json"
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI-infrastructure overbuild / bubble risk",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "The sector-wide risk that AI-infrastructure capacity is built faster than durable paying demand, so returns on the collective capex disappoint (same node id as the source graph). Independent of Oracle's own execution -- a de-rating force on every name in the complex. In that graph it is driven by capex_revenue_coverage, circular_ai_financing, gpu_backed_lending and counterparty_creditworthiness; here it overhangs valuation_multiple, raises cost_of_capital and lowers market_sentiment.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "competitive_moat_database",
+      "label": "Oracle Database moat / data gravity",
+      "category": "valuation",
+      "proxy": "mission-critical Oracle Database install base, Autonomous Database adoption, multicloud placement",
+      "definition": "The durability of Oracle's core: enterprises run mission-critical workloads on Oracle Database and are slow to migrate, and Oracle Database@AWS/Azure/Google Cloud lets those workloads pull adjacent AI and analytics spend onto OCI (data gravity). The structural reason Oracle can grow infrastructure revenue without winning on price. Raises multicloud_database_revenue, enterprise_ai_adoption and valuation_multiple."
+    },
+    {
+      "id": "rpo_backlog",
+      "label": "Remaining Performance Obligations (RPO)",
+      "category": "growth",
+      "metric": "$638B as of 2026-05-31, +363% YoY; ~$300B attributed to OpenAI / Stargate",
+      "proxy": "contracted-but-not-yet-recognised revenue disclosed quarterly",
+      "definition": "The dollar value of signed contracts not yet recognised as revenue -- the headline number each quarter and the contractual basis for the oci_ramp_trajectory. Raised by ai_compute_demand, stargate_openai_contract, enterprise_ai_adoption and multicloud_database_revenue bookings. Its quality (conversion odds, counterparty mix) is read through rpo_conversion_credibility and customer_concentration_risk."
+    },
+    {
+      "id": "oci_revenue",
+      "label": "Oracle Cloud Infrastructure (IaaS) revenue",
+      "category": "growth",
+      "metric": "$5.8B Q4 FY26, +93% YoY",
+      "proxy": "quarterly OCI / IaaS segment revenue",
+      "definition": "Recognised revenue from Oracle's cloud infrastructure -- compute, GPU clusters, storage, networking. The fastest-growing line and the one the growth thesis keys off. Converts out of rpo_backlog along the oci_ramp_trajectory, gated by datacenter_capacity_mw and gpu_fleet; pressured on price by hyperscaler_neocloud_competition. The main top-line input to revenue growth."
+    },
+    {
+      "id": "oci_ramp_trajectory",
+      "label": "Guided multi-year OCI revenue ramp",
+      "category": "growth",
+      "metric": "OCI revenue ~$18B FY26 -> $32B -> $73B -> $114B -> $144B FY30 (management guidance)",
+      "proxy": "management's year-by-year OCI revenue path put on the record",
+      "definition": "The explicit multi-year OCI revenue schedule management has committed to, underwritten by rpo_backlog. A credibility bet: hitting it re_rates valuation_multiple up and validates guidance_credibility; missing a year would force a violent de-rate. Determines capex_intensity (the spend needed to deliver it) and, as it converts, oci_revenue."
+    },
+    {
+      "id": "multicloud_database_revenue",
+      "label": "Multicloud database revenue (Database@AWS/Azure/Google Cloud)",
+      "category": "growth",
+      "metric": "+404% YoY in Q4 FY26; ~72 multicloud datacenters planned, more than half built",
+      "proxy": "revenue from Oracle Database services deployed inside hyperscaler datacenters",
+      "definition": "Revenue from Oracle Database running on OCI hardware placed inside AWS, Azure and Google Cloud datacenters, so enterprise Oracle-DB workloads sit next to hyperscaler AI services. Higher-margin and stickier than raw GPU rental because it leans on competitive_moat_database. Feeds rpo_backlog and revenue and corroborates oci_revenue growth."
+    },
+    {
+      "id": "cloud_applications_revenue",
+      "label": "Cloud applications (SaaS) revenue",
+      "category": "growth",
+      "metric": "SaaS +10% YoY in Q4 FY26",
+      "proxy": "combined Fusion + NetSuite + industry-cloud SaaS revenue",
+      "definition": "Recurring SaaS revenue from Oracle's applications suite. A steadier low-teens grower that diversifies the story away from pure infrastructure. Built from fusion_erp and netsuite; raised by enterprise_it_budget and by AI-feature pricing; a weighted component of revenue."
+    },
+    {
+      "id": "fusion_erp",
+      "label": "Fusion Cloud ERP / HCM / SCM",
+      "category": "growth",
+      "proxy": "Fusion Cloud application subscription revenue and customer adds",
+      "definition": "Oracle's flagship enterprise cloud application suite for large organisations. Competes with SAP and Workday; benefits from the on-prem-ERP replacement cycle and from AI copilots raising per-seat value. A weighted component of cloud_applications_revenue."
+    },
+    {
+      "id": "netsuite",
+      "label": "NetSuite (mid-market cloud ERP)",
+      "category": "growth",
+      "proxy": "NetSuite subscription revenue and customer count",
+      "definition": "Oracle's cloud ERP for small and mid-market businesses. A steady subscription grower sensitive to small-business formation and enterprise_it_budget. A weighted component of cloud_applications_revenue."
+    },
+    {
+      "id": "license_support_revenue",
+      "label": "Legacy license + software support revenue",
+      "category": "growth",
+      "proxy": "on-prem database/middleware license fees plus the high-margin maintenance annuity",
+      "definition": "Revenue from perpetual on-prem software licences and the recurring support contracts attached to them. Flat-to-declining as workloads migrate to cloud, but very high margin and cash-generative -- the annuity that funds operating_cash_flow and, through it, the datacenter buildout. A shrinking but still-large component of revenue."
+    },
+    {
+      "id": "revenue",
+      "label": "Total revenue",
+      "category": "earnings",
+      "metric": "$19.2B Q4 FY26; FY27 guidance +27-29% YoY",
+      "proxy": "consolidated quarterly / annual revenue",
+      "definition": "The sum of oci_revenue, multicloud_database_revenue, cloud_applications_revenue and license_support_revenue. Its growth rate is accelerating as the cloud lines outgrow the legacy annuity's decline. Feeds operating_margin via operating leverage and is the scale input to earnings_power."
+    },
+    {
+      "id": "datacenter_capacity_mw",
+      "label": "Live datacenter capacity (MW / GW)",
+      "category": "investment",
+      "metric": "~400MW added in Q4 FY26; ~1GW guided to come online in Q1 FY27",
+      "proxy": "megawatts of powered, operational datacenter capacity",
+      "definition": "The stock of powered, operational datacenter capacity available to run customer workloads. The hard ceiling on how much rpo_backlog can convert to oci_revenue in a given quarter -- capacity, not demand, is the binding constraint. Raised by capex_intensity; gated by power_availability and datacenter_buildout_execution. New capacity runs below full utilisation during ramp, temporarily pressuring cloud_gross_margin."
+    },
+    {
+      "id": "gpu_fleet",
+      "label": "Installed GPU fleet",
+      "category": "investment",
+      "proxy": "number and generation of Nvidia (and other) GPUs deployed and available for rental",
+      "definition": "The installed base of AI accelerators inside Oracle's datacenters. The direct capacity input to AI-training and inference revenue within oci_revenue. Raised by capex_intensity; its cost and short useful life drive gpu_useful_life_assumption and weigh on cloud_gross_margin. Also acquired in some contracts where the customer prepays for or supplies the GPUs, which inflates rpo_backlog without Oracle bearing the capex."
+    },
+    {
+      "id": "power_availability",
+      "label": "Electric power availability / grid interconnect",
+      "category": "power",
+      "proxy": "secured power capacity, PPAs, grid-interconnect queue position, on-site generation",
+      "definition": "Access to enough firm electricity to energise new datacenter_capacity_mw. Increasingly the true bottleneck on the buildout -- interconnect queues and generation constraints can strand built shells. Gates datacenter_capacity_mw and enables datacenter_buildout_execution to stay on schedule."
+    },
+    {
+      "id": "datacenter_buildout_execution",
+      "label": "Datacenter buildout execution",
+      "category": "investment",
+      "proxy": "capacity delivered on time vs plan, construction lead times, supply-chain and staffing",
+      "definition": "Oracle's ability to design, permit, build and energise datacenters on the promised cadence (~1GW/quarter). The operational hinge of the whole thesis: on-time delivery converts backlog and earns cheap capital; slippage pushes revenue recognition right. Raised by power_availability; the direct driver of rpo_conversion_credibility."
+    },
+    {
+      "id": "capex_intensity",
+      "label": "Capital expenditure intensity",
+      "category": "cash_flow",
+      "metric": "$55.7B FY26; guided ~$70-90B net FY27",
+      "proxy": "capex as an absolute figure and as a share of revenue / operating cash flow",
+      "definition": "The scale of spend on datacenters, GPUs, networking and land. Determined by the oci_ramp_trajectory Oracle has committed to deliver. Builds datacenter_capacity_mw and gpu_fleet but is running far ahead of operating_cash_flow, so it drives free_cash_flow negative, forces debt_issuance and crowds out buyback_activity."
+    },
+    {
+      "id": "ai_compute_demand",
+      "label": "AI training + inference compute demand",
+      "category": "demand",
+      "proxy": "frontier-lab training cluster demand plus enterprise inference workloads",
+      "definition": "Aggregate demand for GPU compute to train and serve large models. The exogenous-facing pull behind rpo_backlog on the infrastructure side. Raised by ai_capex_cycle_trajectory; expressed for Oracle mainly through large prepaid contracts such as stargate_openai_contract and through enterprise_ai_adoption. Shared id with ontology/ai-capex-cycle-domain.json, where the demand lens (frontier training, inference, agents, efficiency) sits underneath it"
+    },
+    {
+      "id": "stargate_openai_contract",
+      "label": "Stargate / OpenAI capacity contract",
+      "category": "demand",
+      "metric": "~$300B of RPO attributed to it; JV with OpenAI and SoftBank",
+      "proxy": "contracted OCI capacity commitments tied to OpenAI / the Stargate joint venture",
+      "definition": "The multi-year, multi-hundred-billion-dollar commitment for OCI capacity tied to OpenAI via the Stargate JV. The single largest driver of the FY25-26 rpo_backlog step-up and of the growth narrative -- and, being one counterparty, the single largest source of customer_concentration_risk. A genuinely sign-ambiguous node in the graph."
+    },
+    {
+      "id": "openai_counterparty_creditworthiness",
+      "label": "OpenAI ability-to-pay",
+      "category": "risk",
+      "proxy": "OpenAI revenue ramp, funding rounds, cash runway, contract-payment cadence",
+      "definition": "Whether OpenAI can fund and pay its OCI capacity commitments over the contract life. The key uncertainty that determines whether stargate_openai_contract reads as a franchise account or a single point of failure. Improved by OpenAI funding and revenue growth; lowers customer_concentration_risk and raises rpo_conversion_credibility when it strengthens. Oracle-specific specialisation of counterparty_creditworthiness in ontology/ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "enterprise_ai_adoption",
+      "label": "Enterprise AI workload adoption on OCI",
+      "category": "demand",
+      "proxy": "non-frontier-lab customers running AI training/inference and AI-enabled apps on OCI",
+      "definition": "Adoption of OCI for AI workloads by ordinary enterprises rather than frontier labs -- the diversifying, higher-quality demand stream. Pulled onto OCI by competitive_moat_database (data gravity) and enterprise_it_budget. Raises rpo_backlog and, via AI features, cloud_applications_revenue; lowers customer_concentration_risk as it scales."
+    },
+    {
+      "id": "hyperscaler_neocloud_competition",
+      "label": "Hyperscaler + neocloud competition",
+      "category": "competition",
+      "proxy": "AWS/Azure/Google own GPU capacity plus CoreWeave, Crusoe, Nebius and others",
+      "definition": "Competing GPU-cloud supply from the three hyperscalers' own buildouts and from specialist neoclouds. Turns raw GPU rental into a price-competitive commodity, pressuring oci_revenue pricing and cloud_gross_margin, especially before Oracle reaches the scale economics assumed in the ramp model. Least effective against the multicloud_database_revenue stream, which is moated by competitive_moat_database."
+    },
+    {
+      "id": "cloud_gross_margin",
+      "label": "Cloud gross margin",
+      "category": "earnings",
+      "proxy": "gross margin on the combined cloud (IaaS + SaaS) revenue base",
+      "definition": "Revenue less cost of delivery across the cloud lines. Structurally lower for GPU-heavy oci_revenue than for legacy license_support_revenue, so the mix shift is dilutive near-term; further pressured by under-utilised new datacenter_capacity_mw during ramp, by gpu_useful_life_assumption and by hyperscaler_neocloud_competition. Guided to step down in FY27; the bull case needs scale economics to reverse that over time. The main lever on operating_margin."
+    },
+    {
+      "id": "gpu_useful_life_assumption",
+      "label": "GPU / server depreciation assumptions",
+      "category": "unit_economics",
+      "proxy": "assumed useful life of GPUs and servers, and resulting D&A as a share of cloud revenue",
+      "definition": "The useful-life assumption Oracle applies to its GPU and server fleet. A longer assumed life spreads the cost over more years, flattering current cloud_gross_margin and earnings_power; if real hardware life is shorter, it sets up a later step-up in D&A or an asset writedown. An accounting-quality flashpoint the market watches closely across all AI-infrastructure names. Shared id with ontology/ai-capex-cycle-domain.json, where the generic depreciation-life / accounting-quality flashpoint is defined"
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating margin",
+      "category": "earnings",
+      "proxy": "operating income / total revenue, non-GAAP and GAAP",
+      "definition": "cloud_gross_margin and the legacy annuity's margin, less operating expense, as a share of revenue. Supported by operating leverage as revenue accelerates; pressured by the cloud mix shift and buildout-phase costs. Feeds net_income."
+    },
+    {
+      "id": "net_income",
+      "label": "Net income",
+      "category": "earnings",
+      "proxy": "GAAP and non-GAAP net income per quarter / year",
+      "definition": "operating_margin applied to revenue, net of interest_expense and tax. Interest on the growing debt stack is an increasing drag; the direct input to earnings_power and non_gaap_eps."
+    },
+    {
+      "id": "interest_expense",
+      "label": "Interest expense",
+      "category": "external_plug",
+      "proxy": "cash interest on outstanding debt, net of capitalised interest",
+      "definition": "The cost of servicing the debt raised to fund capex_intensity. Rises with net_debt and with cost_of_capital; a growing subtraction from net_income that scales with each new bond issuance.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "non_gaap_eps",
+      "label": "Non-GAAP earnings per share",
+      "category": "earnings",
+      "metric": "Q1 FY27 guidance $1.72-1.76",
+      "proxy": "diluted non-GAAP EPS per quarter / year",
+      "definition": "net_income (non-GAAP) divided by share count. The headline number management guides to and the Street trades on. Supported marginally by buyback_activity where it continues; the direct per-share input to earnings_power and the basis for earnings_surprise."
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "cash_flow",
+      "metric": "-$23.7B FY26 (operating cash flow $32.0B less capex $55.7B); guided to stay negative through FY27",
+      "proxy": "operating cash flow less capital expenditure",
+      "definition": "The cash left after funding the buildout. Deeply negative through the FY26-27 capex wave -- the core bear point. Lowered by capex_intensity, raised by operating_cash_flow. When it stays negative it forces debt_issuance and pressures credit_rating; an inflection back toward positive is the single clearest bull trigger."
+    },
+    {
+      "id": "operating_cash_flow",
+      "label": "Operating cash flow",
+      "category": "cash_flow",
+      "metric": "$32.0B FY26",
+      "proxy": "cash generated by operations before capex",
+      "definition": "Cash from the running business, anchored by the high-margin license_support_revenue annuity and growing SaaS base. Funds the first tranche of capex_intensity before debt takes over; the positive term in free_cash_flow. Shared id with accounting-fundamentals-domain.json (operating_cash_flow)."
+    },
+    {
+      "id": "debt_issuance",
+      "label": "Debt issuance",
+      "category": "balance_sheet",
+      "metric": "~$43B raised FY26 incl. a record $25B bond; ~$40B more guided FY27",
+      "proxy": "gross new bond and loan issuance per year",
+      "definition": "New borrowing to bridge the gap between capex_intensity and internally generated cash. Forced higher when free_cash_flow is negative; raises net_debt and, through it, interest_expense and leverage. The visible sign of circular_ai_financing when the borrowed money builds capacity for a customer that is itself externally financed."
+    },
+    {
+      "id": "net_debt",
+      "label": "Net debt / leverage",
+      "category": "balance_sheet",
+      "proxy": "total debt less cash; net-debt-to-EBITDA",
+      "definition": "The outstanding debt stack net of cash. Rises with each debt_issuance while free_cash_flow stays negative. Raises interest_expense and debt_to_equity, and a rising trajectory is what rating agencies act on -- the transmission into credit_rating and cost_of_capital."
+    },
+    {
+      "id": "credit_rating",
+      "label": "Credit rating / outlook",
+      "category": "balance_sheet",
+      "proxy": "Moody's / S&P / Fitch ratings and outlooks on Oracle senior debt",
+      "definition": "The rating agencies' view of Oracle's debt, currently investment-grade with leverage under watch as the capex plan runs. Lowered by rising net_debt / debt_to_equity and by sustained negative free_cash_flow. A downgrade widens credit spreads, raising cost_of_capital and interest_expense on future issuance."
+    },
+    {
+      "id": "debt_to_equity",
+      "label": "Debt-to-equity ratio",
+      "category": "balance_sheet",
+      "proxy": "total debt / total shareholders' equity",
+      "definition": "Balance-sheet leverage. Elevated for Oracle both because of the capex-driven debt build and because years of buyback_activity have shrunk book equity. Rises with net_debt; a direct input to credit_rating. Shared id with accounting-fundamentals-domain.json (debt_to_equity)."
+    },
+    {
+      "id": "return_on_capital_employed",
+      "label": "Return on capital employed",
+      "category": "returns",
+      "proxy": "operating profit / (net debt + equity), on the swelling datacenter asset base",
+      "definition": "The incremental return Oracle earns on the capital sunk into the buildout. The measure that ultimately decides whether the capex wave creates or destroys value: a rising asset base with flat operating profit during the ramp depresses it near-term, and the bull case needs it to recover as capacity fills. Shared id with accounting-fundamentals-domain.json (return_on_capital_employed)."
+    },
+    {
+      "id": "circular_ai_financing",
+      "label": "Circular / vendor AI-financing concern",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "AI-infrastructure demand that is partly self-referential, capacity providers borrowing to build for customers whose funding traces back to the same chip / cloud vendors and investors (same node id as the source graph). For Oracle it is signalled locally by heavy debt_issuance against single-counterparty contracts and, when visible, lowers rpo_conversion_credibility (is the demand durable and independently funded?).",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Share buyback activity",
+      "category": "cash_flow",
+      "proxy": "quarterly repurchase dollars and share-count trend",
+      "definition": "Oracle's historically large repurchase program, now sharply throttled as capital is redirected to capex_intensity. A weak positive on non_gaap_eps and orcl_stock_value while it continues; its reduction is a direct consequence of the buildout's cash demands. Shared id with accounting-fundamentals-domain.json (buyback_activity)."
+    },
+    {
+      "id": "analyst_consensus",
+      "label": "Analyst consensus (rating / target / estimates)",
+      "category": "sentiment",
+      "metric": "~32-analyst average target ~$260 vs ~$159 price (2026-09-04)",
+      "proxy": "mean rating, consensus target price, revenue / EPS estimate revisions",
+      "definition": "Sell-side view of ORCL, currently well above the traded price -- the Street still models the ramp but the market is discounting execution and balance-sheet risk. Moved by earnings_surprise and by changes to the oci_ramp_trajectory guidance; re_rates valuation_multiple and is itself a readout of market_sentiment."
+    },
+    {
+      "id": "guidance_credibility",
+      "label": "Management guidance credibility",
+      "category": "sentiment",
+      "proxy": "track record of hitting the year-by-year OCI numbers management has put on the record",
+      "definition": "How much weight the market puts on management's explicit multi-year OCI revenue path. Enhanced by consecutive beats and on-time capacity delivery; damaged by any miss to a number that was specifically guided. Raises rpo_conversion_credibility and market_sentiment. Larry Ellison's public conviction is a large input via founder_leadership."
+    },
+    {
+      "id": "founder_leadership",
+      "label": "Founder / chairman leadership (Ellison)",
+      "category": "sentiment",
+      "proxy": "Larry Ellison's strategic direction, capital-allocation conviction and public commentary; CTO/chairman role",
+      "definition": "Founder-chairman influence over Oracle's strategy and its willingness to make a large, debt-financed, concentrated bet on AI infrastructure. Raises guidance_credibility and, when the thesis is working, market_sentiment; also a key-man risk given his age and central role -- a sign-ambiguous factor."
+    },
+    {
+      "id": "insider_transactions",
+      "label": "Insider transactions (Form 4)",
+      "category": "sentiment",
+      "metric": "net open-market insider shares bought vs sold (Form 4 code P vs S), excluding code F tax-withholding and code M RSU conversions",
+      "proxy": "SEC Form 4 filings by officers/directors; 10b5-1 plan adoptions and cancellations",
+      "definition": "Discretionary buying or selling of Oracle stock by its officers and directors. Only open-market sales (code S) and purchases (code P) carry information; tax-withholding dispositions (code F) on vesting RSUs are mechanical. Pre-scheduled 10b5-1 sales are weaker signals than ad-hoc ones. A cluster of discretionary selling lowers market_sentiment and questions guidance_credibility; founder_leadership selling is the highest-weight instance."
+    },
+    {
+      "id": "founder_share_pledge",
+      "label": "Founder share pledge (Ellison loan collateral)",
+      "category": "risk",
+      "metric": "Oracle shares Ellison has pledged against personal loans, and that count as a % of his stake",
+      "proxy": "the 'pledged shares' footnote in the annual DEF 14A proxy",
+      "definition": "Oracle shares the founder has posted as collateral for personal loans that fund ventures outside Oracle. A falling price_momentum raises the chance of a margin call, which could force insider_transactions (sales or extra collateral). That forced supply is an overhang on orcl_stock_value, independent of fundamentals."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum",
+      "category": "positioning",
+      "metric": "down ~59% from ~Sept-2025 peak as of early Sept 2026",
+      "proxy": "trend vs 50 / 200-day moving average, distance from 52-week high / low",
+      "definition": "The stock's own trend, sharply negative off the 2025 peak despite record operating results. Fed by market_sentiment and earnings_surprise; transmits back into market_sentiment and, via a higher cost of equity, into cost_of_capital and the affordability of capex_intensity."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "Market sentiment (bull / bear state)",
+      "category": "sentiment",
+      "proxy": "options positioning, short interest, retail / institutional mood on the name",
+      "definition": "The aggregate mood on the stock. Fed by earnings_surprise, analyst_consensus, guidance_credibility and the broader ai_capex_bubble_risk narrative; read out through price_momentum. Re_rates valuation_multiple and moves orcl_stock_value around fundamental value near-term."
+    },
+    {
+      "id": "earnings_surprise",
+      "label": "Earnings surprise (actual vs expected)",
+      "category": "sentiment",
+      "proxy": "reported RPO, OCI growth, cloud gross margin and EPS vs consensus / guidance",
+      "definition": "The gap between the quarterly print and expectations. For Oracle the market weights the RPO figure, the OCI growth rate vs guide and the cloud_gross_margin trajectory more than headline EPS. Moves analyst_consensus and market_sentiment; the next read is Q1 FY2027 on 2026-09-10."
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI-infrastructure capex cycle trajectory",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "Does aggregate AI-infrastructure investment keep expanding, plateau, or draw down over the next 4-8 quarters -- the source graph's terminal node. The demand-side backdrop for Oracle's OCI / AI arm: sustained expansion keeps ai_compute_demand and enterprise_ai_adoption firm; a plateau or drawdown hits both and is what rpo_conversion_credibility ultimately rides on. That graph carries the drivers underneath it -- capex_revenue_coverage, financing, power, unit economics.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "enterprise_it_budget",
+      "label": "Enterprise IT budget backdrop",
+      "category": "exogenous",
+      "proxy": "global enterprise software and cloud spending growth",
+      "definition": "Exogenous backdrop -- corporate willingness to spend on software and cloud. The macro plug on the applications side: raises cloud_applications_revenue and enterprise_ai_adoption when firm, pressures both in a downturn. Steadier and less AI-levered than ai_capex_cycle_trajectory."
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate",
+      "category": "external_plug",
+      "proxy": "FOMC target range / effective fed funds rate",
+      "definition": "The US overnight policy rate set by the FOMC. Front-end anchor for us_treasury_yields and corporate_credit_spreads, which are the actual transmission into Oracle's cost_of_capital and interest_expense. More material for Oracle than for a typical mega-cap software name because of the debt-funded buildout; a secondary drag on the AI-infrastructure demand complex via ai_capex_bubble_risk.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "The risk-free USD term rate = expected fed_funds_rate path + term premium. The base rate Oracle's bond issuance prices off and the risk-free component of the discount rate applied to its long-dated OCI cash flows.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "corporate_credit_spreads",
+      "label": "Corporate credit spreads",
+      "category": "external_plug",
+      "proxy": "IG / HY option-adjusted spread over Treasuries",
+      "definition": "Compensation over us_treasury_yields for corporate default risk, which widens as fed_funds_rate tightens financial conditions. Sets the marginal cost of Oracle's debt_issuance on top of the risk-free rate; especially sensitive for Oracle because heavy issuance has pushed leverage toward the lower end of investment grade.",
+      "external_plug": "us-macro-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "orcl_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The cash-flow half: fundamental value is capitalised recurring earnings_power times valuation_multiple."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "orcl_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The re-rating half: the same earnings_power is worth more or less as the multiple the market pays for the growth story changes."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "orcl_stock_value",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Repurchases support the share count and signal confidence, but the program is throttled while capex has priority; with the market currently rewarding investment in the contractually-backed ramp over capital return -- and freed-up cash as likely to go to debt paydown as to buybacks -- more buyback is not clearly value-accretive here, so the sign on value is indeterminate. This deliberately breaks the cost_of_capital -> capex_intensity -> buyback_activity -> value double-negative, which otherwise composes to a spurious 'higher rates raise the stock' path."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "orcl_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sentiment moves the traded price around fundamental value in the near term, ahead of fundamentals confirming a turn either way."
+    },
+    {
+      "from": "net_income",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Normalised net income is the direct base of sustainable earnings power."
+    },
+    {
+      "from": "non_gaap_eps",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Per-share earnings is what the market ultimately capitalises into a per-share valuation."
+    },
+    {
+      "from": "interest_expense",
+      "to": "net_income",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Cash interest on the debt stack is a direct subtraction from pre-tax income and grows with each bond issuance."
+    },
+    {
+      "from": "operating_margin",
+      "to": "net_income",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Operating income applied to revenue, net of interest and tax, is the direct build to net income."
+    },
+    {
+      "from": "cloud_gross_margin",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cloud is the growing share of the mix, so its gross margin increasingly sets the blended operating margin for a given opex base."
+    },
+    {
+      "from": "revenue",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Operating leverage: as revenue accelerates against a slower-growing fixed cost base, operating margin expands."
+    },
+    {
+      "from": "revenue",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Scale is the top-line input; faster revenue growth compounds into the earnings base the market capitalises."
+    },
+    {
+      "from": "net_income",
+      "to": "non_gaap_eps",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The numerator of the per-share calculation."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "non_gaap_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A lower share count lifts EPS for a given net income, but the throttled buyback makes this a minor effect now."
+    },
+    {
+      "from": "return_on_capital_employed",
+      "to": "earnings_power",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "As the datacenter asset base swells, the market watches whether incremental returns on that capital justify the spend; a depressed ROCE during the ramp is expected, a failure to recover is not."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "return_on_capital_employed",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A fast-growing capital base ahead of the operating profit the assets will generate mechanically depresses ROCE through the buildout phase."
+    },
+    {
+      "from": "oci_revenue",
+      "to": "return_on_capital_employed",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "As booked capacity fills and converts to revenue, operating profit catches up to the asset base and ROCE recovers."
+    },
+    {
+      "from": "oci_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A weighted and fast-growing component of consolidated revenue."
+    },
+    {
+      "from": "multicloud_database_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A weighted, very-fast-growing component of consolidated revenue."
+    },
+    {
+      "from": "cloud_applications_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A weighted component of consolidated revenue."
+    },
+    {
+      "from": "license_support_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A large but shrinking weighted component; its decline is the drag the cloud lines are outgrowing."
+    },
+    {
+      "from": "fusion_erp",
+      "to": "cloud_applications_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A weighted component of the SaaS total."
+    },
+    {
+      "from": "netsuite",
+      "to": "cloud_applications_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A weighted component of the SaaS total."
+    },
+    {
+      "from": "enterprise_it_budget",
+      "to": "cloud_applications_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "SaaS seat growth and upsell track the corporate software-spending backdrop."
+    },
+    {
+      "from": "enterprise_ai_adoption",
+      "to": "cloud_applications_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "AI copilots and agents embedded in Fusion / NetSuite raise per-seat value and attach."
+    },
+    {
+      "from": "multicloud_database_revenue",
+      "to": "oci_revenue",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Both are driven by the same data-gravity pull onto OCI, so they tend to move together even though they are reported on separate lines."
+    },
+    {
+      "from": "ai_compute_demand",
+      "to": "rpo_backlog",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Compute-hungry model training and inference is the pull behind the large multi-year capacity contracts that fill the backlog."
+    },
+    {
+      "from": "stargate_openai_contract",
+      "to": "rpo_backlog",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A single multi-hundred-billion-dollar commitment; the largest driver of the FY25-26 RPO step-up."
+    },
+    {
+      "from": "enterprise_ai_adoption",
+      "to": "rpo_backlog",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Non-lab enterprises signing multi-year OCI capacity deals for AI workloads add diversified backlog."
+    },
+    {
+      "from": "multicloud_database_revenue",
+      "to": "rpo_backlog",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Multi-year Database@hyperscaler commitments are booked into RPO as they are signed."
+    },
+    {
+      "from": "ai_compute_demand",
+      "to": "stargate_openai_contract",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The scale of frontier-model compute need is the reason a commitment of this size exists at all."
+    },
+    {
+      "from": "credit_rating",
+      "to": "ai_capex_bubble_risk",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Oracle's own rating trajectory (S&P BBB- since 2026-07-09, Moody's negative outlook) and dated events like the 2026-09-24 Project Jupiter force-majeure notice to Blue Owl are a live, company-specific instance of the counterparty_creditworthiness driver the source graph (ontology/ai-capex-cycle-domain.json) builds ai_capex_bubble_risk on -- Oracle is one of the named leveraged operators feeding that sector-wide read, not just a recipient of it. A downgrade or a fresh funding-stress event here is evidence for the theme graph's own watch_next, independent of the top-down overhangs edge already running the other way."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "ai_compute_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Industry-wide AI investment is the exogenous backdrop that sustains compute demand."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "enterprise_ai_adoption",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A sustained industry AI-capex cycle keeps enterprise AI budgets and OCI workload adoption firm; a plateau removes that tailwind."
+    },
+    {
+      "from": "enterprise_it_budget",
+      "to": "enterprise_ai_adoption",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Enterprises fund AI workloads out of the same IT budget envelope; a firm backdrop widens adoption."
+    },
+    {
+      "from": "competitive_moat_database",
+      "to": "multicloud_database_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The mission-critical Oracle Database install base is the demand Oracle Database@AWS/Azure/Google Cloud monetises."
+    },
+    {
+      "from": "competitive_moat_database",
+      "to": "enterprise_ai_adoption",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Data gravity: enterprises run AI workloads where their system-of-record data already lives, pulling that spend onto OCI."
+    },
+    {
+      "from": "rpo_backlog",
+      "to": "oci_ramp_trajectory",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The guided multi-year OCI revenue path is the recognition schedule of the contracted backlog."
+    },
+    {
+      "from": "oci_ramp_trajectory",
+      "to": "oci_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "As contracts convert on the guided schedule they become recognised OCI revenue."
+    },
+    {
+      "from": "rpo_backlog",
+      "to": "oci_revenue",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Backlog converts to revenue with a lag set by capacity delivery, not instantly; a larger backlog raises the future revenue run-rate."
+    },
+    {
+      "from": "oci_ramp_trajectory",
+      "to": "capex_intensity",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Delivering the committed revenue path requires building the datacenter and GPU capacity to serve it."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "datacenter_capacity_mw",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Capex on land, shells, power and fit-out is what adds live megawatts."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "gpu_fleet",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A large share of capex is GPU purchases (where Oracle, not the customer, funds them)."
+    },
+    {
+      "from": "power_availability",
+      "to": "datacenter_capacity_mw",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A built shell without firm power is not live capacity; interconnect and generation set the ceiling."
+    },
+    {
+      "from": "datacenter_buildout_execution",
+      "to": "datacenter_capacity_mw",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Capacity only comes online as fast as Oracle can design, permit, construct and energise it."
+    },
+    {
+      "from": "power_availability",
+      "to": "datacenter_buildout_execution",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Secured power ahead of construction keeps projects on the promised cadence rather than stranded."
+    },
+    {
+      "from": "datacenter_capacity_mw",
+      "to": "oci_revenue",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Recognisable OCI revenue in a quarter cannot exceed the workloads live capacity can actually run -- capacity is the binding constraint, not demand."
+    },
+    {
+      "from": "gpu_fleet",
+      "to": "oci_revenue",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "AI compute revenue is capped by the number and generation of accelerators installed and available to rent."
+    },
+    {
+      "from": "datacenter_buildout_execution",
+      "to": "rpo_conversion_credibility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Delivering the promised capacity on schedule is the proof that the backlog will convert to revenue and cash on time."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "rpo_conversion_credibility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A track record of hitting specifically-guided numbers raises the market's assessed conversion probability."
+    },
+    {
+      "from": "openai_counterparty_creditworthiness",
+      "to": "rpo_conversion_credibility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The largest single contract only converts to cash if the counterparty can pay; a stronger OpenAI raises overall conversion odds."
+    },
+    {
+      "from": "circular_ai_financing",
+      "to": "rpo_conversion_credibility",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "If demand is propped up by self-referential vendor financing, the durability and collectibility of the backlog is in doubt."
+    },
+    {
+      "from": "gpu_fleet",
+      "to": "cloud_gross_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "GPU-heavy infrastructure carries a much lower gross margin than legacy software; a larger GPU mix dilutes the blended cloud margin."
+    },
+    {
+      "from": "oci_revenue",
+      "to": "cloud_gross_margin",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Mix shift toward lower-margin infrastructure and away from high-margin license/support compresses the blend near-term; scale economics are expected to offset this later."
+    },
+    {
+      "from": "license_support_revenue",
+      "to": "cloud_gross_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The legacy annuity is very high margin; while it is still large it holds the blended margin up."
+    },
+    {
+      "from": "datacenter_capacity_mw",
+      "to": "cloud_gross_margin",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Newly energised capacity runs below full utilisation during ramp, so its fixed costs hit margin before the matching revenue arrives."
+    },
+    {
+      "from": "gpu_useful_life_assumption",
+      "to": "cloud_gross_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Shorter assumed useful life raises depreciation per dollar of cloud revenue, directly reducing reported gross margin."
+    },
+    {
+      "from": "gpu_useful_life_assumption",
+      "to": "earnings_power",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A longer assumed life flatters current earnings; if hardware life is really shorter, it sets up a later D&A step-up or writedown -- an accounting-quality risk to the earnings base."
+    },
+    {
+      "from": "hyperscaler_neocloud_competition",
+      "to": "cloud_gross_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Competing GPU-cloud supply pushes rental prices toward commodity levels, squeezing margin."
+    },
+    {
+      "from": "hyperscaler_neocloud_competition",
+      "to": "oci_revenue",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Some capacity demand is won by the hyperscalers' own buildouts and the neoclouds rather than Oracle."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "free_cash_flow",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Capex is subtracted from operating cash flow to get free cash flow; at $55.7B against $32B of OCF it drives FCF sharply negative."
+    },
+    {
+      "from": "operating_cash_flow",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The positive term in the free-cash-flow bridge."
+    },
+    {
+      "from": "license_support_revenue",
+      "to": "operating_cash_flow",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The high-margin maintenance annuity is the most cash-generative part of the business and underpins operating cash flow."
+    },
+    {
+      "from": "revenue",
+      "to": "operating_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Revenue growth, and prepayments on some AI contracts, feed operating cash flow ahead of revenue recognition."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "debt_issuance",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The more negative free cash flow is, the more new borrowing is needed to fund the buildout; a return toward positive FCF would reduce issuance."
+    },
+    {
+      "from": "debt_issuance",
+      "to": "net_debt",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Each bond or loan adds to the outstanding debt stack net of cash."
+    },
+    {
+      "from": "net_debt",
+      "to": "interest_expense",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More debt outstanding means more cash interest to service it."
+    },
+    {
+      "from": "net_debt",
+      "to": "debt_to_equity",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rising debt against a book-equity base thinned by years of buybacks lifts the leverage ratio."
+    },
+    {
+      "from": "net_debt",
+      "to": "credit_rating",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A rising net-debt / EBITDA trajectory is the primary trigger for rating-agency downgrades."
+    },
+    {
+      "from": "debt_to_equity",
+      "to": "credit_rating",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "High balance-sheet leverage is a direct input to the rating assessment."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "credit_rating",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sustained negative free cash flow pressures the rating; an inflection toward positive relieves it."
+    },
+    {
+      "from": "credit_rating",
+      "to": "cost_of_capital",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher rating means tighter credit spreads and cheaper debt; a downgrade widens spreads and raises the cost of every future issuance."
+    },
+    {
+      "from": "interest_expense",
+      "to": "earnings_power",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A growing fixed charge ahead of the operating income the funded assets will eventually produce."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "buyback_activity",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Cash is redirected from repurchases to the datacenter buildout."
+    },
+    {
+      "from": "debt_issuance",
+      "to": "circular_ai_financing",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Heavy borrowing to build capacity for externally-financed AI customers is the visible marker of the circular-financing concern."
+    },
+    {
+      "from": "stargate_openai_contract",
+      "to": "customer_concentration_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Putting ~$300B of a ~$638B backlog with one counterparty is the concentration."
+    },
+    {
+      "from": "openai_counterparty_creditworthiness",
+      "to": "customer_concentration_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A well-funded, revenue-generating OpenAI turns the concentration from a single point of failure into a franchise account."
+    },
+    {
+      "from": "enterprise_ai_adoption",
+      "to": "customer_concentration_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Diversified enterprise backlog dilutes the share resting on any one customer."
+    },
+    {
+      "from": "multicloud_database_revenue",
+      "to": "customer_concentration_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A broad base of enterprise database customers is the opposite of single-counterparty concentration."
+    },
+    {
+      "from": "rpo_conversion_credibility",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The more the market believes the backlog becomes cash on schedule, the higher the multiple it pays for the growth path."
+    },
+    {
+      "from": "oci_ramp_trajectory",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The committed multi-year growth path is what re-rated Oracle from a value multiple to a growth multiple; progress on it sustains the re-rating."
+    },
+    {
+      "from": "competitive_moat_database",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A durable, moated core justifies a premium multiple versus a pure commodity-infrastructure business."
+    },
+    {
+      "from": "customer_concentration_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A backlog resting on one counterparty caps how much the market will pay for it, independent of any quarter's results."
+    },
+    {
+      "from": "ai_bubble_verdict",
+      "to": "ai_capex_bubble_risk",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Mirrors the source graph's own ai_bubble_verdict -> ai_capex_bubble_risk edge, so the diagnostic graph's dated verdict enters Oracle's inference as evidence. A signal, not a determinant: when the verdict flips (e.g. geopolitical or funding stress easing), Oracle's bubble overhang follows."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A sector-wide overbuild fear compresses multiples across the AI-infrastructure complex regardless of a single company's execution."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher discount rate mechanically compresses every forward multiple."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A souring view of the AI-infrastructure trade widens the credit spreads and equity risk premium the market demands."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising target prices and upgrades pull the traded multiple toward the new consensus."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Bullish positioning expands the multiple ahead of fundamentals confirming a turn."
+    },
+    {
+      "from": "orcl_stock_value",
+      "to": "cost_of_capital",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A higher share price lowers the cost of equity and makes any equity-funded slice of the buildout cheaper; the sharp fall from the 2025 peak has done the reverse."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "capex_intensity",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A higher cost of funding the buildout constrains how much capex Oracle can sustainably commit to, tightening the reflexive loop when the stock falls."
+    },
+    {
+      "from": "founder_leadership",
+      "to": "guidance_credibility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Ellison's public conviction and capital-allocation authority are a large part of why the market takes the multi-year numbers seriously."
+    },
+    {
+      "from": "founder_leadership",
+      "to": "orcl_stock_value",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Founder vision is a support while the thesis works, but concentration of strategic authority in one person of advanced age is also a key-man risk."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Belief that management will deliver what it guided is a direct input to the bull/bear mood."
+    },
+    {
+      "from": "rpo_backlog",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The RPO figure is the number the market reacts to most on print day."
+    },
+    {
+      "from": "oci_revenue",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The OCI growth rate versus the guided band is the second key print-day number."
+    },
+    {
+      "from": "cloud_gross_margin",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The margin trajectory versus the guided step-down is a swing factor: better-than-feared is a positive surprise, a sharper drop a negative one."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Any sign of the FCF deficit narrowing (or widening) is read heavily given the funding overhang."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "analyst_consensus",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A beat (or a change to the multi-year guide) directly moves forward estimates and ratings."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "How the print lands relative to expectations moves the near-term mood on the name."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sell-side tone is a major input to the aggregate bull/bear read."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "market_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "An 'AI overbuild' narrative is a persistent background drag on sentiment for the whole complex, flaring around sector data points."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "price_momentum",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Improving or worsening mood feeds directly into the stock's trend."
+    },
+    {
+      "from": "price_momentum",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Reflexive: a stock trending one way attracts positioning and commentary that reinforce the trend."
+    },
+    {
+      "from": "price_momentum",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "A sustained down-trend raises the effective cost of equity for any capital raise; a strong up-trend lowers it."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The expected policy path anchors the curve; the term premium sits on top. Mirrors the same edge in us-macro-domain.json, kept local so the rate channel is traceable within this graph."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "corporate_credit_spreads",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Tighter policy and QT tighten financial conditions and widen spreads, conditional on the cycle. Mirrors us-macro-domain.json."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The risk-free term rate is the base of both the discount rate applied to Oracle's long-dated OCI cash flows and the coupon on its new debt."
+    },
+    {
+      "from": "corporate_credit_spreads",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The default-risk premium Oracle pays over Treasuries; a large term given how much of the buildout is debt-funded near the IG/HY boundary."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "interest_expense",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Each new bond in the ~$40B/yr issuance program prices off the prevailing Treasury curve; a higher curve lifts the blended coupon as debt rolls."
+    },
+    {
+      "from": "corporate_credit_spreads",
+      "to": "interest_expense",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "New and refinanced issuance pays Treasuries plus spread; wider spreads raise cash interest directly."
+    },
+    {
+      "from": "corporate_credit_spreads",
+      "to": "credit_rating",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Persistently wide spreads on Oracle paper are a market signal that often precedes or accompanies a rating-agency downgrade."
+    },
+    {
+      "from": "corporate_credit_spreads",
+      "to": "openai_counterparty_creditworthiness",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "OpenAI's funders and the Stargate financing structure draw on credit markets; wider spreads raise their cost of capital and tighten the funding behind the contract payments."
+    },
+    {
+      "from": "insider_transactions",
+      "to": "market_sentiment",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Discretionary insider selling reads bearish and buying bullish; routine RSU tax-withholding and small 10b5-1 sales carry little information, so the sign depends on the kind of transaction."
+    },
+    {
+      "from": "founder_leadership",
+      "to": "insider_transactions",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Ellison's ~40% stake makes any sale plan of his the dominant insider-flow event (e.g. the 50M-share 10b5-1 plan adopted and cancelled in Sept 2026)."
+    },
+    {
+      "from": "price_momentum",
+      "to": "founder_share_pledge",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A lower share price shrinks the collateral value behind the loans, moving them toward margin-call thresholds (which are not disclosed)."
+    },
+    {
+      "from": "founder_share_pledge",
+      "to": "insider_transactions",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A margin call can force either sales of pledged shares or more pledging, which shows up as insider supply."
+    },
+    {
+      "from": "founder_share_pledge",
+      "to": "orcl_stock_value",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "About 36% of the founder's stake is encumbered, which creates a potential forced-sale supply that the market discounts, most of all in drawdowns."
+    },
+    {
+      "from": "founder_leadership",
+      "to": "founder_share_pledge",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Ellison's outside ventures (Paramount Skydance / WBD) set how much he borrows against his Oracle stake."
+    }
+  ]
+}

@@ -1,0 +1,1377 @@
+{
+  "meta": {
+    "title": "Bank of Japan policy decision — ontology graph",
+    "as_of": "2026-09-18",
+    "frame": "A standalone graph, on the same meta / relation_types / nodes / edges schema as us-macro-domain.json and fed-rate-hike-signal-domain.json, of the terms that set the odds of a rate HIKE at the next BoJ Monetary Policy Meeting. It is the mirror of fed-rate-hike-signal-domain.json for Japan, but the topology is derived from Japan's actual regime rather than copied: the BoJ is normalising OUT of zero rates, so the decisive judgment is not an output gap but whether 2% inflation is being achieved in a SUSTAINABLE, wage-driven way — the Shunto spring wage round, real-wage turn, SME pass-through and firms' price-setting behaviour are first-class nodes. The yen is a two-sided policy variable, not just an output: a weak yen imports cost-push inflation AND generates political pressure to hike, while a disorderly yen rally from a carry unwind can VETO a hike (the Aug-2024 lesson / 'Ueda put'). FX intervention sits with the MOF, not the BoJ, so it is a separate lever. Every term is defined only in terms of other terms here; six nodes are imported as external_plug from us-macro-domain.json. Nothing in the codebase consumes this file — reference material for reading the BoJ-decision regime, tracked in git, an update needs its own commit.",
+    "seed_terms": [
+      "boj_policy_rate",
+      "japan_core_cpi",
+      "shunto_wage_round",
+      "real_wage_growth_jp",
+      "usd_jpy",
+      "us_japan_rate_differential",
+      "mof_fx_intervention",
+      "carry_trade_positioning",
+      "jgb_yields",
+      "jgb_purchase_taper",
+      "fed_funds_rate",
+      "us_treasury_yields",
+      "global_risk_sentiment",
+      "crude_oil_price"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target. Trace every path into boj_hike_probability: the net of the hawkish signals (which raise it) and the dovish offsets (which lower it, toward hold) is the reading — BUT a 'gates' edge is a veto: an extreme risk-off state or a disorderly carry unwind can hold the rate even with a strong domestic case. A cut is not on the table in this regime; the dovish tail is 'hold for longer', not 'ease'.",
+      "hawkish_signals": [
+        "japan_underlying_inflation and services_prices sustained at or above 2%; japan_core_cpi above 2% for an extended run",
+        "a strong shunto_wage_round (headline >5%, base pay >3%), especially if sme_wage_passthrough is broadening",
+        "real_wage_growth_jp turning and holding positive — the BoJ's stated green light",
+        "a positive japan_output_gap, tight labour_market_tightness, firm tankan_survey capex and a high output-price DI (corporate_pricing_behaviour)",
+        "inflation_expectations_jp drifting up to and anchoring at 2% — read as success, i.e. room to normalise",
+        "a sharply weak yen (high usd_jpy): both import_price_inflation and yen_weakness_political_pressure push the same way",
+        "a wide us_japan_rate_differential feeding yen weakness; hawkish boj_communication (Takata / Tamura dissents, Ueda flagging 'on track')"
+      ],
+      "dovish_offsets": [
+        "a carry_trade_positioning unwind or a risk-off global_risk_sentiment shock — the clearest single way a hike comes off the table (gates)",
+        "the Fed cutting hard / a US recession signal — a weaker global cycle the BoJ is historically reluctant to hike into",
+        "real_wage_growth_jp back negative; private_consumption_jp still contracting — the cycle not self-sustaining",
+        "a disappointing shunto_wage_round or sme_wage_passthrough failing to broaden",
+        "imported inflation fading as the yen strengthens while services_prices are still soft — 'bad inflation gone, good inflation absent'",
+        "jgb_market_functioning strain limiting jgb_purchase_taper; a heavy japan_fiscal_stance package raising fiscal-dominance concern",
+        "a hike-shy political_calendar_jp window (leadership contest / election); a successful mof_fx_intervention that removes the yen urgency"
+      ],
+      "loops": {
+        "yen_stabilising": "usd_jpy up (weak yen) -> import_price_inflation + yen_weakness_political_pressure up -> boj_hike_probability up -> boj_policy_rate up -> us_japan_rate_differential narrows -> usd_jpy down. Self-damping — a hike is partly a yen-defence tool.",
+        "carry_veto": "usd_jpy down fast (yen rally) -> carry_trade_positioning unwind -> global_risk_sentiment risk-off -> gates boj_hike_probability DOWN. Tension: the yen rally does the BoJ's currency job for it while removing its room to act on schedule (Aug 2024).",
+        "wage_price_virtuous": "shunto_wage_round up -> nominal_wage_growth + real_wage_growth_jp up -> private_consumption_jp up -> corporate_pricing_behaviour firmer -> services_prices up -> japan_underlying_inflation up -> sustainable_wage_price_cycle confirmed -> boj_hike_probability up; and higher inflation_expectations_jp feed the next Shunto. Reinforcing — the cycle the BoJ is trying to lock in.",
+        "fed_gate": "fed_funds_rate down -> us_japan_rate_differential narrows -> usd_jpy down -> import_price_inflation down (removes a cost-push hike rationale) AND relieves political pressure AND cuts carry-unwind fear -> net gives the BoJ room to hike on its own domestic timetable, provided the yen move is orderly."
+      }
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all"
+  },
+  "nodes": [
+    {
+      "id": "boj_hike_probability",
+      "label": "Rate-hike probability (next BoJ MPM)",
+      "category": "outcome",
+      "proxy": "OIS-implied P(hike >=25bp) at the next Monetary Policy Meeting; economist survey odds",
+      "definition": "The outcome node. The odds the BoJ Policy Board raises the uncollateralised overnight call rate target at its next scheduled meeting, versus hold. Raised by a sustained underlying-inflation overshoot achieved through a self-sustaining wage-price cycle, a strong Shunto, positive real wages, a positive output gap, a tight labour market, firm corporate pricing behaviour, anchored-at-2% inflation expectations, a weak yen and hawkish board communication; lowered by a soft domestic cycle, a Fed-led global slowdown and a hike-shy political window; vetoed (gated) by a disorderly carry unwind or a risk-off shock."
+    },
+    {
+      "id": "boj_reaction_function",
+      "label": "BoJ reaction function",
+      "category": "rule",
+      "proxy": "board's stated framework — 'achieve 2% in a sustainable and stable manner', accompanied by wage growth",
+      "definition": "The mapping from the sustainable_wage_price_cycle judgment, japan_underlying_inflation and the japan_output_gap to the policy-rate and balance-sheet path. Its current hawk / dove setting is revealed by boj_communication and benchmarked against boj_price_stability_target; a risk-off global_risk_sentiment shock gates it toward hold. Determines boj_hike_probability and jgb_purchase_taper."
+    },
+    {
+      "id": "boj_price_stability_target",
+      "label": "2% price-stability target",
+      "category": "rule",
+      "proxy": "the 2% CPI target plus the 'in a sustainable and stable manner, accompanied by wage increases' qualifier",
+      "definition": "The anchor the decision is calibrated against. The qualifier is decisive for a bank exiting zero rates: a 2%+ print that is imported cost-push does not clear the bar, one driven by wages and services does. Calibrates boj_reaction_function and boj_hike_probability."
+    },
+    {
+      "id": "boj_communication",
+      "label": "BoJ communication",
+      "category": "signal",
+      "proxy": "Ueda press conferences, Summary of Opinions, board-member speeches, quarterly Outlook Report, vote split",
+      "definition": "The observable stream that reveals where boj_reaction_function currently sits and, when the Governor or the Outlook Report leads, shifts it. Hawkish communication (dissents for a hike, 'on track' language, an upward projection revision) is the proximate re-pricer of boj_hike_probability and market_boj_path; a hawkish surprise can itself trigger a carry unwind."
+    },
+    {
+      "id": "sustainable_wage_price_cycle",
+      "label": "Sustainable wage-price cycle",
+      "category": "state",
+      "proxy": "board's qualitative judgment: is 2%+ inflation self-sustaining via wages -> consumption -> services prices, or one-off imported cost-push",
+      "definition": "The BoJ's central judgment and the node the hike case rests on. Raised by a strong Shunto, broad SME wage pass-through, positive real wages, firm services prices, firmer corporate pricing behaviour, anchored inflation expectations and recovering consumption; it is measured through japan_underlying_inflation."
+    },
+    {
+      "id": "boj_policy_rate",
+      "label": "BoJ policy rate (current level)",
+      "category": "policy",
+      "proxy": "uncollateralised overnight call rate target",
+      "definition": "The current policy rate — the starting point the next decision moves from. A higher level strengthens the yen (lower usd_jpy), narrows us_japan_rate_differential, shrinks the carry-trade funding advantage and anchors the front end of jgb_yields."
+    },
+    {
+      "id": "jgb_purchase_taper",
+      "label": "JGB purchase taper (QT)",
+      "category": "policy",
+      "proxy": "the announced monthly reduction in JGB purchases; BoJ balance-sheet / holdings trajectory",
+      "definition": "The pace at which the BoJ reduces JGB buying and lets the balance sheet run off — the second lever alongside boj_policy_rate. Determined by boj_reaction_function and constrained by jgb_market_functioning; a faster taper lifts jgb_yields, especially the super-long sector."
+    },
+    {
+      "id": "market_boj_path",
+      "label": "Market-implied BoJ path",
+      "category": "price",
+      "proxy": "OIS curve, TONA / TIBOR futures, economist terminal-rate surveys",
+      "definition": "The expected trajectory of the boj_policy_rate priced by markets. Its near-meeting slice is boj_hike_probability itself; its longer slice feeds jgb_yields. Repriced by boj_communication, japan_underlying_inflation, the Shunto trajectory and usd_jpy."
+    },
+    {
+      "id": "japan_core_cpi",
+      "label": "Japan core CPI (ex-fresh-food)",
+      "category": "macro_data",
+      "proxy": "national CPI ex-fresh-food, year-on-year — the BoJ's headline policy measure",
+      "definition": "The rate of change of the Japanese consumer price level excluding fresh food. Fed by import_price_inflation, services_prices, nominal_wage_growth (unit labour costs), firmer corporate pricing behaviour and crude_oil_price energy. An input to boj_reaction_function, real_wage_growth_jp (as the deflator) and inflation_expectations_jp."
+    },
+    {
+      "id": "japan_underlying_inflation",
+      "label": "Underlying inflation",
+      "category": "macro_data",
+      "proxy": "BoJ trimmed-mean, weighted-median and mode CPI measures; ex-food-and-energy; diffusion index",
+      "definition": "The BoJ's preferred cleaner read of the trend, stripping the transitory imported component that headline core CPI still carries. Raised by services_prices, nominal_wage_growth, firmer corporate pricing behaviour, anchored inflation_expectations_jp and a positive japan_output_gap. The measured output of sustainable_wage_price_cycle and the key input to boj_hike_probability."
+    },
+    {
+      "id": "tokyo_cpi",
+      "label": "Tokyo CPI",
+      "category": "macro_data",
+      "proxy": "Tokyo metropolitan-area CPI ex-fresh-food, year-on-year",
+      "definition": "The Tokyo-area consumer price index, released about three weeks ahead of the national print. The leading indicator the board and markets react to first; tracks services_prices and import_price_inflation."
+    },
+    {
+      "id": "services_prices",
+      "label": "Services prices",
+      "category": "macro_data",
+      "proxy": "CPI services ex-rent, year-on-year; the BoJ's 'services' aggregate",
+      "definition": "The domestically generated, labour-intensive price component the BoJ weights most heavily as evidence the wage-price cycle is real. Raised by nominal_wage_growth, labour_market_tightness, firmer corporate pricing behaviour and recovering private_consumption_jp."
+    },
+    {
+      "id": "import_price_inflation",
+      "label": "Import-price inflation",
+      "category": "macro_data",
+      "proxy": "import price index (yen basis), year-on-year; corporate goods prices",
+      "definition": "The cost-push channel into consumer prices from a weak yen and from commodity prices. Raised by a higher usd_jpy and by crude_oil_price. The 'bad' inflation the BoJ looks through unless it feeds inflation_expectations_jp or triggers broad corporate price pass-through; it also erodes real_wage_growth_jp and private_consumption_jp."
+    },
+    {
+      "id": "inflation_expectations_jp",
+      "label": "Inflation expectations (Japan)",
+      "category": "price",
+      "proxy": "household (Opinion Survey), firm (Tankan), economist (ESP / Consensus) and market (breakeven) measures",
+      "definition": "The expected future path of inflation held by households, firms and markets. Raised by realised japan_core_cpi, visible import_price_inflation, the Shunto outcome and by boj_communication actively trying to anchor them at 2%. Unusually, a durable rise toward 2% is read by the BoJ as success — evidence of room to normalise — and it feeds the next Shunto and corporate pricing behaviour."
+    },
+    {
+      "id": "shunto_wage_round",
+      "label": "Shunto spring wage round",
+      "category": "macro_data",
+      "proxy": "Rengo aggregate settlement — total pay rise % and base-pay (beca) % — plus large-firm vs SME splits",
+      "definition": "The annual coordinated spring wage negotiation, the pivotal wage event of the Japanese year. Raised by inflation_expectations_jp and realised japan_core_cpi (cost-of-living restoration), by labour_market_tightness, by strong tankan_survey profits and by political jawboning. Feeds nominal_wage_growth, inflation_expectations_jp and sustainable_wage_price_cycle."
+    },
+    {
+      "id": "nominal_wage_growth",
+      "label": "Nominal wage growth",
+      "category": "macro_data",
+      "proxy": "monthly labour cash earnings (Monthly Labour Survey), year-on-year; scheduled vs total",
+      "definition": "The realised pass-through of the shunto_wage_round settlement plus sme_wage_passthrough into actual pay, amplified by labour_market_tightness. Feeds services_prices, japan_core_cpi via unit labour costs, and real_wage_growth_jp."
+    },
+    {
+      "id": "real_wage_growth_jp",
+      "label": "Real wage growth (Japan)",
+      "category": "macro_data",
+      "proxy": "real labour cash earnings, year-on-year (nominal deflated by CPI)",
+      "definition": "nominal_wage_growth minus japan_core_cpi, further eroded by import_price_inflation. The BoJ's stated green light: a durable turn to positive real wages is the evidence the cycle can sustain private_consumption_jp. Feeds private_consumption_jp and sustainable_wage_price_cycle."
+    },
+    {
+      "id": "sme_wage_passthrough",
+      "label": "SME wage pass-through",
+      "category": "macro_data",
+      "proxy": "SME vs large-firm Shunto settlement gap; small-firm base-pay %; regional wage surveys",
+      "definition": "Whether small and mid-size firms (~70% of employment) follow the big-firm shunto_wage_round gains — the breadth test for sustainability. Raised by a high headline Shunto (the reference), by labour_market_tightness forcing small firms to match, and by whether firms can pass costs to prices; squeezed by import_price_inflation on thin margins. Feeds nominal_wage_growth and sustainable_wage_price_cycle."
+    },
+    {
+      "id": "labour_market_tightness",
+      "label": "Labour-market tightness",
+      "category": "macro_data",
+      "proxy": "active job-openings-to-applicants ratio, unemployment rate, Tankan employment-conditions DI",
+      "definition": "The state of Japanese labour supply and demand, structurally tight from a shrinking working-age population. Raised by a positive japan_output_gap and recovering private_consumption_jp. The force behind wage acceleration: feeds shunto_wage_round, nominal_wage_growth, sme_wage_passthrough and services_prices."
+    },
+    {
+      "id": "japan_output_gap",
+      "label": "Japan output gap",
+      "category": "macro_data",
+      "proxy": "BoJ and Cabinet Office output-gap estimates; capacity utilisation",
+      "definition": "Actual output relative to potential — the demand-side input to boj_reaction_function and japan_underlying_inflation. Driven by private_consumption_jp, tankan_survey capex and external demand (global_risk_sentiment). A positive gap means no slack and leans the reaction function hawkish."
+    },
+    {
+      "id": "private_consumption_jp",
+      "label": "Private consumption (Japan)",
+      "category": "macro_data",
+      "proxy": "real household consumption (GDP), retail sales, consumption activity index",
+      "definition": "Real household spending — persistently weak through the normalisation. Raised by real_wage_growth_jp and labour_market_tightness; dragged by import_price_inflation and high japan_core_cpi (cost-of-living squeeze). The link that turns wage gains into demand-pull; feeds japan_output_gap, services_prices and validates corporate_pricing_behaviour."
+    },
+    {
+      "id": "corporate_pricing_behaviour",
+      "label": "Corporate pricing behaviour",
+      "category": "state",
+      "proxy": "Tankan output-price DI, frequency / size of consumer price revisions, pass-through surveys",
+      "definition": "Firms' willingness to raise selling prices and pass on costs — the regime-change variable in the BoJ's language ('price- and wage-setting behaviour has changed' from the deflationary norm). Raised by anchored inflation_expectations_jp, an import_price_inflation cost shock as the trigger, labour_market_tightness wage costs, and normalised by persistent japan_core_cpi. Feeds services_prices, japan_underlying_inflation and sustainable_wage_price_cycle."
+    },
+    {
+      "id": "tankan_survey",
+      "label": "Tankan business survey",
+      "category": "macro_data",
+      "proxy": "BoJ quarterly Tankan — large-manufacturer / non-manufacturer sentiment DI, capex plans, output-price DI, firm inflation expectations",
+      "definition": "The BoJ's own quarterly survey of firms, bundling business sentiment, planned capex, pricing intentions and firm inflation expectations. A firm reading corroborates japan_output_gap and feeds shunto_wage_round (profit buffer), capex into the output gap, and the output-price DI into corporate_pricing_behaviour. A weak yen (high usd_jpy) helps exporter sentiment and hurts importers within it."
+    },
+    {
+      "id": "usd_jpy",
+      "label": "USD/JPY exchange rate",
+      "category": "price",
+      "proxy": "USD/JPY spot (yen per dollar; a higher print = weaker yen); REER",
+      "definition": "The dollar price of the yen. Rises (yen weakens) as us_japan_rate_differential widens and while carry_trade_positioning is being built; falls (yen strengthens) on a boj_policy_rate hike, higher jgb_yields, a mof_fx_intervention, or a risk-off global_risk_sentiment haven bid. A weak yen raises import_price_inflation and yen_weakness_political_pressure; a sharp yen rally forces a carry unwind."
+    },
+    {
+      "id": "us_japan_rate_differential",
+      "label": "US-Japan rate differential",
+      "category": "price",
+      "proxy": "Fed funds minus BoJ policy rate; 10y UST minus 10y JGB yield",
+      "definition": "The interest-rate and yield gap between the US and Japan — the dominant driver of usd_jpy and the economics of the carry trade. Widened by fed_funds_rate and us_treasury_yields; narrowed by boj_policy_rate and jgb_yields."
+    },
+    {
+      "id": "yen_weakness_political_pressure",
+      "label": "Yen-weakness political pressure",
+      "category": "state",
+      "proxy": "government / MOF verbal warnings on FX, opposition and press cost-of-living focus, cabinet approval linked to prices",
+      "definition": "The domestic politics of a weak yen — 'watching FX with a sense of urgency', pressure on the BoJ to defend the currency by normalising faster. Raised by a higher usd_jpy, by import_price_inflation as the cost-of-living mechanism, by negative real_wage_growth_jp, and amplified by a near political_calendar_jp vote. A hike driver with no Fed analogue."
+    },
+    {
+      "id": "mof_fx_intervention",
+      "label": "MOF FX intervention",
+      "category": "policy_action",
+      "proxy": "MOF-directed FX operations executed by the BoJ as agent; monthly intervention disclosure",
+      "definition": "The Ministry of Finance's discretionary yen-buying (dollar-selling) to counter a disorderly move — a lever that sits with the MOF, not the BoJ's rate-setting board. Triggered by the level and, more, the speed of yen depreciation, by yen_weakness_political_pressure and by disorderly carry_trade_positioning. Pushes usd_jpy down and, by buying time, reduces the FX-urgency component of boj_hike_probability."
+    },
+    {
+      "id": "carry_trade_positioning",
+      "label": "Yen carry-trade positioning",
+      "category": "flow",
+      "proxy": "CFTC non-commercial yen shorts, JPY-funded cross-border lending, leveraged-fund positioning",
+      "definition": "The stock of borrow-low-rate-yen-to-hold-higher-yielding-assets positions. Built while us_japan_rate_differential is wide, usd_jpy is stable-to-weaker and global_risk_sentiment is risk-on; shrunk by boj_policy_rate hikes and by a hawkish boj_communication surprise. A crowded book adds leverage to global_risk_sentiment; its rapid unwind is a global risk-off shock that gates boj_hike_probability."
+    },
+    {
+      "id": "jgb_yields",
+      "label": "JGB yields",
+      "category": "price",
+      "proxy": "10y JGB yield and the super-long sector (20y / 30y / 40y); term-premium estimates",
+      "definition": "Japanese government bond yields. Anchored at the front by boj_policy_rate and market_boj_path; the super-long sector lifted by jgb_purchase_taper (less BoJ demand), japan_fiscal_stance issuance, us_treasury_yields spillover and inflation_expectations_jp. Higher JGB yields strengthen the yen (repatriation) and narrow us_japan_rate_differential."
+    },
+    {
+      "id": "jgb_market_functioning",
+      "label": "JGB market functioning",
+      "category": "state",
+      "proxy": "JGB bid-ask, off-the-run liquidity premia, BoJ ownership share (~50%), auction tails",
+      "definition": "The liquidity and price-discovery health of the JGB market, impaired by the BoJ owning about half the stock. Strained by a fast jgb_purchase_taper near-term, by heavy japan_fiscal_stance supply and by imported us_treasury_yields volatility. Constrains how fast jgb_purchase_taper can proceed."
+    },
+    {
+      "id": "japan_fiscal_stance",
+      "label": "Japan fiscal stance",
+      "category": "macro_data",
+      "proxy": "supplementary-budget size, JGB gross issuance, primary-balance trajectory",
+      "definition": "The government's fiscal impulse and its bond-supply footprint. A larger stimulus package raises near-term demand and inflation but also lifts jgb_yields term premium and strains jgb_market_functioning. Set in part by political_calendar_jp (pre-election packages, a new PM's programme)."
+    },
+    {
+      "id": "political_calendar_jp",
+      "label": "Japan political calendar",
+      "category": "exogenous",
+      "proxy": "LDP leadership-election timing, Diet-session / general-election / upper-house-election dates, cabinet approval",
+      "definition": "The timing of Japanese political events. A leadership contest or an election opens a hike-shy window (the BoJ avoids being seen to move against the government mid-campaign) and shapes japan_fiscal_stance; governments also jawbone firms on shunto_wage_round outcomes."
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate",
+      "category": "external_plug",
+      "proxy": "FOMC target range / effective fed funds rate",
+      "definition": "The US overnight policy rate (also defined in fed-rate-hike-signal-domain.json); here it sets the US leg of us_japan_rate_differential and, via the global-cycle read, conditions how willing the BoJ is to hike.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "The risk-free USD term rate; here it feeds us_japan_rate_differential and spills global term premium and volatility onto the JGB super-long sector and jgb_market_functioning.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment",
+      "category": "external_plug",
+      "proxy": "VIX, credit spreads, global equity / EM breadth",
+      "definition": "The risk-on / risk-off state of global markets. Risk-on supports carry_trade_positioning build-up and external demand; a risk-off shock (often triggered by a carry unwind) gates boj_hike_probability and boj_reaction_function toward hold.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price",
+      "category": "external_plug",
+      "proxy": "Brent / WTI USD per barrel (yen-basis for the domestic impact)",
+      "definition": "The USD price of crude; here it is the commodity leg of import_price_inflation and a direct energy component of japan_core_cpi, made worse in yen terms by a weak usd_jpy.",
+      "external_plug": "us-macro-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "boj_reaction_function",
+      "to": "boj_hike_probability",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The board's framework maps the sustainable-inflation judgment and the output gap to the decision; a hawkish setting raises the odds of a hike at the next meeting."
+    },
+    {
+      "from": "boj_price_stability_target",
+      "to": "boj_hike_probability",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 2%-'in a sustainable manner, with wages' bar is what the board judges the current data against; the further underlying inflation and wages clear it, the higher the hike odds."
+    },
+    {
+      "from": "boj_price_stability_target",
+      "to": "boj_reaction_function",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The target and its qualifier are the reference the reaction function is defined around."
+    },
+    {
+      "from": "sustainable_wage_price_cycle",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The board's stated precondition for normalisation is confidence the 2%+ print is self-sustaining via wages; this judgment turning positive is the core hawkish signal."
+    },
+    {
+      "from": "sustainable_wage_price_cycle",
+      "to": "boj_reaction_function",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "It is the qualitative input the reaction function is built on for a bank exiting ZIRP."
+    },
+    {
+      "from": "sustainable_wage_price_cycle",
+      "to": "jgb_purchase_taper",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Greater confidence the cycle is entrenched lets the board commit to a faster balance-sheet run-off alongside rate hikes."
+    },
+    {
+      "from": "japan_underlying_inflation",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The BoJ's preferred trend measures sustained at/above 2% are the cleanest evidence the target is met."
+    },
+    {
+      "from": "japan_underlying_inflation",
+      "to": "boj_reaction_function",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The trend inflation input, distinct from headline core CPI which still carries imported cost-push."
+    },
+    {
+      "from": "japan_core_cpi",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A prolonged run above 2% builds the overshoot case, though the board discounts the imported component."
+    },
+    {
+      "from": "services_prices",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Domestically generated, wage-driven price rises are the evidence the board most wants; firm services inflation is directly hawkish."
+    },
+    {
+      "from": "real_wage_growth_jp",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A durable turn to positive real wages is the BoJ's explicit green light that the cycle can carry consumption."
+    },
+    {
+      "from": "shunto_wage_round",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A strong headline and base-pay result is the single biggest annual data point for the sustainability judgment."
+    },
+    {
+      "from": "inflation_expectations_jp",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Expectations anchoring at 2% are read as success and a mandate to normalise, not as a problem to lean against."
+    },
+    {
+      "from": "japan_output_gap",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A positive gap means no slack and leans the reaction function hawkish."
+    },
+    {
+      "from": "labour_market_tightness",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Structural tightness underwrites continued wage acceleration and the sustainability case."
+    },
+    {
+      "from": "corporate_pricing_behaviour",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Firms routinely raising prices is the regime-change the board cites as evidence deflationary norms have broken."
+    },
+    {
+      "from": "private_consumption_jp",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Recovering real consumption validates the cycle; a contraction is the domestic dovish case for holding."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "boj_hike_probability",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Cost-push from a weak yen is mostly looked through, but a large or persistent impulse that risks un-anchoring expectations pulls a hike forward."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "boj_hike_probability",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A sharply weak yen raises both import_price_inflation and yen_weakness_political_pressure, and a hike is partly a currency-defence tool."
+    },
+    {
+      "from": "yen_weakness_political_pressure",
+      "to": "boj_hike_probability",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Government and public pressure over the cost-of-living cost of a weak yen leans the board toward faster normalisation."
+    },
+    {
+      "from": "us_japan_rate_differential",
+      "to": "boj_hike_probability",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A wide gap keeps the yen structurally soft, feeding the FX and political channels above."
+    },
+    {
+      "from": "boj_communication",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Dissents for a hike, 'on track' language and upward projection revisions are the proximate re-pricers of the near-meeting odds."
+    },
+    {
+      "from": "market_boj_path",
+      "to": "boj_hike_probability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Identity-like: the OIS curve's near-meeting slice is how the hike odds are read and quoted."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "boj_hike_probability",
+      "relation": "gates",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A risk-off shock suspends a hike regardless of the domestic case — the Aug-2024 lesson and the board's stated reluctance to move when markets are unstable."
+    },
+    {
+      "from": "carry_trade_positioning",
+      "to": "boj_hike_probability",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A quiet, still-building carry book signals market calm and room to hike; a live unwind is a risk-off shock that vetoes it."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "boj_hike_probability",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "A Fed hike widens the differential and re-weakens the yen (hawkish for the BoJ via FX); a hard Fed cut narrows the gap but also signals a global slowdown the BoJ is wary of hiking into."
+    },
+    {
+      "from": "political_calendar_jp",
+      "to": "boj_hike_probability",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A leadership contest or election opens a window in which the board avoids being seen to move against the government."
+    },
+    {
+      "from": "japan_fiscal_stance",
+      "to": "boj_hike_probability",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "A large stimulus adds demand-side inflation (hawkish) but raises fiscal-dominance and JGB-absorption concern that argues for caution (dovish)."
+    },
+    {
+      "from": "mof_fx_intervention",
+      "to": "boj_hike_probability",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A successful intervention buys time on the yen and removes the FX-urgency component of the hike case, letting the board wait for domestic data."
+    },
+    {
+      "from": "boj_communication",
+      "to": "boj_reaction_function",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Communication reveals where the reaction function sits and, when the Governor or Outlook Report leads, shifts it."
+    },
+    {
+      "from": "japan_output_gap",
+      "to": "boj_reaction_function",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The demand-side / slack input to the framework."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "boj_reaction_function",
+      "relation": "gates",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Financial-stability considerations enter the framework as an override when markets are disorderly."
+    },
+    {
+      "from": "boj_reaction_function",
+      "to": "boj_policy_rate",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The realised rate decision is the output of the framework applied at the meeting."
+    },
+    {
+      "from": "boj_reaction_function",
+      "to": "jgb_purchase_taper",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The taper pace is the second policy lever the framework sets."
+    },
+    {
+      "from": "tokyo_cpi",
+      "to": "japan_core_cpi",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The Tokyo print leads the national release by about three weeks and is a close sample of it."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "japan_core_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Imported goods and energy feed directly into headline core CPI."
+    },
+    {
+      "from": "services_prices",
+      "to": "japan_core_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Services are a large CPI weight and the domestically driven half of the index."
+    },
+    {
+      "from": "nominal_wage_growth",
+      "to": "japan_core_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising unit labour costs pass into consumer prices, mostly via services."
+    },
+    {
+      "from": "corporate_pricing_behaviour",
+      "to": "japan_core_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Firms more willing to raise list prices and pass through costs lift the index."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "japan_core_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Energy is a direct CPI component, amplified in yen terms by a weak currency."
+    },
+    {
+      "from": "services_prices",
+      "to": "japan_underlying_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Services dominate the trimmed-mean and weighted-median measures once volatile items are stripped."
+    },
+    {
+      "from": "nominal_wage_growth",
+      "to": "japan_underlying_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Unit labour costs are the structural driver of the trend once imported prices are removed."
+    },
+    {
+      "from": "corporate_pricing_behaviour",
+      "to": "japan_underlying_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A higher fraction of items with positive price changes (the diffusion index) is exactly the underlying-inflation signal."
+    },
+    {
+      "from": "inflation_expectations_jp",
+      "to": "japan_underlying_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Anchored higher expectations feed wage- and price-setting and lift the trend."
+    },
+    {
+      "from": "japan_output_gap",
+      "to": "japan_underlying_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A positive gap adds demand-pull to the domestically generated trend."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "japan_underlying_inflation",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "The trimmed measures try to strip this out, but a broad enough cost shock still bleeds into the trend via second-round effects."
+    },
+    {
+      "from": "services_prices",
+      "to": "tokyo_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Tokyo services prices are the leading sample of the national services trend."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "tokyo_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Imported goods and energy show up in the Tokyo basket first by timing, not composition."
+    },
+    {
+      "from": "nominal_wage_growth",
+      "to": "services_prices",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Services are labour-intensive; pay rises are passed through to service charges."
+    },
+    {
+      "from": "labour_market_tightness",
+      "to": "services_prices",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Staffing shortages force service providers to raise prices to fund pay and ration demand."
+    },
+    {
+      "from": "corporate_pricing_behaviour",
+      "to": "services_prices",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The shift away from holding prices fixed shows up first and most clearly in services."
+    },
+    {
+      "from": "private_consumption_jp",
+      "to": "services_prices",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Stronger discretionary demand gives service firms room to raise prices."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "import_price_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A weaker yen raises the yen cost of every imported input and finished good."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "import_price_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Energy is Japan's largest import category; the effect compounds with a weak yen."
+    },
+    {
+      "from": "japan_core_cpi",
+      "to": "inflation_expectations_jp",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Realised inflation drifts into household and economist survey expectations."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "inflation_expectations_jp",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Highly visible price rises (food, fuel) move household expectations sharply."
+    },
+    {
+      "from": "shunto_wage_round",
+      "to": "inflation_expectations_jp",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A large settlement signals that a positive-inflation norm has taken hold, lifting firm and household expectations."
+    },
+    {
+      "from": "boj_communication",
+      "to": "inflation_expectations_jp",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The BoJ actively uses communication to anchor expectations at 2% from below."
+    },
+    {
+      "from": "corporate_pricing_behaviour",
+      "to": "inflation_expectations_jp",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Firm pricing intentions and firm inflation expectations move together in the Tankan."
+    },
+    {
+      "from": "inflation_expectations_jp",
+      "to": "shunto_wage_round",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Unions frame base-pay demands around expected cost-of-living increases."
+    },
+    {
+      "from": "japan_core_cpi",
+      "to": "shunto_wage_round",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Realised inflation is the explicit reference for 'real wage restoration' demands."
+    },
+    {
+      "from": "labour_market_tightness",
+      "to": "shunto_wage_round",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Labour scarcity strengthens the union bargaining position and forces firms to offer more to retain staff."
+    },
+    {
+      "from": "tankan_survey",
+      "to": "shunto_wage_round",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Strong corporate profits and sentiment in the Tankan give firms room to grant larger increases."
+    },
+    {
+      "from": "political_calendar_jp",
+      "to": "shunto_wage_round",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Governments publicly press major firms for higher wage settlements, especially before a vote."
+    },
+    {
+      "from": "shunto_wage_round",
+      "to": "nominal_wage_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The settled base-pay rise flows into monthly cash earnings over the following fiscal year."
+    },
+    {
+      "from": "sme_wage_passthrough",
+      "to": "nominal_wage_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "SMEs are ~70% of employment, so aggregate earnings growth depends on whether they match the headline settlement."
+    },
+    {
+      "from": "labour_market_tightness",
+      "to": "nominal_wage_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Off-cycle raises and job-switching premia add to earnings beyond the Shunto."
+    },
+    {
+      "from": "nominal_wage_growth",
+      "to": "real_wage_growth_jp",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Real wages are nominal wages deflated by CPI, by construction."
+    },
+    {
+      "from": "japan_core_cpi",
+      "to": "real_wage_growth_jp",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher CPI erodes real earnings for any given nominal pace."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "real_wage_growth_jp",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Imported cost-push is the main reason real wages stayed negative through the early normalisation."
+    },
+    {
+      "from": "shunto_wage_round",
+      "to": "sme_wage_passthrough",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The large-firm settlement is the visible reference SMEs are pushed to match."
+    },
+    {
+      "from": "labour_market_tightness",
+      "to": "sme_wage_passthrough",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Staff shortages hit small firms hardest and force them to raise pay to retain workers."
+    },
+    {
+      "from": "corporate_pricing_behaviour",
+      "to": "sme_wage_passthrough",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "SMEs can only fund wage rises if they can pass input and labour costs into their selling prices."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "sme_wage_passthrough",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "An input-cost squeeze on thin SME margins limits how much they can raise wages."
+    },
+    {
+      "from": "japan_output_gap",
+      "to": "labour_market_tightness",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Above-potential activity pulls the jobs-to-applicants ratio up."
+    },
+    {
+      "from": "private_consumption_jp",
+      "to": "labour_market_tightness",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Consumption-facing services are labour-intensive, so demand there tightens hiring."
+    },
+    {
+      "from": "private_consumption_jp",
+      "to": "japan_output_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Household consumption is the largest demand component of the gap."
+    },
+    {
+      "from": "tankan_survey",
+      "to": "japan_output_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Planned capex and high capacity-utilisation readings in the Tankan lift the gap."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "japan_output_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Risk-on / stronger global demand supports Japanese export volumes and the gap."
+    },
+    {
+      "from": "real_wage_growth_jp",
+      "to": "private_consumption_jp",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Positive real income growth is the direct funding of higher household spending."
+    },
+    {
+      "from": "labour_market_tightness",
+      "to": "private_consumption_jp",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Job security and bonus income support spending confidence."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "private_consumption_jp",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A cost-of-living squeeze on essentials crowds out discretionary consumption."
+    },
+    {
+      "from": "japan_core_cpi",
+      "to": "private_consumption_jp",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher prices reduce real purchasing power for a given nominal income."
+    },
+    {
+      "from": "inflation_expectations_jp",
+      "to": "corporate_pricing_behaviour",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Firms that expect positive inflation expect to be able to raise prices and plan accordingly."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "corporate_pricing_behaviour",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The 2022-23 cost shock was the trigger that broke the fixed-price norm; a fresh cost impulse reinforces pass-through."
+    },
+    {
+      "from": "labour_market_tightness",
+      "to": "corporate_pricing_behaviour",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising wage bills force firms to raise selling prices to protect margins."
+    },
+    {
+      "from": "japan_core_cpi",
+      "to": "corporate_pricing_behaviour",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Persistent positive inflation normalises price revisions and makes them less costly to competitors' shares."
+    },
+    {
+      "from": "tankan_survey",
+      "to": "corporate_pricing_behaviour",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The Tankan output-price DI is the direct survey measure of firms' pricing intentions."
+    },
+    {
+      "from": "japan_output_gap",
+      "to": "tankan_survey",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sentiment and capacity readings move with the cycle."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "tankan_survey",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "A weak yen lifts large-manufacturer (exporter) sentiment and profits but hurts non-manufacturers and SMEs on the import side."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "tankan_survey",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A benign global backdrop supports business confidence and capex plans."
+    },
+    {
+      "from": "private_consumption_jp",
+      "to": "tankan_survey",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Stronger domestic demand lifts non-manufacturer sentiment."
+    },
+    {
+      "from": "us_japan_rate_differential",
+      "to": "usd_jpy",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A wider US-Japan rate and yield gap pulls capital into USD assets and weakens the yen."
+    },
+    {
+      "from": "boj_policy_rate",
+      "to": "usd_jpy",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A BoJ hike narrows the differential and repatriates Japanese capital, strengthening the yen."
+    },
+    {
+      "from": "jgb_yields",
+      "to": "usd_jpy",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher JGB yields raise the hedged return on domestic bonds and pull Japanese investors home."
+    },
+    {
+      "from": "carry_trade_positioning",
+      "to": "usd_jpy",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "An expanding carry book is a continuous yen-selling flow; the level of shorts holds the yen weak until they unwind."
+    },
+    {
+      "from": "mof_fx_intervention",
+      "to": "usd_jpy",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Official yen-buying (dollar-selling) mechanically pushes USD/JPY down."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "usd_jpy",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Risk-off brings a yen safe-haven bid and forces carry unwinds, both strengthening the yen."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_japan_rate_differential",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The US policy rate is the US leg of the gap."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_japan_rate_differential",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 10y UST minus 10y JGB spread is the term version of the differential."
+    },
+    {
+      "from": "boj_policy_rate",
+      "to": "us_japan_rate_differential",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher BoJ rate narrows the gap from the Japan side."
+    },
+    {
+      "from": "jgb_yields",
+      "to": "us_japan_rate_differential",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher JGB yields narrow the term differential."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "yen_weakness_political_pressure",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The weaker the yen, the louder the political and press focus on its cost."
+    },
+    {
+      "from": "import_price_inflation",
+      "to": "yen_weakness_political_pressure",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Cost-of-living increases on imported essentials are the concrete mechanism the politics runs through."
+    },
+    {
+      "from": "real_wage_growth_jp",
+      "to": "yen_weakness_political_pressure",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "When real wages are rising, households absorb a weak yen and the political heat fades."
+    },
+    {
+      "from": "political_calendar_jp",
+      "to": "yen_weakness_political_pressure",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Proximity to a vote amplifies the government's sensitivity to the cost-of-living issue."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "mof_fx_intervention",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The level and, more, the speed of yen depreciation is the MOF's stated trigger for stepping in."
+    },
+    {
+      "from": "yen_weakness_political_pressure",
+      "to": "mof_fx_intervention",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Political pressure is what converts a weak-yen reading into an actual operation."
+    },
+    {
+      "from": "carry_trade_positioning",
+      "to": "mof_fx_intervention",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A one-way, disorderly speculative market is the 'excessive volatility' condition the MOF cites."
+    },
+    {
+      "from": "us_japan_rate_differential",
+      "to": "carry_trade_positioning",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A wide gap is the return that funds borrowing yen to hold higher-yielding assets."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "carry_trade_positioning",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A stable-to-weaker yen adds an FX gain on top of the rate carry and encourages build-up; a sharp rally inverts the FX leg and forces an unwind."
+    },
+    {
+      "from": "boj_policy_rate",
+      "to": "carry_trade_positioning",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Hikes shrink the funding-cost advantage that makes the carry profitable."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "carry_trade_positioning",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Risk-on supports leveraged carry build-up; risk-off forces deleveraging."
+    },
+    {
+      "from": "boj_communication",
+      "to": "carry_trade_positioning",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A hawkish surprise (an unexpected hike or hawkish shift) is itself a carry-unwind trigger, as in Aug 2024."
+    },
+    {
+      "from": "carry_trade_positioning",
+      "to": "global_risk_sentiment",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "An active carry adds leverage and liquidity to global risk assets; a rapid unwind is a global risk-off shock — the channel that loops back to gate the BoJ hike."
+    },
+    {
+      "from": "boj_policy_rate",
+      "to": "jgb_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The policy path anchors the front end of the JGB curve."
+    },
+    {
+      "from": "market_boj_path",
+      "to": "jgb_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Expected future hikes are priced into the 2-10y sector."
+    },
+    {
+      "from": "jgb_purchase_taper",
+      "to": "jgb_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Withdrawing the largest price-insensitive buyer lifts yields, most in the super-long sector where the BoJ's footprint was largest."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "jgb_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Global term-premium and duration moves spill into JGBs, especially 20-40y."
+    },
+    {
+      "from": "japan_fiscal_stance",
+      "to": "jgb_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Heavier gross issuance raises the term premium demanded by domestic buyers."
+    },
+    {
+      "from": "inflation_expectations_jp",
+      "to": "jgb_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher expected inflation lifts the breakeven component of nominal JGB yields."
+    },
+    {
+      "from": "jgb_purchase_taper",
+      "to": "jgb_market_functioning",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "A fast taper strains liquidity and price discovery near-term, but restoring a private market improves functioning over time."
+    },
+    {
+      "from": "japan_fiscal_stance",
+      "to": "jgb_market_functioning",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A surge in supply strains dealer balance sheets and auction absorption."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "jgb_market_functioning",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Imported rate volatility widens JGB bid-ask and dislocates the curve."
+    },
+    {
+      "from": "jgb_market_functioning",
+      "to": "jgb_purchase_taper",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "The board has said it will slow or pause the taper if market functioning deteriorates — a hard ceiling on the pace."
+    },
+    {
+      "from": "jgb_market_functioning",
+      "to": "jgb_yields",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Impaired functioning adds a liquidity premium and can produce disorderly yield spikes."
+    },
+    {
+      "from": "boj_hike_probability",
+      "to": "market_boj_path",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A higher near-meeting hike probability lifts the whole front end of the priced path."
+    },
+    {
+      "from": "boj_communication",
+      "to": "market_boj_path",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Hawkish guidance shifts the entire expected-rate curve, not just the next meeting."
+    },
+    {
+      "from": "japan_underlying_inflation",
+      "to": "market_boj_path",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A firmer trend pulls forward the market's terminal-rate expectation."
+    },
+    {
+      "from": "shunto_wage_round",
+      "to": "market_boj_path",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A strong settlement is a step-change input to the priced path."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "market_boj_path",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A weak yen leads markets to price more BoJ tightening on the FX-defence logic."
+    },
+    {
+      "from": "political_calendar_jp",
+      "to": "japan_fiscal_stance",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Pre-election and new-administration stimulus packages enlarge the fiscal impulse and bond supply."
+    }
+  ]
+}

@@ -1,0 +1,947 @@
+{
+  "meta": {
+    "title": "Micron Technology (MU, NASDAQ) memory-cycle + HBM growth-prospects ontology graph",
+    "as_of": "2026-10-01",
+    "frame": "Graph of the terms that set Micron's stock value (terminal node mu_stock_value = earnings_power x valuation_multiple). It is the memory-layer sibling to the NVDA / AMD / Oracle graphs. The contested question is not demand, which is sold out, but memory_cycle_duration: how long HBM's crowding-out of conventional DRAM keeps industry supply short before the capex response lands, and whether hbm_structural_premium beats the historical peak_cycle_multiple_compression. Shared ids and external_plug links to the ai-capex-cycle, us-macro and accounting-fundamentals graphs are listed in seed_terms and the node definitions.",
+    "seed_terms": [
+      "mu_stock_value",
+      "earnings_power",
+      "valuation_multiple",
+      "cost_of_capital",
+      "ai_compute_demand",
+      "hyperscaler_capex",
+      "hbm_content_per_accelerator",
+      "hbm_demand",
+      "ai_server_dram_ssd_demand",
+      "inference_demand",
+      "pc_smartphone_demand",
+      "nand_demand",
+      "hbm_supply",
+      "hbm_wafer_tradeoff",
+      "industry_dram_supply_growth",
+      "industry_memory_capex",
+      "micron_capex",
+      "chips_act_incentives",
+      "cxmt_china_dram_entry",
+      "hbm_share",
+      "hbm4_execution",
+      "samsung_hbm_competition",
+      "customer_concentration",
+      "dram_contract_price",
+      "hbm_price",
+      "nand_price",
+      "hbm_revenue",
+      "dram_revenue",
+      "nand_revenue",
+      "revenue",
+      "gross_margin",
+      "fixed_cost_operating_leverage",
+      "diluted_eps",
+      "free_cash_flow",
+      "buyback_activity",
+      "memory_cycle_duration",
+      "hbm_structural_premium",
+      "peak_cycle_multiple_compression",
+      "china_market_access",
+      "analyst_consensus",
+      "earnings_surprise",
+      "price_momentum",
+      "market_sentiment",
+      "ai_capex_cycle_trajectory",
+      "ai_capex_bubble_risk",
+      "fed_funds_rate",
+      "us_treasury_yields"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target. Terminal is mu_stock_value. Demand chain: ai_capex_cycle_trajectory / hyperscaler_capex / hbm_content_per_accelerator -> hbm_demand -> hbm_price / hbm_revenue. Supply chain: micron_capex -> hbm_supply -> hbm_wafer_tradeoff crowds_out industry_dram_supply_growth -> dram_contract_price (the most leveraged margin driver). Cycle chain: industry_dram_supply_growth / industry_memory_capex / cxmt_china_dram_entry vs hbm_wafer_tradeoff -> memory_cycle_duration -> earnings_power AND valuation_multiple. The two value halves fight at a peak: record gross_margin raises diluted_eps but also peak_cycle_multiple_compression.",
+      "value_drivers_up": [
+        "memory_cycle_duration lengthening (FQ1-27 guide well above bar, HBM pricing up into 2027)",
+        "hbm4_execution / hbm_share gains at Nvidia Rubin",
+        "dram_contract_price still rising",
+        "hbm_structural_premium gaining acceptance"
+      ],
+      "value_drivers_down": [
+        "industry_memory_capex step-ups (incl. Micron's own FY27)",
+        "samsung_hbm_competition: Samsung HBM4 qualification at Nvidia",
+        "ai_capex_cycle_trajectory plateau / double-order unwind",
+        "peak_cycle_multiple_compression on any deceleration language",
+        "us_treasury_yields / cost_of_capital"
+      ],
+      "reflexive_loops": [
+        "dram_contract_price -> gross_margin -> free_cash_flow -> micron_capex -> industry_memory_capex -> industry_dram_supply_growth -> dram_contract_price (NEGATIVE, lagged 2-3y: the classic memory cycle)",
+        "dram_contract_price -> pc_smartphone_demand -> dram_contract_price (NEGATIVE: demand destruction at high prices)",
+        "hbm_supply -> hbm_wafer_tradeoff -> industry_dram_supply_growth (down) -> memory_cycle_duration (POSITIVE for now: the HBM-specific mechanism that makes this cycle longer)"
+      ]
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "crowds_out": "source consumes a shared constrained resource (grid power, wafer starts, electrical equipment, capital), reducing what is available to the target",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "mu_stock_value",
+      "label": "Micron share price / market cap",
+      "category": "outcome",
+      "metric": "reclaimed ~$1,000 in Sep 2026; ~+266% YTD per a pre-earnings preview (secondary source)",
+      "proxy": "MU share price and market capitalisation",
+      "definition": "The outcome node. Fundamental value = earnings_power x valuation_multiple, but for a memory maker the multiple moves inversely with the market's estimate of how close peak earnings are, so the two halves often fight. market_sentiment and price_momentum move the traded price around that anchor near-term."
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "proxy": "normalised net income / FCF averaged over a full memory cycle",
+      "definition": "Through-cycle recurring profit the market capitalises. For Micron the key word is through-cycle: the market does not capitalise peak quarterly EPS, it capitalises an estimate of average EPS over the next full memory cycle. So memory_cycle_duration matters more than any single quarter's print."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Forward P/E / P/B multiple",
+      "category": "valuation",
+      "proxy": "forward P/E and price-to-book vs own cycle history and SK Hynix / Samsung",
+      "definition": "The multiple applied to earnings_power. Memory stocks run a counter-cyclical multiple: low forward P/E near the earnings peak (the market expects a fall) and high or negative P/E in the trough. It is raised by hbm_structural_premium (the claim that HBM makes memory less of a commodity) and by a longer memory_cycle_duration. It is lowered by peak_cycle_multiple_compression, cost_of_capital and ai_capex_bubble_risk."
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital / discount rate",
+      "category": "valuation",
+      "definition": "The required return used to discount earnings_power. Micron runs near net cash at the peak, so the rate channel acts on the equity risk premium, not on debt service. It enters mostly through us_treasury_yields and through ai_capex_bubble_risk widening the risk premium on the AI complex."
+    },
+    {
+      "id": "ai_compute_demand",
+      "label": "AI compute demand",
+      "category": "demand",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json. Demand for training and inference compute, which is ultimately what pulls on accelerator HBM content and on AI-server DRAM/SSD."
+    },
+    {
+      "id": "hyperscaler_capex",
+      "label": "Hyperscaler capex",
+      "category": "spender",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json. Big-cloud capital spending on AI datacenters. It funds the accelerators that carry HBM and the servers that carry high-capacity DRAM and datacenter SSDs."
+    },
+    {
+      "id": "hbm_content_per_accelerator",
+      "label": "HBM content per accelerator",
+      "category": "demand",
+      "proxy": "HBM GB per flagship accelerator (Rubin / MI450 / TPU generations)",
+      "definition": "GB of HBM per GPU/ASIC. It rises every generation (HBM3E to HBM4, more stacks, 12-high to 16-high), so HBM bit demand grows faster than accelerator unit shipments."
+    },
+    {
+      "id": "hbm_demand",
+      "label": "HBM bit demand",
+      "category": "demand",
+      "metric": "HBM TAM ~$35B (2025) -> ~$100B (2028), Micron guide",
+      "definition": "Total HBM bits ordered by accelerator makers. Management said on the FQ3-26 call that HBM demand now extends into 2028. The industry TAM is guided at ~$35B (2025) -> ~$100B (2028)."
+    },
+    {
+      "id": "ai_server_dram_ssd_demand",
+      "label": "AI-server conventional DRAM + datacenter SSD demand",
+      "category": "demand",
+      "definition": "High-capacity DDR5 / LPDDR server DRAM and datacenter NAND SSDs in AI and inference servers. This demand is separate from HBM and grows with inference_demand, since inference is memory-capacity bound."
+    },
+    {
+      "id": "inference_demand",
+      "label": "Inference demand",
+      "category": "demand",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json. Inference is more memory-capacity and bandwidth bound than training. It pulls on server DRAM and SSD as well as on HBM."
+    },
+    {
+      "id": "pc_smartphone_demand",
+      "label": "PC / smartphone end-demand",
+      "category": "demand",
+      "definition": "Units and memory content in consumer devices, which is the legacy base of memory demand. Currently it is soft in units, and high memory prices are squeezing OEM bills of materials. On-device AI raises content per unit."
+    },
+    {
+      "id": "nand_demand",
+      "label": "NAND flash demand",
+      "category": "demand",
+      "definition": "Demand for bits in SSDs and mobile storage. Datacenter SSDs (enterprise QLC for AI data lakes) are the growth leg. NAND is historically the more oversupplied and lower-margin half of Micron's business."
+    },
+    {
+      "id": "hbm_supply",
+      "label": "HBM supply",
+      "category": "supply_chain",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json. HBM output from SK Hynix, Samsung and Micron. All three are sold out through 2026 and lead times are 20-26 weeks. For Micron this is its OWN output: HBM capacity sets its HBM revenue ceiling."
+    },
+    {
+      "id": "hbm_wafer_tradeoff",
+      "label": "HBM wafer trade-off (crowds out conventional DRAM)",
+      "category": "supply",
+      "definition": "One HBM bit consumes ~3x the wafer area of a standard DRAM bit (die size, TSV, yield loss). Every wafer moved to HBM therefore removes conventional DRAM supply. This is why conventional DRAM prices have risen even faster than HBM prices in 2026."
+    },
+    {
+      "id": "industry_dram_supply_growth",
+      "label": "Industry DRAM bit supply growth",
+      "category": "supply",
+      "definition": "Aggregate DRAM bit output growth across SK Hynix, Samsung, Micron and CXMT. It is constrained by cleanroom space (new fabs take 2-3 years to build) and by the HBM wafer trade-off. SK Hynix expects 2027 to be the tightest year on record, with balance not before ~2030."
+    },
+    {
+      "id": "industry_memory_capex",
+      "label": "Industry memory capex / cleanroom build",
+      "category": "investment",
+      "definition": "Capex across all memory makers, especially new cleanroom and fab shells. This is the supply response that historically ends every memory upcycle. It is lagged 2-3 years, so today's capex is 2028-29 supply."
+    },
+    {
+      "id": "micron_capex",
+      "label": "Micron capex",
+      "category": "cash_flow",
+      "metric": "FY26 ~$27B net; FY27 higher",
+      "definition": "FY26 ~$27B net of government incentives (FQ4 alone ~$10B). FY27 quarterly capex is guided above the FQ4 level, and more than half the YoY increase is construction capex to pull in cleanroom space (Idaho, New York, Japan, Singapore HBM packaging). It funds Micron's own share of hbm_supply, but it also adds to industry_memory_capex."
+    },
+    {
+      "id": "chips_act_incentives",
+      "label": "CHIPS Act / government incentives",
+      "category": "policy",
+      "definition": "US CHIPS Act grants and tax credits (plus Japan / Singapore support) that offset Micron's US fab capex. They lower the net capex burden but tie Micron to US-fab timelines and conditions."
+    },
+    {
+      "id": "cxmt_china_dram_entry",
+      "label": "CXMT / Chinese DRAM capacity",
+      "category": "competition",
+      "definition": "Chinese domestic DRAM makers, mainly ChangXin Memory, growing conventional DRAM capacity under state support. They add to industry supply at the commodity end and take Chinese-customer share. This is a threat to legacy DDR4/DDR5 pricing rather than to HBM."
+    },
+    {
+      "id": "hbm_share",
+      "label": "Micron HBM market share",
+      "category": "competition",
+      "definition": "Micron's share of HBM bits vs SK Hynix (the leader) and Samsung. The target is roughly parity with DRAM share (~20-25%). HBM4 12-high ramping ~2x faster than HBM3E 12-high, with >$1B HBM4 revenue already shipped, is the evidence Micron is closing the gap."
+    },
+    {
+      "id": "hbm4_execution",
+      "label": "HBM4 ramp / yield execution",
+      "category": "product",
+      "definition": "Micron's HBM4 12-high volume ramp, yield maturity, and qualification at Nvidia (Rubin) and other accelerator customers. It is tracking ~2x faster than HBM3E 12-high, and mature yields are expected sooner than for the prior generation. A qualification miss or yield stumble is the single most company-specific risk."
+    },
+    {
+      "id": "samsung_hbm_competition",
+      "label": "Samsung / SK Hynix HBM competition",
+      "category": "competition",
+      "definition": "SK Hynix, the incumbent HBM leader and Nvidia's primary supplier, and Samsung, which is re-qualifying at Nvidia on HBM4 after HBM3E struggles. Samsung is the swing supplier: its successful HBM4 qualification adds the most new supply and pricing pressure."
+    },
+    {
+      "id": "customer_concentration",
+      "label": "Accelerator-customer concentration",
+      "category": "business_model",
+      "definition": "HBM revenue is concentrated in a handful of accelerator buyers (Nvidia first, then AMD and custom-ASIC hyperscalers). Pricing is set in annual negotiations with them, so one lost qualification or a hard renegotiation hits HBM revenue directly."
+    },
+    {
+      "id": "dram_contract_price",
+      "label": "Conventional DRAM contract price",
+      "category": "price",
+      "definition": "Quarterly contract prices for DDR5 / LPDDR server and client DRAM. This is the classic memory-cycle price, and in 2026 it is rising faster than HBM because HBM crowds out conventional supply. It is the most leveraged driver of Micron's gross margin."
+    },
+    {
+      "id": "hbm_price",
+      "label": "HBM price per bit / stack",
+      "category": "price",
+      "definition": "Annually negotiated HBM pricing. HBM4 is ~$550/stack (36GB 12-high, estimated), with per-Gb pricing guided to roughly double into 2027 per trade press. It is locked for 2026 under binding contracts, so it is less volatile than conventional DRAM but also slower to rise."
+    },
+    {
+      "id": "nand_price",
+      "label": "NAND contract price",
+      "category": "price",
+      "definition": "NAND flash contract pricing. It has lifted in 2026 on datacenter SSD demand and constrained NAND capex, but NAND is more prone to oversupply than DRAM."
+    },
+    {
+      "id": "hbm_revenue",
+      "label": "HBM revenue",
+      "category": "earnings",
+      "definition": "Micron's HBM revenue = hbm_supply (own output) x hbm_price. It is sold out for 2026 under binding volume and price contracts, which gives unusually high visibility for a memory maker."
+    },
+    {
+      "id": "dram_revenue",
+      "label": "Total DRAM revenue (incl. HBM)",
+      "category": "earnings",
+      "definition": "All DRAM revenue, about 3/4+ of total Micron revenue. It is HBM plus conventional server / client / mobile DRAM, with the conventional part leveraged to dram_contract_price."
+    },
+    {
+      "id": "nand_revenue",
+      "label": "NAND revenue",
+      "category": "earnings",
+      "definition": "SSD and mobile NAND revenue, led by datacenter SSDs."
+    },
+    {
+      "id": "revenue",
+      "label": "Total revenue",
+      "category": "earnings",
+      "metric": "FQ3-26 $41.5B; FQ4-26 guide $50.0B +/-1.0B; consensus ~$50.4B",
+      "definition": "FQ3-26 was a record $41.5B (~+346% YoY). The FQ4-26 guide is a record $50.0B +/- $1.0B, against consensus ~$50.4B."
+    },
+    {
+      "id": "gross_margin",
+      "label": "Gross margin",
+      "category": "earnings",
+      "metric": "FQ3-26 84.9%; FQ4 guide ~86%",
+      "definition": "FQ3-26 was a record 84.9%, and the FQ4 guide is ~86%. Memory gross margin is set almost entirely by price vs a mostly fixed cost per bit (fab depreciation). That is why it swings from negative in a trough to 80%+ at a peak."
+    },
+    {
+      "id": "fixed_cost_operating_leverage",
+      "label": "Fixed-cost operating leverage",
+      "category": "mechanism",
+      "definition": "Memory fabs are almost all fixed cost (depreciation, cleanroom, R&D). A price change therefore falls straight through to gross margin and EPS, in both directions. This is why Micron's EPS is so much more volatile than its revenue."
+    },
+    {
+      "id": "diluted_eps",
+      "label": "Diluted EPS",
+      "category": "earnings",
+      "metric": "FQ3-26 ~$25.11; FQ4 cons ~$31.14",
+      "definition": "FQ3-26 EPS was ~$25.11. FQ4 consensus is ~$31.14."
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "cash_flow",
+      "definition": "Shared id with accounting-fundamentals-domain.json. It is operating cash flow minus micron_capex. It is very large at the peak but is the first thing a capex step-up eats, which matters because FY27 capex is guided higher."
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Buyback activity",
+      "category": "cash_flow",
+      "definition": "Shared id with accounting-fundamentals-domain.json. Micron historically buys back stock in upcycles and suspends buybacks in troughs, so buybacks are pro-cyclical."
+    },
+    {
+      "id": "memory_cycle_duration",
+      "label": "Memory upcycle duration",
+      "category": "regime",
+      "definition": "How many more quarters of undersupply remain before industry supply catches up. This is the single variable that most sets the stock: the market already expects huge FY27-28 profits, and the question is whether the peak is 2-3 years away or 5+. It is lengthened by hbm_wafer_tradeoff and by cleanroom lead times. It is shortened by industry_memory_capex, cxmt_china_dram_entry and an AI-capex pause."
+    },
+    {
+      "id": "hbm_structural_premium",
+      "label": "'Memory is no longer a commodity' premium",
+      "category": "sentiment",
+      "definition": "The bull argument that HBM's multi-year binding contracts, customisation (HBM4 base die) and qualification barriers make Micron a structural AI supplier, not a cyclical commodity producer. The market rewards this with a less counter-cyclical multiple. Every past memory cycle produced a version of this argument."
+    },
+    {
+      "id": "peak_cycle_multiple_compression",
+      "label": "Peak-cycle multiple compression",
+      "category": "risk",
+      "definition": "The empirical pattern that memory stocks peak ~2-3 quarters BEFORE earnings peak, as the market looks through the peak print to the supply response. At ~86% gross margin, any sign that price increases are decelerating can cut the multiple even while EPS is still rising."
+    },
+    {
+      "id": "china_market_access",
+      "label": "China market access",
+      "category": "demand",
+      "definition": "Shared id with the NVDA / AMD sibling graphs. For Micron this refers to China's 2023 CAC ban on Micron in critical-infrastructure procurement, plus US export controls. Micron's China-customer exposure is structurally capped, and CXMT backfills that demand."
+    },
+    {
+      "id": "analyst_consensus",
+      "label": "Analyst consensus / estimate revisions",
+      "category": "sentiment",
+      "definition": "Sell-side EPS estimates and targets. For memory stocks, upward revisions have historically kept going past the stock's own peak, so the direction of revisions is a lagging signal."
+    },
+    {
+      "id": "earnings_surprise",
+      "label": "Earnings / guide surprise vs bar",
+      "category": "sentiment",
+      "definition": "The print and guide vs the whisper bar. The FQ4 print (2026-09-30) is judged mainly on the FQ1-27 guide and on HBM-pricing language, not on FQ4 itself."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum",
+      "category": "positioning",
+      "definition": "Trailing price trend and extension. After a ~+266% YTD move and a reclaim of $1,000, momentum is itself a crowding risk into a binary print."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "Market sentiment on AI hardware",
+      "category": "sentiment",
+      "definition": "Risk appetite for the AI-semis complex; it moved with the 09-21/22 Meta-Muse chip rally (Samsung / SK Hynix +~3.5%)."
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI-infrastructure capex cycle trajectory",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "Terminal node of ontology/ai-capex-cycle-domain.json. It is the demand backdrop for hbm_demand and ai_server_dram_ssd_demand. A plateau shortens memory_cycle_duration directly, and memory is historically the first part of the chain to feel a digestion pause, because customers double-order when supply is tight."
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI-infrastructure overbuild / bubble risk",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. It widens the risk premium on the whole AI-hardware complex and is the tail risk to hbm_structural_premium."
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "us-macro-domain.json",
+      "definition": "From ontology/us-macro-domain.json."
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "us-macro-domain.json",
+      "definition": "From ontology/us-macro-domain.json. The 10y is ~5.11% on 2026-09-24 and feeds cost_of_capital."
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "mu_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash-flow half of value."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "mu_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Re-rating half of value. For memory it often moves opposite to near-term EPS."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "mu_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Share count shrinks in upcycles."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "mu_stock_value",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Moves the traded price around fundamental value near-term."
+    },
+    {
+      "from": "price_momentum",
+      "to": "mu_stock_value",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Trend-following flows extend moves in both directions."
+    },
+    {
+      "from": "diluted_eps",
+      "to": "earnings_power",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Peak-quarter EPS informs, but does not equal, through-cycle earnings power."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash backing of recurring profit."
+    },
+    {
+      "from": "memory_cycle_duration",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Through-cycle EPS = peak EPS averaged over how long the peak lasts."
+    },
+    {
+      "from": "memory_cycle_duration",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A longer visible upcycle keeps the market from discounting the peak."
+    },
+    {
+      "from": "hbm_structural_premium",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Less-commodity framing narrows the counter-cyclical discount."
+    },
+    {
+      "from": "peak_cycle_multiple_compression",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Market looks through the peak print to the supply response; stock peaks before EPS does."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher discount rate compresses the multiple on long-dated earnings."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Risk premium on the AI-hardware complex widens."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "hbm_structural_premium",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A bust would re-expose memory's commodity nature."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Policy path anchors the curve."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Risk-free component of the discount rate."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "hyperscaler_capex",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Aggregate cycle read for hyperscaler spend."
+    },
+    {
+      "from": "ai_compute_demand",
+      "to": "hyperscaler_capex",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Compute demand is what capex is bought for."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "hbm_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Accelerators purchased carry HBM."
+    },
+    {
+      "from": "hbm_content_per_accelerator",
+      "to": "hbm_demand",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Each generation multiplies bits per unit shipped."
+    },
+    {
+      "from": "inference_demand",
+      "to": "ai_server_dram_ssd_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Inference is memory-capacity bound."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "ai_server_dram_ssd_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "AI servers carry high-capacity DRAM and SSD."
+    },
+    {
+      "from": "ai_server_dram_ssd_demand",
+      "to": "nand_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Datacenter SSD is the NAND growth leg."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "memory_cycle_duration",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A capex plateau is historically the trigger that ends memory upcycles (double-ordering unwinds)."
+    },
+    {
+      "from": "micron_capex",
+      "to": "hbm_supply",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Own HBM capacity (front-end + TSV/packaging)."
+    },
+    {
+      "from": "chips_act_incentives",
+      "to": "micron_capex",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Grants offset gross US-fab capex."
+    },
+    {
+      "from": "micron_capex",
+      "to": "industry_memory_capex",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Micron is one of three majors; its build is part of the industry supply response."
+    },
+    {
+      "from": "micron_capex",
+      "to": "free_cash_flow",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "FY27 capex step-up absorbs peak cash flow."
+    },
+    {
+      "from": "hbm_supply",
+      "to": "hbm_wafer_tradeoff",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More HBM output = more wafers pulled from conventional DRAM."
+    },
+    {
+      "from": "hbm_wafer_tradeoff",
+      "to": "industry_dram_supply_growth",
+      "relation": "crowds_out",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "~3x wafer area per HBM bit removes conventional bits."
+    },
+    {
+      "from": "industry_memory_capex",
+      "to": "industry_dram_supply_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "New cleanrooms become bit supply with a 2-3 year lag."
+    },
+    {
+      "from": "cxmt_china_dram_entry",
+      "to": "industry_dram_supply_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "State-backed Chinese capacity adds commodity bits."
+    },
+    {
+      "from": "industry_dram_supply_growth",
+      "to": "memory_cycle_duration",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Supply catching up is what ends the cycle."
+    },
+    {
+      "from": "hbm_wafer_tradeoff",
+      "to": "memory_cycle_duration",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "HBM mix growth structurally slows conventional bit growth."
+    },
+    {
+      "from": "industry_memory_capex",
+      "to": "peak_cycle_multiple_compression",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Industry capex announcements are the classic tell the market prices the peak off."
+    },
+    {
+      "from": "industry_dram_supply_growth",
+      "to": "dram_contract_price",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Supply/demand balance sets contract price."
+    },
+    {
+      "from": "ai_server_dram_ssd_demand",
+      "to": "dram_contract_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Server DRAM is the marginal tightener."
+    },
+    {
+      "from": "pc_smartphone_demand",
+      "to": "dram_contract_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Consumer demand is the swing end of conventional DRAM."
+    },
+    {
+      "from": "dram_contract_price",
+      "to": "pc_smartphone_demand",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "High memory prices squeeze OEM BOMs and units (demand destruction)."
+    },
+    {
+      "from": "hbm_demand",
+      "to": "hbm_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Sold-out demand supports annual pricing."
+    },
+    {
+      "from": "samsung_hbm_competition",
+      "to": "hbm_price",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A Samsung HBM4 qualification adds swing supply into 2027 negotiations."
+    },
+    {
+      "from": "nand_demand",
+      "to": "nand_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Datacenter SSD pull tightens NAND."
+    },
+    {
+      "from": "hbm4_execution",
+      "to": "hbm_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Faster ramp and yield win allocation at Nvidia/AMD."
+    },
+    {
+      "from": "samsung_hbm_competition",
+      "to": "hbm_share",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Incumbent leader + swing supplier compete for the same sockets."
+    },
+    {
+      "from": "hbm_share",
+      "to": "hbm_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Share of the HBM TAM."
+    },
+    {
+      "from": "customer_concentration",
+      "to": "hbm_revenue",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "One lost qualification or hard renegotiation hits HBM revenue."
+    },
+    {
+      "from": "hbm_supply",
+      "to": "hbm_revenue",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Sold out: own output is the revenue ceiling."
+    },
+    {
+      "from": "hbm_price",
+      "to": "hbm_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Revenue = bits x price."
+    },
+    {
+      "from": "hbm_demand",
+      "to": "hbm_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "TAM growth."
+    },
+    {
+      "from": "china_market_access",
+      "to": "dram_revenue",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "CAC ban caps Chinese-customer exposure."
+    },
+    {
+      "from": "hbm_revenue",
+      "to": "dram_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "HBM is part of DRAM revenue."
+    },
+    {
+      "from": "dram_contract_price",
+      "to": "dram_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Conventional DRAM revenue is price-levered."
+    },
+    {
+      "from": "dram_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "~3/4+ of revenue."
+    },
+    {
+      "from": "nand_price",
+      "to": "nand_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Price-levered."
+    },
+    {
+      "from": "nand_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Remaining ~1/4."
+    },
+    {
+      "from": "dram_contract_price",
+      "to": "gross_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Price over mostly fixed cost per bit."
+    },
+    {
+      "from": "hbm_price",
+      "to": "gross_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "HBM carries premium pricing, but at lower yields."
+    },
+    {
+      "from": "fixed_cost_operating_leverage",
+      "to": "gross_margin",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Fixed fab cost makes margin swing with price in both directions."
+    },
+    {
+      "from": "revenue",
+      "to": "diluted_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Top line."
+    },
+    {
+      "from": "gross_margin",
+      "to": "diluted_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "At ~86% GM almost all incremental revenue is profit."
+    },
+    {
+      "from": "diluted_eps",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Profit converts to cash before capex."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "buyback_activity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Pro-cyclical buybacks."
+    },
+    {
+      "from": "gross_margin",
+      "to": "peak_cycle_multiple_compression",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Record margins are the textbook peak-cycle setup the market fades."
+    },
+    {
+      "from": "hbm_share",
+      "to": "hbm_structural_premium",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Share gains at the premium product support the less-commodity narrative."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "analyst_consensus",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Beats and raises drive revisions."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "market_sentiment",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Revisions lag the stock at memory peaks."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "memory_cycle_duration",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The FQ1-27 guide and HBM pricing language are the direct read on cycle length."
+    },
+    {
+      "from": "price_momentum",
+      "to": "peak_cycle_multiple_compression",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A parabolic move into a binary print raises the drawdown risk if the guide merely meets."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "market_sentiment",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "AI-complex risk appetite."
+    }
+  ]
+}

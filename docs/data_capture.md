@@ -1,0 +1,46 @@
+# Data capture: FII/DII and classifier log
+
+Moved verbatim from `CLAUDE.md` (task:667e773d) so it is read on demand, not loaded every session.
+
+## FII/DII daily capture
+
+`stock_tracker/utils/fii_dii.py` stores NSE's daily FII/DII cash-market
+flows in `~/project-companion/data/fii_dii.db` (`fii_dii_daily`, Rs crore).
+NSE's `fiidiiTradeReact` endpoint returns only the latest session, so a day
+that isn't fetched is lost unless backfilled -- Groww's FII/DII page keeps
+about 20 sessions (Daily tab; its Monthly tab gives monthly totals). Run
+`uv run python -m stock_tracker.utils.fii_dii refresh` after ~18:00 IST;
+`monthly` prints totals with a `sessions` count (a low count means a
+partial month). `fii_dii_monthly` (same DB, keyed `YYYY-MM`, written via
+`upsert_monthly()`) holds source-reported monthly totals -- Groww's Monthly
+tab -- as a cross-check on the daily sums and a fallback for months whose
+daily rows can't be backfilled; Aug 2026's daily rows reproduce its total
+exactly. Upstox's FII/DII page (`upstox.com/fii-dii-data/`) lists about 21
+sessions of daily rows, more than Groww's Daily tab; its fifth column,
+headed "DII Net purchase", is really DII gross buy. Exchange cash excludes the primary-market issues and
+blocks that NSDL's FPI series counts, so the two disagree. There is no
+scheduler; capture is manual. Feeds `ontology/index-inflows-domain.json`'s
+`investor_matrix`. `oi [YYYY-MM-DD ...|--days N]` captures NSE's
+participant-wise F&O open interest (Client/DII/FII/Pro, contracts) into
+`participant_oi` in the same DB; that archive keeps history, so gaps can
+be backfilled any time. `capture` reads the option chain open in Safari
+(nseindia.in/option-chain) via osascript and stores it; `chain snap.json` stores an intraday option-chain
+snapshot (raw Safari page-table cells, parsed per strike) into
+`option_chain_snap`, and `walls [SNAP_TS]` prints its top call/put OI
+strikes -- keep strike-level chain data there, and only the read in a
+graph's `watch_next`. The live chain has no history; an unsaved snapshot
+is lost.
+
+## Classifier decision log
+
+`classify_announcements` writes one `classifier_decisions` row per
+classification decision (inserted / duplicate / needs_review / invalid, with
+labels + confidence; empty `human_override` / `price_ret_1d` / `price_ret_5d`
+for later calibration) to `~/project-companion/data/mcp_tool_log.db`
+(`stock_tracker/utils/tool_logging.py` only opens it). Generic per-call tool
+auditing is not done in this repo -- the claude-hooks PostToolUse log covers
+it; the old `mcp_tool_calls` table (momentum_* tool history through 2026-09-21) is
+left in the DB but no longer written. The session agent supplies the labels;
+the tool validates them, gates on confidence, inserts via `news_tools`, and
+never marks needs_review URLs seen.
+

@@ -1,0 +1,82 @@
+{
+  "title": "October 2026 outlook -- tiers and sectors under bearish FII positioning",
+  "created": "2026-10-04",
+  "as_of": "closes 2026-10-01 (2026-10-02 NSE holiday)",
+  "sources": [
+    "NSE UDiFF F&O bhavcopy 2026-09-30 / 2026-10-01 (NIFTY futures + options)",
+    "fii_dii.db participant_oi + fii_dii_daily",
+    "ontology/risk-regime-tier-allocation-domain.json watch_next (2026-10-04)",
+    "ontology/risk-cycle-phase-map-domain.json watch_next (2026-10-03)",
+    "ontology/fii-flows-domain.json watch_next (2026-10-01)"
+  ],
+  "fno_snapshot": {
+    "nifty_spot": 22421.95,
+    "oct_future": {"expiry": "2026-10-27", "close": 22530.3, "prev_close": 22707.3, "price_chg_pct": -0.8, "oi": 19155955, "oi_chg_pct": 6.3, "basis_pts": 108, "buildup": "short_buildup"},
+    "nov_future": {"close": 22638.0, "oi": 2252640, "oi_chg": 136305},
+    "weekly_options_expiry_2026-10-06": {
+      "pcr_near": {"2026-09-30": 0.65, "2026-10-01": 0.69},
+      "pcr_all": {"2026-09-30": 0.79, "2026-10-01": 0.77},
+      "max_pain": {"2026-09-30": 22700, "2026-10-01": 22550},
+      "call_walls": [23000, 23500, 24000, 22700],
+      "put_bases": [22000, 21500, 22300]
+    },
+    "participant_index_futures_net": {"FII": {"2026-09-30": -282870, "2026-10-01": -310174}, "Client": {"2026-10-01": 249812}},
+    "read": "bearish / range-bound; short buildup, FII net short deepening, heavy call writing; expiry range ~22,000-22,700, 23,000 strong resistance"
+  },
+  "macro_drivers": {
+    "fii_cash": "~-9.5k to -10k cr/day for three sessions to 10-01; September -44,013 cr",
+    "dii_cash": "+10-11k cr/day on 09-30 and 10-01, but the Nifty fell both days -- absorption failing",
+    "global": "US 10y ~5.3% (24y high, term premium), DXY ~101.9, Brent ~$102 -- global push, not India-specific",
+    "expected_oct_nifty_range": "21,500-23,000, downside skew"
+  },
+  "tiers": {
+    "large_cap": {"risk": "moderate", "state": "-14.8% off high, at 52w low, P/E 23.4x vs 5y avg 25.4x, VIX 14.5 (bleed, no capitulation)", "read": "FIIs sell here first, but valuation at or below history; further downside possible, lower forward risk than mid/small"},
+    "mid_cap": {"risk": "high", "state": "-8% off high, P/E ~43.6x vs 5y avg ~27.4x (undated)", "read": "rich and slipping; furthest de-rating room if SIP/DII flows wobble"},
+    "small_cap": {"risk": "highest_tail", "state": "-5% off high, only tier above 200dma", "read": "retail-held, thin exit; tier divergence likely closes by small caps falling; trigger = close below 200dma"}
+  },
+  "sectors": {
+    "most_exposed": {
+      "financials_private_banks": "~36% of Nifty 50, core FII holding; Nifty Bank -11.5% off high, below 200dma; RBI hike on 10-07 adds NIM/credit pressure; sets the index direction",
+      "infra_capgoods": "-12% off high, 2% above 52w low, still P/E 21.5 -- falling without getting cheap",
+      "power_equipment": "ABB/Siemens/CG Power trade as AI-power beta; AI hardware already rolling over",
+      "metals": "year-long leader cooling; strong dollar and weak global growth hurt",
+      "small_mid_defence": "MTAR, Paras etc. stretched vs own 5y history -- sharp pullback risk"
+    },
+    "weak_but_priced_in": {
+      "fmcg": "-22% off high; may stop falling, no rebound trigger",
+      "power_utilities_psu": "P/E 10-12, near 52w lows; no sign selling has dried up"
+    },
+    "relatively_defensive": {
+      "pharma_healthcare": "only sector near high and above 200dma; dollar earner, rupee ~96 helps; risk is crowding",
+      "large_cap_it": "-28% off high, trailing P/E 11-15x; dollar earner, +2.2% on 10-01 vs Nifty -0.9%; rotation candidate",
+      "liquid_defence_psus": "HAL/BEL/Mazagon/BDL already corrected 10-36%",
+      "realty": "mixed -- mall/office (Phoenix, Oberoi) holding, residential (Godrej Properties) still falling"
+    }
+  },
+  "calendar": {
+    "2026-10-06": "weekly options expiry, max pain 22,550",
+    "2026-10-07": "RBI policy decision; a hike hits banks, NBFCs, realty, autos",
+    "mid_october": "Q2 results -- IT first, then banks; low IT valuation means a beat could help",
+    "2026-10-28": "FOMC, hike odds ~50% (fed funds futures)",
+    "ongoing": "Brent and US 10y; easing both slows FII selling"
+  },
+  "invalidation_triggers": [
+    "consecutive FII-positive cash sessions",
+    "FII index-futures net short back below ~-230k contracts",
+    "India VIX spike to ~22-25 then roll over"
+  ],
+  "sif_view": {
+    "best_fit_categories": ["hybrid long-short (arbitrage carry on ~108pt basis + short overlay)", "active asset allocator (can rotate to gold/debt)", "equity long-short / sector rotation (long pharma/IT, short financials/infra)"],
+    "weakest_fit": "equity ex-top-100 long-short (>=65% long in the riskiest tier)",
+    "qsif_active_asset_allocator": {
+      "source": "ontology/sif-domain.json watch_next (2026-10-04), from qsif monthly factsheets May-Aug",
+      "aug_profile": {"avg_net_equity_pct": 40, "avg_short_pct": 7, "beta": 0.14, "aum_cr": 420, "top_holdings": "Piramal Finance 6.7%, Gujarat Themis 6.3%, ESDS Software 5.7%, Adani Green 3.1%", "tilt": "healthcare + financials; July power/infra book (Indo-MIM, JSW Infra, Adani) rotated out"},
+      "fall_test": "Sep 2026: NAV ~+12-13% (+15.36% at 08-31 to +29.4% Regular Rs 12.9352 at 10-01) while Nifty ~-7% and DSP Multi Asset -4.9%",
+      "oct_read": "handles October well: low beta (5% Nifty fall ~ -0.7% from beta), already out of exposed sectors, passed a bearish-FII month; healthcare tilt fits, Piramal Finance exposed to an RBI hike",
+      "risks": ["September factsheet not out -- current book unknown", "Sep gain not attributed between short leg and a few longs; concentrated small/mid names can reverse", "5-month track record", "net equity <65% every month -> debt-fund taxation if it holds for the FY", "redemptions Tue/Wed only, ~3 business days"],
+      "check_next": "September factsheet: net equity, sector tilt, any gold/silver futures"
+    }
+  },
+  "positioning_bias": "prefer pharma and large-cap IT; large caps near a bottom but not there; most careful with mid/small caps, financials, AI-power and capital goods",
+  "caveats": "read-throughs from existing graphs; mid-cap P/E undated; no breadth or margin-funding data -- weight the tier ranking over exact numbers"
+}

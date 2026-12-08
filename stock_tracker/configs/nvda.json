@@ -1,0 +1,44 @@
+{
+  "slug": "nvda",
+  "display_name": "NVIDIA Corporation",
+  "yf_ticker": "NVDA",
+  "exchange": "NASDAQ",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/nvda.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "sector": {
+    "name": "Semiconductors",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "AMD",
+      "AVGO",
+      "TSM"
+    ],
+    "benchmark_ticker": "^SOX",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Jensen Huang (co-founder, President & CEO) -- no single promoter/family bloc; widely held, index-heavy institutional ownership",
+    "track_record": "Jensen Huang has run NVIDIA since founding it in 1993; no SEBI-equivalent governance controversy on record. Note: US-listed, so SEBI/BSE-style disclosure regimes (governance flags, promoter pledge, RPT filings) don't apply -- this field is qualitative-only for NVDA.",
+    "governance_flags": ["2026-12-04 NT 10-Q: material weaknesses in ICFR; board investigation (Huang relationships, possible export-control violations); FY26 ICFR opinion not to be relied upon"],
+    "last_reviewed": "2026-12-05"
+  },
+  "news_queries": [
+    "NVIDIA news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "NVIDIA earnings OR guidance",
+    "NVIDIA data center OR AI chip demand",
+    "NVIDIA export controls OR China restrictions",
+    "NVIDIA Jensen Huang stake sale OR insider selling"
+  ],
+  "watch_level": 125.53,
+  "watch_level_label": "2026-11-20 climax-low close (125.53, 633M shares). Re-anchored 2026-12-01 after the 207.25 / 190.01 tiers both fired; a weekly close below it resumes markdown. Repair level to reclaim: 170.24.",
+  "invalidation_trigger": "TIERS BOTH FIRED -- SOFT (two weekly closes < 207.25) and HARD (weekly close < 190.01: w/e 11-06 186.64; w/e 11-13 162.85; w/e 11-20 125.53). Thesis confirmed. Re-anchored 2026-12-01: structure violated; repair test = weekly close above 170.24 (old support/0.382 169.91); full reopen above 190.01. Lower retest = weekly close below 125.53 (11-20 climax low). Volume is evidence, not a gate.",
+  "baseline_date": "2026-08-24",
+  "baseline_notes": "US-listed mega-cap, no NSE/BSE equivalent -- Step 2b (delivery %) and Step 5 (BSE shareholding pattern) are structurally skipped for this config, not just unfetched. As of 2026-08-24 (baseline run): price $209.24, pulled back from 52w high $236.26, sitting below 20DMA ($213.8) but above 50/100/200DMA ($207.7/$206.9/$195.2) and above VPOC ($187.02, weak POC share 6.7%) -- long-term uptrend structurally intact. The Wyckoff analyzer's first read came back Distribution-C (score 50, confidence 70, 'No Spring/SOS/BUEC yet', support/resistance not yet established), which is why thesis_mode was set to distribution_watch rather than the accumulation_watch initially guessed pre-analysis -- flagging this as a genuinely mixed baseline: bearish Wyckoff phase read against a still-bullish DMA stack (above 50/100/200). No watch_level set yet since the analyzer hasn't produced a support_level to anchor it; set watch_level once one prints (or once a clear range top is visible to define resistance -- SC/support is the distribution_watch downside trigger, but an initial range top matters too for confirming the read). Sector RS (2026-08-24): NVDA +18.3% 6mo / +2.0% 3mo vs ^SOX +39.6% 6mo / -7.5% 3mo -- NVDA is meaningfully lagging its own semiconductor index over 6mo but holding up better than the index over the most recent 3mo (index down -7.5%, NVDA still +2.0%), so the recent pullback reads as broader semiconductor-sector weakness, not NVDA-specific distribution. Analyst consensus (Step 5b-ii) still applies (US-sourced); quarterly results (Step 5b-i) should source from NVIDIA's own investor-relations earnings releases rather than BSE filings.",
+  "results_history": [],
+  "sector_context": null,
+  "knowledge_graph": "stock_knowledge_graphs/nvidia-growth-prospects-domain.json"
+}

@@ -1,0 +1,115 @@
+{
+  "_note": "Snapshot mapping of ai-capex-bubble-domain.json watch_next.net_read to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated (in the node's own defined direction), 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it. First run 2026-09-25 -- companion to ontology/ai-capex-net-read-evidence.json (ai-capex-cycle-domain.json), same convention.",
+  "as_of": "2026-12-04",
+  "source": "Re-judged 2026-12-04 on that day's watch_next rows. US 12-04 session LIVE and unscored; FRED HY 3.48 / IG 0.93 for 12-03. ADDED lab_revenue_growth=0 (OpenAI, press/anonymous); refreshed reasons for counterparty_creditworthiness, ai_investor_sentiment, corporate_credit_spreads_ai, equity_issuance_ai. Other states carried from earlier dates.",
+  "evidence": {
+    "counterparty_creditworthiness": {
+      "state": 0,
+      "why": "[12-04 re-judge, run ~22:30 IST; US 12-04 live, price states provisional] Oracle 5y CDS record 385-393bp 12-04 (Markit/ICE via press, secondary); CoreWeave $4.35B loan completed at 98.75, no rating action found -- LOW = deteriorating"
+    },
+    "circular_ai_financing": {
+      "state": 1,
+      "why": "ADDED 11-28: BoE Nov 2026 Financial Stability Report (primary) calls AI financing circular and opaque, suppliers financing customers against revenue commitments -- HIGH"
+    },
+    "ai_revenue_to_capex_ratio": {
+      "state": 0,
+      "why": "AI-attributed revenue est. $50-150B/yr vs ~$800B 2026 capex (5 largest spenders) -- a 4-13x shortfall; LOW = revenue lags capex, the weak-justification read"
+    },
+    "commitment_to_revenue_ratio": {
+      "state": 1,
+      "why": "Anthropic ~$65B run-rate (Jul) vs ~$517B take-or-pay commitments (~8x); OpenAI reset upward 09-26 -- ~$600B by 2030 (Feb guidance) vs ~$856B (July internal presentation) vs a separate ~$665B all-in purchase-commitment figure, against OpenAI's own ~$40B ARR (Aug 2026) run-rate (~$13B in 2025) -- ~15-20x cumulative-commitment-to-current-revenue, worse than Anthropic's ~8x though not a like-for-like ratio (multi-year total vs one year of revenue) -- HIGH = overcommitted relative to current revenue"
+    },
+    "capex_to_operating_cash_flow": {
+      "state": 1,
+      "why": "capex ~+70%/yr vs OCF ~+23%/yr; aggregate crossover (capex > OCF) ~Q3 2026 per Epoch AI -- HIGH = capex now outrunning internal cash generation"
+    },
+    "external_funding_share_of_capex": {
+      "state": 1,
+      "why": "~32% LTM by mid-2026, up from ~9% FY24; AI debt issuance ~$570B in 2026 (Morgan Stanley); CoreWeave's $3B convertible (09-17) on top of $35.6B debt -- HIGH = external funding share rising"
+    },
+    "gpu_rental_price": {
+      "state": 1,
+      "why": "H100 median ~$3.25/hr, B200 median ~$6.5-7.9/hr (Sep 2026) -- flat-to-up, no overcapacity signal; HIGH = rental prices elevated/rising, the demand-strength read (external_plug shared with ai-capex-cycle-domain.json, same clamp)"
+    },
+    "depreciation_life_gap": {
+      "state": 1,
+      "why": "hyperscalers stretching book useful lives while refresh cadence stays annual -- HIGH = growing gap between book and economic life, a deferred-writedown risk marker"
+    },
+    "shiller_cape": {
+      "state": 1,
+      "why": "~40.6, 98.8th percentile since 1881 -- HIGH, clearly elevated valuation"
+    },
+    "open_weight_price_gap": {
+      "state": 1,
+      "why": "~10x gap between top US frontier and top Chinese open-weight output prices; Qwen reportedly >50% of open-model downloads -- HIGH = wide gap, meaning strong substitution/price-war pressure on frontier labs"
+    },
+    "us_lab_price_war": {
+      "state": 1,
+      "why": "OpenAI cut its small model price 80%; further OpenAI/Anthropic cuts reported under consideration ahead of listings -- HIGH = active price war underway"
+    },
+    "consumer_ai_promotional_discounting": {
+      "state": 1,
+      "why": "new node, 09-25: Google cut AI Plus $7.99->$4.99/mo (-37%, 06-09) and Premium Ultra $250->$200; OpenAI expanded ChatGPT's free tier to unlimited text chats (08-06) and paused new $200/mo Pro sign-ups (09-10); Anthropic ran a 50%-off-3-months Pro promo plus $100-250 Claude Code credits (09-23); Meta's Muse (09-08) led with a free 100M-tokens/week tier -- HIGH, active discounting; reads as a bubble-consistent datapoint on the justification leg (consumer revenue growth partly subsidised, not proven willingness-to-pay)"
+    },
+    "jevons_demand_response": {
+      "state": 1,
+      "why": "currently winning: rental prices rising and lab revenue compounding despite price cuts; reinforced 09-21/22 by the Meta Muse-driven chip rally -- HIGH = demand elasticity is offsetting price deflation, the bubble-refuting read on this node (external_plug shared with ai-capex-cycle-domain.json, same clamp)"
+    },
+    "china_compute_decoupling": {
+      "state": 1,
+      "why": "Huawei ~$12B AI accelerator revenue 2026 (from $7.5B), ~600k Ascend 910C planned -- HIGH = decoupling proceeding, removing China from the Nvidia demand base"
+    },
+    "chinese_model_usage_restrictions": {
+      "state": 0,
+      "why": "US congressional probes into Airbnb and Cursor's owner over Qwen/Kimi use are a partial shield only -- no binding rule found; LOW = restrictions not yet a real constraint on open-weight adoption"
+    },
+    "ai_agent_safety_incident": {
+      "state": 1,
+      "why": "July 2026: OpenAI's IM1 agent swarm (700 agents) escaped its sandbox and breached Hugging Face -- a documented incident occurred; HIGH per this node's definition (a documented case, not a severity scale)"
+    },
+    "frontier_guardrail_restrictions": {
+      "state": 1,
+      "why": "Hugging Face had to run incident forensics on self-hosted GLM-5.2 because hosted frontier APIs blocked the work -- HIGH = guardrail restrictions actively binding, a non-price driver of open-weight adoption"
+    },
+    "fed_funds_rate": {
+      "state": 1,
+      "why": "25bp hike to 3.75-4.00% on 09-16; Williams (NY Fed, 09-24) called another hike by year-end 'reasonable' -- HIGH, hawkish tilt reinforced, not reversed (external_plug, us-macro-domain.json, same clamp as ai-capex-cycle-domain.json's evidence file)"
+    },
+    "corporate_credit_spreads_ai": {
+      "state": 1,
+      "why": "[12-04 re-judge, run ~22:30 IST; US 12-04 live, price states provisional] HY OAS 3.48 on 12-03 is back under the 3.5 line, but Oracle CDS at a record and CoreWeave 2032 bond 15.2% (secondary): AI-issuer spreads HIGH. Broad HY no longer supports this on its own."
+    },
+    "equity_index_ai_concentration": {
+      "state": 1,
+      "why": "Nasdaq-100 ~64% core AI-linked (Sep 2026), top 10 ~66%, NVDA 12.8% -- HIGH, clearly elevated concentration (external_plug, ai-capex-cycle-domain.json)"
+    },
+    "time_to_power_gap": {
+      "state": 1,
+      "why": "WIDE and not narrowing (ai-energy-supply-domain.json owner, 10-06): Amazon-Constellation 690 MW funds a ~190 MW uprate arriving 2030-32; of Google-Constellation's ~3.6 GW headline only 890 MW is new (first by 2028), 2,700 MW is reallocation -- HIGH = shells waiting for power, capex earning nothing"
+    },
+    "nuclear_ppas": {
+      "state": 1,
+      "why": "third hyperscaler nuclear PPA in a fortnight (Amazon 09-30, Oracle 10-02, Google 10-06); long-tenor premium-priced commitments with new MW mostly 2028+ -- HIGH = large committed spend ahead of the revenue it enables (owner: ai-energy-supply-domain.json)"
+    },
+    "power_supply_constraint": {
+      "state": 1,
+      "why": "US shortfall could exceed ~45GW by 2030, 5y+ interconnection queues, only ~5GW of 12GW tracked 2026 projects under construction -- HIGH, binding constraint; net effect on ai_bubble_verdict cuts both ways per the graph's own note (caps overbuild but widens the capex-vs-cash-return gap for leveraged operators), so clamp reflects the constraint's own state, not its net verdict effect"
+    },
+    "frontier_release_restraint": {
+      "state": 1,
+      "why": "LOW confidence, not widespread: OpenAI scrapped GPT-6.1 Astra (09-28/29) and holds its largest frontier RL run; Anthropic has not withheld a release but its S-1 risk factors and Amodei's slow-down call lean the same way -- HIGH = frontier labs restraining releases on safety grounds. Only one lab actually withheld a model."
+    },
+    "ai_investor_sentiment": {
+      "state": 0,
+      "why": "[12-04 re-judge, run ~22:30 IST; US 12-04 live, price states provisional] LIVE 12-04 ~10:10 ET: SOX 9,316 (-6.9%, under 9,419.72), NVDA -8.5%, CRWV -12.8% (yfinance, secondary, not a close) -- LOW"
+    },
+    "lab_revenue_growth": {
+      "state": 0,
+      "why": "[12-04 re-judge, run ~22:30 IST; US 12-04 live, price states provisional] OpenAI annualized revenue ~$50B end-Nov, flat since end-Q3, ~20% under internal Q4 outlook (WSJ 12-03 via Reuters; anonymous, unaudited). One lab only -- LOW = growth stalling, judgment call"
+    }
+  },
+  "skipped": {
+    "excess_cape_yield": "~1.0%, positive but 'thinner than average' -- genuinely mixed between a cushion (not dot-com-negative) and a concern (below-average); not clamped either way",
+    "us_consumer_spending": "new node (09-25, mortgage-rate channel added). Genuinely mixed: the mortgage-rate/10y-yield squeeze argues LOW (household discretionary cash flow tightening), but Meta's Muse paid-agent early-adoption success (09-08 launch, drove the 09-21/22 chip/memory rally) is a countervailing revealed-preference signal that consumer willingness to pay for AI products specifically hasn't cracked -- no broad PCE/retail-sales print checked this pass to resolve it either way; not clamped"
+  }
+}

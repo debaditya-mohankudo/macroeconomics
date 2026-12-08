@@ -1,0 +1,24 @@
+{
+  "slug": "powerindia",
+  "display_name": "Hitachi Energy India",
+  "yf_ticker": "POWERINDIA.NS",
+"exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=POWERINDIA",
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/powerindia.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "fno": true,
+  "news_queries": [
+    "Hitachi Energy India news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Hitachi Energy India block deal OR bulk deal",
+    "Hitachi Energy India promoter governance OR SEBI OR related party"
+  ],
+  "watch_level": 29645.0,
+  "watch_level_label": "2026-09-16 swing low. Set 2026-10-05: this config previously carried no watch_level at all, only a dynamic re-derive instruction.",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below the current Wyckoff SC/support level on volume > 2x avg' could not fire -- 2x-average weeks ran 12/138 = 9% and the max since the 2026-08-19 baseline was 0.97x -- never satisfiable in the life of this thesis; the level was carried only as dynamic prose with no number in watch_level. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 25865.00, the 2026-04-09 swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 29645.00, the 2026-09-16 swing low. NOT MET -- spot 31670.00, below the 50DMA (32455.80) but well above the 200DMA (28742.03). VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-08-19",
+  "baseline_notes": "First run (2026-08-19): Wyckoff phase Accumulation-D, score 65, confidence 80 -- SOS printed 2026-04-09 (close 27315), 3 LPS events since. Price (33670) above 20/50/200 DMA, near the top of a 1y range (fib swing 16111-38785, sitting at 0.236 retracement, 0.7% away). VPOC (19657) is far below current price (71% away, low volume-share 8%) -- most of the year's volume traded well below today's level, so VPOC is weak context here, not a magnet. No delivery-% data yet (NSE archive 404'd on first fetch). Accumulation-mode thesis: watch for further Spring/SOS/LPS/BUEC events rather than a single fixed price level. This config does not restate the running narrative -- see thesis_checkpoints history in the DB.",
+  "results_history": [],
+  "sector_context": null
+}

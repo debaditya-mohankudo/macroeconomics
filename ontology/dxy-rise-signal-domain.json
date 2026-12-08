@@ -1,0 +1,592 @@
+{
+  "meta": {
+    "title": "DXY rise probability — ontology graph",
+    "as_of": "2026-11-05",
+    "frame": "A standalone graph, in the same schema as fed-rate-hike-signal-domain.json (meta / relation_types / nodes / edges), of the terms that set the odds the US dollar index rises over roughly the next month. Terminal node dxy_rise_probability. The dollar is 71% euro and yen (dxy_basket_composition), so the graph reads the Fed leg (imported from fed-rate-hike-signal-domain.json), the ECB leg (ecb-policy-domain.json) and the BoJ leg (boj-policy-domain.json) through rate_differential_vs_g10, then adds the non-rate drivers: US growth lead, haven and funding-stress flow, foreign demand for US assets and speculative positioning. Every term is defined only in terms of other terms in this graph or an explicitly imported external_plug. Nothing in the codebase consumes this file; it is reference material for reading the dollar, tracked in git, and an update needs its own commit.",
+    "seed_terms": [
+      "us_dollar_index",
+      "rate_differential_vs_g10",
+      "fed_hike_probability",
+      "ecb_policy_decision",
+      "boj_hike_probability",
+      "us_growth_exceptionalism",
+      "safe_haven_demand",
+      "dollar_funding_stress",
+      "cftc_usd_positioning",
+      "term_premium_regime"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target. Trace every path into dxy_rise_probability: the net of the dollar-up signals and the dollar-down offsets is the reading. The DXY is a ratio, so a falling EUR/USD and a rising USD/JPY are the same signal seen from two ends, not two confirmations.",
+      "dollar_up_signals": [
+        "fed_hike_probability rising while ecb_policy_decision and boj_hike_probability stay on hold: rate_differential_vs_g10 widening",
+        "US data beating the rest of the basket (us_growth_exceptionalism)",
+        "safe_haven_demand or dollar_funding_stress on a non-US-led shock",
+        "a higher us_real_interest_rate from the policy path rather than term premium",
+        "crude_oil_price up while the euro area and Japan are the importers"
+      ],
+      "dollar_down_offsets": [
+        "an ECB or BoJ hawkish shift (ecb_policy_decision, boj_hike_probability) narrowing the gap",
+        "ex-US upside surprises (ex_us_growth_surprise)",
+        "term_premium_regime: yields up with the dollar down on a large us_fiscal_deficit and weak us_dollar_demand_for_treasuries",
+        "crowded cftc_usd_positioning that has to unwind",
+        "a US-led risk-off (AI-trade break) where the dollar falls with equities"
+      ],
+      "already_priced": "A move that is already in fed_hike_probability (Dec hike ~80% priced on 2026-11-04) adds little to the dollar; the surprise relative to the priced path is what moves the index."
+    }
+  },
+  "relation_types": {
+    "crowds": "source raises how concentrated and one-directional positioning or narrative belief has become around the target, in either direction — the consensus-risk channel",
+    "dampens": "an increase in the source causally pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "drives": "an increase in the source causally pushes the target",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "dxy_rise_probability",
+      "label": "DXY rise probability (next ~1 month)",
+      "category": "outcome",
+      "proxy": "judged P(DXY closes higher than today's level one month out); read against DXY (ICE, ^DXY / DX-Y.NYB) and the Fed broad trade-weighted index",
+      "definition": "The outcome node. The odds the us_dollar_index ends the horizon above where it started, versus flat or lower. Raised by a wider rate_differential_vs_g10 (hawkish fed_hike_probability against a dovish ecb_policy_decision / boj_hike_probability), US growth exceeding the rest of the basket, a haven or funding-stress bid and rising us_real_interest_rate; lowered by the reverse, by a large us_fiscal_deficit that erodes foreign demand for the dollar, and by crowded long positioning that has to unwind."
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US dollar index (DXY)",
+      "category": "price",
+      "proxy": "DXY (ICE), 6-currency basket; ^DXY / DX-Y.NYB",
+      "definition": "USD value against the dxy_basket_composition; rises with the rate_differential_vs_g10 and with haven demand, falls when the basket currencies (eur_usd above all) strengthen. Determines the dxy_rise_probability reading and lowers gold_price and crude_oil_price."
+    },
+    {
+      "id": "dxy_basket_composition",
+      "label": "DXY basket weights",
+      "category": "rule",
+      "proxy": "EUR 57.6%, JPY 13.6%, GBP 11.9%, CAD 9.1%, SEK 4.2%, CHF 3.6% (fixed since 1999)",
+      "definition": "The fixed weights that make the us_dollar_index mostly a euro-versus-dollar and yen-versus-dollar reading: eur_usd and usd_jpy together carry about 71% of the index, so ecb_policy_decision and boj_hike_probability matter to it nearly as much as the Fed. Determines how far each leg moves the us_dollar_index."
+    },
+    {
+      "id": "rate_differential_vs_g10",
+      "label": "US rate differential vs G10",
+      "category": "price",
+      "proxy": "2y yield spread US vs Germany and Japan; OIS-implied policy-rate gap",
+      "definition": "The gap between the US front-end rate (fed_funds_rate, us_treasury_yields at 2y) and the euro-area and Japan equivalents. The strongest single driver of the us_dollar_index: widens when fed_hike_probability rises and the ECB and BoJ stay on hold, narrows when they catch up."
+    },
+    {
+      "id": "us_growth_exceptionalism",
+      "label": "US growth lead over the basket",
+      "category": "state",
+      "proxy": "US vs euro-area / Japan GDP and PMI surprise gap; GDPNow vs consensus",
+      "definition": "US activity beating the euro area and Japan. Draws portfolio flow into US assets (em_capital_flows reverses out of the rest), raising the us_dollar_index; sustained US data misses (us_jobs_data, ISM) remove it."
+    },
+    {
+      "id": "ex_us_growth_surprise",
+      "label": "Ex-US data surprise",
+      "category": "macro_data",
+      "proxy": "euro-area flash PMI and German Ifo / ZEW vs consensus; Japan Tankan",
+      "definition": "Upside surprises in euro-area and Japanese activity and inflation lift ecb_policy_decision and boj_hike_probability, narrowing the rate_differential_vs_g10 and lifting eur_usd; downside surprises widen it."
+    },
+    {
+      "id": "safe_haven_demand",
+      "label": "Dollar safe-haven demand",
+      "category": "flow",
+      "proxy": "VIX, Treasury bid with dollar bid in a risk-off day, EM FX stress",
+      "definition": "Flow into the dollar and Treasuries when global_risk_sentiment turns defensive or geopolitical_risk spikes. Raises the us_dollar_index, but not in every shock: in an equity-led liquidation led by a US asset (AI-trade break) the dollar can fall with equities, so classify the shock before leaning on it."
+    },
+    {
+      "id": "dollar_funding_stress",
+      "label": "Offshore dollar funding stress",
+      "category": "state",
+      "proxy": "EUR/USD and USD/JPY cross-currency basis, SOFR-OIS, FRA-OIS",
+      "definition": "Scarcity of dollars outside the US, shown by a widening negative cross-currency basis. Raises the us_dollar_index (forced dollar buying) and is the tell that a risk-off move is a funding event, not ordinary haven flow."
+    },
+    {
+      "id": "cftc_usd_positioning",
+      "label": "Speculative USD positioning",
+      "category": "flow",
+      "proxy": "CFTC IMM net speculative positions in EUR, JPY, GBP, CAD, CHF, as a USD-long proxy; weekly (Friday release, Tuesday data)",
+      "definition": "How one-sided speculative money already is. A crowded USD-long leaves little fuel for a further rise and raises the unwind risk; a crowded short does the reverse. Crowds the us_dollar_index move rather than driving it."
+    },
+    {
+      "id": "us_dollar_demand_for_treasuries",
+      "label": "Foreign demand for US assets",
+      "category": "flow",
+      "proxy": "TIC net long-term purchases; Treasury auction bid-to-cover and indirect bidder share",
+      "definition": "Overseas buying of Treasuries and US equities. Supplies the dollars the us_fiscal_deficit and the current account need; weak auctions with a large deficit read as a risk premium, raising us_treasury_yields while weakening the us_dollar_index."
+    },
+    {
+      "id": "term_premium_regime",
+      "label": "Yield-up, dollar-down regime",
+      "category": "state",
+      "proxy": "10y yield up with DXY down on the same day",
+      "definition": "When us_treasury_yields rise on term premium (supply, fiscal) rather than on the expected policy path, the dollar does not follow the yield higher: the us_real_interest_rate leg raises it, the us_dollar_demand_for_treasuries leg lowers it. Reading yields and the dollar together tells which leg is live."
+    },
+    {
+      "id": "fed_hike_probability",
+      "label": "Fed hike probability (imported)",
+      "category": "external_plug",
+      "proxy": "imported from fed-rate-hike-signal-domain.json",
+      "definition": "The near-term US policy leg of the rate_differential_vs_g10.",
+      "external_plug": "fed-rate-hike-signal-domain.json"
+    },
+    {
+      "id": "fed_communication",
+      "label": "Fed communication (imported)",
+      "category": "external_plug",
+      "proxy": "imported from fed-rate-hike-signal-domain.json",
+      "definition": "Guidance that moves fed_hike_probability, and so the dollar, faster than data.",
+      "external_plug": "fed-rate-hike-signal-domain.json"
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "The US side of the rate_differential_vs_g10.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "The 2y / 10y yields that carry the rate_differential_vs_g10 and the us_real_interest_rate.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_real_interest_rate",
+      "label": "US real interest rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Real yield; a higher real yield raises the us_dollar_index.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_inflation",
+      "label": "US inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "The print that moves fed_hike_probability.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_jobs_data",
+      "label": "US jobs data (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "NFP / wages: moves fed_hike_probability and us_growth_exceptionalism.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_fiscal_deficit",
+      "label": "US fiscal deficit (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Supply of Treasuries; pressures the dollar through us_dollar_demand_for_treasuries.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Oil up lifts US inflation and the Fed path but hurts the euro and yen as importers.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "gold_price",
+      "label": "Gold price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Moves inversely to the us_dollar_index; used as a cross-check, not a driver.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Risk-off drives safe_haven_demand.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "geopolitical_risk",
+      "label": "Geopolitical risk (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "A shock feeds safe_haven_demand and crude_oil_price.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "em_capital_flows",
+      "label": "EM capital flows (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Outflows from EM into the dollar reinforce the us_dollar_index.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "usd_jpy",
+      "label": "USD/JPY (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Yen leg of the basket (13.6%); also the carry-trade tell.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "eur_usd",
+      "label": "EUR/USD (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ecb-policy-domain.json",
+      "definition": "Euro leg of the basket (57.6%); the inverse of most of the us_dollar_index.",
+      "external_plug": "ecb-policy-domain.json"
+    },
+    {
+      "id": "ecb_policy_decision",
+      "label": "ECB policy decision (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ecb-policy-domain.json",
+      "definition": "The euro-side rate leg of the rate_differential_vs_g10.",
+      "external_plug": "ecb-policy-domain.json"
+    },
+    {
+      "id": "boj_hike_probability",
+      "label": "BoJ hike probability (imported)",
+      "category": "external_plug",
+      "proxy": "imported from boj-policy-domain.json",
+      "definition": "The yen-side rate leg of the rate_differential_vs_g10.",
+      "external_plug": "boj-policy-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "us_dollar_index",
+      "to": "dxy_rise_probability",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The index level and its recent path are the base the probability is read against; momentum into a data print sets the starting skew."
+    },
+    {
+      "from": "dxy_basket_composition",
+      "to": "us_dollar_index",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The fixed weights mean eur_usd and usd_jpy set about 71% of the index move."
+    },
+    {
+      "from": "eur_usd",
+      "to": "us_dollar_index",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A stronger euro lowers the dollar index one-for-one scaled by its 57.6% weight."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A higher USD/JPY (weaker yen) lifts the index by its 13.6% weight."
+    },
+    {
+      "from": "fed_hike_probability",
+      "to": "rate_differential_vs_g10",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A higher chance of a Fed hike widens the US front-end rate against the euro area and Japan."
+    },
+    {
+      "from": "fed_communication",
+      "to": "fed_hike_probability",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Hawkish guidance reprices the hike odds ahead of data."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "rate_differential_vs_g10",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The US policy rate is the US leg of the gap."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "rate_differential_vs_g10",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 2y yield carries the market-implied US policy path against Bunds and JGBs."
+    },
+    {
+      "from": "ecb_policy_decision",
+      "to": "rate_differential_vs_g10",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A hawkish ECB narrows the gap against the US."
+    },
+    {
+      "from": "boj_hike_probability",
+      "to": "rate_differential_vs_g10",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A BoJ hike or higher odds narrows the gap against Japan."
+    },
+    {
+      "from": "rate_differential_vs_g10",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The widest-documented FX driver: capital moves to the higher-yielding currency."
+    },
+    {
+      "from": "rate_differential_vs_g10",
+      "to": "usd_jpy",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The US-Japan gap is the main carry driver of USD/JPY."
+    },
+    {
+      "from": "rate_differential_vs_g10",
+      "to": "eur_usd",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A wider US-euro gap pushes EUR/USD down."
+    },
+    {
+      "from": "ecb_policy_decision",
+      "to": "eur_usd",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A hawkish ECB lifts the euro through the rate leg."
+    },
+    {
+      "from": "boj_hike_probability",
+      "to": "usd_jpy",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A BoJ hike lifts the yen, so USD/JPY falls."
+    },
+    {
+      "from": "us_real_interest_rate",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A higher real yield raises the return on holding dollars when it comes from the policy path rather than term premium."
+    },
+    {
+      "from": "us_inflation",
+      "to": "fed_hike_probability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Above-target core inflation raises hike odds."
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "fed_hike_probability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Tight jobs and wage growth raise hike odds."
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "us_growth_exceptionalism",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Strong US labour data widens the US lead over the basket."
+    },
+    {
+      "from": "ex_us_growth_surprise",
+      "to": "us_growth_exceptionalism",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Ex-US upside narrows the US growth lead."
+    },
+    {
+      "from": "ex_us_growth_surprise",
+      "to": "ecb_policy_decision",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Euro-area strength raises the ECB's hawkish lean."
+    },
+    {
+      "from": "us_growth_exceptionalism",
+      "to": "em_capital_flows",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "US outperformance draws portfolio flow out of EM and the rest of the basket."
+    },
+    {
+      "from": "us_growth_exceptionalism",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Capital follows relative growth into US assets, needing dollars."
+    },
+    {
+      "from": "em_capital_flows",
+      "to": "us_dollar_index",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Inflows to EM are dollar selling; outflows reverse it."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "safe_haven_demand",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Risk-off sentiment raises haven demand; risk-on lowers it."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "safe_haven_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A geopolitical shock sends flow to the dollar and Treasuries."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "crude_oil_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Supply-risk premium in oil."
+    },
+    {
+      "from": "safe_haven_demand",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Haven flow buys dollars, except where the shock is a US-asset liquidation."
+    },
+    {
+      "from": "dollar_funding_stress",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Offshore dollar scarcity forces dollar buying."
+    },
+    {
+      "from": "dollar_funding_stress",
+      "to": "safe_haven_demand",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A wide cross-currency basis says a risk-off move is a funding event."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "us_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Oil lifts headline inflation and the Fed path."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "eur_usd",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "The euro area and Japan are net oil importers: higher oil worsens their terms of trade."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "usd_jpy",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Higher oil widens Japan's import bill and weakens the yen."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_dollar_demand_for_treasuries",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A large deficit needs more foreign demand for Treasuries to clear without a risk premium."
+    },
+    {
+      "from": "us_dollar_demand_for_treasuries",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Overseas buying of US assets is dollar buying."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "term_premium_regime",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Supply raises the odds yields rise on term premium instead of policy path."
+    },
+    {
+      "from": "term_premium_regime",
+      "to": "us_dollar_index",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Yields up with the dollar down: foreign demand is not meeting the supply."
+    },
+    {
+      "from": "term_premium_regime",
+      "to": "us_real_interest_rate",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "The same yield rise is not a real-rate rise when it is term premium."
+    },
+    {
+      "from": "cftc_usd_positioning",
+      "to": "us_dollar_index",
+      "relation": "crowds",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Crowded USD longs add unwind risk; crowded shorts add squeeze risk."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "gold_price",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A stronger dollar lowers dollar-priced gold."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "crude_oil_price",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A stronger dollar lowers dollar-priced oil."
+    }
+  ]
+}

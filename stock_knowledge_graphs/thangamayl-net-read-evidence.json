@@ -1,0 +1,65 @@
+{
+  "_note": "Snapshot mapping of thangamayil-jewellery-value-domain.json watch_next/company_specific_now/risks_now to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "as_of": "2026-10-07",
+  "source": "watch_next (updated 2026-10-07) of thangamayil-jewellery-value-domain.json",
+  "evidence": {
+    "tamil_nadu_south_india_concentration": {
+      "state": 1,
+      "why": "Structural -- deep Tamil Nadu / South India revenue base, unchanged"
+    },
+    "regional_brand_trust": {
+      "state": 1,
+      "why": "Structural heritage-brand trust built on the regional concentration, unchanged"
+    },
+    "nri_remittance_gold_demand": {
+      "state": 1,
+      "why": "South-India/West-Asia expat demand channel remains a material, active piece of the customer base this run"
+    },
+    "west_asia_geopolitical_risk": {
+      "state": 1,
+      "why": "company_specific_now flags a live West Asia conflict as a direct fundamental risk to the remittance channel"
+    },
+    "asm_surveillance_stage1": {
+      "state": 1,
+      "why": "Carried from September (5% circuit band, ~28% margin); not re-verified by the tracker since"
+    },
+    "small_cap_liquidity": {
+      "state": 1,
+      "why": "Constrained, compounded by the ASM Stage 1 band/margin"
+    },
+    "delivery_percentage": {
+      "state": 0,
+      "why": "10-07 close Rs4,803 (+0.94%), delivery 39.07% vs 10d avg 54.59% (-15.52pp), lowest of the recent series -- the bounce ran on intraday turnover, not owners taking stock"
+    },
+    "wyckoff_distribution_thesis": {
+      "state": 1,
+      "why": "Markdown confirmed: tier 1 of the revised trigger (two consecutive weekly closes < 5,226, no volume qualifier) met since w/e 09-18, bull_case_intact 0 since the 10-05 audit; fresh closing low 4,747 (10-05) on a green tape, 3mo RS -25.2% worst of peers. Tier 2 (weekly close < 4,611) untested until Fri 10-09. Tracker confidence 66 after the 10-07 re-score on the corrected distribution_watch direction"
+    },
+    "promoter_kmp_pay_governance": {
+      "state": 1,
+      "why": "26th AGM (2026-07-29) institutional dissent -- 28.72% against CFO pay, 35.36% against GM pay -- a recent, live friction point"
+    },
+    "domestic_gold_price": {
+      "state": 1,
+      "why": "Rs160,343/10g (24k) as of 2026-09-05 per the stale sector graph; COMEX ~$4,196 (10-06) still near record levels"
+    },
+    "consumer_gold_price_elasticity": {
+      "state": 1,
+      "why": "Record gold prices raise buyer-volume/grammage sensitivity per the sector_overlay read"
+    },
+    "government_gold_conservation_campaign": {
+      "state": 1,
+      "why": "Live policy headwind -- 2026-05-13 import duty hike (6%->15%) plus government conservation appeals, standing per sector_overlay"
+    },
+    "organized_retail_formalisation": {
+      "state": 1,
+      "why": "Structural tailwind (unorganised-to-branded shift), ongoing, unchanged"
+    }
+  },
+  "skipped": {
+    "earnings_power": "Q1 FY27 was a beat but Q2 FY27 guidance concerns (the actual crash driver) remain unquantified; no fresh quarterly print this run -- left for BP to infer from upstream evidence rather than hand-clamped",
+    "valuation_multiple": "current trailing P/E not pulled this run -- inferred from upstream (wyckoff_distribution_thesis, asm_surveillance_stage1, promoter_kmp_pay_governance) instead",
+    "store_network": "no store-count/expansion update this run",
+    "gold_metal_loan_funding": "external_plug from the sector graph, not re-pulled this run"
+  }
+}

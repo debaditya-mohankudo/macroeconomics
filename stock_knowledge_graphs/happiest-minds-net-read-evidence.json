@@ -1,0 +1,83 @@
+{
+  "_note": "Snapshot mapping of happiest-minds-value-domain.json watch_next to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "as_of": "2026-10-05",
+  "source": "watch_next (updated 2026-10-05; node states re-checked, unchanged from 2026-09-24) of happiest-minds-value-domain.json",
+  "evidence": {
+    "merger_scheme": {
+      "state": 1,
+      "why": "Definitive scheme of amalgamation into ITC Infotech signed and board-approved 2026-08-31, live and in force this run -- the regime driver"
+    },
+    "promoter_spa": {
+      "state": 1,
+      "why": "Ashok Soota promoter-group SPA for 22.106% at ~Rs395 signed alongside the scheme, unchanged and in force"
+    },
+    "itc_ltd_backing": {
+      "state": 1,
+      "why": "ITC Ltd as acquirer parent, unchanged structural fact of the deal"
+    },
+    "promoter_credibility": {
+      "state": 1,
+      "why": "User's read: Soota's exit is age-driven succession, not distress -- two prior successful IPO track records (Mindtree, Happiest Minds); no governance flag found specific to the company"
+    },
+    "deal_milestone_news": {
+      "state": 0,
+      "why": "no NCLT/SEBI/CCI milestone reported since the 2026-08-31 signing, re-confirmed via web sweep 09-24 -- the FLAG item"
+    },
+    "integration_progress": {
+      "state": 0,
+      "why": "unchanged: West Bengal office-shift postal ballot open until 2026-10-02, Central Government/Regional Director approval pending"
+    },
+    "service_line_complementarity": {
+      "state": 1,
+      "why": "Structural rationale of the deal (digital/AI mix into ITC Infotech's services/BPO base), unchanged since signing"
+    },
+    "client_base_diversification": {
+      "state": 1,
+      "why": "Structural merged-entity rationale, unchanged since signing"
+    },
+    "captive_revenue_floor": {
+      "state": 1,
+      "why": "Structural ITC-captive-demand rationale for the merged entity, unchanged since signing"
+    },
+    "third_party_gtm_engine": {
+      "state": 0,
+      "why": "Not evidenced as an active driver this run -- no third-party GTM traction news since signing; left LOW rather than hand-waved to HIGH"
+    },
+    "it_services_demand_cycle": {
+      "state": 0,
+      "why": "net_read: standalone revenue_growth had slowed pre-deal, mid-cap IT demand weak, it_services_demand_cycle not yet clearly turning"
+    },
+    "client_concentration": {
+      "state": 1,
+      "why": "No concentration-reduction news this run; treated as still-elevated (HIGH = concentration risk live), consistent with standalone-arm weakness"
+    },
+    "relaibuild_traction": {
+      "state": 0,
+      "why": "No RelAIBuild / product-launch news this run to corroborate digital-offerings momentum"
+    },
+    "delivery_percentage": {
+      "state": 0,
+      "why": "46.56%, +7.02pp vs 39.54% 10d avg on a down day, but deliverable qty fell (210,532 vs 280,492) on lighter volume -- watch_next calls it modest/inconclusive, not scored as conviction selling"
+    },
+    "wyckoff_phase_context": {
+      "state": 1,
+      "why": "Distribution-C, score 55/conf 70; fresh post-merger low Rs311.60 on 09-24; 20/50 DMA gap -9.39%, VPOC gap -26.16% -- bearish-lean standalone technicals"
+    },
+    "sector_relative_strength": {
+      "state": 0,
+      "why": "No sector_relative_strength refresh reported this run; moot per config note under the fixed swap regime, left LOW rather than assumed"
+    },
+    "merger_arb_desk_positioning": {
+      "state": 1,
+      "why": "arbitrage_spread ~-23.1% (Rs311.60 vs ~Rs405 swap-implied) = ~+30.0% for a completion believer, widened from ~+27.5% on 09-23; tracker deal_completion_probability 34/100 held 5th run"
+    }
+  },
+  "skipped": {
+    "nclt_approval": "no milestone reported this run -- left for BP to infer from deal_milestone_news / merger_scheme rather than hand-clamped",
+    "sebi_noobjection": "no milestone reported this run -- left for BP to infer",
+    "cci_clearance": "no milestone reported this run -- left for BP to infer",
+    "shareholder_creditor_meeting": "not yet convened this run -- left for BP to infer from merger_scheme / integration_progress",
+    "listed_peer_multiple": "Mastek/Zensar/KPIT/Nifty IT levels not repulled this run",
+    "governance_quality": "no fresh governance read this run beyond the standing promoter_credibility note"
+  }
+}

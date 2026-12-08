@@ -1,0 +1,30 @@
+{
+  "slug": "fico",
+  "display_name": "Fair Isaac Corporation",
+  "yf_ticker": "FICO",
+  "exchange": "NYSE",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/fico.db",
+  "wyckoff_period": "1y",
+  "news_queries": [
+    "Fair Isaac FICO news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "FICO score pricing OR royalty OR mortgage direct license",
+    "Fair Isaac earnings OR guidance",
+    "FHFA FICO VantageScore credit score Pulte",
+    "Fair Isaac Platform OR Solutions segment ARR"
+  ],
+  "thesis_mode": "accumulation_watch",
+  "watch_level": 586.05,
+  "watch_level_label": "2026-09-30 low / fresh 52-week low -- no confirmed SC/AR/ST base. Replaced 832.00 on 2026-10-05: spot was already 20.5% below it, so it was a broken level, not a defended one.",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 832 on volume > 2x avg' was describing history, not a forward test: 832 was already BROKEN -- spot (661.25 on 2026-10-02) is 20.5% below it, so the level was describing history, not a forward test. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 586.05, the 2026-09-30 low (a fresh 52-week low), no volume qualifier = markdown continuing with no base. (2) SOFT, stress-confirmed: two consecutive weekly closes below 661.25 (the 2026-10-02 weekly close). A confirmed SC -> AR -> ST range would validate accumulation_watch; without one, the next run should decide explicitly whether to flip thesis_mode to distribution_watch/markdown rather than let accumulation_watch ride. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-09-29",
+  "baseline_notes": "First pass 2026-09-29, PROVISIONAL scaffold. US-listed (NYSE); delivery % and BSE shareholding steps structurally skipped. Close 840.89 (09-28), -57.9% from 1998.01 swing high, below 10/20/50/100/200DMA (917/972/1076/1134/1242), 20/50 gap -9.7%, no cross. Analyzer: Accumulation-C-Unconfirmed score 35, but support 885 / resistance 1014 are both above spot (lagging fit) -- price is making new lows, so this is markdown, not a base. VPOC 1056.3, price 20.4% below, low weight. FINRA short volume 51.6% (no 10d baseline yet). thesis_mode=accumulation_watch chosen only as the 'watch for a base' frame, since no distribution range exists overhead -- confirm or change. News, sector RS and knowledge graph not yet done.",
+  "knowledge_graph": "stock_knowledge_graphs/fico-growth-prospects-domain.json",
+  "tracking": {
+    "status": "abandoned",
+    "date": "2026-09-29",
+    "reason": "Per user: company lost money on buybacks funded with debt, and the debt stays. Q3 FY26 $1.96B repurchased at ~$1,149 avg vs 655.23 pre-market 2026-09-29 (-22% on the FHFA unified-grid news); total debt $5.58B vs $248M cash (2026-06-30). Capital-allocation red flag on top of the VantageScore/pricing-power risk.",
+    "resume_if": "Only on an explicit user request; no scheduled runs."
+  }
+}

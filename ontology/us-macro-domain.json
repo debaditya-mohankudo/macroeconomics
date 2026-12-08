@@ -1,0 +1,1182 @@
+{
+  "meta": {
+    "title": "US macro situation — ontology graph",
+    "as_of": "2026-11-20",
+    "frame": "US-policy-centric transmission map. Each term is defined only in terms of other terms in this graph; bridge terms were added where the nine seed terms could not be connected without an undefined concept.",
+    "seed_terms": [
+      "fed_funds_rate",
+      "gold_price",
+      "crude_oil_price",
+      "us_inflation",
+      "ai_borrowing",
+      "us_jobs_data",
+      "us_manufacturing_data",
+      "boj_policy_rate",
+      "inr_strength"
+    ]
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading"
+  },
+  "nodes": [
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate",
+      "category": "policy",
+      "proxy": "FOMC target range / effective fed funds rate",
+      "definition": "The US overnight policy rate set by the FOMC per the fed_dual_mandate; front-end anchor for us_treasury_yields, us_real_interest_rate and us_dollar_index."
+    },
+    {
+      "id": "fed_dual_mandate",
+      "label": "Fed reaction function",
+      "category": "rule",
+      "proxy": "Taylor-type rule on inflation + employment gaps",
+      "definition": "The mapping from the us_inflation gap and the us_jobs_data gap to the fed_funds_rate path."
+    },
+    {
+      "id": "us_inflation",
+      "label": "US inflation",
+      "category": "macro_data",
+      "proxy": "CPI / core PCE year-on-year",
+      "definition": "Rate of change of the US consumer price level; fed by crude_oil_price, us_wage_growth and ai_borrowing; an input to fed_dual_mandate and us_real_interest_rate."
+    },
+    {
+      "id": "us_wage_growth",
+      "label": "US wage growth",
+      "category": "macro_data",
+      "proxy": "average hourly earnings / ECI",
+      "definition": "Growth in US labour compensation; rises with us_jobs_data tightness and passes into us_inflation via unit labour costs."
+    },
+    {
+      "id": "us_jobs_data",
+      "label": "US labour market",
+      "category": "macro_data",
+      "proxy": "nonfarm payrolls, ADP private payrolls (monthly, two days before NFP; hand-recorded as adp_private_payrolls), unemployment rate, claims",
+      "definition": "State of US employment; the employment side of fed_dual_mandate; led by us_manufacturing_data and lifted by ai_borrowing construction demand; its highest-frequency read is us_jobless_claims."
+    },
+    {
+      "id": "us_jobless_claims",
+      "label": "US jobless claims",
+      "category": "macro_data",
+      "proxy": "DOL initial claims (ICSA) + continuing claims, weekly, seasonally adjusted",
+      "definition": "Weekly count of new (initial) and ongoing (continuing) unemployment-insurance filings; the highest-frequency, least-lagged read of us_jobs_data -- available weekly vs. payrolls' monthly cadence -- so it is the first place a labour-market inflection shows up between payroll prints."
+    },
+    {
+      "id": "us_manufacturing_data",
+      "label": "US manufacturing activity",
+      "category": "macro_data",
+      "proxy": "ISM manufacturing PMI, new orders",
+      "definition": "Expansion/contraction of US goods production; leads us_jobs_data, squeezed by crude_oil_price, lifted by ai_borrowing equipment orders; a growth read for fed_dual_mandate."
+    },
+    {
+      "id": "us_services_activity",
+      "label": "US services activity",
+      "category": "macro_data",
+      "proxy": "ISM services PMI, S&P Global services PMI (incl. prices-charged sub-index)",
+      "definition": "Expansion/contraction of US services output, the larger share of GDP; the demand-side read of us_inflation (services is where wage-driven price pressure sits) and a growth read for fed_dual_mandate alongside us_manufacturing_data."
+    },
+    {
+      "id": "us_shelter_inflation",
+      "label": "US shelter / housing inflation",
+      "category": "macro_data",
+      "proxy": "CPI shelter YoY (owners' equivalent rent + rent of primary residence)",
+      "definition": "The shelter component of us_inflation -- the single largest CPI category weight; reprices existing leases with a 6-12 month lag behind private-market rent trackers (Zillow, Apartment List) on the way down, and is held above its pre-pandemic pace by a structural housing-supply shortfall; a mortgage-rate lock-in effect from elevated us_treasury_yields keeps existing-home turnover low and reinforces that floor."
+    },
+    {
+      "id": "us_consumer_spending",
+      "label": "US consumer spending",
+      "category": "macro_data",
+      "proxy": "real personal consumption expenditure (PCE), retail sales",
+      "definition": "Household discretionary and durable-goods spending; squeezed when us_treasury_yields pull mortgage and consumer-credit rates up (the household-borrowing-cost channel, distinct from the corporate-debt channel that feeds ai_borrowing), and by us_jobs_data softening; a demand-side input to us_services_activity and, downstream in graphs that import it, to consumer-facing revenue lines such as ai-capex-cycle-domain.json's ai_end_user_revenue."
+    },
+    {
+      "id": "us_real_interest_rate",
+      "label": "US real rate",
+      "category": "price",
+      "proxy": "10y TIPS yield / policy rate minus expected inflation",
+      "definition": "fed_funds_rate (and us_treasury_yields) minus expected us_inflation; the opportunity cost that drives gold_price."
+    },
+    {
+      "id": "us_2y_yield",
+      "label": "US 2y Treasury yield",
+      "category": "price",
+      "proxy": "2y UST yield (FRED DGS2)",
+      "definition": "The market's expected average fed_funds_rate over the next two years plus a small term premium; moves ahead of the FOMC."
+    },
+    {
+      "id": "us_2s10s_spread",
+      "label": "US 2s10s curve spread",
+      "category": "price",
+      "proxy": "10y minus 2y UST yield (FRED T10Y2Y)",
+      "definition": "us_treasury_yields minus us_2y_yield. Below zero (inverted) is an early recession warning with a lag of roughly 6-24 months; un-inversion led by a falling 2y is the riskier phase. Read the move, named for bond prices: bull steepener (both fall, 2y faster; cuts into weakness), bear steepener (both rise, 10y faster; inflation, supply or us_term_premium, sometimes growth), bull flattener (both fall, 10y faster; growth fear or haven bid), bear flattener (both rise, 2y faster; hiking)."
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "price",
+      "proxy": "10y UST yield",
+      "definition": "Risk-free USD term rate = expected fed_funds_rate path + term premium; term premium rises with us_fiscal_deficit supply and boj_policy_rate normalisation; the base rate for ai_borrowing."
+    },
+    {
+      "id": "us_term_premium",
+      "label": "US term premium",
+      "category": "price",
+      "proxy": "NY Fed ACM 10y term premium; cross-check 10y nominal minus (DFII10 + T10YIE) moves",
+      "definition": "The part of us_treasury_yields not explained by the expected fed_funds_rate path -- compensation for duration and supply risk. It can push yields to new highs while the expected path reprices lower, so the two yield channels can decouple."
+    },
+    {
+      "id": "us_fiscal_deficit",
+      "label": "US fiscal deficit",
+      "category": "macro_data",
+      "proxy": "federal deficit / GDP, net UST issuance",
+      "definition": "US government net borrowing; raises us_treasury_yields via supply/term premium and feeds the structural bid in gold_price and central_bank_gold_buying."
+    },
+    {
+      "id": "corporate_credit_spreads",
+      "label": "Corporate credit spreads",
+      "category": "credit",
+      "proxy": "IG / HY option-adjusted spread over Treasuries",
+      "definition": "Compensation over us_treasury_yields for corporate default risk; widens as fed_funds_rate tightens financial conditions; sets the marginal cost of ai_borrowing."
+    },
+    {
+      "id": "ai_borrowing",
+      "label": "AI capex borrowing",
+      "category": "credit",
+      "proxy": "hyperscaler + data-centre bond / loan issuance, AI-related capex",
+      "definition": "Debt-funded build-out of AI compute; priced off us_treasury_yields + corporate_credit_spreads; drives electricity_demand, us_manufacturing_data orders, us_jobs_data construction and, near-term, us_inflation."
+    },
+    {
+      "id": "electricity_demand",
+      "label": "Electricity / energy-complex demand",
+      "category": "macro_data",
+      "proxy": "grid load growth, gas burn for power",
+      "definition": "Power consumption growth, now materially driven by ai_borrowing data centres; tightens the broader energy complex and thus pressures crude_oil_price."
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price",
+      "category": "price",
+      "proxy": "Brent / WTI USD per barrel",
+      "definition": "USD price of crude; denominated_in us_dollar_index; raised by geopolitical_risk and electricity_demand; passes into us_inflation and india_current_account_deficit; weighs on us_manufacturing_data."
+    },
+    {
+      "id": "gold_price",
+      "label": "Gold price",
+      "category": "price",
+      "proxy": "USD per troy ounce (XAU/USD)",
+      "definition": "USD price of gold; denominated_in us_dollar_index; falls as us_real_interest_rate rises; bid by us_inflation, us_fiscal_deficit, central_bank_gold_buying and geopolitical_risk; widens india_current_account_deficit."
+    },
+    {
+      "id": "central_bank_gold_buying",
+      "label": "Central-bank gold buying",
+      "category": "flow",
+      "proxy": "WGC quarterly official-sector net purchases (tonnes); >1,000t/yr since 2022 vs a ~400-500t/yr pre-2022 pace",
+      "definition": "Reserve diversification away from USD assets; raised by us_fiscal_deficit and geopolitical_risk / sanctions risk; a structural demand source for gold_price that has weakened its historic link to us_real_interest_rate."
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US dollar (broad / DXY)",
+      "category": "price",
+      "proxy": "DXY, Fed broad trade-weighted USD",
+      "definition": "USD value vs a basket; rises with the fed_funds_rate differential vs peers; a stronger USD lowers gold_price, crude_oil_price and inr_strength."
+    },
+    {
+      "id": "usd_jpy",
+      "label": "USD/JPY exchange rate",
+      "category": "price",
+      "proxy": "USD/JPY spot (yen per dollar; a higher print = weaker yen)",
+      "definition": "The dollar price of the yen; rises (yen weakens) as the fed_funds_rate minus boj_policy_rate gap and the us_treasury_yields minus JGB-yield gap widen; its level and expected path are the FX leg of the yen_carry_trade P&L, sitting on top of the rate differential, so a sharp fall (yen rally) is the proximate carry-unwind trigger."
+    },
+    {
+      "id": "boj_policy_rate",
+      "label": "BoJ policy rate",
+      "category": "policy",
+      "proxy": "BoJ short rate, 10y JGB yield",
+      "definition": "Japan's policy rate; nudged up when a wide fed_funds_rate gap lifts usd_jpy (a weak yen) and imports inflation; its level sets the funding leg of the yen_carry_trade and, via JGB yields, pressures us_treasury_yields."
+    },
+    {
+      "id": "yen_carry_trade",
+      "label": "Yen carry trade",
+      "category": "flow",
+      "proxy": "JPY-funded positioning, USD/JPY, CFTC yen shorts",
+      "definition": "Borrowing low-rate yen to hold higher-yielding assets; profitable as the fed_funds_rate minus boj_policy_rate gap widens and as a weak usd_jpy holds or extends; its build-up adds leverage to global_risk_sentiment and its unwind is a risk-off shock."
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment",
+      "category": "state",
+      "proxy": "VIX, credit spreads, equity/EM breadth",
+      "definition": "Risk-on / risk-off state of global markets; amplified by the yen_carry_trade cycle and geopolitical_risk; routes em_capital_flows and drives a safe-haven bid or forced selling in gold_price."
+    },
+    {
+      "id": "em_capital_flows",
+      "label": "EM portfolio flows",
+      "category": "flow",
+      "proxy": "FPI into EM / India equities + bonds",
+      "definition": "Cross-border portfolio capital into emerging markets; pushed out by a higher fed_funds_rate, pulled by risk-on global_risk_sentiment; the proximate driver of inr_strength."
+    },
+    {
+      "id": "india_current_account_deficit",
+      "label": "India current-account deficit",
+      "category": "external_plug",
+      "proxy": "CAD / GDP, monthly trade balance",
+      "definition": "India's net external deficit on goods + services.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "inr_strength",
+      "label": "Indian rupee strength",
+      "category": "outcome",
+      "proxy": "USD/INR (inverted), INR REER",
+      "definition": "External value of the rupee; lowered by us_dollar_index strength, a wider india_current_account_deficit and outbound em_capital_flows; supported by inbound flows."
+    },
+    {
+      "id": "geopolitical_risk",
+      "label": "Geopolitical risk",
+      "category": "exogenous",
+      "proxy": "conflict / sanctions / supply-shock events",
+      "definition": "Exogenous political shocks; raise crude_oil_price and gold_price directly, raise central_bank_gold_buying via sanctions/de-dollarisation fear, and lower global_risk_sentiment."
+    },
+    {
+      "id": "us_financial_conditions",
+      "label": "US financial conditions",
+      "category": "state",
+      "proxy": "GS FCI / Chicago Fed NFCI (convention: higher = tighter)",
+      "definition": "Composite of equity valuations, corporate_credit_spreads, us_dollar_index, us_treasury_yields and volatility; the transmission belt the FOMC watches because a market shock — e.g. a yen_carry_trade unwind — tightens it and substitutes for policy tightening, leaning fed_dual_mandate toward hold/cut."
+    },
+    {
+      "id": "asia_fx_contagion_risk",
+      "label": "Asia FX contagion risk",
+      "category": "state",
+      "proxy": "co-movement of Asian EM currencies with usd_jpy, cross-currency correlation spikes",
+      "definition": "The risk that a disorderly usd_jpy move pressures other Asian currencies into competitive devaluation. Raised by a fast-weakening usd_jpy and by a yen_carry_trade unwind; a driver of us_fx_intervention distinct from the yen level alone."
+    },
+    {
+      "id": "us_fx_intervention",
+      "label": "US Treasury / Fed FX intervention",
+      "category": "policy_action",
+      "proxy": "NY Fed FX operations executed on Treasury's (ESF's) behalf; reported intervention size",
+      "definition": "Treasury's discretionary foreign-currency purchase or sale, executed by the NY Fed trading desk, to counter a disorderly move — a distinct policy lever from the rate-setting fed_funds_rate/fed_dual_mandate. Triggered by the speed and disorderliness of a usd_jpy move and by asia_fx_contagion_risk, not by the currency's level alone (per Treasury's stated rationale for the July 2026 US-Japan joint yen intervention); once undertaken, it pushes usd_jpy back down and forces a yen_carry_trade unwind."
+    },
+    {
+      "id": "fima_repo_facility",
+      "label": "Fed FIMA Repo Facility",
+      "category": "policy_action",
+      "proxy": "standing swap size / usage under the Foreign and International Monetary Authorities repo facility",
+      "definition": "A standing Fed facility letting foreign central banks (BoJ included) temporarily swap UST holdings for USD cash overnight, without selling Treasuries outright into the market. Distinct from the discretionary us_fx_intervention: it is a liquidity backstop, expanded on request (Bessent's push to widen it during the July 2026 episode) to let Japan fund yen-buying without forced UST sales pressuring us_treasury_yields, and to dampen asia_fx_contagion_risk by giving other Asian central banks the same standing dollar-liquidity option."
+    },
+    {
+      "id": "us_mortgage_rate",
+      "label": "US 30-year mortgage rate",
+      "category": "external_plug",
+      "proxy": "Freddie Mac PMMS 30-year fixed",
+      "definition": "The 30y fixed mortgage rate; us_treasury_yields (10y) plus the primary-secondary spread.",
+      "external_plug": "fed-rate-hike-signal-domain.json"
+    },
+    {
+      "id": "us_house_prices",
+      "label": "US house prices",
+      "category": "price",
+      "proxy": "Case-Shiller national index (CSUSHPINSA), YoY and real vs CPI; 3-month lag",
+      "definition": "National US residential prices; lifted by scarce us_housing_inventory, lowered by a falling us_housing_affordability and by forced supply from mortgage_delinquencies. Shared id with global-financial-crisis-2008-domain.json."
+    },
+    {
+      "id": "us_housing_affordability",
+      "label": "US housing affordability",
+      "category": "state",
+      "proxy": "NAR/Atlanta Fed FIXHAI (100 = median family just qualifies)",
+      "definition": "Whether a median-income household can finance the median home; set by us_mortgage_rate and us_house_prices against income. Below 100 means the market is priced out."
+    },
+    {
+      "id": "us_existing_home_sales",
+      "label": "US existing-home sales",
+      "category": "flow",
+      "proxy": "NAR existing-home sales, SAAR (EXHOSLUSM495S)",
+      "definition": "Turnover of existing homes; cut by us_mortgage_rate lock-in (owners hold sub-market mortgages) and by weak us_housing_affordability."
+    },
+    {
+      "id": "us_housing_inventory",
+      "label": "US housing inventory",
+      "category": "state",
+      "proxy": "Months' supply of new homes (MSACSR); existing-home listings",
+      "definition": "Homes for sale relative to sales pace; rises when us_existing_home_sales stall, and pushes down us_house_prices once it passes about 6 months."
+    },
+    {
+      "id": "us_housing_construction",
+      "label": "US housing construction",
+      "category": "macro_data",
+      "proxy": "Housing starts (HOUST), building permits (PERMIT)",
+      "definition": "New-home building; throttled by high us_housing_inventory and builder price cuts; feeds us_jobs_data."
+    },
+    {
+      "id": "mortgage_delinquencies",
+      "label": "US mortgage delinquencies",
+      "category": "credit",
+      "proxy": "Fed single-family mortgage delinquency rate (DRSFRMACBS), quarterly",
+      "definition": "Share of mortgages 90+ days late; rises when us_jobs_data weakens; the source of forced supply that turns a price drift into a crash. Shared id with global-financial-crisis-2008-domain.json."
+    },
+    {
+      "id": "us_housing_bubble_risk",
+      "label": "US housing bubble risk",
+      "category": "state",
+      "proxy": "Real Case-Shiller vs 2020 base, affordability, inventory, delinquencies read together",
+      "definition": "Whether US housing is a fragile base awaiting a trigger: needs stretched us_house_prices AND leverage (mortgage_delinquencies rising); stretched prices with low delinquencies read as a slow real-terms drift, not a burst."
+    }
+  ],
+  "edges": [
+    {
+      "from": "fed_funds_rate",
+      "to": "us_2y_yield",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 2y prices the expected policy path, so it moves on expected FOMC decisions before they happen."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_2s10s_spread",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Long leg of the spread (10y minus 2y); a term-premium rise reaches the spread through this edge."
+    },
+    {
+      "from": "us_2y_yield",
+      "to": "us_2s10s_spread",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Short leg of the spread: a faster fall in the 2y steepens the curve, a faster rise flattens or inverts it."
+    },
+    {
+      "from": "us_2s10s_spread",
+      "to": "global_risk_sentiment",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Inversion, then un-inversion on a falling 2y, has tended to precede recessions, with a long and variable lag; the sign depends on which leg moves. Confirm with corporate_credit_spreads and us_jobs_data."
+    },
+    {
+      "from": "us_term_premium",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The yield is the expected policy path plus the term premium; a term-premium rise lifts yields even when the expected path falls (the 2026-10-01 decoupling: Oct-hike odds halved while the 10y made a cycle high)."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_term_premium",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Larger net Treasury issuance raises the compensation price-sensitive buyers demand for duration."
+    },
+    {
+      "from": "fed_dual_mandate",
+      "to": "fed_funds_rate",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The FOMC reaction function maps the inflation gap and employment gap to the policy-rate path."
+    },
+    {
+      "from": "us_inflation",
+      "to": "fed_funds_rate",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "CPI/PCE above target pushes the FOMC toward hikes or a longer hold via the price-stability half of the mandate."
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "fed_funds_rate",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A tight labour market (low unemployment, strong payrolls) supports restrictive policy; a sharp deterioration triggers cuts."
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "fed_funds_rate",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "ISM below 50 flags a growth slowdown and leans the FOMC dovish; it leads GDP by roughly a quarter."
+    },
+    {
+      "from": "us_services_activity",
+      "to": "fed_funds_rate",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Services PMI above 50 and accelerating signals demand-driven strength with no slack, leaning the FOMC hawkish; below 50 leans dovish."
+    },
+    {
+      "from": "us_services_activity",
+      "to": "us_jobs_data",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Services is the bulk of payroll employment; the services employment sub-index leads nonfarm payrolls."
+    },
+    {
+      "from": "us_services_activity",
+      "to": "us_inflation",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The services prices-charged sub-index leads core services CPI/PCE by a few months."
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "us_inflation",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The ISM prices-paid / input-cost sub-index leads core goods CPI and PPI by a few months."
+    },
+    {
+      "from": "us_services_activity",
+      "to": "us_treasury_yields",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A PMI beat reprices the expected policy path and growth premium on release day, moving yields before any FOMC action (e.g. 09-23-2026 flash PMI, 10y +15bp)."
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "us_treasury_yields",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Same release-day repricing channel as services; an ISM surprise moves front-end and 10y yields directly."
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "us_jobs_data",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "ISM new-orders and the employment sub-index lead nonfarm payrolls by 1-2 months."
+    },
+    {
+      "from": "us_jobless_claims",
+      "to": "us_jobs_data",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Rising initial/continuing claims signal labour-market softening (and falling claims signal tightening) weeks before the monthly payrolls print confirms it."
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "us_wage_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Labour-market tightness lifts average hourly earnings and the employment cost index."
+    },
+    {
+      "from": "us_wage_growth",
+      "to": "us_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising unit labour costs pass into services / core inflation."
+    },
+    {
+      "from": "us_shelter_inflation",
+      "to": "us_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Shelter is the largest single CPI/core-PCE category weight; its YoY pace is the dominant remaining drag on core inflation returning to target (Sep 2026, BLS release 10-14: shelter 3.2% YoY, +0.4% m/m after +0.3% in Aug, vs. core CPI 2.6% YoY, up from 3.0% and 2.4% in Aug -- shelter is re-accelerating, not drifting down, and alone accounts for a large share of the gap to 2%)."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_shelter_inflation",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Elevated long-end yields keep 30y mortgage rates high (~7% as of Sep 2026), locking existing owners into low-rate mortgages and suppressing existing-home listings/turnover; the resulting inventory squeeze offsets some of the disinflation private rent trackers already show."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "us_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Energy is a direct headline-CPI component and feeds transport and goods costs."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "us_manufacturing_data",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher energy and input costs compress manufacturing margins and new orders."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_real_interest_rate",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The nominal policy rate is the front-end anchor; the real rate is that nominal rate minus expected inflation."
+    },
+    {
+      "from": "us_inflation",
+      "to": "us_real_interest_rate",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher expected inflation erodes the real rate for any given nominal rate."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The expected policy path anchors the curve; the term premium sits on top."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Larger net Treasury issuance lifts the term premium demanded by price-sensitive buyers."
+    },
+    {
+      "from": "boj_policy_rate",
+      "to": "us_treasury_yields",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "BoJ normalisation and higher JGB yields repatriate Japanese capital, raising the UST term premium."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A wider rate differential vs peers attracts capital and bids up the dollar."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_dollar_index",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Persistent deficits erode long-run confidence in the dollar, a slow offset to the rate-differential bid."
+    },
+    {
+      "from": "us_real_interest_rate",
+      "to": "gold_price",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Gold yields nothing; a higher real rate raises the opportunity cost of holding it."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "gold_price",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Gold is priced in USD; a stronger dollar mechanically lowers the USD price and non-US demand."
+    },
+    {
+      "from": "us_inflation",
+      "to": "gold_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Inflation-hedge and store-of-value demand."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "gold_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Debasement / fiscal-sustainability hedge demand for a non-sovereign reserve asset."
+    },
+    {
+      "from": "central_bank_gold_buying",
+      "to": "gold_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Official-sector reserve diversification adds structural demand and has weakened gold's historic real-yield link."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "central_bank_gold_buying",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Doubts about USD-asset reserves push official buyers toward gold."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "central_bank_gold_buying",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sanctions / reserve-freezing precedent accelerates de-dollarisation of official reserves."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "crude_oil_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Supply-disruption risk premium on oil."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "gold_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Safe-haven bid during conflict / crisis."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "global_risk_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Conflict and policy shocks push markets risk-off."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "crude_oil_price",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Crude is priced in USD; dollar strength pressures the price and non-US demand."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "inr_strength",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Broad dollar strength weakens EM currencies, INR among them."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "em_capital_flows",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher US risk-free rate pulls portfolio capital out of emerging markets."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "em_capital_flows",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Risk-on drives flows into EM; risk-off reverses them."
+    },
+    {
+      "from": "em_capital_flows",
+      "to": "inr_strength",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Inbound FPI into Indian equities and bonds bids up the rupee; outflows sell it."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "india_current_account_deficit",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "India imports ~85% of its crude; price spikes widen the trade gap."
+    },
+    {
+      "from": "gold_price",
+      "to": "india_current_account_deficit",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Gold is one of India's largest single import line items."
+    },
+    {
+      "from": "india_current_account_deficit",
+      "to": "inr_strength",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A wider deficit means net USD demand / more INR sold to fund imports."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "boj_policy_rate",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A wide Fed-BoJ gap weakens the yen and imports inflation into Japan, nudging the BoJ toward normalisation."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "yen_carry_trade",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A higher target rate widens the differential that makes borrowing yen to hold USD assets profitable."
+    },
+    {
+      "from": "boj_policy_rate",
+      "to": "yen_carry_trade",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "BoJ hikes / higher JGB yields shrink the differential that funds the carry and can force an unwind."
+    },
+    {
+      "from": "yen_carry_trade",
+      "to": "global_risk_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "An active carry adds leverage and liquidity to risk assets; a rapid unwind is a risk-off shock (e.g. Aug 2024)."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "usd_jpy",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A wider Fed-BoJ policy-rate and yield differential pulls capital into USD assets and weakens the yen (higher USD/JPY)."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "usd_jpy",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The 10y UST minus JGB yield gap is the classic driver of USD/JPY; a wider gap weakens the yen."
+    },
+    {
+      "from": "boj_policy_rate",
+      "to": "usd_jpy",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "BoJ hikes / higher JGB yields narrow the differential and repatriate Japanese capital, strengthening the yen (lower USD/JPY)."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "yen_carry_trade",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A weak, stable-to-weaker yen adds an FX gain on top of the rate carry and encourages position build-up; a sharp yen rally (falling USD/JPY) inverts the FX leg and forces an unwind."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "asia_fx_contagion_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A fast-weakening yen pressures other Asian currencies to devalue competitively to protect export competitiveness."
+    },
+    {
+      "from": "yen_carry_trade",
+      "to": "asia_fx_contagion_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A large carry unwind forces broad JPY-funded position liquidation, spilling into other Asian FX pairs, not just usd_jpy."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "us_fx_intervention",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "It is the speed and disorderliness of a usd_jpy move, not the level alone, that draws Treasury/Fed FX intervention — the stated rationale for the July 2026 US-Japan joint yen-buying operation."
+    },
+    {
+      "from": "asia_fx_contagion_risk",
+      "to": "us_fx_intervention",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Regional spillover risk was Bessent's third stated reason for the US joining Japan's intervention, beyond the yen itself."
+    },
+    {
+      "from": "us_fx_intervention",
+      "to": "usd_jpy",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Official yen-buying (dollar-selling) mechanically pushes USD/JPY down."
+    },
+    {
+      "from": "us_fx_intervention",
+      "to": "yen_carry_trade",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A sudden official-driven yen rally is itself a carry-unwind trigger, on the same mechanism as a market-driven one."
+    },
+    {
+      "from": "fima_repo_facility",
+      "to": "us_treasury_yields",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A standing dollar-repo backstop reduces the odds Japan must sell USTs outright to fund yen-buying, capping the term-premium spike that forced UST sales would otherwise cause."
+    },
+    {
+      "from": "fima_repo_facility",
+      "to": "asia_fx_contagion_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Giving other Asian central banks the same standing dollar-liquidity option reduces the odds any one of them is forced into a disorderly, unfunded FX defense."
+    },
+    {
+      "from": "fima_repo_facility",
+      "to": "us_fx_intervention",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Both are tools drawn on in the same episode -- a standing liquidity backstop and a discretionary spot intervention -- rather than one causing the other."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "gold_price",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Risk-off usually brings a safe-haven bid, but a sharp liquidation can also force selling of gold for margin."
+    },
+    {
+      "from": "gold_price",
+      "to": "global_risk_sentiment",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A sustained gold bid alongside falling real yields is read as a hedge against policy / fiscal risk."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "corporate_credit_spreads",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Tighter policy and QT tighten financial conditions and widen spreads (conditional on the cycle)."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "ai_borrowing",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Treasury yields are the risk-free base for the coupon on data-centre and hyperscaler debt."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_consumer_spending",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "30y mortgage rates price off the 10y UST plus a spread; higher long-end yields raise mortgage and consumer-credit costs, squeezing household discretionary cash flow -- the mortgage-rate channel, distinct from the corporate-debt channel this graph already models into ai_borrowing."
+    },
+    {
+      "from": "us_consumer_spending",
+      "to": "us_services_activity",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Consumer spending is the demand-side driver of services output."
+    },
+    {
+      "from": "corporate_credit_spreads",
+      "to": "ai_borrowing",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The spread over Treasuries sets the marginal cost and feasibility of debt-funded capex."
+    },
+    {
+      "from": "ai_borrowing",
+      "to": "electricity_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Data-centre build-out is power-intensive and drives grid load and gas burn."
+    },
+    {
+      "from": "electricity_demand",
+      "to": "crude_oil_price",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Energy-complex demand (mostly gas and power, crude at the margin) tightens the broader energy market."
+    },
+    {
+      "from": "ai_borrowing",
+      "to": "us_manufacturing_data",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Orders for transformers, switchgear, semiconductors and HVAC lift manufacturing new orders."
+    },
+    {
+      "from": "ai_borrowing",
+      "to": "us_jobs_data",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Data-centre construction and electrical trades add payrolls; partly offset later by an AI-displacement drag."
+    },
+    {
+      "from": "ai_borrowing",
+      "to": "us_inflation",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Near-term: capex and power demand add to goods / energy prices. Long-run: productivity gains are disinflationary."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "gold_price",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Both act as inflation / geopolitical hedges and often share a macro driver rather than causing each other."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Channel A: the yen is ~13% of the DXY basket, so a weaker yen (higher USD/JPY) mechanically lifts the broad dollar."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "us_inflation",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Channel A: a stronger dollar cuts imported goods and commodity prices in USD terms — the imported-disinflation link that feeds the existing us_inflation -> fed_funds_rate signal."
+    },
+    {
+      "from": "yen_carry_trade",
+      "to": "us_financial_conditions",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Channel B: an active carry adds leverage and liquidity and loosens conditions; a rapid unwind forces deleveraging and tightens them sharply (Aug 2024)."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "us_financial_conditions",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Channel B: risk-on eases financial conditions, risk-off tightens them (equity drawdown, wider spreads, higher vol)."
+    },
+    {
+      "from": "corporate_credit_spreads",
+      "to": "us_financial_conditions",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Channel B: wider spreads raise the cost of capital and are a direct tightening of financial conditions."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "us_financial_conditions",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Channel B: broad dollar strength tightens global USD funding and is a standard FCI input."
+    },
+    {
+      "from": "us_financial_conditions",
+      "to": "fed_dual_mandate",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Channel B: a sharp tightening in financial conditions does part of the FOMC's work for it and leans the reaction function toward hold/cut; excessive easing argues for more restraint. Closes the feedback loop fed_funds_rate -> usd_jpy -> yen_carry_trade -> us_financial_conditions -> fed_dual_mandate -> fed_funds_rate (stabilising / negative)."
+    },
+    {
+      "from": "yen_carry_trade",
+      "to": "us_treasury_yields",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Channel B: a carry unwind forces JGB-repatriation UST sales and a term-premium / volatility spike, even as the front end rallies on cut pricing."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_mortgage_rate",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 30y mortgage rate is the 10y UST yield plus the primary-secondary spread."
+    },
+    {
+      "from": "us_mortgage_rate",
+      "to": "us_housing_affordability",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher rate raises the monthly payment on the same loan, pricing out the median buyer."
+    },
+    {
+      "from": "us_house_prices",
+      "to": "us_housing_affordability",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher prices raise the loan size needed against unchanged income."
+    },
+    {
+      "from": "us_mortgage_rate",
+      "to": "us_existing_home_sales",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Lock-in: owners holding low-rate mortgages will not sell into a 7% market, and buyers are priced out, so turnover collapses."
+    },
+    {
+      "from": "us_housing_affordability",
+      "to": "us_existing_home_sales",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Better affordability brings sidelined buyers back."
+    },
+    {
+      "from": "us_existing_home_sales",
+      "to": "us_housing_inventory",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Slow sales leave listings unsold, lifting months' supply (the sign is inverse because sales falling raises inventory)."
+    },
+    {
+      "from": "us_housing_inventory",
+      "to": "us_house_prices",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Months' supply above about 6 shifts bargaining power to buyers and forces price cuts, led by builders on new homes."
+    },
+    {
+      "from": "us_housing_inventory",
+      "to": "us_housing_construction",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Builders sitting on unsold homes cut starts and permits."
+    },
+    {
+      "from": "us_housing_construction",
+      "to": "us_jobs_data",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Starts and permits are a leading read of construction employment."
+    },
+    {
+      "from": "us_house_prices",
+      "to": "us_consumer_spending",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Housing wealth effect: rising home values support household spending, and falling values dampen it."
+    },
+    {
+      "from": "us_house_prices",
+      "to": "us_shelter_inflation",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Home prices feed owners' equivalent rent with a long lag; weak prices ease shelter inflation only slowly."
+    },
+    {
+      "from": "us_mortgage_rate",
+      "to": "us_shelter_inflation",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Priced-out buyers stay renters, supporting rent demand while lock-in limits supply."
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "mortgage_delinquencies",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Employment is what services the loan: a rise in unemployment is the main route to delinquencies."
+    },
+    {
+      "from": "mortgage_delinquencies",
+      "to": "us_house_prices",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Delinquencies become foreclosures and forced listings, adding supply into a weak market."
+    },
+    {
+      "from": "mortgage_delinquencies",
+      "to": "us_financial_conditions",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Rising mortgage losses tighten bank and MBS-market lending (higher = tighter)."
+    },
+    {
+      "from": "us_house_prices",
+      "to": "us_housing_bubble_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Prices stretched against income and real history raise the base risk."
+    },
+    {
+      "from": "us_housing_affordability",
+      "to": "us_housing_bubble_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Poor affordability means prices sit above what incomes can support."
+    },
+    {
+      "from": "mortgage_delinquencies",
+      "to": "us_housing_bubble_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Leverage stress is the trigger: without rising delinquencies a stretched market grinds, not bursts."
+    },
+    {
+      "from": "us_housing_bubble_risk",
+      "to": "us_financial_conditions",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A housing bust tightens credit through bank balance sheets and MBS."
+    }
+  ]
+}

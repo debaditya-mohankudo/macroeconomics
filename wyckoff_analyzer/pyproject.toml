@@ -1,0 +1,21 @@
+[project]
+name = "wyckoff-anlayzer"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "jinja2>=3.1.6",
+    "numpy>=2.4.2",
+    "pandas>=3.0.1",
+    "yfinance>=1.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+# The analyzer is a top-level module in the repo root, not an installed package.
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,42 @@
+{
+ "slug": "aapl",
+ "display_name": "Apple Inc.",
+ "yf_ticker": "AAPL",
+ "exchange": "NASDAQ",
+ "nse_url": null,
+ "bse_scrip_code": null,
+ "db_path": "~/project-companion/data/aapl.db",
+ "knowledge_graph": "stock_knowledge_graphs/apple-growth-prospects-domain.json",
+ "wyckoff_period": "1y",
+ "sector": {
+  "name": "Mega-cap Consumer Technology / Platforms",
+  "cyclicality": "defensive-growth",
+  "peer_tickers": [
+   "MSFT",
+   "GOOGL",
+   "AMZN",
+   "META"
+  ],
+  "benchmark_ticker": "XLK",
+  "cap_tier": "large",
+  "cap_tier_benchmark_ticker": "^NDX"
+ },
+ "news_queries": [
+  "Apple news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+  "Apple AAPL stock",
+  "Apple iPhone 17 sales OR demand OR shipments",
+  "Apple Services revenue OR App Store OR DOJ antitrust",
+  "Apple Siri Gemini OR Apple Intelligence OR analyst upgrade OR downgrade price target"
+ ],
+ "results_history": [],
+ "sector_context": null,
+ "thesis_mode": "distribution_watch",
+ "watch_level": 321.13,
+ "watch_level_label": "0.236 fib 321.13 with the 50DMA 322.28 0.4% above (genuine confluence); first support under the 329-341 shelf. Nearer: 09-29 low 329.40, 20DMA 333.37 (price just below). Resistance: 52w high 345.34. Deeper: 0.382 fib 306.15 / 07-31 low 299.74.",
+ "invalidation_trigger": "TWO TIERS, volume is evidence not a gate. (1) SOFT: two consecutive weekly closes below 321.13 (0.236 fib; 50DMA 322.28 sits 0.4% above) = the Aug-Sep markup leg failed and the 300-345 range is resolving down. (2) HARD: any weekly close below 299.74 (07-31 post-Q3 reaction low; 0.382 fib 306.15 just above) = the whole Jan-Sep markup broken. Upside: a daily close above 345.34 (52w high, 09-22) on >=1.5x the 20d avg volume (~63M) = SOS / fresh markup, distribution read falsified.",
+ "baseline_date": "2026-10-05",
+ "baseline_notes": "Config created 2026-10-06 with the 2026-10-05 settled close as baseline (332.89, vol 34.4M vs 20d avg ~42.0M; trailing P/E ~38.2, mkt cap ~$4.87T). No position held. Slug 'aapl' (invoked as 'appl'). Shape: Jan-20 swing low 242.76 -> May close 311.8 -> July pre-earnings weekly closes ~333 -> 07-31 post-Q3 drop -7.4% on 132M (~3x avg; services miss despite revenue/EPS beat) to a 299.74 low -> Aug base 303-320 -> new 52w high 345.34 on 09-22 in the LIGHTEST weekly volume of the advance (w/e 09-25 162M vs 190-365M) -> back to 329-334. The Sep high cleared July's ~333 by only ~3.6% on contracting volume and has not held: upthrust-shaped, not yet a confirmed UTAD. Analyzer: Distribution-B 46 / conf 65, no SC/AR levels fitted. thesis_mode distribution_watch from that structure plus extension (15% above 200DMA 289.40, ~37% above the Jan low, P/E ~38). DMAs: 10 334.46, 20 333.37, 50 322.28, 100 314.51, 200 289.40; price below 10/20, above 50/100/200, 20/50 gap +3.44%. Fib (242.76->345.34) nearest 0.236 321.13, 3.5% below. VPOC 271.87, 22% below, weak (5.7% POC share) -- nearly the whole year traded above it. Sector RS (weekly, includes the open 10-06 bar, context only): 3mo AAPL -0.1% vs XLK +15.7%, ^NDX +9.5%, MSFT +35.9%, META +14.9% -- a clear 3-month laggard; 6mo +28.2% vs XLK +42.6%, ^NDX +24.7%. Delivery/shareholding/F&O do not apply (US listing); FINRA short volume not captured at baseline. News: not logged -- the 10-06 search only returned 2025-dated iPhone 17 coverage (PT 310-325, 'nears $4T'), discarded as stale. Knowledge graph apple-growth-prospects-domain.json exists, watch_next last dated 2026-09-05 (Q3 FY26 services miss, Gemini-Siri deal, $100B buyback) -- not refreshed this pass. Q4 FY26 earnings est. Thu 2026-10-29 after close (pattern-based, unconfirmed; day after the 10-28 FOMC). Baseline derived by running the analyzer on data trimmed to 10-05; intraday 10-06 ~333.2 not persisted.",
+ "next_watch_dates": {
+  "q4_fy26_earnings_est": "2026-10-29 after close (estimate from Apple's late-Oct Thursday pattern, unconfirmed; calendar event added)"
+ }
+}

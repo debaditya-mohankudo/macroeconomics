@@ -1,0 +1,1 @@
+../../../skills/india-market-open-signal/SKILL.md

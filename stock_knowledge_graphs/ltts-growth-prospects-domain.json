@@ -1,0 +1,570 @@
+{
+  "meta": {
+    "title": "L&T Technology Services (LTTS) — growth prospects ontology graph",
+    "as_of": "2026-10-29",
+    "frame": "Specialises indian-it-services-sector-signal-domain.json down to LTTS, an engineering R&D (ER&D) outsourcer that is a listed subsidiary of Larsen & Toubro. Reuses the sector graph's ids unchanged where the concept is the same; adds ER&D-specific demand (auto OEM R&D, three segments), the SWC divestiture, the Engineering Intelligence pivot and the CC-vs-rupee growth gap. Terminal node: ltts_stock_price. Reference material, not a live data feed; Q1FY27 figures are from the company press release of 2026-07-14, others flagged in-node as unverified. Tracked in git, an update is its own commit.",
+    "seed_terms": [
+      "er_d_outsourcing_demand",
+      "mobility_segment",
+      "sustainability_segment",
+      "swc_divestiture",
+      "engineering_intelligence_pivot",
+      "cc_vs_rupee_growth_gap",
+      "margin_trajectory",
+      "guidance_credibility",
+      "ltts_earnings_growth",
+      "ltts_pe_multiple",
+      "ltts_stock_price"
+    ],
+    "how_to_read": {
+      "convention": "Each node has a `signal` (growth_driver / tailwind / headwind / overhang / consensus_risk / context), same vocabulary as the sector graph. Three arms feed ltts_stock_price: DEMAND (er_d_outsourcing_demand, auto_oem_rd_cycle -> mobility_segment; sustainability_segment; tech_segment -> deal_tcv_bookings -> ltts_earnings_growth), MARGIN (utilization_rate, offshore_mix_shift, swc_divestiture, rupee_depreciation against wage_hike_cycle -> margin_trajectory -> ltts_earnings_growth), and VALUATION (guidance_credibility, relative_valuation_vs_peers against structural_derating_risk and narrative_pessimism_crowding -> ltts_pe_multiple). Read growth through cc_vs_rupee_growth_gap: Q1FY27's +11.5% is mostly currency, the CC +1.9% is the demand number. narrative_pessimism_crowding is loaded bearish, so more of it is contrarian-positive, as in the sector graph.",
+      "growth_prospect_up": [
+        "mobility_segment sustaining its Q1FY27 return to growth as auto_oem_rd_cycle programmes restart",
+        "sustainability_segment holding double-digit growth",
+        "engineering_intelligence_pivot converting into larger deals (the Q1 USD30M+/20M+ wins)",
+        "margin_trajectory reaching the 16-17% target via swc_divestiture and utilization_rate",
+        "CC growth moving clearly above Q1 +1.5% QoQ"
+      ],
+      "growth_prospect_down": [
+        "genai_cannibalization_risk eroding testing and embedded-software hours in tech_segment",
+        "us_client_budget_uncertainty deferring programmes (a basis for the FY26 guidance cut)",
+        "rupee strength removing the reported-growth tailwind and margin cushion",
+        "swc_divestiture closing and cutting ~9-10% of the revenue base before CC growth recovers",
+        "another guidance cut, which would leave lakshya_31_targets unbelievable"
+      ],
+      "reflexive_loops": [
+        "guidance delivery -> guidance_credibility -> ltts_pe_multiple -> ltts_stock_price (positive, slow)",
+        "cheap multiple -> narrative_pessimism_crowding exhausted -> contrarian re-rating on a beat (positive, fragile)"
+      ]
+    }
+  },
+  "relation_types": {
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "cannibalizes": "source (typically generative AI) automates and substitutes for work the target used to bill for — a technology-deflation channel distinct from a cyclical demand or pricing effect",
+    "crowds": "source raises how concentrated and one-directional positioning or narrative belief has become around the target, in either direction — the consensus-risk channel",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "ltts_stock_price",
+      "label": "L&T Technology Services (LTTS.NS) share price / market cap",
+      "category": "outcome",
+      "signal": "context",
+      "definition": "The outcome node -- ltts_earnings_growth (fundamental side) times ltts_pe_multiple (sentiment/positioning side), net of LTTS-specific overhangs (mobility_segment_cyclicality, client_concentration_in_er_d, swc_divestiture execution). Informed by, not identical to, the sector read in indian-it-services-sector-signal-domain.json: LTTS is an engineering R&D (ER&D) outsourcer, so its demand keys off client product-development budgets rather than IT-ops/BFSI spend. Price context as of 2026-10-14: 52-week range Rs3,030-4,746.95; ~Rs3,313 on 2026-09-16 (not re-verified today) -- roughly 30% under the 52w high, so the de-rating is already largely in the price."
+    },
+    {
+      "id": "ltts_earnings_growth",
+      "label": "LTTS earnings growth",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "LTTS's forward earnings growth. Raised by large_deal_wins converting to revenue, engineering_intelligence_pivot, sustainability_segment growth and a recovering mobility_segment; lowered by genai_cannibalization_risk, client_rd_budget_caution and tariff/trade uncertainty. FY26 was flat on the bottom line (revenue ~Rs9,422cr +8.1%, PAT ~Rs1,155cr +0.7%), so the market is paying for the Lakshya 31 re-acceleration, not for trailing delivery."
+    },
+    {
+      "id": "ltts_pe_multiple",
+      "label": "LTTS P/E multiple",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "The multiple paid for a rupee of ltts_earnings_growth. Historically a premium within mid-cap IT on its ER&D niche; compressed by narrative_pessimism_crowding and structural_derating_risk, defended by margin_trajectory credibility and guidance_credibility."
+    },
+    {
+      "id": "margin_trajectory",
+      "label": "EBIT margin trajectory",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "LTTS reports EBIT margin: 15.7% in Q1FY27 (+50bps QoQ, +200bps YoY). Management targets 16-17% and 'sequential growth in revenues and margins'. Raised by utilization_rate, offshore_mix_shift and swc_divestiture (shedding a lower-margin unit); lowered by wage_hike_cycle and pricing_deflation."
+    },
+    {
+      "id": "er_d_outsourcing_demand",
+      "label": "Engineering R&D outsourcing demand",
+      "category": "demand",
+      "signal": "growth_driver",
+      "definition": "Client spend on externally-sourced product design, development, testing and sustenance. LTTS's whole addressable market. Cyclical with client product launches and capex, structural via vendor consolidation and shortage of in-house engineering talent. Feeds deal_tcv_bookings."
+    },
+    {
+      "id": "mobility_segment",
+      "label": "Mobility segment (auto, trucks, off-highway, aerospace-adjacent ER&D)",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "LTTS's cyclical segment. Q1FY27 management said it 'returned to growth' after a soft stretch, driven by auto_oem_rd_cycle. Raises ltts_earnings_growth when it recovers; its prior weakness is a big reason FY26 earnings were flat."
+    },
+    {
+      "id": "auto_oem_rd_cycle",
+      "label": "Global auto OEM R&D budget cycle",
+      "category": "demand",
+      "signal": "context",
+      "definition": "Auto OEM spend on EV/software-defined-vehicle programmes, which is the swing factor for mobility_segment. Delayed or cancelled EV programmes and tariff-driven budget freezes are the downside; SDV and ADAS re-platforming is the upside."
+    },
+    {
+      "id": "sustainability_segment",
+      "label": "Sustainability segment (industrial products, energy, process industries, medical devices)",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "The steadiest LTTS segment: 'maintained double-digit annual growth' in Q1FY27 (~Rs1,090cr/quarter, up from ~Rs882cr a year ago per one secondary source). Counter-cyclical to mobility_segment, which is the diversification argument for the stock."
+    },
+    {
+      "id": "tech_segment",
+      "label": "Tech segment (telecom, hi-tech, media)",
+      "category": "demand",
+      "signal": "headwind",
+      "definition": "The weakest segment: roughly flat YoY in Q1FY27 and reshaped by swc_divestiture. Telecom/hi-tech R&D budgets are still cautious; this is where genai_cannibalization_risk bites earliest (testing, embedded software)."
+    },
+    {
+      "id": "swc_divestiture",
+      "label": "Smart World & Communication (SWC) unit sale",
+      "category": "corporate_action",
+      "signal": "context",
+      "definition": "Slump sale of the SWC business unit to AMI Paradigm Solutions for Rs452cr, BTA signed 2026-03-25, closing targeted by 2026-09-30 (completion not verified as of 2026-10-14). The unit made Rs1,028cr in FY25 revenue (9.63% of consolidated) and carried Rs446cr net worth (7.31%), so the sale is ~9-10% of revenue out and a reported-growth headwind of a few points, offset by margin accretion and cash. LTTS had bought the unit from parent L&T for Rs800cr in 2023, so the exit is a loss-making round trip on the price."
+    },
+    {
+      "id": "deal_tcv_bookings",
+      "label": "Deal TCV / large-deal bookings",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "LTTS Q1FY27: one USD30M+ deal, one USD20M+ deal, four above USD10M. LTTS discloses wins by size band rather than a TCV number, so conversion has to be inferred from later revenue."
+    },
+    {
+      "id": "nokia_rd_contract",
+      "label": "Nokia five-year R&D contract (2026-10-26)",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "Five-year engineering and R&D contract announced 2026-10-26 (exchange filing and press release): LTTS supports Nokia R&D in India across product engineering, software development, system integration and product support, with a dedicated India team (reported as an Offshore Development Center) serving Nokia's Technology Center globally; work areas named are 5G networks, intelligent automation, AI-driven operations and AI infrastructure. Contract value not disclosed: the NSE press-release filing (2026-10-26 09:09, pre-open) gives none, and it cites an 'earlier disclosure' not found in the exchange feed for 25-27 Oct. Stock reaction: 10-26 +3.2% on 18.5% delivery, 10-27 +3.43% on 33.4%. A telecom-OEM win, the segment (tech_segment) that was flat in Q1FY27, and a counterweight to telecom R&D caution; a dedicated single-client team also adds to client_concentration_in_er_d."
+    },
+    {
+      "id": "engineering_intelligence_pivot",
+      "label": "Engineering Intelligence (EI) repositioning",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "LTTS's relabelling of ER&D services as AI-embedded 'Engineering Intelligence' (AI across products, workflows, systems, manufacturing). Management says it is producing larger deals and deeper engagements; the Anthropic/Claude partnership, the MIT Media Lab-built AI Readiness Index and 244 AI patent filings (1,757 total, 1,059 co-authored with clients) are the evidence offered. Whether it expands revenue or just rebrands cannibalised work is the central open question."
+    },
+    {
+      "id": "lakshya_31_targets",
+      "label": "Lakshya 31 five-year plan / 13-15% CAGR aspiration",
+      "category": "growth",
+      "signal": "context",
+      "definition": "Five-year plan ending FY31: 13-15% revenue CAGR aspiration, EBIT margin 16-17%, 'Six Technology Bets'. The re-rating case rests on this. Trailing delivery (FY26 revenue +8%, Q1FY27 cc growth only +1.9% YoY) is well below the pace it implies, so guidance_credibility is the node that decides whether the market believes it."
+    },
+    {
+      "id": "cc_vs_rupee_growth_gap",
+      "label": "Constant-currency vs rupee growth gap",
+      "category": "price",
+      "signal": "context",
+      "definition": "Q1FY27 rupee revenue +11.5% YoY but USD constant-currency only +1.9%. The ~10-point gap is mostly rupee_depreciation plus cross-currency, not volume. A reader who sees the headline rupee growth overstates operating momentum; the CC number is the real demand read."
+    },
+    {
+      "id": "rupee_depreciation",
+      "label": "Rupee depreciation",
+      "category": "price",
+      "signal": "tailwind",
+      "definition": "A weaker INR lifts rupee revenue and margins on a USD-billed, rupee-cost base. For LTTS it is the main reason reported growth (+11.5%) runs far above CC growth (+1.9%). Reverses if INR strengthens, so it flatters rather than underwrites earnings."
+    },
+    {
+      "id": "utilization_rate",
+      "label": "Utilization rate",
+      "category": "unit_economics",
+      "signal": "growth_driver",
+      "definition": "Billable share of engineering headcount (23,845 staff at 2026-06-30). Headroom to lift margin without hiring while volume recovers."
+    },
+    {
+      "id": "attrition_rate",
+      "label": "Attrition rate",
+      "category": "cost",
+      "signal": "context",
+      "definition": "Engineer attrition. Elevated attrition forces wage hikes and training cost; low attrition during a demand lull means bench cost. Not disclosed in the Q1FY27 press release (not verified)."
+    },
+    {
+      "id": "wage_hike_cycle",
+      "label": "Wage hike cycle",
+      "category": "cost",
+      "signal": "headwind",
+      "definition": "Annual salary-revision cost, the main recurring margin headwind against the 16-17% target."
+    },
+    {
+      "id": "offshore_mix_shift",
+      "label": "Offshore mix shift",
+      "category": "unit_economics",
+      "signal": "growth_driver",
+      "definition": "Moving engineering delivery to India design centres (21 global design centres, 103 innovation labs). Margin lever, but ER&D has more onsite/client-site work than IT services, which caps it."
+    },
+    {
+      "id": "genai_cannibalization_risk",
+      "label": "GenAI cannibalization of ER&D work",
+      "category": "growth",
+      "signal": "overhang",
+      "definition": "Generative AI automating code, test, simulation and design hours that LTTS bills. Hits the lower-end testing/embedded software first, and LTTS sells fixed-effort engineering, so AI productivity gains can pass to clients as lower billings. Counter: EI pivot and client demand for AI integration."
+    },
+    {
+      "id": "h1b_visa_fee_hike",
+      "label": "H-1B visa fee hike",
+      "category": "policy",
+      "signal": "overhang",
+      "definition": "Higher US work-visa costs raise onsite delivery cost for client-site engineers; the offshore-heavy mix limits the hit relative to pure IT-services peers."
+    },
+    {
+      "id": "us_client_budget_uncertainty",
+      "label": "US client R&D budget uncertainty",
+      "category": "demand",
+      "signal": "headwind",
+      "definition": "Tariff and rate uncertainty making US industrial, medical-device and auto clients defer or trim R&D programmes. The reason FY26 guidance was cut to mid-single-digit growth, per one secondary source (low confidence)."
+    },
+    {
+      "id": "client_concentration_in_er_d",
+      "label": "Top-client concentration",
+      "category": "positioning",
+      "signal": "overhang",
+      "definition": "A handful of large industrial/auto/telecom clients drive a big share of revenue; a single programme cancellation moves a quarter. Exact top-5 share not verified this session."
+    },
+    {
+      "id": "lt_parent_control",
+      "label": "L&T parent control and group linkages",
+      "category": "positioning",
+      "signal": "context",
+      "definition": "LTTS is a listed subsidiary of Larsen & Toubro (promoter holding about 73%, not re-verified this session). Gives referral flow, brand and a stable register with little free float risk; also means related-party dealings (the 2023 SWC purchase at Rs800cr, 2026 sale at Rs452cr) get read as parent-driven capital allocation."
+    },
+    {
+      "id": "structural_derating_risk",
+      "label": "Structural de-rating risk",
+      "category": "valuation",
+      "signal": "overhang",
+      "definition": "The risk that the whole Indian IT/ER&D group stays at a lower multiple because AI shrinks the billable base. LTTS fell ~16-23% over a year to roughly Rs3,300, so some of this is priced."
+    },
+    {
+      "id": "narrative_pessimism_crowding",
+      "label": "Narrative pessimism crowding",
+      "category": "positioning",
+      "signal": "consensus_risk",
+      "definition": "Bearish crowding on 'AI eats services'. Per the sector graph's convention, more crowding is contrarian-positive for price, not confirmatory."
+    },
+    {
+      "id": "relative_valuation_vs_peers",
+      "label": "LTTS valuation vs ER&D peers",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "LTTS against Tata Elxsi, KPIT, Cyient and the IT mid-cap set. The premium it historically carried has narrowed as its growth lagged; where it settles after Q2 is what re_rates the multiple."
+    },
+    {
+      "id": "guidance_credibility",
+      "label": "Management guidance credibility",
+      "category": "sentiment",
+      "signal": "context",
+      "definition": "Track record of hitting stated targets. FY26 guidance was lowered mid-year (per a secondary source), so the 13-15% five-year aspiration starts with a credibility discount; Q1FY27's margin delivery (+200bps YoY) is the first rebuild."
+    },
+    {
+      "id": "q2_fy27_results_catalyst",
+      "label": "Q2 FY27 results (2026-10-19)",
+      "category": "corporate_action",
+      "signal": "context",
+      "definition": "Board meets 2026-10-19 for Q2 FY27 results, interim dividend and the earnings call. Reads: CC growth vs the Q1 +1.5% QoQ, EBIT margin vs 15.7%, SWC closure status and its reported-revenue effect, mobility recovery persistence, deal-win bands. Peer print timing matters: TCS, Infosys, HCLTech results precede it and set sector tone."
+    }
+  ],
+  "edges": [
+    {
+      "from": "er_d_outsourcing_demand",
+      "to": "deal_tcv_bookings",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More externally-sourced engineering programmes means more and larger LTTS deals."
+    },
+    {
+      "from": "auto_oem_rd_cycle",
+      "to": "mobility_segment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Auto OEM EV/SDV programme budgets are the main driver of LTTS mobility revenue."
+    },
+    {
+      "from": "mobility_segment",
+      "to": "ltts_earnings_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Mobility is the largest cyclical swing; its return to growth removes the FY26 drag."
+    },
+    {
+      "from": "sustainability_segment",
+      "to": "ltts_earnings_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Double-digit, counter-cyclical growth supplies the base the company can compound on."
+    },
+    {
+      "from": "tech_segment",
+      "to": "ltts_earnings_growth",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Flat telecom/hi-tech R&D holds back consolidated growth."
+    },
+    {
+      "from": "deal_tcv_bookings",
+      "to": "ltts_earnings_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Large wins convert to revenue over several quarters; LTTS discloses size bands only, so conversion lags and is hard to audit."
+    },
+    {
+      "from": "engineering_intelligence_pivot",
+      "to": "deal_tcv_bookings",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "AI-embedded engineering deals are described as larger and deeper than classic ER&D work."
+    },
+    {
+      "from": "engineering_intelligence_pivot",
+      "to": "genai_cannibalization_risk",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Selling AI integration offsets some of the billable hours AI removes; whether net positive is unproven."
+    },
+    {
+      "from": "genai_cannibalization_risk",
+      "to": "tech_segment",
+      "relation": "cannibalizes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Testing and embedded-software hours are among the first AI automates."
+    },
+    {
+      "from": "genai_cannibalization_risk",
+      "to": "ltts_earnings_growth",
+      "relation": "cannibalizes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "AI productivity gains can pass to clients as lower billable effort on fixed-scope engineering."
+    },
+    {
+      "from": "us_client_budget_uncertainty",
+      "to": "er_d_outsourcing_demand",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Tariff and rate uncertainty delays client product-development spend."
+    },
+    {
+      "from": "h1b_visa_fee_hike",
+      "to": "margin_trajectory",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Higher onsite-visa cost; muted by LTTS offshore-heavy mix."
+    },
+    {
+      "from": "swc_divestiture",
+      "to": "ltts_earnings_growth",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Removes ~9-10% of consolidated revenue base, so reported growth is dragged until the base laps."
+    },
+    {
+      "from": "swc_divestiture",
+      "to": "margin_trajectory",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Exit from a lower-margin unit plus Rs452cr cash redeployed to EI is margin-accretive."
+    },
+    {
+      "from": "swc_divestiture",
+      "to": "guidance_credibility",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Selling for Rs452cr what was bought for Rs800cr is an admission of a poor purchase, yet focus on EI is consistent with the Lakshya plan."
+    },
+    {
+      "from": "lt_parent_control",
+      "to": "swc_divestiture",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Both legs of the SWC trade (2023 buy, 2026 sale) sit in the L&T group, so read capital allocation with the parent in view."
+    },
+    {
+      "from": "rupee_depreciation",
+      "to": "cc_vs_rupee_growth_gap",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Most of the gap between +11.5% rupee and +1.9% CC growth is currency."
+    },
+    {
+      "from": "cc_vs_rupee_growth_gap",
+      "to": "ltts_stock_price",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A wide gap means headline growth overstates demand; market should key off CC growth, so a narrowing gap with rising CC growth is the quality signal."
+    },
+    {
+      "from": "rupee_depreciation",
+      "to": "margin_trajectory",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "USD revenue against rupee costs widens margin."
+    },
+    {
+      "from": "utilization_rate",
+      "to": "margin_trajectory",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More billable share spreads fixed engineer cost."
+    },
+    {
+      "from": "offshore_mix_shift",
+      "to": "margin_trajectory",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Cheaper delivery location; capped by onsite-heavy ER&D work."
+    },
+    {
+      "from": "wage_hike_cycle",
+      "to": "margin_trajectory",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Annual increments are the main recurring cost headwind."
+    },
+    {
+      "from": "attrition_rate",
+      "to": "wage_hike_cycle",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher attrition forces larger retention hikes and hiring cost."
+    },
+    {
+      "from": "margin_trajectory",
+      "to": "ltts_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "EBIT margin expansion compounds on revenue; +200bps YoY drove profit +17.4% against revenue +11.5%."
+    },
+    {
+      "from": "lakshya_31_targets",
+      "to": "guidance_credibility",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The 13-15% CAGR and 16-17% margin set the bar delivery is judged against."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "ltts_pe_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Believing the five-year plan lifts the multiple; another cut lowers it."
+    },
+    {
+      "from": "ltts_earnings_growth",
+      "to": "ltts_stock_price",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Fundamental half of the outcome."
+    },
+    {
+      "from": "ltts_pe_multiple",
+      "to": "ltts_stock_price",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Sentiment/positioning half of the outcome."
+    },
+    {
+      "from": "structural_derating_risk",
+      "to": "ltts_pe_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "AI-disruption discount applied to the group caps the multiple regardless of LTTS delivery."
+    },
+    {
+      "from": "narrative_pessimism_crowding",
+      "to": "ltts_pe_multiple",
+      "relation": "crowds",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Crowded bearishness holds the multiple down now, but leaves asymmetric upside if prints beat."
+    },
+    {
+      "from": "relative_valuation_vs_peers",
+      "to": "ltts_pe_multiple",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Peer ER&D multiples set the reference band."
+    },
+    {
+      "from": "client_concentration_in_er_d",
+      "to": "ltts_earnings_growth",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A single programme cancellation can swing a quarter."
+    },
+    {
+      "from": "q2_fy27_results_catalyst",
+      "to": "guidance_credibility",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Q2 CC growth and margin versus Q1 either confirm or break the margin-led recovery."
+    },
+    {
+      "from": "q2_fy27_results_catalyst",
+      "to": "ltts_stock_price",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Dated near-term catalyst; outcome sets the next move."
+    },
+    {
+      "from": "nokia_rd_contract",
+      "to": "deal_tcv_bookings",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A five-year multi-programme contract adds to booked work, but LTTS gives no TCV for it, so the size is inferred from later revenue."
+    },
+    {
+      "from": "nokia_rd_contract",
+      "to": "tech_segment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Telecom-OEM R&D is Tech-segment revenue; a five-year contract steadies the segment that was flat in Q1FY27."
+    },
+    {
+      "from": "nokia_rd_contract",
+      "to": "offshore_mix_shift",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Delivery sits in a dedicated India team, which is margin-favourable offshore work."
+    },
+    {
+      "from": "nokia_rd_contract",
+      "to": "client_concentration_in_er_d",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A dedicated single-client team deepens exposure to one telecom client."
+    }
+  ]
+}

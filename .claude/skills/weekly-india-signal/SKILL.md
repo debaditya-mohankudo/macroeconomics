@@ -1,0 +1,1 @@
+../../../skills/weekly-india-signal/SKILL.md

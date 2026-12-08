@@ -1,0 +1,699 @@
+{
+  "meta": {
+    "title": "India market open behavior — overnight-US-transmission signal graph",
+    "as_of": "2026-10-01",
+    "frame": "Maps how last night's US macro/equity behavior transmits into today's NSE open, distinct from a full valuation graph — terminal node is the opening gap itself, not fair value. Built for FOMC-decision-day timing: the Fed's 2pm ET announcement lands after NSE hours close, so today's open trades anticipation and overnight spillover, not the decision outcome (that hits tomorrow's open instead, via post_decision_reaction_gap).",
+    "external_plugs_from": [
+      "us-macro-domain.json",
+      "boj-policy-domain.json",
+      "fii-flows-domain.json"
+    ],
+    "resources": {
+      "fii_dii_flow_data": "SUPERSEDED NOTE (2026-10-01): same-day FII/DII cash flow IS available inside this repo -- `uv run python -m stock_tracker.utils.fii_dii refresh` pulls NSE's fiidiiTradeReact endpoint (primary, provisional same-day, post ~18:00 IST) into ~/project-companion/data/fii_dii.db (fii_dii_daily), and `... fii_dii oi [--days N]` captures NSE's participant-wise F&O open interest (Client/DII/FII/Pro) into participant_oi, which is where this graph's fii_derivative_positioning figures come from. That archive keeps history, so gaps backfill any time. The earlier note here -- that the market-intel `get_fii_dii_activity()` MCP tool was unavailable and a manual 5paisa/Kotak cross-check capped at 10 sessions had to be used -- is obsolete; prefer the local tool and stop scraping broker pages. Upstox remains unusable for same-day data (lags one session) and fine for historical backfill only. F&O price/OI structure (nifty_futures_basis, option_chain_positioning) comes from the NSE UDiFF bhavcopy, nsearchives.nseindia.in/content/fo/BhavCopy_NSE_FO_0_0_0_<YYYYMMDD>_F_0000.csv.zip, published post-close -- FinInstrmTp 'IDF' for index futures, 'STF' for stock futures, 'IDO' for the option chain.",
+      "node_metrics_store": "~/project-companion/data/graph_metrics.db, table node_metrics, keyed (graph_file, node_id, metric, as_of, source) -- stock_tracker/utils/graph_metrics.py. `load-flows` backfills fii_derivative_positioning + fii_dii_cash_flow_today from fii_dii.db; `load-bhavcopy <csv>` loads nifty_futures_basis + option_chain_positioning from a UDiFF F&O bhavcopy; `latest` prints a session as {node: {metric: value}}. source is part of the key so two disagreeing feeds both persist with confidence='contested' instead of one being dropped (the 2026-10-01 Brent $103-vs-$97 split is the case that motivated it). Distinct from factor_snapshots.db, which stores the binarised 0/1 evidence and the probability inferred from it -- the chain is node_metrics -> evidence -> factor_snapshots, so a threshold can be calibrated against stored magnitudes instead of re-judged each run."
+    },
+    "how_to_read": {
+      "risk_off_signals": [
+        "us_overnight_equity_close (negative)",
+        "us_treasury_yields (rising)",
+        "us_dollar_index (rising)",
+        "event_volatility_premium (elevated)",
+        "nifty_futures_basis (compressing)",
+        "option_chain_positioning (low PCR on OI / call walls just above spot)"
+      ],
+      "risk_on_offsets": [
+        "gift_nifty (holding flat/positive despite overnight equity weakness)",
+        "em_capital_flows (still inbound)"
+      ],
+      "risk_on_offsets_caveat": [
+        "a dovish fed_funds_rate repricing is NOT an offset when us_term_premium is lifting us_treasury_yields at the same time -- check which channel moved the 10y before counting it"
+      ],
+      "structural_gate": "fomc_decision_timing sits outside the normal transmission chain -- it doesn't push nifty_opening_gap directly, it *defers* the decision's actual impact to post_decision_reaction_gap, which is why today's open can decouple from how big the eventual Fed surprise turns out to be.",
+      "basis_check": "Never quote a gap from a futures level against the cash close. Net off nifty_futures_basis first, and compare gift_nifty with the domestic same-expiry future. Verify the expiry date itself from the NSE UDiFF bhavcopy (which XpryDt values exist) -- NSE weeklies are Tuesdays, and the market-watch calendar's auto-generated Thursday expiry events are wrong.",
+      "vix_two_sided": "The India VIX enters this graph twice with opposite senses and must not be double-counted: event_volatility_premium (elevated = risk-off, a dated catalyst is being hedged) and vix_complacency (series-low with nothing dated pending = no hedge held, which amplifies the next gap in EITHER direction). One print, two nodes, linked by `event_volatility_premium lowers vix_complacency`.",
+      "ai_rotation_check": "Read kospi_rotation_read before the call: the Kospi opens at 05:30 IST, so it is a same-morning live read, not a prior-session print. Tailwind = Korean chips falling with KRX foreigners net sellers (money rotating out of AI hardware toward India). Headwind = chips bid and KRX foreigners net buyers. It acts on FII flow and the size of the open, not on the GIFT arithmetic, so state it in regime/flags as a lean on the range. Do not add it on top of an ADR or GIFT read that already priced the same US semis night.",
+      "metrics_convention": "Numbers in watch_next.current_reads live in a per-node `metrics` object -- {as_of: {metric: value}}, or {metric: {as_of: value}} where the series itself is the point -- generated from graph_metrics.db rather than typed into prose. `read` / `cross_read` / `caveat` carry the interpretation and cite metrics by name; they never restate a figure the metrics block already holds. A node needing history is a query, not a longer JSON block. Units live on the DB row (index_points, contracts, ratio, Rs_crore) and are repeated in the node only where the whole block is single-unit."
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "transmits_to": "source passes through to the target via a named channel or mechanism"
+  },
+  "nodes": [
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate (priced odds)",
+      "category": "external_plug",
+      "proxy": "CME FedWatch / prediction-market hike odds",
+      "definition": "The FOMC policy rate and its market-implied odds going into a decision (CME FedWatch vs retail prediction markets). Live level and odds live in watch_next.current_reads.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "The 10y UST yield as of the prior US close and through Asia hours; a rise tightens financial conditions and drives us_overnight_equity_close. Live level in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_term_premium",
+      "label": "US term premium",
+      "category": "external_plug",
+      "proxy": "NY Fed ACM 10y term premium",
+      "definition": "The part of us_treasury_yields not explained by the expected Fed path. When it, not the policy path, drives a yield rise, a dovish repricing of fed_funds_rate does not ease the yield channel into the open.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US dollar (DXY)",
+      "category": "external_plug",
+      "proxy": "DXY",
+      "definition": "The broad dollar (DXY); feeds usd_inr_spot directly. Live level in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price",
+      "category": "external_plug",
+      "proxy": "WTI / Brent",
+      "definition": "WTI / Brent; feeds usd_inr_spot via the import bill and oil_import_sensitivity via input costs. Live level and geopolitical context in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "gold_price",
+      "label": "Gold price",
+      "category": "external_plug",
+      "proxy": "XAU/USD",
+      "definition": "XAU/USD; corroborates the real-rate repricing read in us_treasury_yields rather than acting as a direct India-open driver. Live level in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment",
+      "category": "external_plug",
+      "proxy": "VIX, credit spreads, equity breadth",
+      "definition": "Risk-on / risk-off state of global markets going into the NSE open, read from the overnight US tape, VIX and credit.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "em_capital_flows",
+      "label": "EM portfolio flows",
+      "category": "external_plug",
+      "proxy": "FPI into EM / India equities + bonds",
+      "definition": "Cross-border portfolio flow into EM / India; pressured by a higher fed_funds_rate path and risk-off global_risk_sentiment.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_overnight_equity_close",
+      "label": "US overnight equity close",
+      "category": "signal",
+      "proxy": "S&P 500 / Nasdaq / Dow % change at prior US close",
+      "definition": "The most-watched single overnight input for an India pre-open desk: the S&P 500 / Nasdaq / Dow % change at the prior US close. Live prints in watch_next; a split tape (Dow vs Nasdaq) is read through it_sector_open_beta."
+    },
+    {
+      "id": "boj_policy_rate",
+      "label": "BoJ policy rate (current level)",
+      "category": "external_plug",
+      "proxy": "BoJ overnight call rate + guidance tone",
+      "definition": "The Bank of Japan's policy rate and decision tone. Unlike fed_funds_rate's fomc_decision_timing gate, a BoJ decision lands inside the NSE session window (~08:30-12:00 IST), so it transmits into today's nifty_opening_gap directly via usd_inr_spot (carry-trade / yen-strength spillover into EM FX) and global_risk_sentiment (a hawkish surprise reads as broader tightening-cycle risk), rather than being deferred the way an after-hours FOMC release is. Live level in watch_next.",
+      "external_plug": "boj-policy-domain.json"
+    },
+    {
+      "id": "fomc_decision_timing",
+      "label": "FOMC announcement timing gap",
+      "category": "structural",
+      "proxy": "2pm ET release vs 09:15 IST-15:30 IST NSE session",
+      "definition": "The Fed's decision and press conference land ~11:30pm IST, hours after the NSE session closes -- a structural fact that gates the actual decision's impact away from today's open and onto post_decision_reaction_gap instead."
+    },
+    {
+      "id": "gift_nifty",
+      "label": "GIFT Nifty futures",
+      "category": "signal",
+      "proxy": "NSE IX GIFT Nifty near-month future",
+      "definition": "A near-24-hour USD-denominated Nifty future on NSE IX that proxies the domestic index's open by absorbing overnight US / Asia / Europe moves before the NSE session. Read it against the domestic same-expiry future (i.e. net off nifty_futures_basis) and against its OWN prior close -- NOT against the Nifty cash close, which double-counts the carry and inverted the 2026-10-01 gap call. Live print in watch_next."
+    },
+    {
+      "id": "it_sector_open_beta",
+      "label": "Nifty IT open beta to Nasdaq",
+      "category": "sector",
+      "proxy": "Nifty IT futures vs Nasdaq overnight move",
+      "definition": "IT-heavy Indian names (revenue linked to US tech/enterprise spend) track the Nasdaq print more tightly than the broad index does on any given morning; the channel through which us_overnight_equity_close differentiates sector-level open behavior."
+    },
+    {
+      "id": "oil_import_sensitivity",
+      "label": "Oil-import-sensitive sector exposure",
+      "category": "sector",
+      "proxy": "OMC / paint / tyre / aviation stock reaction to crude + rupee",
+      "definition": "Sectors with direct crude-cost or import-bill exposure (oil marketing companies, paints, tyres, airlines); reacts to both crude_oil_price directly and to usd_inr_spot, since a weaker rupee raises the landed cost of the same barrel."
+    },
+    {
+      "id": "bank_rate_sensitivity",
+      "label": "Bank/NBFC/realty rate-decision caution",
+      "category": "sector",
+      "proxy": "Bank Nifty futures positioning ahead of a global rate decision",
+      "definition": "Rate-sensitive financials and realty trade cautiously into any live global central-bank decision, independent of the actual outcome, because of the two-sided event risk."
+    },
+    {
+      "id": "usd_inr_spot",
+      "label": "USD/INR spot",
+      "category": "price",
+      "proxy": "USD/INR interbank spot",
+      "definition": "USD/INR interbank spot; weakened by us_dollar_index strength, em_capital_flows outflows and crude_oil_price. Live level in watch_next."
+    },
+    {
+      "id": "event_volatility_premium",
+      "label": "India VIX event premium",
+      "category": "signal",
+      "proxy": "India VIX level / term structure kink around the FOMC date",
+      "definition": "A bump in implied volatility purely from a known, dated global catalyst being on the calendar -- distinct from the direction of the move it's pricing."
+    },
+    {
+      "id": "vix_complacency",
+      "label": "India VIX complacency (low-hedge state)",
+      "category": "signal",
+      "proxy": "India VIX at a multi-session low with no dated catalyst pending (event_volatility_premium fully deflated)",
+      "definition": "The absence of hedging demand, not its presence: a series-low India VIX with no event pending means little protection is held, so an overnight shock meets unhedged positioning -- the complement of event_volatility_premium."
+    },
+    {
+      "id": "fii_derivative_positioning",
+      "label": "FII index derivatives positioning",
+      "category": "flow",
+      "proxy": "FII net index futures + options open interest ahead of the event",
+      "definition": "How foreign institutional desks are pre-hedging or pre-positioning in Nifty/Bank Nifty derivatives ahead of a known binary-ish global event; raised by event_volatility_premium, and itself a leading tell for fii_dii_cash_flow_today. Its price-level footprints are nifty_futures_basis (futures leg) and option_chain_positioning (options leg)."
+    },
+    {
+      "id": "fii_dii_cash_flow_today",
+      "label": "FII/DII cash market flow (today's session)",
+      "category": "flow",
+      "proxy": "NSE/BSE provisional FII/DII net buy-sell figures",
+      "definition": "The actual net institutional cash flow printed for today's session; pulled by em_capital_flows and pre-signalled by fii_derivative_positioning."
+    },
+    {
+      "id": "fii_dii_flow_trend",
+      "label": "FII/DII trailing flow trend (last 10 sessions)",
+      "category": "flow",
+      "proxy": "NSE provisional cash-market net buy/sell, trailing 10 sessions (Rs Cr). Window and values in watch_next.current_reads.nodes.fii_dii_flow_trend",
+      "definition": "The running pattern behind a single session's fii_dii_cash_flow_today print: how persistently DII buying absorbs FII selling. It is the structural cushion that keeps Indian equities from cracking on foreign outflows. A trend read on em_capital_flows, not a one-day snapshot; limited to 10 sessions by the public sources (see meta.resources)."
+    },
+    {
+      "id": "nifty_opening_gap",
+      "label": "Nifty 50 opening gap",
+      "category": "outcome",
+      "proxy": "Nifty 50 open vs prior close, %",
+      "definition": "Today's terminal node -- the actual gap at the 09:15 IST open. Anchored mechanically by gift_nifty, differentiated across sectors by it_sector_open_beta / oil_import_sensitivity / bank_rate_sensitivity, and funded (or not) by fii_dii_cash_flow_today through the session."
+    },
+    {
+      "id": "russia_oil_tariff_risk",
+      "label": "US secondary-tariff threat on Russian-oil buyers (India)",
+      "category": "policy",
+      "proxy": "scope/enforcement status of the US law authorizing tariffs up to 100% on major buyers of Russian oil",
+      "definition": "A US law (Sanctioning Russia and Iran Act of 2026) signed 09-18-2026 giving the administration authority to impose tariffs up to 100% on major buyers of Russian oil, naming India as a target -- currently a signed-but-unenforced authority, not an active tariff. A slow-building, India-specific overhang distinct from the overnight-transmission signals elsewhere in this graph; escalates only if the administration moves from authority to actual designation/enforcement against India."
+    },
+    {
+      "id": "post_decision_reaction_gap",
+      "label": "Next-session post-FOMC reaction gap",
+      "category": "outcome",
+      "proxy": "Nifty 50 open vs close, following session",
+      "definition": "The gap at tomorrow's open, once the actual FOMC statement, vote split and dot plot are public -- the node fomc_decision_timing routes the real decision impact into, since it structurally cannot land in today's nifty_opening_gap."
+    },
+    {
+      "id": "nifty_futures_basis",
+      "label": "Nifty near-month futures basis",
+      "category": "price",
+      "proxy": "NSE near-month Nifty future close minus Nifty 50 cash close, index points (NSE UDiFF F&O bhavcopy, FinInstrmTp 'IDF')",
+      "definition": "The carry spread between the domestic near-month Nifty future and the cash index. Positive in a normal funding regime, so it is the quantity that must be netted off any futures-quoted level -- including gift_nifty -- before an implied cash open can be stated. Its CHANGE is the informative part: a basis compressing while cash falls means futures are being sold harder than cash, which is fresh short pressure rather than cash selling dragging futures along. Resets at each expiry, so a pre-expiry basis is not comparable with a post-expiry one. Live print in watch_next."
+    },
+    {
+      "id": "option_chain_positioning",
+      "label": "Nifty option-chain positioning (walls, PCR, max pain)",
+      "category": "positioning",
+      "proxy": "Nifty weekly/monthly option open interest by strike -- put-call ratio on OI, largest call and put OI strikes, and the max-pain strike (NSE UDiFF bhavcopy, FinInstrmTp 'IDO')",
+      "definition": "Where written option open interest sits across strikes, which fixes the levels at which dealer hedging resists price rather than follows it: a heavy call-OI strike is a ceiling the writers defend, a heavy put-OI strike a floor, and max pain the level that expires cheapest for them. A low PCR on OI means the chain is call-written, i.e. positioned for no upside. Read the LEVELS, not the OI changes, in the sessions just after a roll, when the changes are mostly fresh position-building. Live print in watch_next."
+    },
+    {
+      "id": "nifty_price_structure",
+      "label": "Nifty price structure (levels, trend, momentum)",
+      "category": "signal",
+      "proxy": "Nifty 50 support/resistance levels, the sequence of highs and lows, position vs key moving averages, and daily/hourly RSI",
+      "definition": "The chart-derived read of where the index sits: the levels buyers and sellers have defended, whether the sequence of tops is rising or falling, and whether momentum is stretched. Distinct from option_chain_positioning, which derives its levels from written open interest rather than from traded price -- when the two name the SAME level (22,700 on 2026-10-01: max pain, biggest near-money call wall and chart resistance together) that level is far stronger than either source implies alone. An oversold momentum read is a reason a gap can bounce, not a reason it will hold. Live print in watch_next."
+    },
+    {
+      "id": "ai_trade_rotation",
+      "label": "AI-trade allocation rotation",
+      "category": "external_plug",
+      "proxy": "Taiwan/Korea vs India EM fund positioning; EWY/EWT/SMH vs INDA; KRX foreign net vs FII India net",
+      "definition": "Reallocation of EM-equity money between AI-hardware markets (Korea, Taiwan) and non-AI EM, with India the main beneficiary. Owned by fii-flows-domain.json; restated here so this graph's open call sees the Korea leg.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "kospi_rotation_read",
+      "label": "Kospi AI-rotation read (headwind / tailwind for Nifty)",
+      "category": "signal",
+      "proxy": "Kospi opening gap (stockhub night future, EWY residual, NXT pre-market tape) plus KRX foreign cash net (krx_investor_flow in fii_dii.db, `mac graph_metrics load_krx_flows`), with EWY/SMH vs INDA overnight",
+      "definition": "Sign: + = tailwind for Nifty. Tailwind when the Kospi falls on chip names and KRX foreigners sell (money leaving AI hardware, with India the destination); headwind when Korean chips are bid and foreigners turn net buyers. Seen 10-26 to 11-06: Kospi -8.8% with foreigners -11.2tn KRW, while Nifty +10.75% with FII +Rs 53.7k cr; on 11-05 and 11-06 Kospi -5.3% / -6.0% against Nifty +2.4% / +2.0%. Vault: FOREIGN_FLOWS_NIFTY_VS_KOSPI_2026-11-06. The India leg of that episode was led by oil-driven FII short covering, so the rotation was an accelerant, not the cause; size it as a lean, not a gap term. Live print in watch_next."
+    },
+    {
+      "id": "taiwan_rotation_read",
+      "label": "Taiwan AI-regime read (TAIEX x DXY: co-movement vs rotation)",
+      "category": "signal",
+      "proxy": "TAIEX same-morning move (TWSE trades 06:30-11:00 IST, so it is ~2h45m into its session at the 09:15 NSE open; yfinance ^TWII or EWT overnight), classified by the prior NY-session DXY change and SOX move",
+      "definition": "Default is POSITIVE co-movement, not rotation. Tested 2021-01 to 2026-12-04 (n=1319 days, yfinance ^TWII/^NSEI/^NSEBANK/DX-Y.NYB/^SOX; DXY and SOX are the prior NY session). Corr(TAIEX day, Nifty gap)=0.47, Bank Nifty gap 0.44. TAIEX <= -1% with DXY up >0.2% (macro risk-off, n=91): Nifty gap -0.65%, close -0.62%, up-days 27%; Bank Nifty close -0.66%. TAIEX <= -1% with DXY flat/down (AI-specific, n=113): Nifty gap -0.18%, close -0.19%, up-days 37% -- still negative, so the 'AI unwind = India tailwind' lean is NOT supported over 5 years. TAIEX >= +1% with DXY down (EM risk-on, n=102): Nifty gap +0.50%, up-days 79%; AI-led (DXY flat/up, n=150): gap +0.37%, up-days 65% -- no headwind either. Only the last 12 months hint at rotation: TAIEX <= -1% with DXY flat/down (n=28) Nifty close +0.21%, Bank Nifty +0.25% (~1.4 sigma, noisy). Bank Nifty tracks Nifty (bn minus nf spread within +-0.08% in every bucket), so there is no separate Bank Nifty edge. Caveats: daily bars cannot separate Taiwan's pre-open move from its post-open move, and the 0.47 gap correlation is mostly the shared US overnight, not a Taiwan-to-India channel; the buckets do not control for SOX/Nasdaq beyond the one sub-bucket shown. Sign: + = Taiwan strength supports the Nifty open. Read the DXY state first: DXY up makes a Taiwan fall a risk-off confirmation, DXY flat/down makes it an AI-specific move that at most shrinks the downside. Size as a lean on the range, a confirmation of GIFT, never a gap term. Live print in watch_next."
+    }
+  ],
+  "edges": [
+    {
+      "from": "us_term_premium",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Same edge as us-macro-domain.json, restated so this graph can tell a term-premium-led yield rise (dovish Fed path, yields still up -- 2026-10-01) from a policy-path-led one."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_overnight_equity_close",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Rising yields tighten financial conditions and pull down the S&P / Nasdaq / Dow in the prior US session."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_overnight_equity_close",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Hike odds firming into the decision adds to the same discount-rate pressure driving the yield move, on top of it."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "us_overnight_equity_close",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A risk-off tape and the equity decline move together as the same underlying event-anxiety, not one causing the other independently of yields."
+    },
+    {
+      "from": "us_overnight_equity_close",
+      "to": "gift_nifty",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "GIFT Nifty trades through the US session and mechanically absorbs the S&P/Nasdaq/Dow overnight move before NSE opens -- the primary channel by which last night's US close reaches today's Indian pre-open price."
+    },
+    {
+      "from": "us_overnight_equity_close",
+      "to": "it_sector_open_beta",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "IT-heavy Nifty constituents have direct revenue linkage to the US tech/enterprise-spend cycle the Nasdaq print reflects, so they track it more tightly than the broad index."
+    },
+    {
+      "from": "it_sector_open_beta",
+      "to": "nifty_opening_gap",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A weak Nasdaq night drags IT-sector open performance down, weighing on the index-level gap given IT's index weight."
+    },
+    {
+      "from": "boj_policy_rate",
+      "to": "usd_inr_spot",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A larger-than-priced BoJ hike strengthens the yen and can trigger a broader yen-carry-trade unwind, which spills into EM FX (including INR) as leveraged carry positions funded in yen get pared back -- an added-on pressure independent of us_dollar_index."
+    },
+    {
+      "from": "boj_policy_rate",
+      "to": "global_risk_sentiment",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A hawkish BoJ surprise reads as a second major central bank tightening in the same week as the Fed, reinforcing a global-tightening-cycle risk-off narrative beyond Japan-specific mechanics; a fully-priced, in-line hike has little effect here."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "usd_inr_spot",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Broad dollar strength weakens the rupee mechanically, same channel as us-macro-domain.json's us_dollar_index -> inr_strength edge."
+    },
+    {
+      "from": "em_capital_flows",
+      "to": "usd_inr_spot",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Outbound FPI pressure sells rupee; inbound flows support it."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "usd_inr_spot",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Elevated crude widens India's import bill and current-account pressure, weakening the rupee -- same channel as us-macro-domain.json's crude -> india_current_account_deficit -> inr_strength chain, collapsed here to the spot-FX node."
+    },
+    {
+      "from": "usd_inr_spot",
+      "to": "oil_import_sensitivity",
+      "relation": "raises",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A weaker rupee raises the landed INR cost of the same USD-priced barrel, compounding margin pressure on oil-import-sensitive names."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "oil_import_sensitivity",
+      "relation": "raises",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Direct input-cost pressure on OMCs, paints, tyres, aviation from a higher crude print, independent of the FX leg."
+    },
+    {
+      "from": "oil_import_sensitivity",
+      "to": "nifty_opening_gap",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A weak open in oil-import-sensitive names is a second, independent drag on the index gap alongside the IT/Nasdaq channel."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "bank_rate_sensitivity",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Risk-off ahead of a live global rate decision makes rate-sensitive financials and realty trade defensively into the open, regardless of India-specific news."
+    },
+    {
+      "from": "bank_rate_sensitivity",
+      "to": "nifty_opening_gap",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Bank Nifty is index-heavy; cautious positioning here drags the headline gap even without a directional India-specific catalyst."
+    },
+    {
+      "from": "fomc_decision_timing",
+      "to": "event_volatility_premium",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A known, dated global catalyst on the calendar bids up implied volatility purely from the event's presence, before any outcome is known."
+    },
+    {
+      "from": "vix_complacency",
+      "to": "nifty_opening_gap",
+      "relation": "amplifies",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "With little option protection held, a shock-driven gap (either direction) is not absorbed by existing hedges; hedge-buying and forced de-risking at the open deepen it, and India VIX spikes off its low. Untested hypothesis -- first test 2026-09-24 (VIX 10.29 series-low into a ~-0.7% rates-driven gap-down)."
+    },
+    {
+      "from": "event_volatility_premium",
+      "to": "vix_complacency",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A live event premium means hedges are held; complacency is only possible once that premium has deflated to its floor."
+    },
+    {
+      "from": "event_volatility_premium",
+      "to": "fii_derivative_positioning",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Elevated event-vol pricing prompts FII desks to add index-option hedges or futures positioning ahead of the release rather than run naked exposure through it."
+    },
+    {
+      "from": "fii_derivative_positioning",
+      "to": "fii_dii_cash_flow_today",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Derivatives positioning is a leading tell for the day's cash-market flow direction, but hedging flow and directional flow can point opposite ways, so the sign is conditional on which dominates."
+    },
+    {
+      "from": "em_capital_flows",
+      "to": "fii_dii_cash_flow_today",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The broad EM-flow backdrop is the primary determinant of whether today's FII cash print is a net buy or net sell."
+    },
+    {
+      "from": "fii_dii_flow_trend",
+      "to": "em_capital_flows",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The 10-session pattern of FII selling being fully absorbed by DII buying confirms the em_capital_flows read from a second, India-side vantage rather than only the global-flows-out view."
+    },
+    {
+      "from": "fii_dii_flow_trend",
+      "to": "nifty_opening_gap",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A trend of DII buying fully offsetting FII selling is the reason Nifty has not gapped down harder on prior FII-outflow sessions this month -- a standing cushion that should be weighed against today's overnight-US-driven pressure, not a same-magnitude push."
+    },
+    {
+      "from": "fii_dii_cash_flow_today",
+      "to": "nifty_opening_gap",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Institutional cash flow through the session confirms or fades whatever direction the open gapped in, rather than setting the gap itself (that's gift_nifty's role)."
+    },
+    {
+      "from": "gift_nifty",
+      "to": "nifty_opening_gap",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "GIFT Nifty's level immediately pre-open is the standard, near-mechanical anchor traders use to call the Nifty 50's opening print."
+    },
+    {
+      "from": "fomc_decision_timing",
+      "to": "nifty_opening_gap",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Because the actual announcement lands after NSE hours close, the real decision cannot directly determine today's gap -- today's move is anticipation and overnight spillover only."
+    },
+    {
+      "from": "fomc_decision_timing",
+      "to": "post_decision_reaction_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The timing gate routes the actual decision's market impact into tomorrow's open instead of today's, making post_decision_reaction_gap the node that should carry the outcome's real weight."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "post_decision_reaction_gap",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The realised outcome versus the priced odds (hike as expected vs a surprise), plus the tone of the forward guidance, drives the next session's gap."
+    },
+    {
+      "from": "russia_oil_tariff_risk",
+      "to": "usd_inr_spot",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "If enforcement moves from signed authority to an actual India designation, secondary tariffs would disrupt discounted Russian-crude sourcing and raise India's import bill, pressuring the rupee -- currently low-confidence since the law is unenforced."
+    },
+    {
+      "from": "russia_oil_tariff_risk",
+      "to": "em_capital_flows",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A live US-India trade-conflict escalation would raise India-specific risk premium and could deter portfolio inflows, independent of the broader EM/global-flow backdrop -- dormant while the tariff authority stays unenforced."
+    },
+    {
+      "from": "gold_price",
+      "to": "us_treasury_yields",
+      "relation": "corroborates",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Gold falling alongside a yield spike is the same real-rate repricing showing up in a second market, not an independent India-open input. It is included to cross-check the regime read, not as a direct driver of nifty_opening_gap."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "em_capital_flows",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher US risk-free rate pulls portfolio capital out of emerging markets (same edge as us-macro-domain.json; restated here so this graph's inference sees it)."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "em_capital_flows",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Risk-on drives flows into EM; risk-off reverses them (same edge as us-macro-domain.json)."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "em_capital_flows",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher US 10y yields raise the hurdle rate for EM equity and bond allocations, pulling FPI money back to US duration."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "em_capital_flows",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A stronger dollar erodes USD returns on rupee assets and tightens global dollar liquidity, deterring FPI inflows."
+    },
+    {
+      "from": "nifty_futures_basis",
+      "to": "nifty_opening_gap",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Arithmetic input: for a given futures or GIFT level, a wider basis implies a LOWER cash-equivalent open, so raising the basis lowers the gap read off any futures quote. On 2026-10-01 the +86.85 Oct-27 basis turned a GIFT quoted '+39 over cash' into an implied cash open ~48pts below the domestic future."
+    },
+    {
+      "from": "nifty_futures_basis",
+      "to": "gift_nifty",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "The domestic basis is the reference level GIFT's print must be judged against -- GIFT is informative only relative to the same-expiry NSE future, not to cash. Sign is ambiguous because the calibration sets a benchmark rather than pushing GIFT's level."
+    },
+    {
+      "from": "fii_derivative_positioning",
+      "to": "nifty_futures_basis",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Fresh FII index-futures shorts are expressed by selling the future, pressing it toward or below fair value and compressing the basis; covering widens it back. The 09-29 -> 09-30 sequence (-267,307 -> -282,870 contracts net short, basis +149.5 -> +86.9) is the worked example."
+    },
+    {
+      "from": "option_chain_positioning",
+      "to": "nifty_opening_gap",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Written call OI stacked just above spot is a ceiling the writers hedge against, capping how far a gap up can extend before dealer selling meets it; the symmetric put wall floors a gap down. Sets the band the gap can travel in rather than its direction."
+    },
+    {
+      "from": "event_volatility_premium",
+      "to": "option_chain_positioning",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A pending dated catalyst pulls hedging demand into specific strikes and expiries, which is what builds the call and put walls in the first place; a deflated event premium leaves a thin, uninformative chain."
+    },
+    {
+      "from": "option_chain_positioning",
+      "to": "fii_derivative_positioning",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The options leg and the futures leg of the same institutional view normally agree: a call-written chain (low PCR on OI) alongside a rebuilt index-futures short is one bearish position read twice, not two independent signals -- so do not count them as separate confirmations. The futures leg's own price footprint, nifty_futures_basis, belongs to this same read -- a compressing basis, a call-written chain and a rebuilt index-futures short are three views of one position. A direct basis -> chain edge was deliberately NOT added: it created a spurious 3-cycle out of two shared-driver edges and would have invited exactly the double-counting this mechanism warns against."
+    },
+    {
+      "from": "nifty_price_structure",
+      "to": "nifty_opening_gap",
+      "relation": "constrains",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Defended support and resistance set the band an opening gap travels in and the level at which it is likely to stall or reverse; the sign is ambiguous because the same structure floors a gap down and caps a gap up."
+    },
+    {
+      "from": "option_chain_positioning",
+      "to": "nifty_price_structure",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "OI-derived walls and traded-price levels are independently sourced, so their coincidence is a genuine second confirmation rather than one read counted twice -- unlike the futures/options legs of fii_derivative_positioning. A call wall with no chart level behind it is weaker, and vice versa."
+    },
+    {
+      "from": "kospi_rotation_read",
+      "to": "ai_trade_rotation",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Foreign selling of Korean chip names is the visible leg of the rotation; the Kospi falling with KRX foreigners selling while FIIs buy India the same week is the 10-26 to 11-06 pattern."
+    },
+    {
+      "from": "ai_trade_rotation",
+      "to": "fii_dii_cash_flow_today",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Within a fixed EM allocation, money rotated out of AI hardware lands partly in India; same edge as fii-flows ai_trade_rotation -> fii_equity_flows, restated so this graph sees it."
+    },
+    {
+      "from": "ai_trade_rotation",
+      "to": "nifty_opening_gap",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A same-morning Kospi chip sell-off with foreign selling leans the Nifty open up (tailwind); a chip rebound with foreign buying leans it down. A lean on the range, not a gap term. Untested; first test 2026-11-09 (EWY +4.1% on 11-06 after the Kospi's -6.0%)."
+    },
+    {
+      "from": "us_overnight_equity_close",
+      "to": "kospi_rotation_read",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Through the semis leg (SOX, NQ): a chip-led US rally bids Samsung and SK hynix and shrinks the rotation tailwind; a chip rout widens it. Restated locally so the plug's driver is in this file."
+    },
+    {
+      "from": "us_overnight_equity_close",
+      "to": "taiwan_rotation_read",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "TAIEX opens off the US semis night (SOX, TSMC ADR) and is two-plus hours into its session by 09:15 IST, so most of a Taiwan move is the US overnight already visible in GIFT Nifty. Same shared-driver caveat as the 0.47 gap correlation."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "taiwan_rotation_read",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The prior-session DXY change decides what a Taiwan fall means. TAIEX <= -1% with DXY up >0.2% (n=91) took Nifty -0.65% at the open; with DXY flat/down (n=113) only -0.18%. DXY is the discriminator between macro risk-off and an AI-specific move."
+    },
+    {
+      "from": "taiwan_rotation_read",
+      "to": "ai_trade_rotation",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Foreign selling in Taiwan with DXY flat is the visible Taiwan leg of the AI-to-non-AI rotation, alongside kospi_rotation_read. Over 2021-2026 it did not reliably lift the Nifty (up-days 37%); only the last 12 months leaned positive (n=28)."
+    },
+    {
+      "from": "taiwan_rotation_read",
+      "to": "nifty_opening_gap",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Positive co-movement is the tested default: TAIEX <= -1% with DXY up gave Nifty gap -0.65% (n=91); TAIEX >= +1% with DXY down gave +0.50% (n=102). A confirmation of GIFT Nifty, not an independent gap term. The rotation (Taiwan down, India up) read is untested beyond a 12-month, n=28 hint and stays a lean on the range."
+    }
+  ]
+}

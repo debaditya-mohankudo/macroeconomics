@@ -1,0 +1,48 @@
+{
+  "slug": "hindcopper",
+  "display_name": "Hindustan Copper",
+  "yf_ticker": "HINDCOPPER.NS",
+"exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=HINDCOPPER",
+  "bse_scrip_code": "513599",
+  "db_path": "~/project-companion/data/hindcopper.db",
+  "knowledge_graph": "stock_knowledge_graphs/hindustan-copper-growth-prospects-domain.json",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "sector": {
+    "name": "Metals & Mining (Copper)",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "VEDL.NS",
+      "HINDALCO.NS",
+      "NATIONALUM.NS"
+    ],
+    "benchmark_ticker": "METALIETF.NS",
+    "cap_tier": "mid",
+    "cap_tier_benchmark_ticker": "NIFTYMIDCAP150.NS"
+  },
+  "management": {
+    "promoter_group": "Government of India (Ministry of Mines) -- PSU, 66.14% promoter holding as of FY27",
+    "track_record": "State-owned copper miner/monopoly on domestic copper ore mining; director appointments controlled by the President of India via the Ministry of Mines. No fraud/SEBI-enforcement-grade controversy found, but a concrete governance compliance gap exists -- see governance_flags.",
+    "governance_flags": [
+      "NSE and BSE each fined Hindustan Copper Rs 9,55,800 for non-compliance with SEBI corporate governance norms on Board composition and Committee constitution for the quarter ended 2026-03-31 -- attributed to delays in appointing independent/non-official directors, itself a function of government-controlled director appointments."
+    ],
+    "last_reviewed": "2026-08-25"
+  },
+  "news_queries": [
+    "Hindustan Copper news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Hindustan Copper block deal OR bulk deal",
+    "Hindustan Copper government stake sale OR OFS OR disinvestment",
+    "Hindustan Copper production OR mine expansion 2026",
+    "copper price outlook India demand 2026",
+    "Hindustan Copper promoter governance OR SEBI OR board composition OR related party"
+  ],
+  "watch_level": 485.15,
+  "watch_level_label": "2026-06-24 Wyckoff support / prior swing low (Automatic Reaction low)",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 485.15 on volume > 2x 20-week avg' was vetoing a breach that had already happened: the price leg fired at w/e 2026-10-02 (close 462.15, below 485.15) and was waved off on weekly volume of 0.75x the 20-week average. 2x-average weeks ran 15/138 = 11%. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 450.00, the 2026-10-01 low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 485.15 (the 2026-06-24 Automatic Reaction low). ONE OF TWO IS IN: w/e 2026-10-02 closed 462.15. A second sub-485.15 weekly close fires this tier and flips bull_case_intact -- that is the single thing to check on the next run. Spot 472.70 (2026-10-05) is below both the 50DMA (516.63) and the 200DMA (529.06). VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-08-25",
+  "baseline_notes": "Wyckoff analyzer reads Distribution-B (Early Distribution Buildup) as of 2026-08-25: score 30, confidence 50, resistance Rs552.00 (2026-08-10), support Rs485.15 (2026-06-24), current close Rs532.65 -- price sitting inside the range, closer to resistance than support. A prior Accumulation-A structure (AR confirmed, score 32) resolved at the same 2026-06-24 date before this distribution structure began -- noted as history, not live risk. 20DMA Rs533.6 / 50DMA Rs509.9 / 200DMA Rs506.1 -- price still above all three, so no trend break yet; this is an early-stage topping read, not a confirmed breakdown. Watching for either a Sign-of-Weakness close below 485.15 (confirms distribution) or a strong reclaim/close above 552 on expanding volume (would argue against the distribution read).",
+  "results_history": [],
+  "sector_context": null
+}

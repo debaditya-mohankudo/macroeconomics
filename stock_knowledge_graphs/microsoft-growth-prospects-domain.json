@@ -1,0 +1,1099 @@
+{
+  "meta": {
+    "title": "Microsoft (MSFT, NASDAQ) business growth + future-prospects ontology graph",
+    "as_of": "2026-10-13",
+    "frame": "Standalone graph, same schema as oracle-growth-prospects-domain.json and apple-growth-prospects-domain.json, of the terms that decide Microsoft's trajectory and stock outlook. Terminal node is msft_stock_value; fundamental value = earnings_power x valuation_multiple. The contested half is not demand (Azure +43%, commercial RPO $678B) but whether a ~$255-260B FY27 capex path converts to cash, how much of the backlog rests on OpenAI, and whether a stock that re-rated ~39% in eleven weeks (a 15% gap on the 2026-07-29 print) has room left. AI-capex-cycle terms and macro rates enter as external_plug nodes from ontology/ai-capex-cycle-domain.json, ai-capex-bubble-domain.json and us-macro-domain.json; hardware_bom_cost and dram_contract_price link it to the Apple graph's memory-cost channel.",
+    "seed_terms": [
+      "msft_stock_value",
+      "earnings_power",
+      "valuation_multiple",
+      "cost_of_capital",
+      "revenue",
+      "azure_revenue",
+      "microsoft_365_revenue",
+      "linkedin_dynamics_gaming_revenue",
+      "operating_margin",
+      "cloud_gross_margin",
+      "net_income",
+      "non_gaap_eps",
+      "rpo_backlog",
+      "m365_copilot_seats",
+      "customer_concentration_risk",
+      "openai_counterparty_creditworthiness",
+      "openai_partnership_terms",
+      "openai_stake_value",
+      "azure_capacity_constraint",
+      "datacenter_capacity_mw",
+      "power_availability",
+      "capex_intensity",
+      "operating_cash_flow",
+      "free_cash_flow",
+      "hardware_bom_cost",
+      "maia_custom_silicon",
+      "hyperscaler_neocloud_competition",
+      "ai_agent_seat_cannibalization",
+      "enterprise_it_budget",
+      "analyst_consensus",
+      "market_sentiment",
+      "price_momentum",
+      "earnings_surprise",
+      "guidance_credibility",
+      "buyback_activity",
+      "fq1_fy27_print",
+      "ai_capex_cycle_trajectory",
+      "ai_capex_bubble_risk",
+      "ai_bubble_verdict",
+      "circular_ai_financing",
+      "ai_compute_demand",
+      "enterprise_ai_adoption",
+      "hyperscaler_capex",
+      "capex_revenue_coverage",
+      "depreciation_earnings_drag",
+      "gpu_useful_life_assumption",
+      "custom_silicon_share",
+      "dram_contract_price",
+      "ai_agent_deployment",
+      "fed_funds_rate",
+      "us_treasury_yields"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target. The terminal target is msft_stock_value. Fundamental value = earnings_power x valuation_multiple. Trace into earnings_power via revenue (azure_revenue + microsoft_365_revenue + linkedin_dynamics_gaming_revenue), operating_margin and cloud_gross_margin net of depreciation_earnings_drag; trace into valuation_multiple via cost_of_capital, ai_capex_bubble_risk, customer_concentration_risk and ai_agent_seat_cannibalization (the de-rating forces) against analyst_consensus and market_sentiment (the re-rating forces). The growth engine is ai_compute_demand / enterprise_ai_adoption -> rpo_backlog -> azure_revenue, but it only converts as fast as datacenter_capacity_mw, power_availability and azure_capacity_constraint allow.",
+      "state_2026_10": "FQ4 FY26 (reported 2026-07-29): revenue $90.0B (+18%), Azure +43% cc, Microsoft Cloud $59.3B (+27%), commercial RPO $678B (+84%, ex-OpenAI +25%), 30M paid Copilot seats, capex $41B vs FCF $19.6B, FQ1 Azure guide ~45%, FY27 capex ~$255-260B (secondary). OpenAI: ~25% stake, $24.1B FY26 revenue from OpenAI arrangements, ~32% of RPO (implied, undisclosed). Stock: 541.15 on 2026-10-12, Distribution-B 40/65 on the analyzer while above all DMAs (20 511.9, 50 501.7, 200 433.0), advance since 09-25 on contracting volume into the 549-554 prior-high zone. Next: FQ1 FY27 print 10-28 after close (same day as FOMC). Figures are from secondary sources except price data (yfinance) and the Microsoft IR / 10-K items cited in them.",
+      "five_lenses": "growth (azure_revenue, m365_copilot_seats, rpo_backlog) / tailwind (azure_capacity_constraint easing, maia_custom_silicon, enterprise_it_budget) / overhang (customer_concentration_risk, ai_capex_bubble_risk, ai_agent_seat_cannibalization, free_cash_flow squeeze) / overheat (price_momentum into the prior high, forward P/E re-rated from the trough) / consensus-dangerous (analyst_consensus ~1.29, ~8.6% to mean target)"
+    }
+  },
+  "relation_types": {
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "cannibalizes": "source (typically generative AI) automates and substitutes for work the target used to bill for \u2014 a technology-deflation channel distinct from a cyclical demand or pricing effect",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "crowds": "source raises how concentrated and one-directional positioning or narrative belief has become around the target, in either direction \u2014 the consensus-risk channel",
+    "de_risks": "source structurally reduces the target's exposure to a specific execution or supply risk, without directly raising its output",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "drives": "an increase in the source causally pushes the target",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "redirects": "source shifts demand, volume or share between channels or competitors \u2014 toward the target (+) or away from it (-) \u2014 without changing the underlying demand",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "msft_stock_value",
+      "label": "Microsoft share price / market cap",
+      "category": "outcome",
+      "metric": "MSFT 541.15 close 2026-10-12; 1.4% under the 2025-10-28 swing high 549.2 (52w intraday high 553.72); +39% from the 2026-07-29 pre-print close 389.81; mkt cap ~$4.02T; trailing P/E 30.1, forward ~22.9",
+      "proxy": "MSFT share price and market capitalisation",
+      "definition": "The outcome node. Fundamental value equals earnings_power times valuation_multiple; market_sentiment and price_momentum move the traded price around that anchor near-term."
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "proxy": "normalised net income and free cash flow through the capex cycle",
+      "definition": "The through-cycle recurring profit the market capitalises: the cash-flow half of msft_stock_value, read against free_cash_flow."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Forward P/E multiple",
+      "category": "valuation",
+      "metric": "trailing P/E 30.1 / forward ~22.9 on 2026-10-12; stock ~19-23% down YTD in July before the FQ4 re-rating",
+      "proxy": "forward P/E and EV/sales vs mega-cap software and AI-infrastructure peers",
+      "definition": "The multiple the market applies to earnings_power; the re-rating half of msft_stock_value."
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital",
+      "category": "valuation",
+      "proxy": "10y Treasury yield plus equity risk premium",
+      "definition": "The discount rate applied to Microsoft's long-dated cash flows; for a AAA-class issuer it works almost entirely through the multiple, not a debt spread."
+    },
+    {
+      "id": "revenue",
+      "label": "Total revenue",
+      "category": "earnings",
+      "metric": "FQ4 FY26 (quarter ended 2026-06-30): $90.0B, +18% YoY; Microsoft Cloud $59.3B, +27%",
+      "proxy": "quarterly revenue",
+      "definition": "Sum of the three segment lines (azure_revenue sits inside Intelligent Cloud)."
+    },
+    {
+      "id": "azure_revenue",
+      "label": "Azure and cloud services revenue",
+      "category": "earnings",
+      "metric": "FQ4 FY26 +43% constant currency vs 39-40% guided; annual Azure >$100B; FQ1 FY27 guide ~45% cc",
+      "proxy": "Azure growth % in constant currency",
+      "definition": "The fastest-growing and most capital-intensive revenue line."
+    },
+    {
+      "id": "microsoft_365_revenue",
+      "label": "Microsoft 365 commercial and consumer revenue",
+      "category": "earnings",
+      "proxy": "M365 commercial cloud revenue growth",
+      "definition": "The per-seat franchise (Office, Teams, Windows commercial, Copilot add-on); the high-margin cash cow that funds the buildout."
+    },
+    {
+      "id": "linkedin_dynamics_gaming_revenue",
+      "label": "LinkedIn, Dynamics, gaming and devices revenue",
+      "category": "earnings",
+      "proxy": "other-segment revenue",
+      "definition": "The remaining segments (LinkedIn, Dynamics 365, Xbox/gaming, Windows OEM and devices, Search)."
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating margin",
+      "category": "earnings",
+      "metric": "~45% trailing (yfinance)",
+      "proxy": "GAAP operating margin",
+      "definition": "Operating income over revenue."
+    },
+    {
+      "id": "cloud_gross_margin",
+      "label": "Microsoft Cloud gross margin",
+      "category": "earnings",
+      "proxy": "Microsoft Cloud gross margin %",
+      "definition": "Gross margin on the Microsoft Cloud; the KPI that shows whether capex_intensity is earning its keep."
+    },
+    {
+      "id": "net_income",
+      "label": "Net income",
+      "category": "earnings",
+      "metric": "FQ4 FY26 GAAP EPS $4.81; part of the beat was a one-time investment gain (one secondary source)",
+      "proxy": "GAAP net income",
+      "definition": "Reported profit."
+    },
+    {
+      "id": "non_gaap_eps",
+      "label": "Adjusted EPS",
+      "category": "earnings",
+      "metric": "FQ4 FY26 $4.74 vs ~$4.24 Street",
+      "proxy": "adjusted diluted EPS",
+      "definition": "The print-day headline number."
+    },
+    {
+      "id": "rpo_backlog",
+      "label": "Commercial remaining performance obligation",
+      "category": "growth",
+      "metric": "$678B at 2026-06-30, +84% YoY, ex-OpenAI +25%, weighted duration ~2.3 yrs (secondary); OpenAI share undisclosed (~45% of $625B in Jan 2026; ~32% implied now)",
+      "proxy": "commercial RPO, $B",
+      "definition": "Contracted but unrecognised commercial revenue. Same id as Oracle's backlog node for merge_graphs --trace."
+    },
+    {
+      "id": "m365_copilot_seats",
+      "label": "Microsoft 365 Copilot paid seats",
+      "category": "demand",
+      "metric": "30M at FQ4 FY26 (~20M at FQ3); net adds more than doubled QoQ",
+      "proxy": "paid Copilot seats, millions",
+      "definition": "Paid M365 Copilot seats; the AI-monetisation read on the seat franchise. Use seats, not the disputed ARR figure."
+    },
+    {
+      "id": "customer_concentration_risk",
+      "label": "Customer concentration risk",
+      "category": "valuation",
+      "metric": "OpenAI ~32% of RPO (implied) vs Oracle's ~47%; $250B Azure commitment (Oct 2025); FY26 revenue from OpenAI arrangements $24.1B incl. revenue share, $6.0B receivable (10-K)",
+      "proxy": "OpenAI share of commercial RPO",
+      "definition": "How much of the backlog and of AI-infrastructure growth rests on one counterparty."
+    },
+    {
+      "id": "openai_counterparty_creditworthiness",
+      "label": "OpenAI counterparty creditworthiness",
+      "category": "risk",
+      "definition": "Whether OpenAI can fund its multi-cloud commitments from revenue and capital raises; Microsoft is exposed on both the backlog and its equity stake."
+    },
+    {
+      "id": "openai_partnership_terms",
+      "label": "OpenAI partnership terms",
+      "category": "structural",
+      "metric": "April 2026 revision: non-exclusive, OpenAI may sell via any cloud, IP licence through 2032, revenue-share payments capped (Wedbush: $38B through 2030; secondary)",
+      "proxy": "exclusivity, revenue-share cap, IP-licence term",
+      "definition": "The contract terms deciding how much of OpenAI's growth reaches Microsoft rather than a rival cloud."
+    },
+    {
+      "id": "openai_stake_value",
+      "label": "Value of Microsoft's OpenAI stake",
+      "category": "investment",
+      "metric": "~25% as-converted (10-K; ~27% / $135B at Oct 2025); $11.9B of $13.0B committed funded; ~$270B at the $1T IPO talk (July 2026, unverified)",
+      "proxy": "stake % x OpenAI valuation",
+      "definition": "Microsoft's equity interest in OpenAI; hidden optionality in the share price and a source of equity-method losses."
+    },
+    {
+      "id": "azure_capacity_constraint",
+      "label": "Azure capacity constraint",
+      "category": "supply",
+      "metric": "management: capacity constrained, expects first-half FY27 growth to accelerate",
+      "proxy": "management commentary; guided Azure growth vs demand",
+      "definition": "Demand exceeding live capacity, so reported growth is set by capacity landing, not by demand."
+    },
+    {
+      "id": "datacenter_capacity_mw",
+      "label": "Live datacenter capacity",
+      "category": "investment",
+      "metric": "Maia to scale to multi-gigawatt deployments (Oct 2026)",
+      "proxy": "GW of live capacity",
+      "definition": "Energised AI-capable megawatts."
+    },
+    {
+      "id": "power_availability",
+      "label": "Power availability",
+      "category": "power",
+      "proxy": "MW of secured power vs planned",
+      "definition": "Firm grid power and interconnection for new datacenters; the physical gate behind datacenter_capacity_mw."
+    },
+    {
+      "id": "capex_intensity",
+      "label": "Capital intensity",
+      "category": "cash_flow",
+      "metric": "FQ4 FY26 capex $41B (incl. finance leases) vs FCF $19.6B; FY27 guide ~$255-260B, ~+35% (secondary; one source says it was not said on the call, FY26 base ~$190B). Older repo notes quote $110-120B for 2026 -- a different definition (cash capex vs incl. leases)",
+      "proxy": "capex / revenue and capex / operating cash flow",
+      "definition": "Capex relative to revenue and operating cash flow."
+    },
+    {
+      "id": "operating_cash_flow",
+      "label": "Operating cash flow",
+      "category": "cash_flow",
+      "proxy": "OCF",
+      "definition": "The positive term in the free-cash-flow bridge."
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "cash_flow",
+      "metric": "FQ4 FY26 $19.6B vs net income well above that",
+      "proxy": "FCF, $B",
+      "definition": "Operating cash flow minus capex."
+    },
+    {
+      "id": "hardware_bom_cost",
+      "label": "Hardware and component cost",
+      "category": "cost",
+      "metric": "one secondary source puts ~$25B of the FY27 capex guide on higher component prices",
+      "proxy": "component price inflation inside capex",
+      "definition": "Cost of servers and accelerators; memory is the shared input with Apple's device cost."
+    },
+    {
+      "id": "maia_custom_silicon",
+      "label": "Maia custom silicon",
+      "category": "product",
+      "metric": "Maia 300 unveiled at the OCP summit (Oct 2026); Deutsche Bank target 550 -> 600 after it",
+      "proxy": "Maia deployment share of Azure inference",
+      "definition": "Microsoft's in-house accelerator line aimed at inference cost."
+    },
+    {
+      "id": "hyperscaler_neocloud_competition",
+      "label": "Cloud competition",
+      "category": "competition",
+      "proxy": "Azure share of AI workloads vs AWS/GCP/OCI",
+      "definition": "AWS, Google Cloud, Oracle OCI and neoclouds competing for the same AI workloads."
+    },
+    {
+      "id": "ai_agent_seat_cannibalization",
+      "label": "AI-agent seat cannibalisation",
+      "category": "competition",
+      "definition": "The software-bear thesis: agents do work that per-seat licences were priced against. Not yet visible in Microsoft's reported numbers."
+    },
+    {
+      "id": "enterprise_it_budget",
+      "label": "Enterprise IT budget",
+      "category": "exogenous",
+      "definition": "Enterprise software and cloud spend; the demand backdrop for Azure, M365 and Dynamics."
+    },
+    {
+      "id": "analyst_consensus",
+      "label": "Sell-side consensus",
+      "category": "sentiment",
+      "metric": "53 analysts, mean rating ~1.29 (strong buy), mean target ~588 (+8.6% from 541)",
+      "proxy": "mean target and rating",
+      "definition": "Aggregate analyst rating and target."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "Market sentiment",
+      "category": "sentiment",
+      "proxy": "positioning and tone",
+      "definition": "Aggregate bull/bear mood on the name."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum",
+      "category": "positioning",
+      "metric": "3mo +37% vs XLK +8%, NDX +4%; since 09-25 on 16-21M/day vs ~27M 60d avg while price retests 549-554",
+      "proxy": "trend and volume character",
+      "definition": "Trend and its quality."
+    },
+    {
+      "id": "earnings_surprise",
+      "label": "Earnings surprise",
+      "category": "sentiment",
+      "metric": "FQ4 FY26 print day +15.5% on 110M shares (~4x avg)",
+      "proxy": "reaction on print day",
+      "definition": "The gap between the print and the Street's number."
+    },
+    {
+      "id": "guidance_credibility",
+      "label": "Guidance credibility",
+      "category": "sentiment",
+      "metric": "FQ4 Azure +43% vs own 39-40% guide",
+      "proxy": "guide vs actual track record",
+      "definition": "Whether management's Azure growth and capex guides get delivered."
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Buyback and dividend",
+      "category": "cash_flow",
+      "metric": "dividend yield ~0.7%",
+      "proxy": "repurchases + dividends",
+      "definition": "Capital return through repurchases and dividend."
+    },
+    {
+      "id": "fq1_fy27_print",
+      "label": "FQ1 FY27 earnings print",
+      "category": "trigger",
+      "metric": "Wed 2026-10-28 after close, call 2:30pm PT (Microsoft IR release 10-07); same day as the FOMC decision and Oracle's analyst day. Tests: Azure vs ~45% guide, capex vs ~$255-260B path, RPO ex-OpenAI, Copilot seats",
+      "proxy": "Azure growth, capex, RPO, Copilot seats",
+      "definition": "The next dated earnings event."
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI capex cycle trajectory",
+      "category": "external_plug",
+      "signal": "expansion",
+      "definition": "The terminal node of ontology/ai-capex-cycle-domain.json: whether AI infrastructure spend keeps expanding, plateaus or draws down. Microsoft is both a spender (hyperscaler_capex) and a seller into it.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI capex bubble risk",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "Imported from ai-capex-cycle-domain.json: the fragility of AI-infrastructure spend relative to the revenue behind it.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_bubble_verdict",
+      "label": "AI capex bubble verdict",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "The terminal read of ontology/ai-capex-bubble-domain.json: bubble or not, and whether a trigger has fired. It signals ai_capex_bubble_risk.",
+      "external_plug": "ai-capex-bubble-domain.json"
+    },
+    {
+      "id": "circular_ai_financing",
+      "label": "Circular AI financing",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "Imported from ai-capex-cycle-domain.json: vendors funding the customers who buy from them. Microsoft's OpenAI stake plus OpenAI's $250B Azure commitment is a textbook instance.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_compute_demand",
+      "label": "AI compute demand",
+      "category": "external_plug",
+      "definition": "Imported from ai-capex-cycle-domain.json: demand for training and inference compute.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "enterprise_ai_adoption",
+      "label": "Enterprise AI adoption",
+      "category": "external_plug",
+      "definition": "Imported from ai-capex-cycle-domain.json: how widely enterprises deploy AI in production; the driver behind Copilot seats and non-OpenAI Azure demand.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "hyperscaler_capex",
+      "label": "Hyperscaler capex",
+      "category": "external_plug",
+      "definition": "Imported from ai-capex-cycle-domain.json: aggregate capex of the large cloud spenders. A guide-down here is the standing flip trigger for the whole complex.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "capex_revenue_coverage",
+      "label": "Capex-to-revenue coverage",
+      "category": "external_plug",
+      "definition": "Imported from ai-capex-cycle-domain.json: whether AI revenue covers AI capex (the ~$300B/yr break-even bar the cycle graph uses).",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "depreciation_earnings_drag",
+      "label": "Depreciation earnings drag",
+      "category": "external_plug",
+      "definition": "Imported from ai-capex-cycle-domain.json: the D&A drag on reported earnings as an AI asset base is written off.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "gpu_useful_life_assumption",
+      "label": "GPU useful-life assumption",
+      "category": "external_plug",
+      "definition": "Imported from ai-capex-cycle-domain.json: the assumed life over which accelerators are depreciated; shorter life means higher depreciation.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "custom_silicon_share",
+      "label": "Custom silicon share",
+      "category": "external_plug",
+      "definition": "Imported from ai-capex-cycle-domain.json: the share of AI accelerators that are in-house designs rather than Nvidia merchant silicon.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "dram_contract_price",
+      "label": "DRAM contract price",
+      "category": "external_plug",
+      "definition": "Imported from ai-capex-cycle-domain.json: memory price, the cost behind hardware_bom_cost for both Microsoft's servers and Apple's devices.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_agent_deployment",
+      "label": "AI agent deployment",
+      "category": "external_plug",
+      "definition": "Imported from ai-capex-cycle-domain.json: how widely autonomous agents run in production; raises Azure inference demand and, at the same time, drives ai_agent_seat_cannibalization.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Federal funds rate",
+      "category": "external_plug",
+      "definition": "Imported from ontology/us-macro-domain.json: the policy rate.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "definition": "Imported from ontology/us-macro-domain.json: the term-rate base of cost_of_capital.",
+      "external_plug": "us-macro-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "msft_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The cash-flow half: fundamental value is capitalised recurring earnings_power times valuation_multiple."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "msft_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The re-rating half: the same earnings_power is worth more or less as the multiple changes; it re-rated from a sub-20x trough to ~30x trailing in eleven weeks."
+    },
+    {
+      "from": "net_income",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Reported profit is the base of earnings_power."
+    },
+    {
+      "from": "operating_margin",
+      "to": "net_income",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Higher operating margin converts more revenue to profit."
+    },
+    {
+      "from": "revenue",
+      "to": "net_income",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Revenue growth drives profit at a given margin."
+    },
+    {
+      "from": "azure_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Azure is the fastest-growing and the most capital-intensive revenue line."
+    },
+    {
+      "from": "microsoft_365_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The largest, highest-margin line."
+    },
+    {
+      "from": "linkedin_dynamics_gaming_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Remaining segments make up the rest of revenue."
+    },
+    {
+      "from": "non_gaap_eps",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The headline number the market reacts to on print day."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "non_gaap_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A lower share count lifts EPS; minor at this scale."
+    },
+    {
+      "from": "ai_compute_demand",
+      "to": "rpo_backlog",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Contracted AI compute demand lands in commercial RPO."
+    },
+    {
+      "from": "rpo_backlog",
+      "to": "azure_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Backlog converts into recognised Azure revenue as capacity comes online (~2.3 year duration)."
+    },
+    {
+      "from": "enterprise_ai_adoption",
+      "to": "m365_copilot_seats",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Broader enterprise deployment drives Copilot seat sales."
+    },
+    {
+      "from": "m365_copilot_seats",
+      "to": "microsoft_365_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Copilot is a paid add-on on top of the M365 seat."
+    },
+    {
+      "from": "enterprise_ai_adoption",
+      "to": "azure_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Non-OpenAI enterprise AI workloads run on Azure; all sequential RPO growth in FQ4 came from outside the frontier labs."
+    },
+    {
+      "from": "ai_agent_deployment",
+      "to": "azure_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Agents drive inference demand, which is Azure consumption."
+    },
+    {
+      "from": "enterprise_it_budget",
+      "to": "microsoft_365_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Seat and licence spend follows corporate IT budgets."
+    },
+    {
+      "from": "enterprise_it_budget",
+      "to": "azure_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Cloud migration and AI spend are budget lines."
+    },
+    {
+      "from": "ai_agent_deployment",
+      "to": "ai_agent_seat_cannibalization",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Agents that complete knowledge work are the mechanism by which per-seat demand could shrink."
+    },
+    {
+      "from": "ai_agent_seat_cannibalization",
+      "to": "microsoft_365_revenue",
+      "relation": "cannibalizes",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Fewer or cheaper human seats per customer; not yet visible in reported numbers."
+    },
+    {
+      "from": "ai_agent_seat_cannibalization",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Seat-based software multiples were de-rated in H1 2026 on this fear; it caps the multiple until Copilot seats and consumption pricing outrun it."
+    },
+    {
+      "from": "m365_copilot_seats",
+      "to": "ai_agent_seat_cannibalization",
+      "relation": "de_risks",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Copilot lets Microsoft capture the agent revenue itself instead of losing the seat."
+    },
+    {
+      "from": "openai_partnership_terms",
+      "to": "rpo_backlog",
+      "relation": "constrains",
+      "sign": "\u00b1",
+      "confidence": "medium",
+      "mechanism": "Non-exclusivity and the revenue-share cap limit how much of OpenAI's growth lands in Azure and in Microsoft's income, while the $250B commitment floors it."
+    },
+    {
+      "from": "openai_partnership_terms",
+      "to": "openai_stake_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Retaining the licence and equity through the restructuring is what keeps the stake's value attached to Microsoft."
+    },
+    {
+      "from": "openai_stake_value",
+      "to": "earnings_power",
+      "relation": "pressures",
+      "sign": "\u00b1",
+      "confidence": "low",
+      "mechanism": "Equity-method losses drag reported earnings; the mark on the stake is upside optionality not in earnings_power."
+    },
+    {
+      "from": "openai_stake_value",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A large hidden asset (an IPO mark) lets the market pay more for the same earnings."
+    },
+    {
+      "from": "rpo_backlog",
+      "to": "customer_concentration_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "~32% of backlog (implied) resting on OpenAI is the concentration."
+    },
+    {
+      "from": "openai_counterparty_creditworthiness",
+      "to": "customer_concentration_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A well-funded OpenAI turns the concentration from a single point of failure into a franchise."
+    },
+    {
+      "from": "openai_counterparty_creditworthiness",
+      "to": "openai_stake_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The stake is worth what OpenAI is worth; a funding stress marks it down."
+    },
+    {
+      "from": "enterprise_ai_adoption",
+      "to": "customer_concentration_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Diversified enterprise backlog dilutes the share resting on one customer; ex-OpenAI RPO +25%."
+    },
+    {
+      "from": "customer_concentration_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A backlog resting on one counterparty caps what the market pays for it; smaller than Oracle's overhang because the base is broader."
+    },
+    {
+      "from": "circular_ai_financing",
+      "to": "customer_concentration_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Vendor-funded demand (Microsoft invests in OpenAI, OpenAI buys Azure) makes the backlog less independent evidence of end demand."
+    },
+    {
+      "from": "circular_ai_financing",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "The market discounts demand it suspects is self-funded."
+    },
+    {
+      "from": "rpo_backlog",
+      "to": "capex_intensity",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Delivering a $678B backlog needs the capacity built; capex is the response to contracted demand."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "datacenter_capacity_mw",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Capex on shells, power and fit-out is what adds live megawatts."
+    },
+    {
+      "from": "power_availability",
+      "to": "datacenter_capacity_mw",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A built shell without firm power is not live capacity."
+    },
+    {
+      "from": "datacenter_capacity_mw",
+      "to": "azure_capacity_constraint",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "More energised capacity relieves the supply bind."
+    },
+    {
+      "from": "azure_capacity_constraint",
+      "to": "azure_revenue",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Reported Azure growth cannot exceed what live capacity can serve; the 45% FQ1 guide is a capacity number."
+    },
+    {
+      "from": "dram_contract_price",
+      "to": "hardware_bom_cost",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Memory is a large and rising slice of server cost (the same input that squeezes Apple's gross margin)."
+    },
+    {
+      "from": "hardware_bom_cost",
+      "to": "capex_intensity",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher component prices make the same GW cost more dollars; ~$25B of the FY27 guide per one source."
+    },
+    {
+      "from": "maia_custom_silicon",
+      "to": "cloud_gross_margin",
+      "relation": "de_risks",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "In-house silicon lowers inference cost per token if it ships at scale, cushioning margin; unproven."
+    },
+    {
+      "from": "custom_silicon_share",
+      "to": "maia_custom_silicon",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A rising custom-silicon share is the market in which Maia scales."
+    },
+    {
+      "from": "maia_custom_silicon",
+      "to": "capex_intensity",
+      "relation": "de_risks",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Cheaper own silicon can reduce capex per unit of capacity over time; not yet visible."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "free_cash_flow",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Capex is subtracted from operating cash flow; FQ4 capex $41B vs FCF $19.6B."
+    },
+    {
+      "from": "operating_cash_flow",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The positive term in the FCF bridge."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "earnings_power",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "FCF far below net income is the cash-quality check on the earnings the multiple is applied to."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "buyback_activity",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Cash redirected from capital return to the buildout."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "capex_intensity",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Microsoft's own guide is the single largest datapoint in the aggregate and vice versa."
+    },
+    {
+      "from": "capex_revenue_coverage",
+      "to": "ai_capex_bubble_risk",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "If AI revenue covers AI capex, the bubble read eases; Microsoft's Azure and Copilot numbers are a direct input."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "depreciation_earnings_drag",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Capex today is depreciation tomorrow."
+    },
+    {
+      "from": "gpu_useful_life_assumption",
+      "to": "depreciation_earnings_drag",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A longer assumed life spreads the same capex over more years, flattering earnings."
+    },
+    {
+      "from": "depreciation_earnings_drag",
+      "to": "operating_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Rising D&A on a base growing faster than revenue pressures margins; MSFT has held ~45% so far."
+    },
+    {
+      "from": "depreciation_earnings_drag",
+      "to": "cloud_gross_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "AI infrastructure carries more depreciation per revenue dollar than classic cloud."
+    },
+    {
+      "from": "cloud_gross_margin",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The cloud margin is the largest swing term in operating margin."
+    },
+    {
+      "from": "datacenter_capacity_mw",
+      "to": "cloud_gross_margin",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Newly energised capacity runs under-utilised during ramp, so its fixed costs land before the revenue."
+    },
+    {
+      "from": "operating_margin",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "\u00b1",
+      "confidence": "medium",
+      "mechanism": "Margin vs the guided path is the swing factor behind a beat or miss."
+    },
+    {
+      "from": "azure_revenue",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The Azure growth rate vs guide is the first number read on print day."
+    },
+    {
+      "from": "rpo_backlog",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The RPO figure and its ex-OpenAI growth is the second key print-day number."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "earnings_surprise",
+      "relation": "signals",
+      "sign": "\u00b1",
+      "confidence": "high",
+      "mechanism": "The capex guide is read against the FY27 ~$255-260B path: lower reads as discipline or a demand wobble, higher as confidence or cost creep."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The policy path anchors the curve; the term premium sits on top. Mirrors us-macro-domain.json."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The risk-free term rate is the base of the discount rate on Microsoft's long-dated cash flows."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher discount rate mechanically compresses a forward multiple; mega-cap long-duration growth is most exposed."
+    },
+    {
+      "from": "ai_bubble_verdict",
+      "to": "ai_capex_bubble_risk",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Mirrors the source graph's own edge so the diagnostic graph's dated verdict reads through here."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A sector-wide overbuild fear compresses multiples of every AI spender and seller regardless of one company's print."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "market_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "An 'AI overbuild' narrative is a standing drag on sentiment that flares on credit and capex news."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "ai_compute_demand",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The cycle graph's terminal node feeds compute demand."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "enterprise_ai_adoption",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A continuing cycle sustains enterprise rollout."
+    },
+    {
+      "from": "hyperscaler_neocloud_competition",
+      "to": "azure_revenue",
+      "relation": "redirects",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Share of AI workloads moving to AWS, GCP, OCI and neoclouds, which non-exclusive OpenAI terms make easier."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising targets and upgrades pull the multiple toward consensus."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "market_sentiment",
+      "relation": "crowds",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "With ~1.29 mean rating and only ~8.6% to mean target, positioning is one-directional; the next surprise has to be large to add and a small miss can subtract."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Bullish positioning expands the multiple ahead of fundamentals."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "price_momentum",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Mood feeds the trend."
+    },
+    {
+      "from": "price_momentum",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Reflexive: a rising stock attracts positioning and commentary."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "msft_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sentiment moves the traded price around fundamental value near-term."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "analyst_consensus",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A beat moves estimates and ratings."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "How the print lands vs expectations sets the near-term mood."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Delivery on its own Azure guide (43% vs 39-40%) builds belief in the next guide."
+    },
+    {
+      "from": "fq1_fy27_print",
+      "to": "earnings_surprise",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 10-28 print is the next dated event that moves the surprise and the multiple."
+    },
+    {
+      "from": "fq1_fy27_print",
+      "to": "guidance_credibility",
+      "relation": "calibrates",
+      "sign": "\u00b1",
+      "confidence": "medium",
+      "mechanism": "Azure vs the ~45% guide and the capex path are the credibility tests."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+../../../skills/nifty-kospi-pair-lens/SKILL.md

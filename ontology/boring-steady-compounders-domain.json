@@ -1,0 +1,1390 @@
+{
+  "meta": {
+    "title": "Boring-steady US compounders ontology graph",
+    "as_of": "2026-09-30",
+    "frame": "Standalone graph, same schema as us-macro-domain.json, of what makes a large US business 'boring and steady' (moat, recurring demand, cash conversion, capital return), what the market pays for it (quality premium vs rate and crowding risk), which funds package it (VIG, MOAT, SCHD, QUAL, NOBL) and what an Indian resident keeps after LRS, withholding and tax. Terminal nodes are steady_compounder_total_return (USD) and inr_net_investor_return. Reference material only, tracked in git; an update needs its own commit.",
+    "seed_terms": [
+      "steady_compounder_total_return",
+      "inr_net_investor_return",
+      "switching_costs",
+      "network_effects",
+      "brand_loyalty",
+      "scale_cost_advantage",
+      "regulatory_franchise",
+      "pricing_power",
+      "moat_durability",
+      "recurring_revenue_share",
+      "non_discretionary_demand",
+      "asset_light_model",
+      "operating_margin",
+      "free_cash_flow",
+      "return_on_capital_employed",
+      "capex_intensity",
+      "cash_conversion_ratio",
+      "eps_growth",
+      "dividend_payout_ratio",
+      "buyback_activity",
+      "cost_of_capital",
+      "earnings_stability",
+      "earnings_compounding",
+      "dividend_growth_streak",
+      "dividend_yield",
+      "capital_return_rate",
+      "valuation_multiple",
+      "quality_premium",
+      "multiple_compression",
+      "bond_proxy_sensitivity",
+      "us_treasury_yields",
+      "quality_factor_crowding",
+      "growth_rally_lag",
+      "defensive_drawdown_profile",
+      "global_risk_sentiment",
+      "technology_disruption_risk",
+      "regulatory_antitrust_risk",
+      "margin_pressure_event",
+      "mega_cap_concentration",
+      "payments_networks",
+      "ratings_exchanges_data",
+      "enterprise_software",
+      "consumer_staples_retail",
+      "stable_healthcare",
+      "industrial_toll_roads",
+      "regulated_utilities",
+      "insurance_brokers",
+      "vig_etf",
+      "moat_etf",
+      "schd_etf",
+      "qual_etf",
+      "nobl_etf",
+      "direct_stock_basket",
+      "etf_expense_ratio",
+      "dividend_growth_screen",
+      "moat_valuation_screen",
+      "cap_weighting",
+      "equal_weighting",
+      "holdings_overlap",
+      "indmoney_access",
+      "lrs_limit",
+      "tcs_on_remittance",
+      "us_dividend_withholding",
+      "india_foreign_asset_tax",
+      "us_estate_tax_exposure",
+      "inr_strength"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target. Durability arm: moat types -> moat_durability -> pricing_power -> margin/ROCE -> earnings_compounding -> eps_growth -> total return. Price arm: quality_premium, cost_of_capital and crowding set valuation_multiple, which re-rates the same earnings. Vehicle arm: index screen + weighting -> ETF -> cost and concentration. Investor arm: USD return -> INR net return after FX, withholding, TCS, home tax and estate-tax exposure.",
+      "durability_drivers": [
+        "switching_costs",
+        "network_effects",
+        "regulatory_franchise",
+        "brand_loyalty",
+        "scale_cost_advantage",
+        "asset_light_model",
+        "recurring_revenue_share",
+        "non_discretionary_demand"
+      ],
+      "erosion_risks": [
+        "technology_disruption_risk",
+        "regulatory_antitrust_risk",
+        "margin_pressure_event",
+        "multiple_compression",
+        "growth_rally_lag",
+        "mega_cap_concentration"
+      ],
+      "caveat": "Steady is not cheap: these businesses often trade at 25-35x earnings, so the entry multiple can cost more than the moat adds. Tax and fee figures in node proxies are as of writing and must be re-checked."
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "crowds": "source raises how concentrated and one-directional positioning or narrative belief has become around the target, in either direction — the consensus-risk channel",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "drives": "an increase in the source causally pushes the target",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "exposes": "source creates or widens a structural vulnerability in the target that need not fire immediately but can trigger sharply",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "raises": "an increase in the source pushes the target up",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "threatens": "source is a new, not-yet-realised competitive force whose materialisation would degrade the target",
+    "transmits_to": "source passes through to the target via a named channel or mechanism"
+  },
+  "nodes": [
+    {
+      "id": "steady_compounder_total_return",
+      "label": "Steady-compounder basket total return (USD)",
+      "category": "outcome",
+      "proxy": "VIG 10y annualised ~13.0%, MOAT ~13.5%, SPY ~15.3% (yfinance, 2026-09-30)",
+      "definition": "USD total return of a basket of large, durable US businesses: price appreciation plus reinvested dividends."
+    },
+    {
+      "id": "inr_net_investor_return",
+      "label": "After-friction INR return to an Indian resident",
+      "category": "outcome",
+      "definition": "What an Indian resident keeps in rupees after FX, withholding, TCS and home-country tax."
+    },
+    {
+      "id": "switching_costs",
+      "label": "Customer switching costs",
+      "category": "moat",
+      "definition": "Cost or disruption a customer bears to leave the vendor."
+    },
+    {
+      "id": "network_effects",
+      "label": "Network effects",
+      "category": "moat",
+      "definition": "Each added user, merchant or issuer makes the network more valuable to the rest."
+    },
+    {
+      "id": "brand_loyalty",
+      "label": "Brand loyalty",
+      "category": "moat",
+      "definition": "Repeat purchase driven by trust in a brand rather than price."
+    },
+    {
+      "id": "scale_cost_advantage",
+      "label": "Scale cost advantage",
+      "category": "moat",
+      "definition": "Per-unit cost that rivals cannot match at smaller volume."
+    },
+    {
+      "id": "regulatory_franchise",
+      "label": "Regulatory or licence franchise",
+      "category": "moat",
+      "definition": "Legal or regulatory position that limits entry: ratings licences, exchange status, utility territories."
+    },
+    {
+      "id": "pricing_power",
+      "label": "Pricing power",
+      "category": "moat",
+      "definition": "Ability to raise prices above cost inflation without losing volume."
+    },
+    {
+      "id": "moat_durability",
+      "label": "Moat durability",
+      "category": "moat",
+      "definition": "Expected number of years the competitive advantage persists."
+    },
+    {
+      "id": "recurring_revenue_share",
+      "label": "Recurring revenue share",
+      "category": "business_model",
+      "definition": "Share of revenue that repeats without a new sale: subscriptions, fees, replenishment."
+    },
+    {
+      "id": "non_discretionary_demand",
+      "label": "Non-discretionary demand",
+      "category": "demand",
+      "definition": "Demand that holds in a downturn because the product is a necessity or embedded in operations."
+    },
+    {
+      "id": "asset_light_model",
+      "label": "Asset-light model",
+      "category": "business_model",
+      "definition": "Revenue earned with little fixed capital, so growth needs little reinvestment."
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating margin",
+      "category": "external_plug",
+      "proxy": "operating income / revenue",
+      "definition": "External plug (accounting-fundamentals-domain.json). operating profit as a share of revenue",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "external_plug",
+      "proxy": "operating cash flow minus capex",
+      "definition": "External plug (accounting-fundamentals-domain.json). cash left after capital expenditure",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "return_on_capital_employed",
+      "label": "Return on capital employed",
+      "category": "external_plug",
+      "proxy": "EBIT / capital employed",
+      "definition": "External plug (accounting-fundamentals-domain.json). pre-tax operating return on all capital used",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "capex_intensity",
+      "label": "Capex intensity",
+      "category": "external_plug",
+      "proxy": "capex / revenue",
+      "definition": "External plug (accounting-fundamentals-domain.json). capital expenditure as a share of revenue",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "cash_conversion_ratio",
+      "label": "Cash conversion ratio",
+      "category": "external_plug",
+      "proxy": "operating cash flow / net income",
+      "definition": "External plug (accounting-fundamentals-domain.json). share of reported profit that arrives as cash",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "eps_growth",
+      "label": "EPS growth",
+      "category": "external_plug",
+      "proxy": "YoY diluted EPS change",
+      "definition": "External plug (accounting-fundamentals-domain.json). growth rate of diluted earnings per share",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "dividend_payout_ratio",
+      "label": "Dividend payout ratio",
+      "category": "external_plug",
+      "proxy": "dividends / net income",
+      "definition": "External plug (accounting-fundamentals-domain.json). share of profit paid out as dividends",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Share buybacks",
+      "category": "external_plug",
+      "proxy": "net repurchases",
+      "definition": "External plug (accounting-fundamentals-domain.json). cash spent retiring the firm's own shares",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital",
+      "category": "external_plug",
+      "proxy": "discount rate applied to cash flows",
+      "definition": "External plug (accounting-fundamentals-domain.json). the required return used to discount future cash flows",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "earnings_stability",
+      "label": "Earnings stability",
+      "category": "earnings",
+      "definition": "Low year-to-year variation in earnings through the cycle."
+    },
+    {
+      "id": "earnings_compounding",
+      "label": "Earnings compounding",
+      "category": "earnings",
+      "definition": "Steady multi-year growth of earnings per share from reinvestment, pricing and buybacks."
+    },
+    {
+      "id": "dividend_growth_streak",
+      "label": "Dividend growth streak",
+      "category": "cash_flow",
+      "proxy": "VIG screen: 10+ years; NOBL: 25+ years",
+      "definition": "Consecutive years of dividend increases."
+    },
+    {
+      "id": "dividend_yield",
+      "label": "Dividend yield",
+      "category": "cash_flow",
+      "proxy": "SCHD ~3.0%, VIG ~1.5%, MOAT ~1.2%, SPY ~1.0% (2026-09-30)",
+      "definition": "Annual dividend divided by price."
+    },
+    {
+      "id": "capital_return_rate",
+      "label": "Capital return rate",
+      "category": "cash_flow",
+      "definition": "Dividends plus buybacks as a share of market value."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Earnings multiple paid",
+      "category": "valuation",
+      "proxy": "steady compounders often 25-35x earnings",
+      "definition": "Price the market pays per unit of earnings."
+    },
+    {
+      "id": "quality_premium",
+      "label": "Quality premium",
+      "category": "valuation",
+      "definition": "Extra multiple the market pays for durable, predictable businesses over the index."
+    },
+    {
+      "id": "multiple_compression",
+      "label": "Multiple compression",
+      "category": "risk",
+      "definition": "Fall in the multiple paid with earnings unchanged."
+    },
+    {
+      "id": "bond_proxy_sensitivity",
+      "label": "Bond-proxy rate sensitivity",
+      "category": "risk",
+      "definition": "Sensitivity of steady, high-payout stocks to changes in bond yields."
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "External plug (us-macro-domain.json). nominal US government bond yields",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "quality_factor_crowding",
+      "label": "Quality-factor crowding",
+      "category": "positioning",
+      "definition": "Share of flows chasing quality and dividend-growth names at the same time."
+    },
+    {
+      "id": "growth_rally_lag",
+      "label": "Lag in a growth-led rally",
+      "category": "risk",
+      "proxy": "VIG 3y ~16.8% vs SPY ~23.1% (2026-09-30)",
+      "definition": "Underperformance of defensive compounders when high-beta growth leads the index."
+    },
+    {
+      "id": "defensive_drawdown_profile",
+      "label": "Defensive drawdown profile",
+      "category": "property",
+      "definition": "Smaller peak-to-trough loss than the index in a sell-off."
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment",
+      "category": "external_plug",
+      "proxy": "VIX, credit spreads, cross-asset risk appetite",
+      "definition": "External plug (us-macro-domain.json). the market's risk-on or risk-off state",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "technology_disruption_risk",
+      "label": "Technology disruption risk",
+      "category": "risk",
+      "examples": [
+        "Adobe",
+        "Intuit",
+        "payroll and data vendors"
+      ],
+      "definition": "A new technology, including AI, replaces or bypasses the incumbent's product."
+    },
+    {
+      "id": "regulatory_antitrust_risk",
+      "label": "Regulatory and antitrust risk",
+      "category": "risk",
+      "examples": [
+        "Visa/Mastercard interchange",
+        "big-tech antitrust"
+      ],
+      "definition": "Law or enforcement that caps fees, pricing or market share."
+    },
+    {
+      "id": "margin_pressure_event",
+      "label": "Margin-pressure event",
+      "category": "risk",
+      "examples": [
+        "UnitedHealth medical-cost trend"
+      ],
+      "definition": "Cost or reimbursement shock that cuts margins at a stable business."
+    },
+    {
+      "id": "mega_cap_concentration",
+      "label": "Mega-cap concentration",
+      "category": "risk",
+      "definition": "A few very large holdings drive a fund's result."
+    },
+    {
+      "id": "payments_networks",
+      "label": "Payment networks",
+      "category": "sector",
+      "examples": [
+        "Visa",
+        "Mastercard"
+      ],
+      "definition": "Card networks earning a fee on transaction volume without lending."
+    },
+    {
+      "id": "ratings_exchanges_data",
+      "label": "Ratings, exchanges and data",
+      "category": "sector",
+      "examples": [
+        "Moody's",
+        "S&P Global",
+        "CME Group",
+        "ICE",
+        "Verisk"
+      ],
+      "definition": "Oligopoly providers of credit ratings, indices, trading venues and reference data."
+    },
+    {
+      "id": "enterprise_software",
+      "label": "Enterprise software",
+      "category": "sector",
+      "examples": [
+        "Microsoft",
+        "Oracle",
+        "Adobe",
+        "Intuit",
+        "ADP",
+        "Paychex"
+      ],
+      "definition": "Embedded business software sold by subscription."
+    },
+    {
+      "id": "consumer_staples_retail",
+      "label": "Staples and value retail",
+      "category": "sector",
+      "examples": [
+        "Procter & Gamble",
+        "Coca-Cola",
+        "PepsiCo",
+        "Costco",
+        "Walmart"
+      ],
+      "definition": "Everyday consumer goods and membership or low-price retail."
+    },
+    {
+      "id": "stable_healthcare",
+      "label": "Stable healthcare",
+      "category": "sector",
+      "examples": [
+        "Johnson & Johnson",
+        "Abbott",
+        "Stryker"
+      ],
+      "definition": "Diversified medical products and pharma with steady demand."
+    },
+    {
+      "id": "industrial_toll_roads",
+      "label": "Industrial toll-road businesses",
+      "category": "sector",
+      "examples": [
+        "Union Pacific",
+        "Waste Management",
+        "Linde",
+        "Sherwin-Williams"
+      ],
+      "definition": "Rail, waste, gases and paint with local or regional monopolies and annual price increases."
+    },
+    {
+      "id": "regulated_utilities",
+      "label": "Regulated utilities",
+      "category": "sector",
+      "examples": [
+        "NextEra",
+        "Duke Energy",
+        "Southern Company"
+      ],
+      "definition": "Utilities earning an allowed return on a regulated asset base."
+    },
+    {
+      "id": "insurance_brokers",
+      "label": "Insurance brokers",
+      "category": "sector",
+      "examples": [
+        "Marsh McLennan",
+        "Aon",
+        "Arthur J. Gallagher"
+      ],
+      "definition": "Brokers earning recurring commissions with little balance-sheet risk."
+    },
+    {
+      "id": "vig_etf",
+      "label": "VIG (Vanguard Dividend Appreciation ETF)",
+      "category": "instrument",
+      "proxy": "expense ratio 0.04%; top holdings MSFT 4.7%, AAPL 4.5%, AVGO 4.3%, JPM 4.1%, LLY 3.9%, V 2.5%, MA 2.0% (2026-09-30)",
+      "definition": "Cap-weighted fund of US firms with 10+ years of dividend growth."
+    },
+    {
+      "id": "moat_etf",
+      "label": "MOAT (VanEck Morningstar Wide Moat ETF)",
+      "category": "instrument",
+      "proxy": "expense ratio 0.46%; top holdings Veeva 3.4%, Airbnb 3.1%, MSFT 2.7% (2026-09-30)",
+      "definition": "Equal-weighted fund of wide-moat firms that Morningstar rates as undervalued."
+    },
+    {
+      "id": "schd_etf",
+      "label": "SCHD (Schwab US Dividend Equity ETF)",
+      "category": "instrument",
+      "proxy": "expense ratio 0.06%; yield ~3.0%; AUM ~$112B; top holdings Merck 4.8%, Abbott 4.8%, Amgen 4.7%, Coca-Cola 4.2%, Verizon 4.0%; no MSFT/V/MA in top 10; sectors healthcare 21%, staples 19%, energy 15%, tech 13% (2026-09-30)",
+      "definition": "Fund of quality high-yield US dividend payers."
+    },
+    {
+      "id": "qual_etf",
+      "label": "QUAL (iShares MSCI USA Quality Factor ETF)",
+      "category": "instrument",
+      "proxy": "expense ratio ~0.15%",
+      "definition": "Fund screened for high ROE, stable earnings and low leverage."
+    },
+    {
+      "id": "nobl_etf",
+      "label": "NOBL (ProShares S&P 500 Dividend Aristocrats)",
+      "category": "instrument",
+      "proxy": "expense ratio ~0.35%",
+      "definition": "Equal-weighted fund of S&P 500 firms with 25+ years of dividend increases."
+    },
+    {
+      "id": "direct_stock_basket",
+      "label": "Hand-picked stock basket",
+      "category": "instrument",
+      "definition": "Individually chosen compounders held directly."
+    },
+    {
+      "id": "etf_expense_ratio",
+      "label": "ETF expense ratio",
+      "category": "cost",
+      "definition": "Annual fee taken from fund assets."
+    },
+    {
+      "id": "dividend_growth_screen",
+      "label": "Dividend-growth screen",
+      "category": "methodology",
+      "definition": "Index rule that admits firms by length of dividend growth history."
+    },
+    {
+      "id": "moat_valuation_screen",
+      "label": "Moat-plus-valuation screen",
+      "category": "methodology",
+      "definition": "Index rule that admits analyst-rated moat firms trading below fair value estimate."
+    },
+    {
+      "id": "cap_weighting",
+      "label": "Cap weighting",
+      "category": "methodology",
+      "definition": "Weights holdings by market value, so the largest firms dominate."
+    },
+    {
+      "id": "equal_weighting",
+      "label": "Equal weighting",
+      "category": "methodology",
+      "definition": "Gives each holding a similar weight, tilting toward mid caps."
+    },
+    {
+      "id": "holdings_overlap",
+      "label": "Holdings overlap",
+      "category": "property",
+      "definition": "Share of the same stocks held across two funds."
+    },
+    {
+      "id": "indmoney_access",
+      "label": "INDmoney US access",
+      "category": "instrument",
+      "proxy": "confirm each ticker is tradable in-app",
+      "definition": "App route to buy US-listed stocks and ETFs from India under LRS."
+    },
+    {
+      "id": "lrs_limit",
+      "label": "LRS annual limit",
+      "category": "policy",
+      "proxy": "USD 250,000 per financial year",
+      "definition": "Per-person annual cap on outward remittance."
+    },
+    {
+      "id": "tcs_on_remittance",
+      "label": "Tax collected at source on remittance",
+      "category": "cost",
+      "proxy": "20% above INR 10 lakh at last check; verify",
+      "definition": "Tax collected by the bank on LRS remittances above a threshold, claimable against income tax."
+    },
+    {
+      "id": "us_dividend_withholding",
+      "label": "US dividend withholding tax",
+      "category": "cost",
+      "proxy": "about 25% for Indian residents at last check; verify",
+      "definition": "US tax withheld from dividends paid to a non-US resident."
+    },
+    {
+      "id": "india_foreign_asset_tax",
+      "label": "India tax on foreign-asset gains",
+      "category": "cost",
+      "proxy": "verify current rates",
+      "definition": "Home-country tax on gains from foreign-listed assets, with a long-term rate after 24 months."
+    },
+    {
+      "id": "us_estate_tax_exposure",
+      "label": "US estate-tax exposure",
+      "category": "risk",
+      "proxy": "about USD 60,000 exemption at last check; verify",
+      "definition": "US estate tax on US-situs assets of a non-resident above a small exemption."
+    },
+    {
+      "id": "inr_strength",
+      "label": "INR strength",
+      "category": "external_plug",
+      "proxy": "USD/INR",
+      "definition": "External plug (us-macro-domain.json). rupee value against the dollar",
+      "external_plug": "us-macro-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "switching_costs",
+      "to": "moat_durability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Customers who find leaving costly stay longer, so the advantage lasts."
+    },
+    {
+      "from": "network_effects",
+      "to": "moat_durability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Each new participant raises the value to all others, which entrenches the leader."
+    },
+    {
+      "from": "brand_loyalty",
+      "to": "moat_durability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Habitual purchase protects volume against cheaper rivals."
+    },
+    {
+      "from": "scale_cost_advantage",
+      "to": "moat_durability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Lower unit cost lets the leader match any rival's price and still earn a margin."
+    },
+    {
+      "from": "regulatory_franchise",
+      "to": "moat_durability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Licences and territories block entry by law."
+    },
+    {
+      "from": "moat_durability",
+      "to": "pricing_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A long-lived advantage lets the firm keep raising prices ahead of costs."
+    },
+    {
+      "from": "switching_costs",
+      "to": "recurring_revenue_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Sticky customers renew, so more revenue repeats."
+    },
+    {
+      "from": "recurring_revenue_share",
+      "to": "earnings_stability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Repeat revenue smooths earnings through the cycle."
+    },
+    {
+      "from": "non_discretionary_demand",
+      "to": "earnings_stability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Necessity purchases hold volume in a downturn."
+    },
+    {
+      "from": "non_discretionary_demand",
+      "to": "defensive_drawdown_profile",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Steady demand limits the earnings fall that drives a sell-off."
+    },
+    {
+      "from": "earnings_stability",
+      "to": "defensive_drawdown_profile",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Predictable earnings hold the multiple when markets fall."
+    },
+    {
+      "from": "pricing_power",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Price rises outrun input cost inflation, widening margin."
+    },
+    {
+      "from": "scale_cost_advantage",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Lower unit cost adds to margin at a given price."
+    },
+    {
+      "from": "asset_light_model",
+      "to": "capex_intensity",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Little fixed capital is needed per unit of revenue."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "free_cash_flow",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Capex is deducted from operating cash flow."
+    },
+    {
+      "from": "operating_margin",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Higher margin leaves more cash before capex."
+    },
+    {
+      "from": "cash_conversion_ratio",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "More reported profit arrives as cash."
+    },
+    {
+      "from": "asset_light_model",
+      "to": "return_on_capital_employed",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Less capital is needed to earn the same profit."
+    },
+    {
+      "from": "pricing_power",
+      "to": "return_on_capital_employed",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher margin on the same capital base lifts the return."
+    },
+    {
+      "from": "return_on_capital_employed",
+      "to": "earnings_compounding",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Each reinvested dollar earns more, so growth compounds faster."
+    },
+    {
+      "from": "earnings_stability",
+      "to": "earnings_compounding",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Fewer down years keep the compounding path unbroken."
+    },
+    {
+      "from": "earnings_compounding",
+      "to": "eps_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Compounded earnings per share is the growth series itself."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "eps_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Fewer shares outstanding lift earnings per share."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "dividend_growth_streak",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash flow pays each year's larger dividend."
+    },
+    {
+      "from": "dividend_payout_ratio",
+      "to": "dividend_growth_streak",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A payout near the ceiling leaves no room to keep raising the dividend."
+    },
+    {
+      "from": "dividend_growth_streak",
+      "to": "earnings_stability",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A long streak is evidence of steady cash generation."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "buyback_activity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Surplus cash pays for repurchases."
+    },
+    {
+      "from": "dividend_yield",
+      "to": "capital_return_rate",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Yield is the dividend part of the capital return rate."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "capital_return_rate",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Repurchases are the other part of the capital return rate."
+    },
+    {
+      "from": "capital_return_rate",
+      "to": "steady_compounder_total_return",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash returned to holders is part of total return, and buybacks add to per-share value."
+    },
+    {
+      "from": "eps_growth",
+      "to": "steady_compounder_total_return",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Price follows earnings over a long holding period."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "steady_compounder_total_return",
+      "relation": "re_rates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Entry multiple and exit multiple set the price return on top of earnings growth."
+    },
+    {
+      "from": "dividend_yield",
+      "to": "steady_compounder_total_return",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Reinvested dividends are part of total return."
+    },
+    {
+      "from": "quality_premium",
+      "to": "valuation_multiple",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The market pays more per dollar of earnings for predictable businesses."
+    },
+    {
+      "from": "earnings_stability",
+      "to": "quality_premium",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Predictability is what the premium pays for."
+    },
+    {
+      "from": "moat_durability",
+      "to": "quality_premium",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A longer advantage justifies a higher multiple."
+    },
+    {
+      "from": "quality_factor_crowding",
+      "to": "quality_premium",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Heavy flows into quality push the premium above fundamentals."
+    },
+    {
+      "from": "quality_factor_crowding",
+      "to": "multiple_compression",
+      "relation": "crowds",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The more crowded the trade, the larger the drop when flows reverse."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "quality_factor_crowding",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Risk-on rallies pull money out of defensives; risk-off pushes it back in."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher discount rate reduces what future cash flows are worth."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Government yields are the base of every discount rate."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "bond_proxy_sensitivity",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising yields make steady payers less attractive against bonds."
+    },
+    {
+      "from": "bond_proxy_sensitivity",
+      "to": "multiple_compression",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "High-payout stocks re-rate down when yields rise."
+    },
+    {
+      "from": "multiple_compression",
+      "to": "steady_compounder_total_return",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A falling multiple subtracts from price return even with earnings growing."
+    },
+    {
+      "from": "multiple_compression",
+      "to": "growth_rally_lag",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Both show up as relative weakness against the index."
+    },
+    {
+      "from": "growth_rally_lag",
+      "to": "steady_compounder_total_return",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Defensives return less than the index when high-beta growth leads."
+    },
+    {
+      "from": "defensive_drawdown_profile",
+      "to": "steady_compounder_total_return",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Smaller losses in sell-offs protect the compounding base."
+    },
+    {
+      "from": "technology_disruption_risk",
+      "to": "moat_durability",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A substitute product shortens how long the advantage lasts."
+    },
+    {
+      "from": "technology_disruption_risk",
+      "to": "enterprise_software",
+      "relation": "threatens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "AI tools may replace seat-based software and data products."
+    },
+    {
+      "from": "regulatory_antitrust_risk",
+      "to": "pricing_power",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Fee caps and remedies limit what the firm can charge."
+    },
+    {
+      "from": "regulatory_antitrust_risk",
+      "to": "payments_networks",
+      "relation": "threatens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Interchange rules and antitrust cases target network fees."
+    },
+    {
+      "from": "margin_pressure_event",
+      "to": "operating_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Cost or reimbursement shocks compress margin even at stable businesses."
+    },
+    {
+      "from": "margin_pressure_event",
+      "to": "earnings_stability",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "One bad year breaks the 'boring' record and can reset the multiple."
+    },
+    {
+      "from": "mega_cap_concentration",
+      "to": "steady_compounder_total_return",
+      "relation": "amplifies",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A few large holdings decide the result in either direction."
+    },
+    {
+      "from": "cap_weighting",
+      "to": "mega_cap_concentration",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Weights follow market value, so the largest firms dominate."
+    },
+    {
+      "from": "equal_weighting",
+      "to": "mega_cap_concentration",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Each holding gets a similar weight."
+    },
+    {
+      "from": "payments_networks",
+      "to": "network_effects",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Card networks' value rises with merchants and cardholders joined."
+    },
+    {
+      "from": "payments_networks",
+      "to": "asset_light_model",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Networks earn fees with no lending balance sheet."
+    },
+    {
+      "from": "ratings_exchanges_data",
+      "to": "regulatory_franchise",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Ratings licences and exchange status limit entry."
+    },
+    {
+      "from": "enterprise_software",
+      "to": "switching_costs",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Embedded workflows and data make leaving costly."
+    },
+    {
+      "from": "enterprise_software",
+      "to": "recurring_revenue_share",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Subscriptions repeat."
+    },
+    {
+      "from": "consumer_staples_retail",
+      "to": "brand_loyalty",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Everyday brands earn repeat purchase."
+    },
+    {
+      "from": "consumer_staples_retail",
+      "to": "non_discretionary_demand",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Household necessities sell in any economy."
+    },
+    {
+      "from": "stable_healthcare",
+      "to": "non_discretionary_demand",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Medical needs do not follow the cycle."
+    },
+    {
+      "from": "industrial_toll_roads",
+      "to": "scale_cost_advantage",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Route density and regional monopolies lower unit cost."
+    },
+    {
+      "from": "regulated_utilities",
+      "to": "regulatory_franchise",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Territory rights and an allowed return define the business."
+    },
+    {
+      "from": "regulated_utilities",
+      "to": "bond_proxy_sensitivity",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Bond-like payouts make utilities the most rate-sensitive cohort."
+    },
+    {
+      "from": "insurance_brokers",
+      "to": "recurring_revenue_share",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Commissions renew each policy year."
+    },
+    {
+      "from": "insurance_brokers",
+      "to": "asset_light_model",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Brokers carry little underwriting risk or capital."
+    },
+    {
+      "from": "dividend_growth_screen",
+      "to": "vig_etf",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "VIG holds what passes the 10-year dividend-growth filter."
+    },
+    {
+      "from": "dividend_growth_screen",
+      "to": "nobl_etf",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "NOBL uses the stricter 25-year filter."
+    },
+    {
+      "from": "moat_valuation_screen",
+      "to": "moat_etf",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "MOAT holds moat firms the analyst rates cheap."
+    },
+    {
+      "from": "cap_weighting",
+      "to": "vig_etf",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "VIG weights by market value."
+    },
+    {
+      "from": "equal_weighting",
+      "to": "moat_etf",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "MOAT holds roughly equal weights."
+    },
+    {
+      "from": "equal_weighting",
+      "to": "nobl_etf",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "NOBL holds roughly equal weights."
+    },
+    {
+      "from": "vig_etf",
+      "to": "steady_compounder_total_return",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Holds Microsoft, Visa and Mastercard-type compounders at low cost."
+    },
+    {
+      "from": "moat_etf",
+      "to": "steady_compounder_total_return",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Value-tilted moat basket; 10y return in line, 1-5y trailing VIG."
+    },
+    {
+      "from": "schd_etf",
+      "to": "dividend_yield",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "SCHD targets a higher yield (~3.0% vs VIG ~1.5%), so more of its return arrives as taxable dividends."
+    },
+    {
+      "from": "qual_etf",
+      "to": "steady_compounder_total_return",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Quality-factor tilt toward high-ROE, low-leverage firms."
+    },
+    {
+      "from": "direct_stock_basket",
+      "to": "steady_compounder_total_return",
+      "relation": "drives",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Outcome depends on picks; no diversification guarantee."
+    },
+    {
+      "from": "etf_expense_ratio",
+      "to": "steady_compounder_total_return",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The fee is deducted from return every year; MOAT costs about 11x VIG."
+    },
+    {
+      "from": "vig_etf",
+      "to": "etf_expense_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "VIG charges 0.04%."
+    },
+    {
+      "from": "moat_etf",
+      "to": "etf_expense_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "MOAT charges 0.46%."
+    },
+    {
+      "from": "vig_etf",
+      "to": "holdings_overlap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "VIG, SCHD, QUAL and NOBL share many names, so holding several adds little."
+    },
+    {
+      "from": "holdings_overlap",
+      "to": "mega_cap_concentration",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Overlap concentrates exposure in the same mega-caps."
+    },
+    {
+      "from": "vig_etf",
+      "to": "growth_rally_lag",
+      "relation": "exposes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Low exposure to the highest-beta growth names."
+    },
+    {
+      "from": "indmoney_access",
+      "to": "lrs_limit",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Purchases run through LRS, so the annual cap binds the platform route."
+    },
+    {
+      "from": "lrs_limit",
+      "to": "tcs_on_remittance",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Remittance volume above the threshold triggers TCS."
+    },
+    {
+      "from": "tcs_on_remittance",
+      "to": "inr_net_investor_return",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Cash is tied up until claimed against income tax."
+    },
+    {
+      "from": "steady_compounder_total_return",
+      "to": "inr_net_investor_return",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "USD return is the base before frictions."
+    },
+    {
+      "from": "inr_strength",
+      "to": "inr_net_investor_return",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A stronger rupee cuts the rupee value of dollar returns; a weaker rupee adds to it."
+    },
+    {
+      "from": "us_dividend_withholding",
+      "to": "inr_net_investor_return",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Tax is withheld from each dividend before it reaches the investor."
+    },
+    {
+      "from": "dividend_yield",
+      "to": "us_dividend_withholding",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The higher the yield, the larger the withholding drag, so low-yield funds like VIG lose less than SCHD."
+    },
+    {
+      "from": "india_foreign_asset_tax",
+      "to": "inr_net_investor_return",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Gains are taxed at home on sale."
+    },
+    {
+      "from": "us_estate_tax_exposure",
+      "to": "inr_net_investor_return",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Direct US-listed holdings above the exemption can face US estate tax on death."
+    },
+    {
+      "from": "schd_etf",
+      "to": "margin_pressure_event",
+      "relation": "exposes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "UnitedHealth is a top-10 holding (3.8%), so a managed-care margin shock hits the fund directly."
+    },
+    {
+      "from": "schd_etf",
+      "to": "steady_compounder_total_return",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Defensive high-yield mix (healthcare, staples, energy); 10y ~12.5% annualised, below VIG and SPY, and holds none of the Microsoft/Visa/Mastercard-type compounders."
+    }
+  ]
+}

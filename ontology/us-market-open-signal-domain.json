@@ -1,0 +1,361 @@
+{
+  "meta": {
+    "title": "US market open behavior — overnight-Asia/Europe-transmission signal graph",
+    "as_of": "2026-10-06",
+    "frame": "Maps how the Asia close, the live European session, and pre-market (pre-9:30am ET) US data transmit into today's US cash open — the mirror image of india-market-open-signal-domain.json (which reads last night's US close into today's NSE open). Terminal node is the S&P 500 opening gap itself, not fair value. Key structural asymmetry from the India graph: a scheduled 8:30am ET macro print (CPI, jobs, PCE, retail sales) lands BEFORE the 9:30am ET open and so transmits directly into today's gap, unlike an FOMC decision (2pm ET, mid-session) which cannot — that split is what economic_data_release_timing vs. fomc_blackout_period exists to capture.",
+    "external_plugs_from": [
+      "us-macro-domain.json",
+      "boj-policy-domain.json"
+    ],
+    "resources": {
+      "premarket_futures_data": "CNBC premarket page (cnbc.com/markets/pre-markets) and Investing.com futures quotes (ES/YM/NQ) are the fastest public reads pre-9:30am ET; Barchart gives the raw contract tick (e.g. ESU26). No local MCP tool covers this -- built from ad hoc web search each run, same limitation india-market-open-signal-domain.json notes for its own manual FII/DII check."
+    },
+    "how_to_read": {
+      "risk_off_signals": [
+        "asian_equity_close (broad decline)",
+        "us_treasury_yields (rising overnight)",
+        "vix_futures (elevated pre-open)",
+        "geopolitical_overnight_event (active)"
+      ],
+      "risk_on_offsets": [
+        "european_equity_session (holding firm despite a weak Asia close)",
+        "premarket_earnings_reaction (a bellwether beat overriding macro drag)"
+      ],
+      "structural_gate": "economic_data_release_timing and fomc_blackout_period sit outside the normal transmission chain, like fomc_decision_timing does in the India graph -- but the direction of the effect is flipped. A scheduled 8:30am ET data print lands before the open and pushes sp500_opening_gap directly; a live FOMC decision cannot (it's mid-session, at 2pm ET) and instead only shows up as intraday_data_reaction_drift or the next day's open. fomc_blackout_period is a pure veto: it silences overnight_fed_speak as a transmission channel for the ~10 days before a meeting."
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "transmits_to": "source passes through to the target via a named channel or mechanism",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all"
+  },
+  "nodes": [
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate (priced odds)",
+      "category": "external_plug",
+      "proxy": "CME FedWatch / prediction-market hike odds",
+      "definition": "The FOMC policy rate and its market-implied odds. Same node/id as india-market-open-signal-domain.json — reused so merge_graphs.py --trace can compare how both graphs read the same underlying rate expectation.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "The 10y UST yield through the Asia/Europe overnight session and into pre-market -- here it's a live, still-moving input into today's US open, not (as in the India graph) a fixed prior-session print. Live level in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US dollar (DXY)",
+      "category": "external_plug",
+      "proxy": "DXY",
+      "definition": "The broad dollar; reused id from india-market-open-signal-domain.json. Here it corroborates the risk-sentiment read rather than driving a specific FX-import channel. Live level in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price",
+      "category": "external_plug",
+      "proxy": "WTI / Brent",
+      "definition": "WTI / Brent through the overnight and premarket session; feeds energy_sector_premarket_beta directly and vix_futures via geopolitical risk. Live level and driver in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "gold_price",
+      "label": "Gold price",
+      "category": "external_plug",
+      "proxy": "XAU/USD",
+      "definition": "XAU/USD; corroborates the real-rate/risk read in us_treasury_yields and geopolitical_overnight_event rather than acting as a direct driver of the US open. Live level in watch_next.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "asian_equity_close",
+      "label": "Asia session close",
+      "category": "signal",
+      "proxy": "Nikkei / Hang Seng / Kospi / Shanghai Composite % change",
+      "definition": "The most-watched first leg of the overnight relay for a US pre-market desk: how Tokyo, Hong Kong, Seoul and Shanghai closed, read as the first transmission of anything that happened after the prior US close. Live prints in watch_next."
+    },
+    {
+      "id": "european_equity_session",
+      "label": "European session (live)",
+      "category": "signal",
+      "proxy": "DAX / FTSE 100 / CAC 40 / Stoxx 600 intraday move",
+      "definition": "Unlike Asia (already closed by US pre-market) or the India graph's GIFT Nifty (closed before NSE open), Europe is still LIVE and trading through the entire US pre-market window -- so it's read as a moving signal, not a single close print, right up until 9:30am ET."
+    },
+    {
+      "id": "us_equity_futures",
+      "label": "US equity index futures (ES/NQ/YM)",
+      "category": "signal",
+      "proxy": "S&P 500 (ES) / Nasdaq 100 (NQ) / Dow (YM) overnight and premarket futures",
+      "definition": "Near-24-hour futures that trade through the Asia and Europe sessions and absorb their moves before the 9:30am ET cash open -- the direct US analog to gift_nifty in the India graph. Read the futures' implied move against the prior cash close, not their own overnight range. Live print in watch_next."
+    },
+    {
+      "id": "vix_futures",
+      "label": "VIX / volatility futures (premarket)",
+      "category": "signal",
+      "proxy": "VX front-month futures, or CBOE VIX premarket indication",
+      "definition": "The premarket vol read; a spike here ahead of the open signals hedging demand from a geopolitical or data-driven catalyst before the cash session even starts, and it presses equity futures down net of the news itself."
+    },
+    {
+      "id": "overnight_fed_speak",
+      "label": "Fed speaker commentary (overnight/pre-open window)",
+      "category": "signal",
+      "proxy": "Regional Fed president / Governor remarks between the prior US close and today's open",
+      "definition": "Scheduled or ad hoc Fed official remarks landing in the Asia/Europe/premarket window; a live channel except when fomc_blackout_period silences it."
+    },
+    {
+      "id": "fomc_blackout_period",
+      "label": "FOMC pre-meeting communications blackout",
+      "category": "structural",
+      "proxy": "~10 calendar days before a scheduled FOMC decision, per Fed communications policy",
+      "definition": "A standing Fed rule that stops all official speeches and interviews in the run-up to a decision -- a pure veto on overnight_fed_speak as a transmission channel, structurally analogous to how fomc_decision_timing gates the India graph's chain, but acting as an on/off switch rather than a timing deferral."
+    },
+    {
+      "id": "economic_data_release_timing",
+      "label": "US scheduled macro data release timing",
+      "category": "structural",
+      "proxy": "8:30am ET (CPI, jobs, PCE, retail sales, jobless claims) vs. 9:30am ET cash open",
+      "definition": "The structural counterpart to the India graph's fomc_decision_timing, but with the opposite consequence: a major US data print is scheduled to land ONE HOUR BEFORE the cash open, so — unlike an FOMC decision at 2pm ET — it transmits directly into today's sp500_opening_gap rather than being deferred to a later session."
+    },
+    {
+      "id": "premarket_economic_data_release",
+      "label": "Pre-open scheduled economic data print",
+      "category": "signal",
+      "proxy": "CPI / PCE / nonfarm payrolls / retail sales / jobless claims at 8:30am ET",
+      "definition": "The actual print, once released, of whichever scheduled macro data lands in the 8:30am ET window on a given day. Enabled by economic_data_release_timing; live read (or 'none scheduled') in watch_next."
+    },
+    {
+      "id": "premarket_earnings_reaction",
+      "label": "Pre-market earnings/guidance reaction",
+      "category": "signal",
+      "proxy": "Bellwether large-cap earnings or guidance released before the bell, futures reaction",
+      "definition": "A single large constituent's pre-market earnings or guidance surprise moving its own futures-implied weight and, if large enough, the broader index futures -- the earnings-season equivalent of a data surprise."
+    },
+    {
+      "id": "geopolitical_overnight_event",
+      "label": "Overnight geopolitical event/headline",
+      "category": "policy",
+      "proxy": "War, sanctions, terror, or major diplomatic headline breaking in the Asia/Europe/premarket window",
+      "definition": "A geopolitical development (e.g. the Iran/Hormuz/crude-supply complex) breaking overnight or in premarket hours, read through its transmission into crude_oil_price and vix_futures rather than as a direct equity-futures driver."
+    },
+    {
+      "id": "tech_semis_futures_beta",
+      "label": "Nasdaq futures open beta to Asian semiconductor supply chain",
+      "category": "sector",
+      "proxy": "NQ futures vs. TSMC / Samsung / Tokyo Electron overnight moves",
+      "definition": "Nasdaq-heavy US semiconductor and AI-capex names track the Taiwan/Korea/Japan chip-supply-chain close more tightly than the broad index does on any given premarket session -- the mirror of the India graph's it_sector_open_beta (there, Indian IT tracks Nasdaq; here, US semis track Asian foundries/suppliers)."
+    },
+    {
+      "id": "energy_sector_premarket_beta",
+      "label": "Energy-sector futures beta to overnight crude",
+      "category": "sector",
+      "proxy": "XLE / energy-heavy futures basket reaction to overnight WTI/Brent moves",
+      "definition": "US energy-producer and refiner names react to the overnight crude move well before the cash open, independent of the broader index futures direction."
+    },
+    {
+      "id": "rate_sensitive_sector_premarket",
+      "label": "Rate-sensitive sector premarket caution (banks/REITs/homebuilders)",
+      "category": "sector",
+      "proxy": "Regional bank / REIT / homebuilder futures-implied reaction to overnight yield moves",
+      "definition": "Financials, REITs and homebuilders trade cautiously in premarket when overnight yields move meaningfully, independent of any US-specific catalyst -- the mirror of the India graph's bank_rate_sensitivity."
+    },
+    {
+      "id": "sp500_opening_gap",
+      "label": "S&P 500 opening gap",
+      "category": "outcome",
+      "proxy": "S&P 500 open vs. prior cash close, %",
+      "definition": "Today's terminal node -- the actual gap at the 9:30am ET open. Anchored mechanically by us_equity_futures, differentiated across sectors by tech_semis_futures_beta / energy_sector_premarket_beta / rate_sensitive_sector_premarket, and (unlike the India graph's nifty_opening_gap) can be pushed directly by a same-morning premarket_economic_data_release rather than only by yesterday's close."
+    },
+    {
+      "id": "intraday_data_reaction_drift",
+      "label": "Post-open drift from a premarket data surprise",
+      "category": "outcome",
+      "proxy": "S&P 500 move from open to close, on a scheduled-data day",
+      "definition": "Where a data-driven surprise that hits before the open keeps playing out AFTER the open, as the desk fully digests the print through the session -- the US analog to the India graph's post_decision_reaction_gap, except the reaction unfolds intraday on the SAME day rather than being deferred to the next session's open, because economic_data_release_timing (unlike fomc_decision_timing) doesn't gate it away from today entirely."
+    }
+  ],
+  "edges": [
+    {
+      "from": "asian_equity_close",
+      "to": "us_equity_futures",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "US index futures trade through Asia hours and mechanically absorb the Nikkei/Hang Seng/Kospi/Shanghai move before the European session even opens."
+    },
+    {
+      "from": "european_equity_session",
+      "to": "us_equity_futures",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "US futures continue trading alongside the live European session and pick up its intraday direction on top of whatever Asia already priced in."
+    },
+    {
+      "from": "asian_equity_close",
+      "to": "tech_semis_futures_beta",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "TSMC, Samsung and Tokyo Electron are direct suppliers/comparables for Nasdaq-heavy AI-capex and semiconductor names, so their overnight close moves those futures more tightly than the broad index."
+    },
+    {
+      "from": "tech_semis_futures_beta",
+      "to": "us_equity_futures",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A strong or weak Asian chip-supply-chain session shows up first in Nasdaq futures specifically, then bleeds into the broader index futures given index weight."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "energy_sector_premarket_beta",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Direct revenue/margin sensitivity of energy producers and refiners to the overnight crude print."
+    },
+    {
+      "from": "energy_sector_premarket_beta",
+      "to": "sp500_opening_gap",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A strong or weak energy-sector premarket move is an independent index-level push alongside the broad futures direction."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "rate_sensitive_sector_premarket",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Rising overnight yields raise the discount rate on financials/REITs/homebuilders' forward cash flows and widen funding-cost concerns, pressuring their premarket futures-implied levels."
+    },
+    {
+      "from": "rate_sensitive_sector_premarket",
+      "to": "sp500_opening_gap",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Financials are index-heavy; cautious premarket positioning here drags the headline gap even without a US-specific catalyst, same logic as the India graph's bank_rate_sensitivity edge."
+    },
+    {
+      "from": "geopolitical_overnight_event",
+      "to": "crude_oil_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A war-risk or supply-disruption headline moves crude directly and immediately, before any other channel reacts."
+    },
+    {
+      "from": "geopolitical_overnight_event",
+      "to": "vix_futures",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "An escalating overnight headline bids up premarket hedging demand independent of where crude or equity futures land."
+    },
+    {
+      "from": "vix_futures",
+      "to": "us_equity_futures",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Elevated premarket volatility pricing typically comes with de-risking flow that presses index futures down, on top of whatever news is driving the vol itself."
+    },
+    {
+      "from": "fomc_blackout_period",
+      "to": "overnight_fed_speak",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "During the blackout window, scheduled Fed communications simply don't happen -- the channel is switched off entirely rather than just quieter."
+    },
+    {
+      "from": "overnight_fed_speak",
+      "to": "us_treasury_yields",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A hawkish or dovish surprise from a Fed official speaking in the Asia/Europe/premarket window can move yields well before the US cash open, the same way US Fed speakers can move things during NSE hours in the India graph's own commentary."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_equity_futures",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A hawkish repricing of rate-cut/hike odds overnight raises the discount rate embedded in futures pricing, independent of any single Fed speaker's remarks."
+    },
+    {
+      "from": "economic_data_release_timing",
+      "to": "premarket_economic_data_release",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 8:30am ET scheduling fact is what makes a same-day data print available as a pre-open input at all -- without this structural timing, a print landing during market hours (like an FOMC decision) couldn't feed today's gap directly."
+    },
+    {
+      "from": "premarket_economic_data_release",
+      "to": "us_equity_futures",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "A hot/cold CPI, strong/weak payrolls, or retail-sales surprise moves futures sharply and immediately in the hour before the open, the single most reliable premarket futures mover on a scheduled-data day."
+    },
+    {
+      "from": "premarket_economic_data_release",
+      "to": "sp500_opening_gap",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Unlike the India graph's fomc_decision_timing (which gates the real decision AWAY from today's gap), economic_data_release_timing lets a scheduled US data surprise land directly in today's opening gap, since the print is public a full hour before the bell."
+    },
+    {
+      "from": "premarket_economic_data_release",
+      "to": "intraday_data_reaction_drift",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A meaningful data surprise is rarely fully priced by 9:30am ET -- the desk keeps repositioning through the session as more of the print's implications (revisions, component detail, cross-asset reaction) get digested."
+    },
+    {
+      "from": "premarket_earnings_reaction",
+      "to": "us_equity_futures",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A large-cap earnings or guidance surprise moves that name's futures-implied weight and, if large enough (mega-cap tech, a bellwether bank), the broader index futures alongside it."
+    },
+    {
+      "from": "us_equity_futures",
+      "to": "sp500_opening_gap",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "ES futures' level immediately pre-open is the standard, near-mechanical anchor traders use to call the S&P 500's opening print -- the direct US analog to gift_nifty -> nifty_opening_gap in the India graph."
+    },
+    {
+      "from": "gold_price",
+      "to": "us_treasury_yields",
+      "relation": "corroborates",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Gold moving opposite to a yield swing is the same real-rate repricing showing up in a second market, not an independent US-open input -- same cross-check role this edge plays in the India graph."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "us_equity_futures",
+      "relation": "corroborates",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A sharply firming dollar overnight often coincides with a risk-off tape (flight to USD), corroborating a negative futures read rather than causing it independently."
+    }
+  ]
+}

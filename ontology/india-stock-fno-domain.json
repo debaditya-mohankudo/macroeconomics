@@ -1,0 +1,1191 @@
+{
+  "meta": {
+    "title": "India stock F&O and option-chain domain",
+    "as_of": "2026-09-29",
+    "frame": "Explains how stock futures and options on an NSE-listed stock are built, priced and read: contract mechanics, option pricing, open-interest positioning, and the expiry and rollover effects that distort it. Terminal node derivatives_positioning_read is what the whole structure is read for. Reference material only; tracked in git, an update needs its own commit.",
+    "how_to_read": {
+      "contract_layer": [
+        "underlying_stock",
+        "stock_futures",
+        "stock_options",
+        "call_option",
+        "put_option",
+        "lot_size",
+        "expiry_date"
+      ],
+      "pricing_layer": [
+        "option_premium",
+        "intrinsic_value",
+        "time_value",
+        "implied_volatility",
+        "delta",
+        "gamma",
+        "theta",
+        "vega",
+        "futures_basis",
+        "cost_of_carry"
+      ],
+      "positioning_layer": [
+        "open_interest",
+        "open_interest_change",
+        "oi_price_matrix",
+        "rollover",
+        "put_call_ratio",
+        "call_oi_wall",
+        "put_oi_floor",
+        "max_pain"
+      ],
+      "mechanics_layer": [
+        "physical_settlement",
+        "margin_requirement",
+        "mwpl_ban_period",
+        "expiry_oi_distortion",
+        "delta_hedging"
+      ],
+      "caution": "expiry_oi_distortion: on or near expiry, an OI fall is not evidence of short covering until next-month OI is checked."
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "classifies": "source (a cross-asset tell or its sign) identifies the target drawdown regime; no causal claim, a diagnostic mapping",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "distorts": "source technically skews the target's measured value away from the underlying economic reality",
+    "drives": "an increase in the source causally pushes the target",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "mandates": "source is the statutory or policy mandate that authorises, requires or bounds the scope of the target",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "transmits_to": "source passes through to the target via a named channel or mechanism"
+  },
+  "nodes": [
+    {
+      "id": "underlying_stock",
+      "label": "Underlying stock",
+      "category": "instrument",
+      "definition": "The NSE-listed equity share on which futures and options are written; contracts exist only for F&O-eligible stocks."
+    },
+    {
+      "id": "spot_price",
+      "label": "Spot (cash-market) price",
+      "category": "price",
+      "definition": "Last traded price of the underlying in the cash market; the reference every derivative is priced against."
+    },
+    {
+      "id": "price_change",
+      "label": "Day price change",
+      "category": "price",
+      "definition": "Percentage move of the underlying versus the previous close."
+    },
+    {
+      "id": "stock_futures",
+      "label": "Stock futures",
+      "category": "instrument",
+      "definition": "Exchange-traded contract to buy or sell the underlying at a fixed price on a fixed expiry, marked to market daily."
+    },
+    {
+      "id": "stock_options",
+      "label": "Stock options",
+      "category": "instrument",
+      "definition": "Exchange-traded contracts giving the buyer the right, not the obligation, to trade the underlying at a strike by expiry; European style and monthly on NSE."
+    },
+    {
+      "id": "call_option",
+      "label": "Call option",
+      "category": "instrument",
+      "definition": "Option giving the right to buy the underlying at the strike."
+    },
+    {
+      "id": "put_option",
+      "label": "Put option",
+      "category": "instrument",
+      "definition": "Option giving the right to sell the underlying at the strike."
+    },
+    {
+      "id": "lot_size",
+      "label": "Lot size",
+      "category": "rule",
+      "definition": "Fixed number of shares per contract set by the exchange (725 for Paytm); OI and volume are counted in lots."
+    },
+    {
+      "id": "expiry_date",
+      "label": "Expiry date",
+      "category": "rule",
+      "definition": "Date a contract ceases; stock derivatives are monthly, expiring on the last Tuesday of the month on NSE."
+    },
+    {
+      "id": "near_month_contract",
+      "label": "Near-month contract",
+      "category": "instrument",
+      "definition": "The futures or options series expiring first; carries most volume until expiry."
+    },
+    {
+      "id": "next_month_contract",
+      "label": "Next-month contract",
+      "category": "instrument",
+      "definition": "The series expiring after the near month; where positions are rolled to."
+    },
+    {
+      "id": "strike_price",
+      "label": "Strike price",
+      "category": "property",
+      "definition": "Fixed price at which an option's holder may buy (call) or sell (put) the underlying."
+    },
+    {
+      "id": "moneyness",
+      "label": "Moneyness",
+      "category": "state",
+      "definition": "Whether an option is in, at or out of the money, from strike relative to spot."
+    },
+    {
+      "id": "time_to_expiry",
+      "label": "Time to expiry",
+      "category": "property",
+      "definition": "Days remaining until the contract's expiry date."
+    },
+    {
+      "id": "option_premium",
+      "label": "Option premium",
+      "category": "price",
+      "definition": "Price paid for an option, quoted per share; premium x lot size is the cash outlay."
+    },
+    {
+      "id": "intrinsic_value",
+      "label": "Intrinsic value",
+      "category": "price",
+      "definition": "Immediate exercise value of an option: how far in the money it is, floored at zero."
+    },
+    {
+      "id": "time_value",
+      "label": "Time value",
+      "category": "price",
+      "definition": "Part of the premium above intrinsic value; the price of remaining optionality."
+    },
+    {
+      "id": "implied_volatility",
+      "label": "Implied volatility (IV)",
+      "category": "positioning",
+      "definition": "Volatility level that reproduces an option's market premium in a pricing model; the market's forecast of movement."
+    },
+    {
+      "id": "realized_volatility",
+      "label": "Realized volatility",
+      "category": "price",
+      "definition": "Actual dispersion of the underlying's returns over a past window."
+    },
+    {
+      "id": "iv_skew",
+      "label": "IV skew",
+      "category": "signal",
+      "definition": "Difference in IV across strikes at one expiry; higher IV on lower strikes means demand for downside protection."
+    },
+    {
+      "id": "delta",
+      "label": "Delta",
+      "category": "property",
+      "definition": "Change in option premium per rupee move in spot; roughly the option's equivalent share exposure."
+    },
+    {
+      "id": "gamma",
+      "label": "Gamma",
+      "category": "property",
+      "definition": "Rate at which delta changes as spot moves; largest for at-the-money options near expiry."
+    },
+    {
+      "id": "theta",
+      "label": "Theta (time decay)",
+      "category": "property",
+      "definition": "Premium an option loses per day from the passage of time alone."
+    },
+    {
+      "id": "vega",
+      "label": "Vega",
+      "category": "property",
+      "definition": "Change in option premium per one-point move in IV."
+    },
+    {
+      "id": "risk_free_rate",
+      "label": "Risk-free rate",
+      "category": "macro",
+      "definition": "Short-term interest rate used to compute the financing cost embedded in futures."
+    },
+    {
+      "id": "cost_of_carry",
+      "label": "Cost of carry",
+      "category": "cost",
+      "definition": "Financing cost of holding the underlying to expiry, net of dividends; sets the fair futures premium."
+    },
+    {
+      "id": "futures_basis",
+      "label": "Futures basis",
+      "category": "price",
+      "definition": "Futures price minus spot price."
+    },
+    {
+      "id": "cash_futures_arbitrage",
+      "label": "Cash-futures arbitrage",
+      "category": "mechanism",
+      "definition": "Buying the cash stock and selling its future (or the reverse) to lock the basis; leaves a hedged short future."
+    },
+    {
+      "id": "open_interest",
+      "label": "Open interest (OI)",
+      "category": "positioning",
+      "definition": "Number of contracts outstanding and not yet closed or settled; rises only when a new long and a new short are both opened."
+    },
+    {
+      "id": "open_interest_change",
+      "label": "Change in OI",
+      "category": "signal",
+      "definition": "Day-on-day change in open interest for a contract or the whole underlying."
+    },
+    {
+      "id": "trading_volume",
+      "label": "Trading volume",
+      "category": "flow",
+      "definition": "Contracts traded in a session, counting closes and rolls as well as new positions."
+    },
+    {
+      "id": "long_positions",
+      "label": "Long positions",
+      "category": "positioning",
+      "definition": "Outstanding contracts held by buyers of futures or calls or writers of puts."
+    },
+    {
+      "id": "short_positions",
+      "label": "Short positions",
+      "category": "positioning",
+      "definition": "Outstanding contracts held by sellers of futures or writers of calls; includes hedges and arbitrage legs, not only bearish bets."
+    },
+    {
+      "id": "oi_price_matrix",
+      "label": "OI-price matrix",
+      "category": "mechanism",
+      "definition": "Four-way classification of the day's price direction against OI direction."
+    },
+    {
+      "id": "long_buildup",
+      "label": "Long build-up",
+      "category": "regime",
+      "definition": "Price up with OI up: new longs entering."
+    },
+    {
+      "id": "short_buildup",
+      "label": "Short build-up",
+      "category": "regime",
+      "definition": "Price down with OI up: new shorts entering."
+    },
+    {
+      "id": "short_covering",
+      "label": "Short covering",
+      "category": "regime",
+      "definition": "Price up with OI down: existing shorts buying back to close."
+    },
+    {
+      "id": "long_unwinding",
+      "label": "Long unwinding",
+      "category": "regime",
+      "definition": "Price down with OI down: existing longs selling to close."
+    },
+    {
+      "id": "rollover",
+      "label": "Rollover",
+      "category": "process",
+      "definition": "Closing a position in the expiring series and reopening it in the next series."
+    },
+    {
+      "id": "rollover_percentage",
+      "label": "Rollover percentage",
+      "category": "signal",
+      "definition": "Share of total OI already in the next-month contract as expiry nears."
+    },
+    {
+      "id": "expiry_oi_distortion",
+      "label": "Expiry OI distortion",
+      "category": "mechanism",
+      "definition": "Near-month OI falls at expiry from settlement, square-offs and rollover alone, independent of anyone's view."
+    },
+    {
+      "id": "option_writers",
+      "label": "Option writers",
+      "category": "positioning",
+      "definition": "Sellers of options who collect premium and post margin; the counterparty to buyers."
+    },
+    {
+      "id": "option_buyers",
+      "label": "Option buyers",
+      "category": "positioning",
+      "definition": "Buyers of options who pay premium and risk only that premium."
+    },
+    {
+      "id": "hedging_demand",
+      "label": "Hedging demand",
+      "category": "demand",
+      "definition": "Demand for protective puts, short futures or covered calls from holders of the cash stock."
+    },
+    {
+      "id": "put_call_ratio",
+      "label": "Put-call ratio (PCR)",
+      "category": "positioning",
+      "definition": "Put open interest divided by call open interest for an underlying and expiry."
+    },
+    {
+      "id": "call_oi_wall",
+      "label": "Call OI wall",
+      "category": "signal",
+      "definition": "Strike above spot with the largest call OI; writers defend it, so it tends to act as resistance."
+    },
+    {
+      "id": "put_oi_floor",
+      "label": "Put OI floor",
+      "category": "signal",
+      "definition": "Strike below spot with the largest put OI; writers defend it, so it tends to act as support."
+    },
+    {
+      "id": "max_pain",
+      "label": "Max pain",
+      "category": "signal",
+      "definition": "Strike at which option buyers' aggregate payoff at expiry is lowest, given open interest by strike."
+    },
+    {
+      "id": "participant_oi",
+      "label": "Participant-wise OI",
+      "category": "positioning",
+      "definition": "Open interest split by Client, DII, FII and Pro; published by NSE at index level and in bhavcopy data."
+    },
+    {
+      "id": "delivery_percentage",
+      "label": "Delivery percentage",
+      "category": "positioning",
+      "definition": "Share of cash-market traded quantity that is taken for delivery rather than squared off intraday."
+    },
+    {
+      "id": "delta_hedging",
+      "label": "Delta hedging",
+      "category": "mechanism",
+      "definition": "Option sellers trading the underlying to stay delta-neutral, so their hedges move spot."
+    },
+    {
+      "id": "margin_requirement",
+      "label": "Margin requirement",
+      "category": "cost",
+      "definition": "Upfront collateral (SPAN plus exposure margin) required against futures and written options."
+    },
+    {
+      "id": "mark_to_market_settlement",
+      "label": "Daily mark-to-market",
+      "category": "process",
+      "definition": "Daily cash settlement of futures gains and losses against the settlement price."
+    },
+    {
+      "id": "physical_settlement",
+      "label": "Physical settlement",
+      "category": "rule",
+      "definition": "Expiring stock contracts that end in-the-money settle by delivery of shares, not cash."
+    },
+    {
+      "id": "expiry_day_settlement",
+      "label": "Expiry-day settlement",
+      "category": "process",
+      "definition": "Closing out of every open contract against the underlying's expiry-day closing price."
+    },
+    {
+      "id": "transaction_taxes",
+      "label": "Transaction taxes",
+      "category": "cost",
+      "definition": "Securities transaction tax and levies on derivative trades; on exercised options it applies to the settled value."
+    },
+    {
+      "id": "fno_eligibility",
+      "label": "F&O eligibility",
+      "category": "rule",
+      "definition": "Exchange criteria (market cap, liquidity, float) that decide which stocks may have contracts."
+    },
+    {
+      "id": "mwpl_ban_period",
+      "label": "MWPL ban period",
+      "category": "rule",
+      "definition": "When market-wide OI in a stock reaches 95% of its limit, only position-reducing trades are allowed until it falls to 80%."
+    },
+    {
+      "id": "sebi_fno_framework",
+      "label": "SEBI F&O framework",
+      "category": "policy",
+      "definition": "SEBI's rules on eligibility, lot sizes, margins, settlement and position limits for equity derivatives."
+    },
+    {
+      "id": "pin_risk",
+      "label": "Pin risk",
+      "category": "risk",
+      "definition": "Uncertainty at expiry when spot sits close to a heavily open strike, so assignment or delivery is unclear until the close."
+    },
+    {
+      "id": "expiry_day_volatility",
+      "label": "Expiry-day volatility",
+      "category": "risk",
+      "definition": "Sharp intraday moves in the underlying as contracts are hedged, squared off and settled."
+    },
+    {
+      "id": "derivatives_positioning_read",
+      "label": "Derivatives positioning read",
+      "category": "outcome",
+      "definition": "Net reading of what futures and options positioning implies for the underlying: conviction, cap, floor or noise."
+    }
+  ],
+  "edges": [
+    {
+      "from": "underlying_stock",
+      "to": "stock_futures",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Futures value is derived from the underlying."
+    },
+    {
+      "from": "underlying_stock",
+      "to": "stock_options",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Option value is derived from the underlying."
+    },
+    {
+      "from": "fno_eligibility",
+      "to": "underlying_stock",
+      "relation": "gates",
+      "sign": "+",
+      "mechanism": "Only eligible stocks get contracts at all."
+    },
+    {
+      "from": "sebi_fno_framework",
+      "to": "fno_eligibility",
+      "relation": "mandates",
+      "sign": "+",
+      "mechanism": "SEBI sets the eligibility criteria the exchange applies."
+    },
+    {
+      "from": "sebi_fno_framework",
+      "to": "physical_settlement",
+      "relation": "mandates",
+      "sign": "+",
+      "mechanism": "SEBI requires physical settlement for stock derivatives."
+    },
+    {
+      "from": "sebi_fno_framework",
+      "to": "lot_size",
+      "relation": "mandates",
+      "sign": "+",
+      "mechanism": "Contract-size norms bound the lot size the exchange fixes."
+    },
+    {
+      "from": "sebi_fno_framework",
+      "to": "margin_requirement",
+      "relation": "mandates",
+      "sign": "+",
+      "mechanism": "SEBI prescribes the margin methodology."
+    },
+    {
+      "from": "sebi_fno_framework",
+      "to": "mwpl_ban_period",
+      "relation": "mandates",
+      "sign": "+",
+      "mechanism": "Position limits and the ban trigger come from SEBI."
+    },
+    {
+      "from": "stock_options",
+      "to": "call_option",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Options come as calls or puts."
+    },
+    {
+      "from": "stock_options",
+      "to": "put_option",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Options come as calls or puts."
+    },
+    {
+      "from": "lot_size",
+      "to": "open_interest",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "OI and volume are counted in contracts of lot-size shares."
+    },
+    {
+      "from": "expiry_date",
+      "to": "near_month_contract",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "The nearest expiry defines which series is near-month."
+    },
+    {
+      "from": "expiry_date",
+      "to": "next_month_contract",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "The following expiry defines the next-month series."
+    },
+    {
+      "from": "expiry_date",
+      "to": "time_to_expiry",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Time to expiry is the gap from today to the expiry date."
+    },
+    {
+      "from": "spot_price",
+      "to": "moneyness",
+      "relation": "determines",
+      "sign": "±",
+      "mechanism": "Moneyness compares spot with strike; direction flips between calls and puts."
+    },
+    {
+      "from": "strike_price",
+      "to": "moneyness",
+      "relation": "determines",
+      "sign": "±",
+      "mechanism": "Moneyness compares strike with spot; direction flips between calls and puts."
+    },
+    {
+      "from": "moneyness",
+      "to": "intrinsic_value",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "An in-the-money option has intrinsic value; an out-of-the-money one has none."
+    },
+    {
+      "from": "spot_price",
+      "to": "intrinsic_value",
+      "relation": "determines",
+      "sign": "±",
+      "mechanism": "Intrinsic value rises with spot for calls and falls with it for puts."
+    },
+    {
+      "from": "intrinsic_value",
+      "to": "option_premium",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Premium is at least intrinsic value."
+    },
+    {
+      "from": "time_value",
+      "to": "option_premium",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Premium is intrinsic value plus time value."
+    },
+    {
+      "from": "implied_volatility",
+      "to": "time_value",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Higher expected movement makes optionality worth more."
+    },
+    {
+      "from": "time_to_expiry",
+      "to": "time_value",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "More time means more chance of a favourable move."
+    },
+    {
+      "from": "moneyness",
+      "to": "time_value",
+      "relation": "determines",
+      "sign": "±",
+      "mechanism": "Time value peaks at the money and shrinks in or out of the money."
+    },
+    {
+      "from": "realized_volatility",
+      "to": "implied_volatility",
+      "relation": "calibrates",
+      "sign": "+",
+      "mechanism": "Implied volatility is anchored to recent and expected realised movement."
+    },
+    {
+      "from": "option_buyers",
+      "to": "implied_volatility",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Net buying pressure bids premiums, and so IV, up."
+    },
+    {
+      "from": "option_writers",
+      "to": "implied_volatility",
+      "relation": "lowers",
+      "sign": "-",
+      "mechanism": "Heavy writing supplies premium and pushes IV down."
+    },
+    {
+      "from": "hedging_demand",
+      "to": "implied_volatility",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Protective-put demand bids up downside IV."
+    },
+    {
+      "from": "hedging_demand",
+      "to": "option_buyers",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Holders of the cash stock buy puts to protect it."
+    },
+    {
+      "from": "implied_volatility",
+      "to": "iv_skew",
+      "relation": "determines",
+      "sign": "±",
+      "mechanism": "Skew is the strike-by-strike pattern of IV."
+    },
+    {
+      "from": "iv_skew",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "±",
+      "mechanism": "Steep downside skew shows demand for protection; flat skew shows complacency."
+    },
+    {
+      "from": "implied_volatility",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "±",
+      "mechanism": "IV level shows how expensive insurance is ahead of events."
+    },
+    {
+      "from": "time_to_expiry",
+      "to": "theta",
+      "relation": "amplifies",
+      "sign": "-",
+      "mechanism": "Decay per day accelerates as expiry nears."
+    },
+    {
+      "from": "theta",
+      "to": "time_value",
+      "relation": "lowers",
+      "sign": "-",
+      "mechanism": "Each day removes time value."
+    },
+    {
+      "from": "moneyness",
+      "to": "delta",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Delta rises from near 0 out of the money to near 1 in the money for calls."
+    },
+    {
+      "from": "delta",
+      "to": "option_premium",
+      "relation": "transmits_to",
+      "sign": "+",
+      "mechanism": "Premium moves by roughly delta per rupee move in spot."
+    },
+    {
+      "from": "moneyness",
+      "to": "gamma",
+      "relation": "determines",
+      "sign": "±",
+      "mechanism": "Gamma is highest at the money."
+    },
+    {
+      "from": "time_to_expiry",
+      "to": "gamma",
+      "relation": "raises",
+      "sign": "-",
+      "mechanism": "Gamma rises as time to expiry falls."
+    },
+    {
+      "from": "gamma",
+      "to": "delta",
+      "relation": "amplifies",
+      "sign": "+",
+      "mechanism": "High gamma makes delta change fast as spot moves."
+    },
+    {
+      "from": "vega",
+      "to": "option_premium",
+      "relation": "transmits_to",
+      "sign": "+",
+      "mechanism": "Premium moves by vega per point change in IV."
+    },
+    {
+      "from": "implied_volatility",
+      "to": "vega",
+      "relation": "calibrates",
+      "sign": "+",
+      "mechanism": "Vega is measured for the current IV level."
+    },
+    {
+      "from": "risk_free_rate",
+      "to": "cost_of_carry",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "A higher rate raises the financing cost of holding the stock."
+    },
+    {
+      "from": "cost_of_carry",
+      "to": "futures_basis",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Fair futures premium equals carry."
+    },
+    {
+      "from": "time_to_expiry",
+      "to": "futures_basis",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Carry accrues over time, so the premium shrinks to zero at expiry."
+    },
+    {
+      "from": "futures_basis",
+      "to": "cash_futures_arbitrage",
+      "relation": "drives",
+      "sign": "+",
+      "mechanism": "A premium above carry invites buying cash and selling futures."
+    },
+    {
+      "from": "cash_futures_arbitrage",
+      "to": "futures_basis",
+      "relation": "constrains",
+      "sign": "-",
+      "mechanism": "Arbitrage keeps the premium near carry."
+    },
+    {
+      "from": "cash_futures_arbitrage",
+      "to": "short_positions",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "The arbitrage leg is a short future that is not a bearish view."
+    },
+    {
+      "from": "hedging_demand",
+      "to": "short_positions",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Holders of the cash stock sell futures or calls to hedge."
+    },
+    {
+      "from": "futures_basis",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "±",
+      "mechanism": "Premium above carry shows leveraged longs; a discount shows shorts pressing."
+    },
+    {
+      "from": "long_positions",
+      "to": "open_interest",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "OI counts every long matched with a short."
+    },
+    {
+      "from": "short_positions",
+      "to": "open_interest",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "OI counts every short matched with a long."
+    },
+    {
+      "from": "open_interest",
+      "to": "open_interest_change",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Change in OI is the day-on-day difference."
+    },
+    {
+      "from": "spot_price",
+      "to": "price_change",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Price change is spot against the previous close."
+    },
+    {
+      "from": "trading_volume",
+      "to": "open_interest_change",
+      "relation": "corroborates",
+      "sign": "+",
+      "mechanism": "An OI move on heavy volume is more reliable than on thin volume."
+    },
+    {
+      "from": "open_interest_change",
+      "to": "oi_price_matrix",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "OI direction is one axis of the matrix."
+    },
+    {
+      "from": "price_change",
+      "to": "oi_price_matrix",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Price direction is the other axis."
+    },
+    {
+      "from": "oi_price_matrix",
+      "to": "long_buildup",
+      "relation": "classifies",
+      "sign": "+",
+      "mechanism": "Price up and OI up."
+    },
+    {
+      "from": "oi_price_matrix",
+      "to": "short_buildup",
+      "relation": "classifies",
+      "sign": "+",
+      "mechanism": "Price down and OI up."
+    },
+    {
+      "from": "oi_price_matrix",
+      "to": "short_covering",
+      "relation": "classifies",
+      "sign": "+",
+      "mechanism": "Price up and OI down."
+    },
+    {
+      "from": "oi_price_matrix",
+      "to": "long_unwinding",
+      "relation": "classifies",
+      "sign": "+",
+      "mechanism": "Price down and OI down."
+    },
+    {
+      "from": "long_buildup",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "+",
+      "mechanism": "New longs show conviction behind the rise."
+    },
+    {
+      "from": "short_buildup",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "-",
+      "mechanism": "New shorts show conviction behind the fall; some are hedges."
+    },
+    {
+      "from": "short_covering",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "±",
+      "mechanism": "The rise is fuelled by closing shorts, so it can fade once the covering ends."
+    },
+    {
+      "from": "long_unwinding",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "-",
+      "mechanism": "The fall is fuelled by exits, not new selling conviction."
+    },
+    {
+      "from": "expiry_date",
+      "to": "expiry_oi_distortion",
+      "relation": "drives",
+      "sign": "+",
+      "mechanism": "The nearer expiry, the more OI falls by settlement alone."
+    },
+    {
+      "from": "rollover",
+      "to": "expiry_oi_distortion",
+      "relation": "drives",
+      "sign": "+",
+      "mechanism": "Rolling moves OI out of the expiring series without closing the view."
+    },
+    {
+      "from": "physical_settlement",
+      "to": "expiry_oi_distortion",
+      "relation": "drives",
+      "sign": "+",
+      "mechanism": "Traders square off in-the-money positions to avoid delivery, lowering OI before expiry."
+    },
+    {
+      "from": "expiry_oi_distortion",
+      "to": "open_interest_change",
+      "relation": "distorts",
+      "sign": "±",
+      "mechanism": "Near-month and total OI drops at expiry are not a clean read of position closing."
+    },
+    {
+      "from": "expiry_oi_distortion",
+      "to": "oi_price_matrix",
+      "relation": "distorts",
+      "sign": "±",
+      "mechanism": "Expiry-day OI falls can imitate short covering or long unwinding."
+    },
+    {
+      "from": "expiry_date",
+      "to": "rollover",
+      "relation": "drives",
+      "sign": "+",
+      "mechanism": "Positions are rolled as expiry approaches."
+    },
+    {
+      "from": "futures_basis",
+      "to": "rollover",
+      "relation": "constrains",
+      "sign": "-",
+      "mechanism": "The spread between series is the cost of rolling."
+    },
+    {
+      "from": "rollover",
+      "to": "near_month_contract",
+      "relation": "lowers",
+      "sign": "-",
+      "mechanism": "OI migrates out of the expiring series."
+    },
+    {
+      "from": "rollover",
+      "to": "next_month_contract",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "OI migrates into the next series."
+    },
+    {
+      "from": "rollover",
+      "to": "rollover_percentage",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "Rollover percentage is the share already moved."
+    },
+    {
+      "from": "rollover_percentage",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "±",
+      "mechanism": "High rollover with rising price and retained shorts shows shorts holding; low rollover shows positions closed."
+    },
+    {
+      "from": "option_writers",
+      "to": "call_oi_wall",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Call writers cluster at strikes they expect to hold."
+    },
+    {
+      "from": "option_writers",
+      "to": "put_oi_floor",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Put writers cluster at strikes they expect to hold."
+    },
+    {
+      "from": "call_option",
+      "to": "call_oi_wall",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "The wall is the strike with the most call OI."
+    },
+    {
+      "from": "put_option",
+      "to": "put_oi_floor",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "The floor is the strike with the most put OI."
+    },
+    {
+      "from": "call_oi_wall",
+      "to": "spot_price",
+      "relation": "constrains",
+      "sign": "-",
+      "mechanism": "Writers defend the strike, capping advances."
+    },
+    {
+      "from": "put_oi_floor",
+      "to": "spot_price",
+      "relation": "cushions",
+      "sign": "+",
+      "mechanism": "Writers defend the strike, slowing declines."
+    },
+    {
+      "from": "call_option",
+      "to": "put_call_ratio",
+      "relation": "lowers",
+      "sign": "-",
+      "mechanism": "Call OI is the denominator."
+    },
+    {
+      "from": "put_option",
+      "to": "put_call_ratio",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Put OI is the numerator."
+    },
+    {
+      "from": "put_call_ratio",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "±",
+      "mechanism": "High PCR is bearish or a contrarian floor; low PCR is bullish or complacent."
+    },
+    {
+      "from": "call_oi_wall",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "-",
+      "mechanism": "Marks where upside is capped."
+    },
+    {
+      "from": "put_oi_floor",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "+",
+      "mechanism": "Marks where downside is defended."
+    },
+    {
+      "from": "call_oi_wall",
+      "to": "max_pain",
+      "relation": "determines",
+      "sign": "±",
+      "mechanism": "Option OI by strike sets the expiry payoff curve."
+    },
+    {
+      "from": "put_oi_floor",
+      "to": "max_pain",
+      "relation": "determines",
+      "sign": "±",
+      "mechanism": "Option OI by strike sets the expiry payoff curve."
+    },
+    {
+      "from": "max_pain",
+      "to": "spot_price",
+      "relation": "pressures",
+      "sign": "±",
+      "mechanism": "Some traders expect price to drift toward max pain into expiry; weak evidence."
+    },
+    {
+      "from": "call_oi_wall",
+      "to": "pin_risk",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Heavy OI at a strike makes settlement near it uncertain."
+    },
+    {
+      "from": "pin_risk",
+      "to": "expiry_day_volatility",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Contracts near the strike are hedged and squared off aggressively."
+    },
+    {
+      "from": "gamma",
+      "to": "delta_hedging",
+      "relation": "drives",
+      "sign": "+",
+      "mechanism": "High gamma forces frequent re-hedging."
+    },
+    {
+      "from": "delta_hedging",
+      "to": "spot_price",
+      "relation": "amplifies",
+      "sign": "±",
+      "mechanism": "Short-gamma writers buy rallies and sell drops, amplifying moves."
+    },
+    {
+      "from": "delta_hedging",
+      "to": "expiry_day_volatility",
+      "relation": "amplifies",
+      "sign": "+",
+      "mechanism": "Hedging flow peaks when gamma peaks."
+    },
+    {
+      "from": "expiry_day_settlement",
+      "to": "expiry_day_volatility",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Final settlement uses the expiry-day close, so positions fight over it."
+    },
+    {
+      "from": "physical_settlement",
+      "to": "expiry_day_settlement",
+      "relation": "determines",
+      "sign": "+",
+      "mechanism": "In-the-money contracts convert to delivery."
+    },
+    {
+      "from": "expiry_day_settlement",
+      "to": "open_interest",
+      "relation": "lowers",
+      "sign": "-",
+      "mechanism": "All open contracts are closed out."
+    },
+    {
+      "from": "physical_settlement",
+      "to": "margin_requirement",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Extra margin is charged on in-the-money positions near expiry."
+    },
+    {
+      "from": "physical_settlement",
+      "to": "transaction_taxes",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Tax applies to the exercised value, not the premium."
+    },
+    {
+      "from": "mark_to_market_settlement",
+      "to": "margin_requirement",
+      "relation": "raises",
+      "sign": "+",
+      "mechanism": "Daily losses must be topped up in cash."
+    },
+    {
+      "from": "margin_requirement",
+      "to": "short_positions",
+      "relation": "constrains",
+      "sign": "-",
+      "mechanism": "Writers and short sellers must post collateral."
+    },
+    {
+      "from": "margin_requirement",
+      "to": "long_positions",
+      "relation": "constrains",
+      "sign": "-",
+      "mechanism": "Futures longs must post collateral."
+    },
+    {
+      "from": "margin_requirement",
+      "to": "option_writers",
+      "relation": "constrains",
+      "sign": "-",
+      "mechanism": "Writers face margin; buyers pay only premium."
+    },
+    {
+      "from": "transaction_taxes",
+      "to": "trading_volume",
+      "relation": "constrains",
+      "sign": "-",
+      "mechanism": "Taxes discourage churn."
+    },
+    {
+      "from": "open_interest",
+      "to": "mwpl_ban_period",
+      "relation": "drives",
+      "sign": "+",
+      "mechanism": "Market-wide OI nearing 95% of the limit triggers the ban."
+    },
+    {
+      "from": "mwpl_ban_period",
+      "to": "open_interest",
+      "relation": "constrains",
+      "sign": "-",
+      "mechanism": "Only position-reducing trades are allowed, so OI can only fall."
+    },
+    {
+      "from": "participant_oi",
+      "to": "derivatives_positioning_read",
+      "relation": "signals",
+      "sign": "±",
+      "mechanism": "Who holds the OI tells whether it is directional or hedged."
+    },
+    {
+      "from": "delivery_percentage",
+      "to": "derivatives_positioning_read",
+      "relation": "corroborates",
+      "sign": "+",
+      "mechanism": "High delivery on a price rise shows cash-market buying, not just derivatives activity."
+    }
+  ]
+}

@@ -1,0 +1,755 @@
+{
+  "meta": {
+    "title": "India domestic macro engine — ontology graph",
+    "as_of": "2026-09-07",
+    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), of the real-economy drivers underneath India's growth and inflation prints. fii-flows-domain.json treats india_gdp_growth, india_cpi_inflation, india_current_account_deficit and india_fiscal_deficit as given inputs to the FII-flow decision; rbi-functions-domain.json maps what the RBI does with its policy instruments once it reads those prints. This graph is the layer in between: what actually moves those four outcome nodes from the demand side (rural vs urban consumption, private capex), the supply side (agriculture, manufacturing, services activity), the credit channel (bank lending, asset quality) and the fiscal/external channels (tax buoyancy, trade). Every term is defined only in terms of other terms in this graph or an explicitly imported external_plug; bridge terms were added where the seed variables could not be connected without an undefined concept.",
+    "seed_terms": [
+      "monsoon_rainfall",
+      "private_consumption",
+      "private_capex_cycle",
+      "bank_credit_growth",
+      "exports",
+      "gst_collections",
+      "manufacturing_pmi",
+      "services_pmi",
+      "india_gdp_growth",
+      "india_cpi_inflation"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target. Read the cycle as broadening (durable) vs narrow (fragile) rather than just up vs down.",
+      "broadening_signals": [
+        "rural_demand and urban_demand both rising together (not just one offsetting a weak other)",
+        "private_capex_cycle picking up on rising capacity_utilization and healthy corporate_balance_sheet_health, not just government_capex alone",
+        "bank_credit_growth broad-based across retail and corporate, with a benign asset_quality_cycle",
+        "manufacturing_pmi and services_pmi both in expansion, feeding through to labour_market_health",
+        "gst_collections growing ahead of nominal GDP (formalisation, not just inflation)",
+        "core_inflation contained even as private_consumption strengthens (capacity slack absorbing demand)"
+      ],
+      "narrow_or_fragile_signals": [
+        "urban_demand strong only on consumer_credit_growth while rural_demand stays weak (or vice versa)",
+        "private_capex_cycle stalled despite low capacity_utilization headroom -- a policy-uncertainty or demand-visibility problem, not a capital problem",
+        "bank_credit_growth concentrated in unsecured retail while corporate credit stays flat",
+        "food_inflation volatility (a bad monsoon) doing all the work on india_cpi_inflation while core_inflation is already low -- a supply shock, not a demand problem, and the wrong thing for rbi_policy_rate to react to",
+        "gst_collections growth tracking nominal GDP one-for-one -- no formalisation gain",
+        "imports of capital goods weak even as exports hold up -- a signal private_capex_cycle isn't really turning"
+      ]
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all"
+  },
+  "nodes": [
+    {
+      "id": "india_gdp_growth",
+      "label": "India GDP growth (imported)",
+      "category": "external_plug",
+      "proxy": "imported from fii-flows-domain.json",
+      "definition": "One of this graph's two outcome nodes -- the real-output growth rate this graph's demand, supply and credit chains determine.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "india_cpi_inflation",
+      "label": "India CPI inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from fii-flows-domain.json",
+      "definition": "This graph's other outcome node -- split here into its food_inflation and core_inflation components.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "india_current_account_deficit",
+      "label": "India current-account deficit (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json / fii-flows-domain.json",
+      "definition": "Determined here by the exports / imports balance rather than just the crude / gold import bill those graphs already cover.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "india_fiscal_deficit",
+      "label": "India fiscal deficit (imported)",
+      "category": "external_plug",
+      "proxy": "imported from fii-flows-domain.json",
+      "definition": "Constrains government_capex here and is itself eased by tax_revenue_buoyancy.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "rbi_policy_rate",
+      "label": "RBI policy rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from rbi-functions-domain.json / fii-flows-domain.json",
+      "definition": "The rate the RBI sets against food_inflation and core_inflation; feeds back into bank_credit_growth and consumer_credit_growth.",
+      "external_plug": "rbi-functions-domain.json"
+    },
+    {
+      "id": "political_policy_stability",
+      "label": "Political / policy stability (imported)",
+      "category": "external_plug",
+      "proxy": "imported from fii-flows-domain.json",
+      "definition": "A precondition this graph treats as gating private_capex_cycle and government_capex execution.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Feeds imports and the cost side of core_inflation and food_inflation.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_manufacturing_data",
+      "label": "US manufacturing activity (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Stands in for global goods demand, the proximate driver of India's exports order book.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "inr_strength",
+      "label": "Indian rupee strength (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Lowered there by us_dollar_index strength and outbound em_capital_flows -- both driven by fed_funds_rate hike odds; a weakening rupee here pressures rbi_policy_rate via the currency-defence / imported-inflation channel.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "gsec_yield_level",
+      "label": "10y G-sec yield (imported)",
+      "category": "external_plug",
+      "proxy": "imported from large-cap-bank-domain.json",
+      "definition": "Raised there by policy_rate_cycle, a term / fiscal premium and tighter system_liquidity (RBI OMO sales, VRRR, CRR); here it is the market-priced path of rbi_policy_rate and the funding-cost leg that transmits to bank_credit_growth.",
+      "external_plug": "large-cap-bank-domain.json"
+    },
+    {
+      "id": "open_market_operations",
+      "label": "RBI open market operations (imported)",
+      "category": "external_plug",
+      "proxy": "imported from rbi-functions-domain.json; read as net outright G-sec sales (+) or purchases (-) by the RBI",
+      "definition": "The RBI's outright sale or purchase of government securities, managing durable liquidity over a longer horizon than daily auctions. Here it is the supply-and-liquidity leg of gsec_yield_level: net sales add bonds for the market to absorb and drain bank funds, net purchases do the reverse.",
+      "external_plug": "rbi-functions-domain.json"
+    },
+    {
+      "id": "fpi_india_debt_flows",
+      "label": "Foreign demand for G-secs (FPI India debt flows, imported)",
+      "category": "external_plug",
+      "proxy": "imported from capital-outflow-destination-domain.json; NSDL FPI debt / FAR net flow into Indian government bonds",
+      "definition": "Net foreign portfolio money buying Indian government bonds (Fully Accessible Route and index-eligible G-secs). Here it is the foreign-demand leg of gsec_yield_level, separate from the domestic banks and insurers that hold most of the stock.",
+      "external_plug": "capital-outflow-destination-domain.json"
+    },
+    {
+      "id": "monsoon_rainfall",
+      "label": "Monsoon rainfall",
+      "category": "exogenous",
+      "proxy": "IMD season rainfall, % of long-period average, spatial distribution",
+      "definition": "The strength and spread of the June-September southwest monsoon. India's single largest weather-driven macro variable; most rain-fed agriculture and reservoir levels for winter irrigation depend on it."
+    },
+    {
+      "id": "agricultural_gva",
+      "label": "Agricultural GVA / farm output",
+      "category": "supply",
+      "proxy": "agriculture + allied real GVA growth, kharif + rabi crop output",
+      "definition": "Real output of the farm sector. Driven by monsoon_rainfall; the income base for rural_demand and a supply-side lever on food_inflation."
+    },
+    {
+      "id": "rural_demand",
+      "label": "Rural consumption demand",
+      "category": "demand",
+      "proxy": "rural FMCG volume growth, tractor and entry-level two-wheeler sales, MGNREGA demand (inverse)",
+      "definition": "Household consumption in rural India. Driven by agricultural_gva and real_wage_growth in farm and non-farm rural work."
+    },
+    {
+      "id": "urban_demand",
+      "label": "Urban consumption demand",
+      "category": "demand",
+      "proxy": "urban FMCG volume growth, passenger-vehicle sales, credit-card spend",
+      "definition": "Household consumption in urban India. Driven by labour_market_health, real_wage_growth and consumer_credit_growth."
+    },
+    {
+      "id": "real_wage_growth",
+      "label": "Real wage growth",
+      "category": "demand",
+      "proxy": "nominal wage growth (organised + informal) minus india_cpi_inflation",
+      "definition": "Growth in household purchasing power net of inflation. Raised by labour_market_health; feeds both rural_demand and urban_demand."
+    },
+    {
+      "id": "labour_market_health",
+      "label": "Labour market health",
+      "category": "demand",
+      "proxy": "PLFS unemployment rate, EPFO net payroll additions, labour-force participation rate",
+      "definition": "The state of job creation and employment. Raised by manufacturing_pmi and services_pmi activity; drives real_wage_growth and urban_demand."
+    },
+    {
+      "id": "consumer_credit_growth",
+      "label": "Consumer / retail credit growth",
+      "category": "credit",
+      "proxy": "personal loan + credit card + consumer-durable loan YoY growth",
+      "definition": "Bank and NBFC lending to households. Lowered by a higher rbi_policy_rate; lets urban_demand run ahead of current income."
+    },
+    {
+      "id": "private_consumption",
+      "label": "Private final consumption",
+      "category": "demand",
+      "proxy": "PFCE growth (real)",
+      "definition": "Aggregate household consumption expenditure, the largest expenditure-side component of india_gdp_growth. Determined by rural_demand and urban_demand together."
+    },
+    {
+      "id": "capacity_utilization",
+      "label": "Capacity utilisation",
+      "category": "supply",
+      "proxy": "RBI OBICUS survey capacity utilisation %",
+      "definition": "The share of installed industrial capacity in use. Raised by private_consumption strength; a precondition that gates whether private_capex_cycle turns."
+    },
+    {
+      "id": "corporate_balance_sheet_health",
+      "label": "Corporate balance-sheet health",
+      "category": "credit",
+      "proxy": "aggregate corporate debt/EBITDA, interest-coverage ratio",
+      "definition": "The leverage and debt-servicing capacity of the listed and unlisted corporate sector. Raised by an improving private_capex_cycle payoff; gates both private_capex_cycle funding and asset_quality_cycle."
+    },
+    {
+      "id": "private_capex_cycle",
+      "label": "Private capex cycle",
+      "category": "investment",
+      "proxy": "new investment announcements (CMIE Capex), private project completions",
+      "definition": "The pace of private-sector fixed-investment commitment and execution. Gated by capacity_utilization headroom and corporate_balance_sheet_health; funded in part by bank_credit_growth; a direct input to india_gdp_growth."
+    },
+    {
+      "id": "government_capex",
+      "label": "Government capex",
+      "category": "investment",
+      "proxy": "central + state capital expenditure, budget capex allocation and utilisation",
+      "definition": "Public-sector fixed investment spending. Constrained by india_fiscal_deficit; crowds in private_capex_cycle via demand and infrastructure multipliers."
+    },
+    {
+      "id": "bank_credit_growth",
+      "label": "Bank credit growth (corporate)",
+      "category": "credit",
+      "proxy": "non-food bank credit YoY growth, corporate loan book growth",
+      "definition": "Bank lending growth to the corporate sector. Lowered by a higher rbi_policy_rate and a deteriorating asset_quality_cycle; funds private_capex_cycle."
+    },
+    {
+      "id": "asset_quality_cycle",
+      "label": "Bank asset-quality cycle",
+      "category": "credit",
+      "proxy": "gross NPA ratio, slippage ratio, restructured-book share",
+      "definition": "The state of loan-book stress in the banking system. Lowered (improved) by strong corporate_balance_sheet_health; a deteriorating cycle makes bank_credit_growth supply-constrained regardless of demand."
+    },
+    {
+      "id": "manufacturing_pmi",
+      "label": "Manufacturing PMI",
+      "category": "supply",
+      "proxy": "S&P Global India Manufacturing PMI",
+      "definition": "A monthly survey-based leading indicator of factory-sector activity, new orders and employment intentions. Raised by exports order flow; leads iip_growth."
+    },
+    {
+      "id": "services_pmi",
+      "label": "Services PMI",
+      "category": "supply",
+      "proxy": "S&P Global India Services PMI",
+      "definition": "A monthly survey-based leading indicator of services-sector activity. Raised by private_consumption strength; India's largest GVA share, so a leading read on india_gdp_growth."
+    },
+    {
+      "id": "iip_growth",
+      "label": "Index of Industrial Production growth",
+      "category": "supply",
+      "proxy": "IIP YoY growth (mining + manufacturing + electricity)",
+      "definition": "The hard-data confirmation of industrial-sector output growth. Signalled in advance by manufacturing_pmi; a direct input to india_gdp_growth."
+    },
+    {
+      "id": "exports",
+      "label": "India exports",
+      "category": "external",
+      "proxy": "merchandise + services export growth (USD)",
+      "definition": "Goods and services sold abroad. Raised by global goods demand (us_manufacturing_data); a direct input to india_gdp_growth and a reducer of india_current_account_deficit."
+    },
+    {
+      "id": "imports",
+      "label": "India imports",
+      "category": "external",
+      "proxy": "merchandise import growth ex gold (USD)",
+      "definition": "Goods bought from abroad. Raised by crude_oil_price and by domestic demand for capital and intermediate goods; a widener of india_current_account_deficit."
+    },
+    {
+      "id": "gst_collections",
+      "label": "GST collections",
+      "category": "fiscal",
+      "proxy": "monthly gross GST collection, YoY growth",
+      "definition": "Monthly gross Goods and Services Tax revenue. Raised by private_consumption; a real-time read on formal-economy activity and the base of tax_revenue_buoyancy."
+    },
+    {
+      "id": "tax_revenue_buoyancy",
+      "label": "Tax revenue buoyancy",
+      "category": "fiscal",
+      "proxy": "tax revenue growth / nominal GDP growth ratio",
+      "definition": "How fast tax collections grow relative to nominal GDP. Raised by gst_collections strength; a buoyancy above 1 eases india_fiscal_deficit without a rate or spending change."
+    },
+    {
+      "id": "food_inflation",
+      "label": "Food inflation",
+      "category": "macro_data",
+      "proxy": "CPI food and beverages sub-index, YoY",
+      "definition": "The food component of consumer inflation. Lowered by a strong monsoon_rainfall via agricultural_gva supply; a volatile, largely supply-side half of india_cpi_inflation."
+    },
+    {
+      "id": "core_inflation",
+      "label": "Core inflation",
+      "category": "macro_data",
+      "proxy": "CPI ex food and fuel, YoY",
+      "definition": "The demand-driven, stickier component of consumer inflation. Raised by strengthening private_consumption; the component rbi_policy_rate is actually calibrated against."
+    }
+  ],
+  "edges": [
+    {
+      "from": "monsoon_rainfall",
+      "to": "agricultural_gva",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Roughly half of India's cropped area is rain-fed; a normal-to-above-normal, well-spread monsoon lifts kharif sowing and yields directly."
+    },
+    {
+      "from": "monsoon_rainfall",
+      "to": "food_inflation",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A good, well-distributed monsoon eases vegetable and cereal supply pressure into the following two to three quarters; a deficient or erratic one is the single biggest food-inflation shock."
+    },
+    {
+      "from": "agricultural_gva",
+      "to": "rural_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Farm income is the primary determinant of rural household purchasing power for both farm and non-farm rural spending."
+    },
+    {
+      "from": "agricultural_gva",
+      "to": "india_gdp_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Agriculture is a direct expenditure-side and production-side component of GDP."
+    },
+    {
+      "from": "labour_market_health",
+      "to": "real_wage_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A tighter labour market with rising payroll additions lets nominal wages outrun inflation."
+    },
+    {
+      "from": "labour_market_health",
+      "to": "urban_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Job creation and income security are the base determinant of urban discretionary spending."
+    },
+    {
+      "from": "real_wage_growth",
+      "to": "urban_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Purchasing-power growth net of inflation converts directly into spending capacity."
+    },
+    {
+      "from": "real_wage_growth",
+      "to": "rural_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Non-farm rural wages (construction, MGNREGA-adjacent work) add to farm income as a rural spending base."
+    },
+    {
+      "from": "consumer_credit_growth",
+      "to": "urban_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Personal loans and credit cards let urban households spend ahead of current income, especially on durables and discretionary categories."
+    },
+    {
+      "from": "rbi_policy_rate",
+      "to": "consumer_credit_growth",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher policy rate raises EMI cost and lending rates on personal and consumer loans, cooling demand for them."
+    },
+    {
+      "from": "rural_demand",
+      "to": "private_consumption",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rural India is roughly a third to two-fifths of aggregate consumption; it is a direct additive component."
+    },
+    {
+      "from": "urban_demand",
+      "to": "private_consumption",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Urban India is the larger, discretionary-heavy share of aggregate consumption; a direct additive component."
+    },
+    {
+      "from": "private_consumption",
+      "to": "india_gdp_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "PFCE is the single largest expenditure-side component of GDP, typically 55-60% of the total."
+    },
+    {
+      "from": "private_consumption",
+      "to": "core_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Demand-pull: strengthening discretionary and services consumption gives firms pricing power outside the volatile food and fuel basket."
+    },
+    {
+      "from": "food_inflation",
+      "to": "india_cpi_inflation",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Food and beverages carry roughly a 46% weight in the CPI basket -- a formal component of the headline print."
+    },
+    {
+      "from": "core_inflation",
+      "to": "india_cpi_inflation",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The ex-food-and-fuel component is a formal, weighted part of the headline CPI basket."
+    },
+    {
+      "from": "india_cpi_inflation",
+      "to": "rbi_policy_rate",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Inflation running above or near the top of the RBI's target band pushes the MPC toward hikes or a longer on-hold stance."
+    },
+    {
+      "from": "core_inflation",
+      "to": "rbi_policy_rate",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The MPC reads core inflation as the demand-driven signal worth reacting to, distinct from a food-price supply shock it typically looks through."
+    },
+    {
+      "from": "capacity_utilization",
+      "to": "private_capex_cycle",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Firms have little reason to add fresh capacity while existing plant runs well below full utilisation; capex commitments accelerate once utilisation approaches the mid-to-high 70s and above."
+    },
+    {
+      "from": "private_consumption",
+      "to": "capacity_utilization",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Stronger final demand absorbs existing spare capacity, the classic accelerator precondition for new investment."
+    },
+    {
+      "from": "corporate_balance_sheet_health",
+      "to": "private_capex_cycle",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Low leverage and comfortable interest cover let firms self-fund or easily raise debt for expansion; a stressed balance sheet defers capex regardless of demand."
+    },
+    {
+      "from": "bank_credit_growth",
+      "to": "private_capex_cycle",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Bank term lending is a primary external funding source for capacity expansion, especially for firms without balance-sheet headroom."
+    },
+    {
+      "from": "government_capex",
+      "to": "private_capex_cycle",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Public infrastructure spend crowds in private investment through demand for ancillary capacity and improved logistics / connectivity."
+    },
+    {
+      "from": "political_policy_stability",
+      "to": "private_capex_cycle",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Multi-year capex commitments need regulatory and policy predictability; uncertainty is a common reason cited for delayed investment decisions even with balance-sheet and demand headroom in place."
+    },
+    {
+      "from": "political_policy_stability",
+      "to": "government_capex",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Continuity of government reduces the risk of capex-budget disruption or reallocation toward populist revenue spending."
+    },
+    {
+      "from": "india_fiscal_deficit",
+      "to": "government_capex",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A binding fiscal-deficit glide path caps the capital-expenditure envelope available in the annual budget."
+    },
+    {
+      "from": "tax_revenue_buoyancy",
+      "to": "india_fiscal_deficit",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Tax collections growing faster than nominal GDP ease the deficit without needing a spending cut or a rate change."
+    },
+    {
+      "from": "gst_collections",
+      "to": "tax_revenue_buoyancy",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "GST is the largest single indirect-tax stream; strong monthly collections growth lifts aggregate tax buoyancy."
+    },
+    {
+      "from": "private_consumption",
+      "to": "gst_collections",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Consumption expenditure is the tax base GST is levied on; stronger consumption mechanically lifts collections."
+    },
+    {
+      "from": "private_capex_cycle",
+      "to": "india_gdp_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Gross fixed capital formation is a direct expenditure-side component of GDP and the highest-multiplier one."
+    },
+    {
+      "from": "private_capex_cycle",
+      "to": "corporate_balance_sheet_health",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Capacity added ahead of the cycle raises future earnings and cash generation once utilisation catches up, improving leverage ratios with a lag."
+    },
+    {
+      "from": "rbi_policy_rate",
+      "to": "bank_credit_growth",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher policy rate raises the cost of bank borrowing for corporates and dampens loan demand."
+    },
+    {
+      "from": "asset_quality_cycle",
+      "to": "bank_credit_growth",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Rising NPAs and slippages make banks risk-averse and raise provisioning drag, constraining fresh lending regardless of demand."
+    },
+    {
+      "from": "corporate_balance_sheet_health",
+      "to": "asset_quality_cycle",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Healthier corporate leverage and interest cover reduce the probability of default and slippage into the bad-loan book."
+    },
+    {
+      "from": "manufacturing_pmi",
+      "to": "iip_growth",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The survey-based new-orders and output sub-indices lead the hard-data industrial production print by one to two months."
+    },
+    {
+      "from": "manufacturing_pmi",
+      "to": "labour_market_health",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The PMI employment sub-index tracks factory-sector hiring intentions."
+    },
+    {
+      "from": "services_pmi",
+      "to": "labour_market_health",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Services is India's largest employment-generating sector; the PMI employment sub-index tracks its hiring intentions."
+    },
+    {
+      "from": "services_pmi",
+      "to": "india_gdp_growth",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Services contribute over half of India's GVA; the monthly survey leads the quarterly GDP print."
+    },
+    {
+      "from": "iip_growth",
+      "to": "india_gdp_growth",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Industrial output growth is a monthly proxy for the industry-sector component of quarterly GDP."
+    },
+    {
+      "from": "private_consumption",
+      "to": "services_pmi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Domestic demand for trade, transport, financial and other services is the primary driver of services-sector activity."
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "exports",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "US and, by extension, global goods-sector demand is a leading indicator of India's merchandise export order book."
+    },
+    {
+      "from": "exports",
+      "to": "manufacturing_pmi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Export orders are a direct sub-component of the PMI new-orders index."
+    },
+    {
+      "from": "exports",
+      "to": "india_gdp_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Net exports are a direct expenditure-side component of GDP."
+    },
+    {
+      "from": "exports",
+      "to": "india_current_account_deficit",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher export receipts directly narrow the trade and current-account gap."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "imports",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "India imports roughly 85% of its crude; a higher price mechanically raises the oil-import bill."
+    },
+    {
+      "from": "imports",
+      "to": "india_current_account_deficit",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Higher import payments directly widen the trade and current-account gap."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "core_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Fuel and transport costs pass through into the prices of a wide range of non-food goods and services."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "food_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Higher diesel and fertiliser (naphtha/gas-linked) costs raise farm-to-market transport and input costs, a secondary and weaker channel than the monsoon one."
+    },
+    {
+      "from": "inr_strength",
+      "to": "rbi_policy_rate",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A weakening rupee (falling inr_strength) pressures the RBI toward holding or hiking to defend the currency and contain imported inflation, even when domestic growth would otherwise argue for easing; a strengthening rupee removes that constraint. Distinct from the india_cpi_inflation channel -- this is the currency-defence route, live now via fed_funds_rate hike odds pressuring inr_strength (us-macro-domain.json)."
+    },
+    {
+      "from": "rbi_policy_rate",
+      "to": "gsec_yield_level",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 10y anchors on the expected path of the repo rate: a hike plus a 'calibrated tightening' stance lifted it from 7.22% to 7.27% on 7 Oct and to ~7.4% after, and the OMO sales / VRRR / CRR daily-minimum changes tighten the liquidity leg of the same move."
+    },
+    {
+      "from": "india_cpi_inflation",
+      "to": "gsec_yield_level",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher realised and expected inflation raises the real-yield and term premium investors demand independently of the repo rate; the channel runs through inflation expectations, not the policy move itself."
+    },
+    {
+      "from": "india_fiscal_deficit",
+      "to": "gsec_yield_level",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A wider deficit means a larger G-sec supply to absorb, lifting the term premium unless the RBI or domestic institutions soak it up."
+    },
+    {
+      "from": "inr_strength",
+      "to": "gsec_yield_level",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A weaker rupee (falling inr_strength) cuts foreign demand for G-secs and adds imported-inflation risk, pushing yields up; a stronger rupee does the reverse."
+    },
+    {
+      "from": "gsec_yield_level",
+      "to": "bank_credit_growth",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A higher 10y raises banks' marginal funding and lending-rate benchmarks and marks down their G-sec books, constraining loan growth at the margin; the repo transmits through this term rate, not only the overnight rate."
+    },
+    {
+      "from": "open_market_operations",
+      "to": "gsec_yield_level",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Net OMO sales add duration supply and drain bank liquidity, so the 10y rises; net purchases (the reverse reading) cap it. This is the RBI's direct hand on the yield separate from the repo rate, and the one the 2026-10 OMO sales / VRRR / CRR tightening ran through."
+    },
+    {
+      "from": "fpi_india_debt_flows",
+      "to": "gsec_yield_level",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Foreign buying of G-secs adds marginal demand and lowers the 10y; sustained selling removes it. Not additive to the inr_strength edge above: a weaker rupee already works partly through this channel, so a run that reads both should not count the same outflow twice."
+    }
+  ]
+}

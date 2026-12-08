@@ -1,0 +1,819 @@
+{
+  "meta": {
+    "title": "US midterms: Democratic win, gold and the AI cycle — ontology graph",
+    "as_of": "2026-11-04",
+    "frame": "A standalone graph on the same schema, for reading how a Democratic Congress (House called 11-03, Senate pending) acts on two assets at once. Gold's channel runs through gridlock, the deficit, term premium, real yields, the dollar and tariffs. The AI cycle's channel runs through data-center tax and compute-tax proposals, oversight, state moratoria and electricity-price backlash. The two meet in ai_gold_link_regime: whether an AI sell-off pulls gold down (deleveraging) or lifts it (falling yields). Drivers enter as external_plug nodes from their owner files. A war layer reads the US-Iran war (iran_war_state, hormuz_supply_disruption, diplomacy_signal) into gold through crude, inflation and the real yield, classified by war_gold_channel_regime, with geopolitical_response_rule as the handling rule. Terminal node midterm_gold_ai_state. Living watch_next in the SQLite store. Reference material for a conservative holder, not an entry-timing tool.",
+    "seed_terms": [
+      "dem_congressional_control",
+      "divided_government_gridlock",
+      "ai_regulation_headline_risk",
+      "ai_gold_link_regime",
+      "midterm_gold_ai_state"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target.",
+      "bullish_signals": [
+        "real yield falling and dollar weaker on the day AI sells off (rates link)",
+        "Senate stays Republican, keeping the veto and subpoena limits",
+        "state moratoria stall at the ballot",
+        "headline risk fades with no bill advancing"
+      ],
+      "bearish_signals": [
+        "gold and Nasdaq both down with yields flat or up (deleveraging link)",
+        "debt-ceiling showdown lifts term premium",
+        "Senate flips, adding subpoena and budget leverage",
+        "a compute-tax bill gains Republican cosponsors"
+      ]
+    }
+  },
+  "relation_types": {
+    "dictates_response": "the source regime or persistence estimate determines the target overlay action",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "classifies": "source (a cross-asset tell or its sign) identifies the target drawdown regime; no causal claim, a diagnostic mapping",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "dampens": "an increase in the source causally pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "drives": "an increase in the source causally pushes the target",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "exposes": "source creates or widens a structural vulnerability in the target that need not fire immediately but can trigger sharply",
+    "masks": "source hides the target's true state from an observer, making it look healthier or clearer than it is, without changing the underlying position",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "suppresses": "source mechanically dampens the target's normal behaviour (liquidity, price discovery) independent of fundamentals"
+  },
+  "nodes": [
+    {
+      "id": "gold_price",
+      "label": "Gold price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Spot gold in USD; the asset whose reaction to a Democratic Congress is being read.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_fiscal_deficit",
+      "label": "US fiscal deficit (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Federal deficit, about 6% of GDP; new deficit-expanding legislation raises it.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_term_premium",
+      "label": "US term premium (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Extra yield demanded to hold long Treasuries; rises on deficit and debt-ceiling risk.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Nominal Treasury yields; the 10y near 5% was the 10-28 to 10-30 gold pressure.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_real_interest_rate",
+      "label": "US real rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Opportunity cost of holding gold; its sign on a break day separates rates from deleveraging.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US dollar index (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Dollar strength; a weaker dollar lifts gold.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_inflation",
+      "label": "US inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Consumer price inflation; tariffs feed it.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "geopolitical_risk",
+      "label": "Geopolitical risk (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "War and talks risk (US-Iran) that can swamp an election signal in gold.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "fed_hike_probability",
+      "label": "Fed hike probability (imported)",
+      "category": "external_plug",
+      "proxy": "imported from fed-rate-hike-signal-domain.json",
+      "definition": "Odds of a Fed rate hike; the main gold driver in the late-October break.",
+      "external_plug": "fed-rate-hike-signal-domain.json"
+    },
+    {
+      "id": "electricity_price_inflation",
+      "label": "Electricity price inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ai-capex-cycle-domain.json",
+      "definition": "Power bills rising with data-center load; the household-level source of the data-center backlash.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "datacenter_construction_capacity",
+      "label": "Data-center construction capacity (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ai-capex-cycle-domain.json",
+      "definition": "Buildable data-center capacity; permits and moratoria constrain it.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "neocloud_capex",
+      "label": "Neocloud capex (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ai-capex-cycle-domain.json",
+      "definition": "Debt-funded GPU-cloud spend (CoreWeave and peers); the most financing-sensitive capex tier.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_infra_return_on_capital",
+      "label": "AI infra return on capital (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ai-capex-cycle-domain.json",
+      "definition": "Return on AI infrastructure spend after tax and power cost; taxes and cost inflation erode it.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_investor_sentiment",
+      "label": "AI investor sentiment (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ai-capex-cycle-domain.json",
+      "definition": "Investor appetite for AI equities; policy headlines move it first.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI capex cycle trajectory (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ai-capex-cycle-domain.json",
+      "definition": "Whether AI infrastructure spend expands, plateaus or draws down.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI capex bubble risk (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ai-capex-cycle-domain.json",
+      "definition": "Fragility of the AI spend base awaiting a trigger; regulation is a candidate trigger.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "forced_deleveraging",
+      "label": "Forced deleveraging (imported)",
+      "category": "external_plug",
+      "proxy": "imported from equity-drawdown-classifier-domain.json",
+      "definition": "Margin-driven selling across assets, gold included, independent of each asset's own fundamentals.",
+      "external_plug": "equity-drawdown-classifier-domain.json"
+    },
+    {
+      "id": "gold_selloff_driver_regime",
+      "label": "Gold selloff driver regime (imported)",
+      "category": "external_plug",
+      "proxy": "imported from gold-price-action-domain.json",
+      "definition": "Classification of a gold fall as rates-driven, deleveraging or a failed safe haven.",
+      "external_plug": "gold-price-action-domain.json"
+    },
+    {
+      "id": "dem_congressional_control",
+      "label": "Democratic control of Congress",
+      "category": "political",
+      "proxy": "House called for Democrats 11-03; Senate count pending",
+      "definition": "The election outcome itself. House projected Democratic; Senate not yet called, so control may be one chamber or both."
+    },
+    {
+      "id": "senate_control_uncertainty",
+      "label": "Senate control uncertainty",
+      "category": "signal",
+      "proxy": "Senate races uncalled; sources disagree",
+      "definition": "Whether Democrats hold only the House or both chambers. A House-only result keeps the Senate as a confirmation and veto-override block; both chambers add subpoena and budget leverage."
+    },
+    {
+      "id": "divided_government_gridlock",
+      "label": "Divided-government gridlock",
+      "category": "consequence",
+      "proxy": "Democratic Congress against a Republican president",
+      "definition": "Congress and the White House held by opposing parties, so major new legislation stalls and each side leans on executive action, vetoes and budget deadlines."
+    },
+    {
+      "id": "presidential_veto_ceiling",
+      "label": "Presidential veto ceiling",
+      "category": "rule",
+      "proxy": "Democrats lack two-thirds in both chambers",
+      "definition": "A veto cannot be overridden without a two-thirds majority, so Democratic bills reach the White House as signals, not law."
+    },
+    {
+      "id": "executive_action_substitution",
+      "label": "Executive-action substitution",
+      "category": "policy_action",
+      "proxy": "Tariffs and AI orders by executive order",
+      "definition": "With Congress blocked, the president reaches for policy that needs no vote, so tariffs and AI permitting rules survive a Democratic House."
+    },
+    {
+      "id": "congressional_oversight_investigations",
+      "label": "Congressional oversight and investigations",
+      "category": "compliance",
+      "proxy": "Subpoenas and hearings on AI firms and administration",
+      "definition": "A Democratic majority gains subpoena and hearing power, aimed at Big Tech, AI safety incidents and administration actions."
+    },
+    {
+      "id": "debt_ceiling_budget_showdown",
+      "label": "Debt-ceiling and budget showdown",
+      "category": "fiscal",
+      "proxy": "Divided Congress uses budget deadlines as leverage",
+      "definition": "Funding deadlines and the debt limit become bargaining chips under divided government; the dispute itself adds term-premium risk."
+    },
+    {
+      "id": "tariff_policy_softening",
+      "label": "Tariff softening on consumer goods",
+      "category": "policy",
+      "proxy": "Democrats favour cutting consumer-good tariffs, protecting manufacturing",
+      "definition": "Pressure to lower tariffs on consumer goods while keeping them on key manufacturing. Weak, because executive tariffs need no vote."
+    },
+    {
+      "id": "datacenter_tax_rollback_proposals",
+      "label": "Data-center tax-break rollback proposals",
+      "category": "policy",
+      "proxy": "About six Democratic bills",
+      "definition": "Bills to repeal data-center tax breaks. Foreshadow a 2029 agenda; blocked now by the veto ceiling."
+    },
+    {
+      "id": "compute_excess_profit_tax_proposals",
+      "label": "Compute and AI excess-profit tax proposals",
+      "category": "policy",
+      "proxy": "Tax on computing power and AI usage",
+      "definition": "Proposals to tax compute or AI profits; data-center REITs and neoclouds are the most exposed."
+    },
+    {
+      "id": "datacenter_moratoria_state_level",
+      "label": "State-level data-center moratoria",
+      "category": "policy_action",
+      "proxy": "Texas permitting halt; 41 ballot measures in 10 states",
+      "definition": "State and local permit halts, bans and ballot measures. These bite now, unlike federal bills."
+    },
+    {
+      "id": "datacenter_voter_backlash",
+      "label": "Data-center voter backlash",
+      "category": "sentiment",
+      "proxy": "63% oppose a nearby data center; 13% support (CNBC)",
+      "definition": "Local opposition driven by power bills, water and land use; it made AI an election issue."
+    },
+    {
+      "id": "ai_regulation_headline_risk",
+      "label": "AI regulation headline risk",
+      "category": "risk",
+      "proxy": "Investigations, tax bills, moratoria",
+      "definition": "The flow of policy headlines hitting AI equities regardless of whether any law passes."
+    },
+    {
+      "id": "legislative_horizon_2029",
+      "label": "Legislative horizon 2029",
+      "category": "structural",
+      "proxy": "Morgan Stanley: midterms set up 2029, not now",
+      "definition": "The earliest realistic date for enacted limits on AI buildout. Separates headline damage now from earnings damage later."
+    },
+    {
+      "id": "neocloud_financing_exposure",
+      "label": "Neocloud financing exposure",
+      "category": "financing",
+      "proxy": "Oracle, CoreWeave and data-center REITs",
+      "definition": "How much of a company's AI spend depends on debt and tax-advantaged real estate, so a policy or funding shock reaches it first."
+    },
+    {
+      "id": "ai_gold_link_regime",
+      "label": "AI-to-gold link regime",
+      "category": "regime",
+      "proxy": "Deleveraging regime vs rates regime",
+      "definition": "How an AI sell-off passes to gold. In a deleveraging regime gold is sold with equities. In a rates regime weaker AI lowers yields and lifts gold. Read from the sign of the real yield on the day."
+    },
+    {
+      "id": "midterm_gold_ai_state",
+      "label": "Midterm gold and AI state",
+      "category": "outcome",
+      "proxy": "Gold firm on yields vs gold sold with AI",
+      "definition": "The terminal node: where gold and the AI cycle stand relative to each other after a Democratic win, with the AI-to-gold link regime as the deciding input."
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "USD price of Brent and WTI; the channel through which the Iran war reaches inflation, yields and gold.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "iran_war_state",
+      "label": "Iran war state",
+      "category": "exogenous",
+      "proxy": "Ceasefire, talks or open conflict",
+      "definition": "Where the US-Iran war stands: whether a ceasefire holds, whether talks are live, whether the Strait of Hormuz is open and whether strikes continue. As of 2026-11-03: no ceasefire in force, strait closed, indirect talks on enriched uranium, limited US strikes reported."
+    },
+    {
+      "id": "hormuz_supply_disruption",
+      "label": "Hormuz supply disruption",
+      "category": "supply",
+      "proxy": "Share of Gulf crude and LNG that cannot transit",
+      "definition": "Physical loss of Gulf export flow while the Strait of Hormuz is shut or tolled; the part of the war that moves oil by barrels rather than by headline."
+    },
+    {
+      "id": "diplomacy_signal",
+      "label": "Diplomacy signal",
+      "category": "signal",
+      "proxy": "Talks, mediator and ceasefire headlines",
+      "definition": "Statements and mediator moves that point to a settlement (US and Iranian leaders open to talks, Qatar or Oman mediation) or away from it. Unconfirmed reports of progress took Brent down more than 7% in one session."
+    },
+    {
+      "id": "war_gold_channel_regime",
+      "label": "War-to-gold channel regime",
+      "category": "regime",
+      "proxy": "Safe-haven bid vs oil-inflation yield drag",
+      "definition": "How a war headline reaches gold. In a safe-haven regime gold rises with oil and falls on peace. In an oil-inflation regime dearer crude lifts inflation, hike odds and the real yield, so gold falls while the war worsens. Read from the sign of the real yield on a war-headline day."
+    },
+    {
+      "id": "geopolitical_response_rule",
+      "label": "Geopolitical response rule",
+      "category": "rule",
+      "proxy": "How a conservative holder acts on war headlines",
+      "definition": "The handling rule for a headline-driven war: do not act on an unconfirmed headline or an intraday spike; judge the move on settled bars; read gold through the real yield, not through the war story; add no exposure into an oil spike; a held position changes only on a falsifier or an allocation band, never on a headline."
+    }
+  ],
+  "edges": [
+    {
+      "from": "senate_control_uncertainty",
+      "to": "dem_congressional_control",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Senate outcome sets whether control is one chamber or both."
+    },
+    {
+      "from": "dem_congressional_control",
+      "to": "divided_government_gridlock",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A Democratic Congress against a Republican president is divided government by definition."
+    },
+    {
+      "from": "presidential_veto_ceiling",
+      "to": "datacenter_tax_rollback_proposals",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A veto without a two-thirds override stops the bill becoming law."
+    },
+    {
+      "from": "presidential_veto_ceiling",
+      "to": "compute_excess_profit_tax_proposals",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Same veto ceiling blocks the compute tax."
+    },
+    {
+      "from": "presidential_veto_ceiling",
+      "to": "tariff_policy_softening",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Tariff-limiting bills face a veto."
+    },
+    {
+      "from": "divided_government_gridlock",
+      "to": "us_fiscal_deficit",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Fewer new tax cuts and spending bills pass; bond watchers doubt it fixes a 6% deficit."
+    },
+    {
+      "from": "divided_government_gridlock",
+      "to": "debt_ceiling_budget_showdown",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Budget deadlines become leverage under divided control."
+    },
+    {
+      "from": "debt_ceiling_budget_showdown",
+      "to": "us_term_premium",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Standoff risk lifts the premium for holding long bonds."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_term_premium",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Larger issuance and deficits demand more term premium."
+    },
+    {
+      "from": "us_term_premium",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Term premium is a component of long yields."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_real_interest_rate",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Nominal yields less inflation expectations."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_dollar_index",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher US yields attract capital into the dollar."
+    },
+    {
+      "from": "us_real_interest_rate",
+      "to": "gold_price",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Gold pays nothing, so higher real yields raise the cost of holding it."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "gold_price",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A stronger dollar makes dollar gold dearer abroad."
+    },
+    {
+      "from": "dem_congressional_control",
+      "to": "tariff_policy_softening",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Democrats lean to cutting consumer-good tariffs, but cannot force it."
+    },
+    {
+      "from": "executive_action_substitution",
+      "to": "tariff_policy_softening",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Tariffs set by executive order survive a Democratic House."
+    },
+    {
+      "from": "divided_government_gridlock",
+      "to": "executive_action_substitution",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A blocked president turns to unilateral action."
+    },
+    {
+      "from": "tariff_policy_softening",
+      "to": "us_inflation",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Lower consumer-good tariffs ease goods prices."
+    },
+    {
+      "from": "us_inflation",
+      "to": "fed_hike_probability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Hotter inflation raises hike odds."
+    },
+    {
+      "from": "fed_hike_probability",
+      "to": "us_real_interest_rate",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Higher expected policy path lifts real yields."
+    },
+    {
+      "from": "dem_congressional_control",
+      "to": "congressional_oversight_investigations",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Majority control brings subpoena and hearing power."
+    },
+    {
+      "from": "congressional_oversight_investigations",
+      "to": "ai_regulation_headline_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Hearings and probes into AI firms create headlines."
+    },
+    {
+      "from": "dem_congressional_control",
+      "to": "datacenter_tax_rollback_proposals",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Roughly six bills are already drafted."
+    },
+    {
+      "from": "dem_congressional_control",
+      "to": "compute_excess_profit_tax_proposals",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Compute and excess-profit taxes are in the Democratic menu."
+    },
+    {
+      "from": "datacenter_tax_rollback_proposals",
+      "to": "ai_regulation_headline_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Each bill is a headline whether or not it passes."
+    },
+    {
+      "from": "compute_excess_profit_tax_proposals",
+      "to": "ai_regulation_headline_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Compute-tax talk targets neoclouds and data-center REITs."
+    },
+    {
+      "from": "datacenter_tax_rollback_proposals",
+      "to": "neocloud_financing_exposure",
+      "relation": "exposes",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Real-estate-structured and debt-funded builders lose most from lost tax breaks."
+    },
+    {
+      "from": "compute_excess_profit_tax_proposals",
+      "to": "ai_infra_return_on_capital",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A tax on compute or AI profit would cut after-tax return, if enacted."
+    },
+    {
+      "from": "legislative_horizon_2029",
+      "to": "ai_infra_return_on_capital",
+      "relation": "calibrates",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Enacted limits are years away, so earnings damage lags headline damage."
+    },
+    {
+      "from": "neocloud_financing_exposure",
+      "to": "neocloud_capex",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher funding and tax cost reduces debt-funded spend."
+    },
+    {
+      "from": "electricity_price_inflation",
+      "to": "datacenter_voter_backlash",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Power bills are the household link to data centers."
+    },
+    {
+      "from": "datacenter_voter_backlash",
+      "to": "datacenter_moratoria_state_level",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Local opposition turns into permit halts and ballot measures."
+    },
+    {
+      "from": "datacenter_voter_backlash",
+      "to": "dem_congressional_control",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "The data-center issue added to the Democratic vote."
+    },
+    {
+      "from": "datacenter_moratoria_state_level",
+      "to": "datacenter_construction_capacity",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Permit halts cap buildable capacity."
+    },
+    {
+      "from": "datacenter_construction_capacity",
+      "to": "ai_capex_cycle_trajectory",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Capacity that cannot be built caps spend."
+    },
+    {
+      "from": "ai_regulation_headline_risk",
+      "to": "ai_investor_sentiment",
+      "relation": "suppresses",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Election night: Nasdaq futures about -2%, Oracle and CoreWeave lower."
+    },
+    {
+      "from": "ai_regulation_headline_risk",
+      "to": "ai_capex_bubble_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Regulation is a candidate trigger for a fragile base."
+    },
+    {
+      "from": "ai_investor_sentiment",
+      "to": "forced_deleveraging",
+      "relation": "suppresses",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Falling AI sentiment starts margin-driven selling across assets."
+    },
+    {
+      "from": "forced_deleveraging",
+      "to": "gold_price",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "10-22 and 10-30: gold sold with equities as margin was raised."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "us_treasury_yields",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A weaker capex path is a growth scare that lowers yields, helping gold."
+    },
+    {
+      "from": "gold_selloff_driver_regime",
+      "to": "ai_gold_link_regime",
+      "relation": "classifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The sign of the real yield on a break day tells which link is live."
+    },
+    {
+      "from": "ai_gold_link_regime",
+      "to": "midterm_gold_ai_state",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Deleveraging makes gold fall with AI; the rates link makes it rise as AI falls."
+    },
+    {
+      "from": "divided_government_gridlock",
+      "to": "midterm_gold_ai_state",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Gridlock lowers the yield channel against gold."
+    },
+    {
+      "from": "ai_regulation_headline_risk",
+      "to": "midterm_gold_ai_state",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Headline pressure on AI feeds the deleveraging risk."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "midterm_gold_ai_state",
+      "relation": "masks",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "US-Iran headlines can swamp an election signal in gold."
+    },
+    {
+      "from": "iran_war_state",
+      "to": "hormuz_supply_disruption",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A closed or tolled strait removes Gulf barrels from the market."
+    },
+    {
+      "from": "hormuz_supply_disruption",
+      "to": "crude_oil_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Lost supply lifts the oil price; Brent was 112 on 10-30 against a wartime low of about 71 in a ceasefire spell."
+    },
+    {
+      "from": "diplomacy_signal",
+      "to": "iran_war_state",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Credible talks lower the odds of escalation and reopen the strait."
+    },
+    {
+      "from": "diplomacy_signal",
+      "to": "crude_oil_price",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Openness to talks cut Brent more than 7% on 11-02 before a strike report bounced it."
+    },
+    {
+      "from": "iran_war_state",
+      "to": "geopolitical_risk",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The war is the live source of the imported geopolitical risk premium."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "gold_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Safe-haven bid during conflict; local copy of the us-macro edge so the plug carries its own edge."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "us_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Energy is a direct headline-CPI component; local copy of the us-macro edge."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "forced_deleveraging",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "War shocks push leveraged holders to sell liquid assets, gold included."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "war_gold_channel_regime",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A rising oil price with a rising real yield marks the oil-inflation regime."
+    },
+    {
+      "from": "us_real_interest_rate",
+      "to": "war_gold_channel_regime",
+      "relation": "classifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The sign of the real yield on a war-headline day tells which channel is live."
+    },
+    {
+      "from": "war_gold_channel_regime",
+      "to": "midterm_gold_ai_state",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Safe-haven regime lifts gold with the war; oil-inflation regime sells it, and can mask the midterm signal either way."
+    },
+    {
+      "from": "war_gold_channel_regime",
+      "to": "geopolitical_response_rule",
+      "relation": "dictates_response",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The live channel decides what a holder does: in the oil-inflation regime a war headline is not a reason to add gold."
+    },
+    {
+      "from": "geopolitical_response_rule",
+      "to": "midterm_gold_ai_state",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Sets the reference the state is judged against: settled bars and allocation bands, not headlines."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "vsxy",
+  "display_name": "Victoria's Secret & Co.",
+  "yf_ticker": "VSXY",
+  "exchange": "NYSE",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/vsxy.db",
+  "wyckoff_period": "1y",
+  "news_queries": [
+    "Victoria's Secret news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "Victoria's Secret VSXY earnings OR guidance",
+    "Victoria's Secret Hillary Super turnaround",
+    "Victoria's Secret tariff OR sourcing",
+    "Victoria's Secret activist OR BBRC OR Brett Blundy"
+  ],
+  "thesis_mode": "distribution_watch",
+  "sector": {
+    "name": "Specialty Apparel Retail",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "AEO",
+      "ANF",
+      "GAP",
+      "URBN"
+    ],
+    "benchmark_ticker": "XRT",
+    "cap_tier": "mid",
+    "cap_tier_benchmark_ticker": null
+  },
+  "watch_level": 71.72,
+  "watch_level_label": "Automatic-reaction low 2026-09-10; daily close below on 2026-12-03 (69.26), week of 12-04 closed back above (75.92). Range top moved from 102.46 (Aug) to 116.32 (11-09 upthrust)",
+  "invalidation_trigger": "HARD: any weekly close below 57.76 (top of the Mar-May 2026 base) = markdown confirmed. SOFT: two consecutive weekly closes below 71.72 (2026-09-10 AR low) = Sign of Weakness confirmed. Distribution thesis invalidated by a weekly close above 116.32 (2026-11-09 intraday high). Volume is read as evidence of a break's character, not as a gate.",
+  "baseline_date": "2026-09-25",
+  "baseline_notes": "Baseline (2026-09-28 setup; last settled close 82.91 on 09-25 -- 09-28 was intraday at setup and not persisted). Ticker changed VSCO->VSXY 2026-06-02 (same CUSIP). Structure: Sep 2025 low 26.49 -> ~3.8x markup (Mar-May 2026 49-58 base, analyzer's stale 'Distribution-C' levels) -> June breakout 55->88 -> Buying Climax 2026-08-10 (close 99.97, intraday high 102.46) -> Q2 FY26 print 09-03 (EPS beat 0.95 vs 0.75, revenue slight miss, FY rev guide raised to 7.10-7.18B, Q3 op-income guide below consensus) gapped -13% to 73.64 on 7.7M shares (~4x avg) = AR / possible SOW -> AR low 71.72 (09-10) -> rally back to ~83 on shrinking volume (0.9-1.0M, well under 20d avg 2.2M) = weak secondary test toward the BC area. DMAs at baseline: 20DMA 79.4, 50DMA 85.1, 200DMA 65.7. analyze_accumulation(VSXY) still reads the old Mar-Apr range (support 49.18 / resistance 57.76) -- ignore those levels until the analyzer picks up the post-BC range. Distribution_watch chosen by user; stock near multi-year high after a near-4x run (see 'avoid cyclicals near their peak' feedback). US listing: delivery %/shareholding structurally skipped.",
+  "results_history": [
+    {
+      "period": "Q2 FY26",
+      "result_date": "2026-09-03",
+      "headline": "mixed",
+      "stock_reaction_pct": -13.2,
+      "note": "EPS beat, revenue ~$10M miss, Q3 op-income guide below consensus"
+    }
+  ],
+  "sector_context": null
+}

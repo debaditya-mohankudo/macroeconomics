@@ -1,0 +1,44 @@
+{
+ "slug": "cloudflare",
+ "display_name": "Cloudflare, Inc.",
+ "yf_ticker": "NET",
+ "exchange": "NYSE",
+ "nse_url": null,
+ "bse_scrip_code": null,
+ "db_path": "~/project-companion/data/cloudflare.db",
+ "wyckoff_period": "1y",
+ "thesis_mode": "distribution_watch",
+ "sector": {
+  "name": "Edge Network / Security / Developer Platform Software",
+  "cyclicality": "growth",
+  "peer_tickers": [
+   "AKAM",
+   "FSLY",
+   "CRWD",
+   "ZS",
+   "DDOG",
+   "MDB"
+  ],
+  "benchmark_ticker": "IGV",
+  "cap_tier": "large",
+  "cap_tier_benchmark_ticker": "^NDX"
+ },
+ "news_queries": [
+  "Cloudflare news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+  "Cloudflare NET stock",
+  "Cloudflare earnings OR guidance OR RPO",
+  "Cloudflare Workers AI OR Clef OR AI inference OR pay per crawl",
+  "Cloudflare analyst upgrade OR downgrade price target"
+ ],
+ "results_history": [],
+ "sector_context": null,
+ "knowledge_graph": "stock_knowledge_graphs/cloudflare-growth-prospects-domain.json",
+ "baseline_date": "2026-10-05",
+ "baseline_notes": "Config created 2026-10-06, keyed to the 2026-10-05 close 359.49 (+3.0%, 3.17M = 1.0x the 20d avg 3.18M). CORRECTION: a web search snippet quoted NET at ~$242 / $84B -- stale. Real price is 359.49, mkt cap ~$128B. Shape: Feb-23 low 158.83 -> 367.43 high (09-24), +126% in 7 months; month-ends 172 (Feb), 206, 205, 242, 245, 279, 305 (Aug), 347 (Sep). Analyzer: Distribution-C 63 / conf 70, SOS 2026-08-04 close 301.33 -- the 'Distribution' read comes from a range fitted to the pre-markup 177.74-276.82 band, so treat the phase label as low-information in a markup; the actionable structure is a 3-week 345-367 consolidation (09-21 gap-up 351.67 on 3.9M after a 09-18 313.50 low). DMAs: 10 352.63 / 20 336.69 / 50 309.67 / 100 275.78 / 200 236.02 -- fully stacked bullish, price 8.7% above the 20/50 gap-implied trend, 52% above the 200DMA (extended). VPOC 192.59 is 87% below price, i.e. no volume shelf under price within ~40%: a break has no nearby high-volume support. Short volume 47.5% (10-05, no 10d baseline yet, context only). Valuation context (unverified, from search): ~40x EV/FY26 revenue, revenue growth ~31-33%. Cloudflare's own Clef 27B/Clef-flash 9B open-weight models (10-01) are in ontology/ai-decision-models-domain.json. Delivery %, shareholding, F&O do not apply (US listing). Next: Q3 earnings (date unconfirmed, early Nov), a company-specific knowledge graph, and a news pass -- none done at baseline. News pass 2026-10-06: Q2 (08-06) beat-and-raise; 09-09 OpenAI-powered AI security launch +10.1%; 09-26 cross-tenant isolation flaw -2.6%; 10-05 Birthday Week + weak NFP rally to a new high; Deutsche Telekom distribution deal; Cantor Neutral PT $340. Knowledge graph built (see knowledge_graph).",
+ "watch_level": 264.59,
+ "watch_level_label": "0.5 fib 264.59 (11-02 low 263.86 tested it); below sits 0.618 239.63 and the 200DMA 248.94. 2026-11-02: HARD tier already broken (weekly closes 296.30 on 10-16 and 280.70 on 10-30 < 301.33); 20DMA 336.69 and fib 318.20 are now overhead resistance. Q3 earnings 11-05 after US close.",
+ "invalidation_trigger": "TWO TIERS, volume is evidence not a gate. (1) SOFT: two consecutive weekly closes below 318.20 (0.236 fib; also under the 20DMA) = the 3-week 349-367 consolidation resolved down. (2) HARD: any weekly close below 301.33 (08-04 SOS close, breakout origin) = the Aug breakout failed and the markup is a failed SOS. Upside: a daily close above 367.43 (09-24 high) on >=1.5x the 20d average volume (~4.8M) = continuation SOS, not a reason to chase.",
+ "next_watch_dates": {
+  "q3_earnings_est": "unconfirmed (early Nov 2026)"
+ }
+}

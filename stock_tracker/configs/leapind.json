@@ -1,0 +1,35 @@
+{
+  "slug": "leapind",
+  "display_name": "Leap India Limited",
+  "yf_ticker": "LEAPIND.NS",
+"exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=LEAPIND",
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/leapind.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": null,
+  "news_queries": [
+    "Leap India Limited news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "\"Leap India\" block deal OR bulk deal",
+    "Leap India IPO listing OR promoter OR anchor investors",
+    "Leap India promoter governance OR SEBI OR related party"
+  ],
+  "watch_level": null,
+  "watch_level_label": null,
+  "invalidation_trigger": null,
+  "baseline_date": null,
+  "baseline_notes": "IPO listed 2026-08-14 at Rs144.93. Popped to a swing high of Rs172.29 (2026-08-31) then declined steadily to a swing low of Rs128.55 (2026-09-16, -25.4% off the high), before bouncing to Rs147.25 (2026-09-22, +14.6% off the low over 4 sessions). 27 trading days on the tape as of 2026-09-22 -- still not enough for a confident Wyckoff phase (mechanical read: No-Pattern, score 10/confidence 15) or a 20/50 DMA. thesis_mode/watch_level remain deliberately unset per hard rules (don't fabricate a step that hasn't printed); revisit once a real trading range establishes. Q1 FY27 (first as a listed co.): revenue +19% YoY to Rs213.4Cr, PAT +30% YoY to Rs24.7Cr.",
+  "results_history": [],
+  "sector_context": null,
+  "notable_investors": {
+    "notes": "Singapore sovereign wealth fund GIC participated via its subsidiary Gamnat Pte Ltd in Leap India's pre-IPO placement (~Rs371.3Cr round), picking up 1.76Cr shares at Rs159/share (~Rs280Cr). The Monetary Authority of Singapore was also among the ~32 anchor investors in the Rs743.62Cr anchor book ahead of the IPO.",
+    "as_of": "2026-08-18",
+    "sources": ["Outlook Business", "IPO Central", "Kotak Neo"]
+  },
+  "governance_notes": {
+    "notes": "Anchor lock-in: 50% of anchor shares unlocked 2026-09-10 (30 days post-listing), remaining 50% unlock 2026-11-09 (90 days) -- the first unlock date roughly coincides with the acceleration of the Sep decline into the Sep16 low, a plausible supply-overhang explanation worth re-checking against the Nov unlock. Promoter pledge: Sunu Mathew + Matyas Possessiones Private Limited (promoter group) pledged/encumbered 1,98,89,503 shares (5.10% of capital) in favour of Catalyst Trusteeship Limited on 2026-09-07/08 (disclosed 2026-09-11), as security for unlisted promoter-entity NCDs -- a fresh governance flag on a stock with zero prior listed track record; watch for any increase or invocation.",
+    "as_of": "2026-09-22",
+    "sources": ["NSE/BSE Reg 31 disclosure", "web search"]
+  }
+}

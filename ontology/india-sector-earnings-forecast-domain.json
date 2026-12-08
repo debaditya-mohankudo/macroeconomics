@@ -1,0 +1,1266 @@
+{
+  "meta": {
+    "title": "India sector Q2 FY27 earnings forecast -- ontology graph",
+    "as_of": "2026-09-23",
+    "frame": "Forecasts Jul-Sep 2026 (Q2 FY27) sector earnings from the Q1 FY27 base, through the two exogenous shocks of the quarter: crude/diesel elevated all quarter and a deficient El Nino monsoon. Oil splits sectors into beneficiaries (refiners, OMCs after price hikes, upstream capped by levies) and cost-squeezed consumers (cement, paints, chemicals, aviation, FMCG/auto margins); the monsoon acts with a lag through rural income, food inflation and MFI credit.",
+    "seed_terms": [
+      "crude_oil_price",
+      "monsoon_rainfall",
+      "q1_earnings_base",
+      "q2fy27_nifty_earnings_growth"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target. Sector nodes feed the terminal outcome by profit weight.",
+      "beneficiaries": [
+        "sector_oil_gas_refining",
+        "sector_omc",
+        "sector_it",
+        "sector_metals",
+        "sector_telecom",
+        "sector_gold_jewellery (revenue)"
+      ],
+      "squeezed": [
+        "sector_cement",
+        "sector_chemicals_paints",
+        "sector_aviation_logistics",
+        "sector_fmcg (margin)",
+        "sector_auto (margin)"
+      ],
+      "monsoon_lagged": [
+        "sector_agri_inputs",
+        "sector_nbfc_mfi",
+        "sector_fmcg (rural volume)",
+        "sector_auto (tractors, 2W)"
+      ]
+    }
+  },
+  "relation_types": {
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "dampens": "an increase in the source causally pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "distorts": "source technically skews the target's measured value away from the underlying economic reality",
+    "drives": "an increase in the source causally pushes the target",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "transmits_to": "source passes through to the target via a named channel or mechanism"
+  },
+  "nodes": [
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Brent benchmark; the quarter's dominant cost and pricing shock.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "inr_strength",
+      "label": "Rupee strength (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "INR vs USD; weak rupee raises imported-input cost and lifts exporter realisations.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "monsoon_rainfall",
+      "label": "Monsoon rainfall (imported)",
+      "category": "external_plug",
+      "proxy": "imported from india-macro-domain.json",
+      "definition": "Southwest monsoon rainfall vs long-period average, June-September.",
+      "external_plug": "india-macro-domain.json"
+    },
+    {
+      "id": "rural_demand",
+      "label": "Rural demand (imported)",
+      "category": "external_plug",
+      "proxy": "imported from india-macro-domain.json",
+      "definition": "Household consumption in rural India.",
+      "external_plug": "india-macro-domain.json"
+    },
+    {
+      "id": "urban_demand",
+      "label": "Urban demand (imported)",
+      "category": "external_plug",
+      "proxy": "imported from india-macro-domain.json",
+      "definition": "Household consumption in urban India.",
+      "external_plug": "india-macro-domain.json"
+    },
+    {
+      "id": "food_inflation",
+      "label": "Food inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from india-macro-domain.json",
+      "definition": "Food component of CPI.",
+      "external_plug": "india-macro-domain.json"
+    },
+    {
+      "id": "bank_credit_growth",
+      "label": "Bank credit growth (imported)",
+      "category": "external_plug",
+      "proxy": "imported from india-macro-domain.json",
+      "definition": "Year-on-year growth in scheduled-commercial-bank non-food credit.",
+      "external_plug": "india-macro-domain.json"
+    },
+    {
+      "id": "government_capex",
+      "label": "Government capex (imported)",
+      "category": "external_plug",
+      "proxy": "imported from india-macro-domain.json",
+      "definition": "Central + state capital expenditure.",
+      "external_plug": "india-macro-domain.json"
+    },
+    {
+      "id": "rbi_policy_rate",
+      "label": "RBI policy rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from rbi-functions-domain.json",
+      "definition": "The RBI repo rate.",
+      "external_plug": "rbi-functions-domain.json"
+    },
+    {
+      "id": "net_interest_margin",
+      "label": "Net interest margin (imported)",
+      "category": "external_plug",
+      "proxy": "imported from large-cap-bank-domain.json",
+      "definition": "Net interest income over average earning assets.",
+      "external_plug": "large-cap-bank-domain.json"
+    },
+    {
+      "id": "input_cost_inflation",
+      "label": "Input cost inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from indian-fmcg-sector-signal-domain.json",
+      "definition": "Rise in raw-material and packaging costs a manufacturer pays.",
+      "external_plug": "indian-fmcg-sector-signal-domain.json"
+    },
+    {
+      "id": "gold_price",
+      "label": "Gold price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from gold-price-domain.json",
+      "definition": "International gold price in USD.",
+      "external_plug": "gold-price-domain.json"
+    },
+    {
+      "id": "import_duty_gold",
+      "label": "Gold import duty (imported)",
+      "category": "external_plug",
+      "proxy": "imported from indian-gold-jewellery-sector-signal-domain.json",
+      "definition": "Customs duty on gold imports into India.",
+      "external_plug": "indian-gold-jewellery-sector-signal-domain.json"
+    },
+    {
+      "id": "gold_exchange_old_jewellery",
+      "label": "Old-gold exchange share (imported)",
+      "category": "external_plug",
+      "proxy": "imported from indian-gold-jewellery-sector-signal-domain.json",
+      "definition": "Share of jewellery sales paid with customers' old gold instead of cash.",
+      "external_plug": "indian-gold-jewellery-sector-signal-domain.json"
+    },
+    {
+      "id": "hallmarking_mandate",
+      "label": "Hallmarking mandate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from indian-gold-jewellery-sector-signal-domain.json",
+      "definition": "BIS compulsory hallmarking of gold articles.",
+      "external_plug": "indian-gold-jewellery-sector-signal-domain.json"
+    },
+    {
+      "id": "government_gold_conservation_campaign",
+      "label": "Gold conservation campaign (imported)",
+      "category": "external_plug",
+      "proxy": "imported from indian-gold-jewellery-sector-signal-domain.json",
+      "definition": "Official appeals and measures to reduce gold buying to save foreign exchange.",
+      "external_plug": "indian-gold-jewellery-sector-signal-domain.json"
+    },
+    {
+      "id": "domestic_gold_price_inr",
+      "label": "Domestic gold price (INR)",
+      "category": "price",
+      "definition": "Gold price in rupees per 10g, including duty."
+    },
+    {
+      "id": "sector_gold_jewellery",
+      "label": "Gold jewellery retail earnings",
+      "category": "sector",
+      "definition": "Q2 profit of listed jewellers (Titan jewellery, Kalyan, Senco, Thangamayil, PN Gadgil)."
+    },
+    {
+      "id": "q1_earnings_base",
+      "label": "Q1 FY27 earnings base",
+      "category": "signal",
+      "proxy": "Nifty PAT +18% YoY (10-qtr high); ex-OMC sales +18%, EBITDA +15%, PAT +22%; 19 sectors beat",
+      "definition": "The prior quarter's reported sector results, used as the base the forecast quarter is extrapolated from."
+    },
+    {
+      "id": "earnings_revision_momentum",
+      "label": "Earnings revision momentum",
+      "category": "sentiment",
+      "proxy": "upgrade:downgrade 1.5x post-Q1",
+      "definition": "Ratio of analyst estimate upgrades to downgrades after a results season."
+    },
+    {
+      "id": "diesel_crack_spread",
+      "label": "Diesel crack spread",
+      "category": "price",
+      "proxy": "Singapore gasoil crack",
+      "definition": "Margin of diesel price over crude; the core refining-profit driver."
+    },
+    {
+      "id": "gross_refining_margin",
+      "label": "Gross refining margin",
+      "category": "earnings",
+      "definition": "Per-barrel profit a refiner earns converting crude into products."
+    },
+    {
+      "id": "omc_marketing_margin",
+      "label": "OMC marketing margin",
+      "category": "earnings",
+      "proxy": "Rs/litre integrated margin",
+      "definition": "Per-litre margin state oil marketers earn on retail petrol/diesel after pricing."
+    },
+    {
+      "id": "lpg_under_recovery",
+      "label": "LPG under-recovery",
+      "category": "cost",
+      "proxy": "Rs/cylinder",
+      "definition": "Loss per domestic LPG cylinder sold below cost by state OMCs."
+    },
+    {
+      "id": "retail_fuel_price_policy",
+      "label": "Retail fuel price policy",
+      "category": "policy_action",
+      "definition": "Government/OMC decision to raise, freeze or cut retail petrol/diesel prices."
+    },
+    {
+      "id": "windfall_tax_risk",
+      "label": "Windfall tax / export-curb risk",
+      "category": "risk",
+      "definition": "Chance the government taxes or curbs product exports when refining margins spike (2022 precedent)."
+    },
+    {
+      "id": "freight_logistics_cost",
+      "label": "Freight and logistics cost",
+      "category": "cost",
+      "definition": "Diesel-linked road, sea and air freight cost borne by businesses."
+    },
+    {
+      "id": "petchem_feedstock_cost",
+      "label": "Petrochemical feedstock cost",
+      "category": "cost",
+      "definition": "Crude-derived inputs (naphtha, polymers, solvents, VAM) used by chemicals, paints, packaging, tyres."
+    },
+    {
+      "id": "energy_fuel_cost",
+      "label": "Energy and fuel cost",
+      "category": "cost",
+      "definition": "Pet coke, coal, diesel and power cost in energy-intensive production (cement, metals, aviation)."
+    },
+    {
+      "id": "aviation_turbine_fuel",
+      "label": "Aviation turbine fuel price",
+      "category": "price",
+      "definition": "Jet fuel price; ~35-40% of airline operating cost."
+    },
+    {
+      "id": "kharif_output",
+      "label": "Kharif crop output",
+      "category": "supply",
+      "definition": "Summer-sown crop production (rice, pulses, oilseeds, cotton, sugarcane)."
+    },
+    {
+      "id": "reservoir_levels",
+      "label": "Reservoir levels",
+      "category": "supply",
+      "definition": "Stored water vs normal; sets irrigation for the rabi season and next-quarter rural sentiment."
+    },
+    {
+      "id": "rural_wage_income",
+      "label": "Rural farm income",
+      "category": "demand",
+      "definition": "Crop-income and wage flow to rural households in the harvest quarter."
+    },
+    {
+      "id": "tractor_agri_input_demand",
+      "label": "Tractor and agri-input demand",
+      "category": "demand",
+      "definition": "Demand for tractors, fertilisers, seeds and agrochemicals, sown-area and income-sensitive."
+    },
+    {
+      "id": "festive_season_timing",
+      "label": "Festive season timing",
+      "category": "trigger",
+      "proxy": "2026: Navratri from ~Oct 11, Diwali ~Nov 8 -- mostly Q3, so Q2 carries pre-stocking but not sell-out",
+      "definition": "Whether Navratri/Diwali demand falls inside or outside the forecast quarter's months."
+    },
+    {
+      "id": "volume_growth",
+      "label": "Volume growth",
+      "category": "demand",
+      "definition": "Units sold year-on-year, stripping out price."
+    },
+    {
+      "id": "pricing_power",
+      "label": "Pricing power",
+      "category": "moat",
+      "definition": "Ability to pass higher input cost into selling prices without losing volume."
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating (EBITDA) margin",
+      "category": "earnings",
+      "definition": "EBITDA as a share of revenue."
+    },
+    {
+      "id": "inventory_gain_loss",
+      "label": "Inventory gain/loss",
+      "category": "earnings_quality",
+      "definition": "One-off gain or loss when inventory bought at old prices is sold at new ones."
+    },
+    {
+      "id": "interest_rate_cycle",
+      "label": "Interest-rate cycle",
+      "category": "state",
+      "definition": "Direction of deposit and lending rates after policy moves transmit."
+    },
+    {
+      "id": "credit_cost",
+      "label": "Credit cost",
+      "category": "asset_quality",
+      "definition": "Loan-loss provisions as a share of loans."
+    },
+    {
+      "id": "unsecured_microfinance_stress",
+      "label": "Unsecured / MFI stress",
+      "category": "risk",
+      "definition": "Delinquency in microfinance, small-ticket unsecured and rural loans, raised by farm-income shocks."
+    },
+    {
+      "id": "us_tech_spending",
+      "label": "US/global tech spending",
+      "category": "demand",
+      "definition": "Enterprise IT budgets of Indian IT services' main clients."
+    },
+    {
+      "id": "metal_prices",
+      "label": "Global metal prices",
+      "category": "price",
+      "definition": "LME base-metal and steel prices."
+    },
+    {
+      "id": "export_demand",
+      "label": "Export demand",
+      "category": "demand",
+      "definition": "Overseas orders for Indian goods; weakened by Red Sea disruption and global slowdown."
+    },
+    {
+      "id": "sector_oil_gas_refining",
+      "label": "Refining and O&G ex-OMC earnings",
+      "category": "sector",
+      "definition": "Q2 profit of integrated/export refiners and upstream producers."
+    },
+    {
+      "id": "sector_omc",
+      "label": "OMC earnings",
+      "category": "sector",
+      "definition": "Q2 profit of IOC, BPCL, HPCL."
+    },
+    {
+      "id": "sector_upstream",
+      "label": "Upstream (ONGC/Oil India) earnings",
+      "category": "sector",
+      "definition": "Q2 profit of crude producers, capped by windfall levies."
+    },
+    {
+      "id": "sector_banks",
+      "label": "Bank earnings",
+      "category": "sector",
+      "definition": "Q2 profit of listed banks."
+    },
+    {
+      "id": "sector_nbfc_mfi",
+      "label": "NBFC / MFI earnings",
+      "category": "sector",
+      "definition": "Q2 profit of non-bank lenders, rural-weighted."
+    },
+    {
+      "id": "sector_it",
+      "label": "IT services earnings",
+      "category": "sector",
+      "definition": "Q2 profit of Indian IT exporters."
+    },
+    {
+      "id": "sector_fmcg",
+      "label": "FMCG earnings",
+      "category": "sector",
+      "definition": "Q2 profit of consumer staples."
+    },
+    {
+      "id": "sector_auto",
+      "label": "Auto earnings",
+      "category": "sector",
+      "definition": "Q2 profit of PV, 2W, CV and tractor makers."
+    },
+    {
+      "id": "sector_cement",
+      "label": "Cement earnings",
+      "category": "sector",
+      "definition": "Q2 profit of cement makers (Q2 is seasonally the weakest, monsoon quarter)."
+    },
+    {
+      "id": "sector_metals",
+      "label": "Metals earnings",
+      "category": "sector",
+      "definition": "Q2 profit of steel and non-ferrous producers."
+    },
+    {
+      "id": "sector_chemicals_paints",
+      "label": "Chemicals, paints and tyres earnings",
+      "category": "sector",
+      "definition": "Q2 profit of crude-derivative-consuming manufacturers."
+    },
+    {
+      "id": "sector_aviation_logistics",
+      "label": "Aviation and logistics earnings",
+      "category": "sector",
+      "definition": "Q2 profit of airlines and freight operators."
+    },
+    {
+      "id": "sector_agri_inputs",
+      "label": "Agri-input earnings",
+      "category": "sector",
+      "definition": "Q2 profit of fertiliser, agrochem and seed companies."
+    },
+    {
+      "id": "sector_telecom",
+      "label": "Telecom earnings",
+      "category": "sector",
+      "definition": "Q2 profit of telcos; tariff-driven, oil-insensitive."
+    },
+    {
+      "id": "sector_consumer_discretionary",
+      "label": "Consumer discretionary earnings",
+      "category": "sector",
+      "definition": "Q2 profit of retail, QSR and durables (jewellery is its own node)."
+    },
+    {
+      "id": "q2fy27_nifty_earnings_growth",
+      "label": "Q2 FY27 Nifty earnings growth",
+      "category": "outcome",
+      "definition": "Year-on-year PAT growth of Nifty-50 companies for Jul-Sep 2026, and its surprise vs consensus."
+    }
+  ],
+  "edges": [
+    {
+      "from": "crude_oil_price",
+      "to": "diesel_crack_spread",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Current shock is diesel-heavy (Russian refinery strikes, Saudi East-West pipeline outage, Red Sea) so cracks widen alongside crude, unlike a pure demand-led rally."
+    },
+    {
+      "from": "diesel_crack_spread",
+      "to": "gross_refining_margin",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Diesel is the largest product slate share for Indian refiners; crack is the arithmetic core of GRM."
+    },
+    {
+      "from": "gross_refining_margin",
+      "to": "sector_oil_gas_refining",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Export refiners (Reliance, Jamnagar) capture elevated cracks directly."
+    },
+    {
+      "from": "windfall_tax_risk",
+      "to": "sector_oil_gas_refining",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "2022 precedent: special additional excise on diesel/ATF exports when cracks spiked."
+    },
+    {
+      "from": "gross_refining_margin",
+      "to": "windfall_tax_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The higher the margin, the more politically likely a levy."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "omc_marketing_margin",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Retail prices are sticky; a rising crude cost squeezes per-litre marketing margin."
+    },
+    {
+      "from": "retail_fuel_price_policy",
+      "to": "omc_marketing_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Auto-fuel price hikes taken during/after Q1 restore margins; Emkay sees integrated margin Rs 9-14/l in Q2 vs Rs 1-3/l in Q1."
+    },
+    {
+      "from": "gross_refining_margin",
+      "to": "sector_omc",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "OMCs are also refiners; strong cracks offset marketing losses."
+    },
+    {
+      "from": "omc_marketing_margin",
+      "to": "sector_omc",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Marketing margin is the swing factor of OMC PAT."
+    },
+    {
+      "from": "lpg_under_recovery",
+      "to": "sector_omc",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Rs ~290/cylinder in Q2 vs ~510 in Q1 per Emkay: a smaller drag."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "lpg_under_recovery",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Saudi CP tracks crude; lower CP/spot premiums in Q2 partly offset."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "sector_upstream",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher realisation, but ONGC/OIL are capped by windfall/cess and APM gas."
+    },
+    {
+      "from": "windfall_tax_risk",
+      "to": "sector_upstream",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A levy on domestic crude is the typical fiscal response."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "inventory_gain_loss",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rising crude through the quarter gives refiners and OMCs inventory gains; reverses if crude falls into quarter-end."
+    },
+    {
+      "from": "inventory_gain_loss",
+      "to": "sector_omc",
+      "relation": "distorts",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Inflates reported Q2 profit away from core margins; strip it out when judging a beat."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "freight_logistics_cost",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Diesel is ~60% of trucking cost."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "petchem_feedstock_cost",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Naphtha, polymers, synthetic rubber, carbon black and solvents track crude with a 1-2 month lag."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "energy_fuel_cost",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Pet coke and diesel track crude; Q1 JK Cement margin compressed on exactly this."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "aviation_turbine_fuel",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "ATF reprices monthly off Singapore jet, diesel-linked."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "inr_strength",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "India imports ~85% of crude; a higher bill widens the CAD and weakens the rupee."
+    },
+    {
+      "from": "petchem_feedstock_cost",
+      "to": "input_cost_inflation",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Packaging (laminates, HDPE), detergents (LAB) and paint inputs are crude-derived."
+    },
+    {
+      "from": "freight_logistics_cost",
+      "to": "input_cost_inflation",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Distribution cost rises across every physical-goods sector."
+    },
+    {
+      "from": "input_cost_inflation",
+      "to": "operating_margin",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Lagged pass-through means Q2 margins absorb costs incurred in Q1-Q2."
+    },
+    {
+      "from": "pricing_power",
+      "to": "operating_margin",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Market leaders pass cost through; tail players cannot."
+    },
+    {
+      "from": "petchem_feedstock_cost",
+      "to": "sector_chemicals_paints",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Paints, tyres, specialty chem spreads compress until price hikes stick."
+    },
+    {
+      "from": "energy_fuel_cost",
+      "to": "sector_cement",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Fuel+freight are ~50% of cement cost; Q2 also seasonally weak on monsoon construction slowdown."
+    },
+    {
+      "from": "freight_logistics_cost",
+      "to": "sector_cement",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Cement is freight-heavy per rupee of revenue."
+    },
+    {
+      "from": "government_capex",
+      "to": "sector_cement",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Infra demand supports volume; a deficient monsoon means fewer rain-lost construction days."
+    },
+    {
+      "from": "monsoon_rainfall",
+      "to": "sector_cement",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Paradox: weak rain lifts Q2 construction days (volume +), but hurts rural housing demand later."
+    },
+    {
+      "from": "aviation_turbine_fuel",
+      "to": "sector_aviation_logistics",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Fuel is the largest airline cost; fares lag."
+    },
+    {
+      "from": "energy_fuel_cost",
+      "to": "sector_metals",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Coking coal, power and freight are energy-linked."
+    },
+    {
+      "from": "metal_prices",
+      "to": "sector_metals",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Realisations dominate metal earnings; Q1 metals were a key growth driver."
+    },
+    {
+      "from": "inr_strength",
+      "to": "sector_it",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Weak rupee adds ~30-40 bps margin per 1% depreciation for IT exporters."
+    },
+    {
+      "from": "inr_strength",
+      "to": "sector_metals",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Import-parity pricing rises with a weaker rupee."
+    },
+    {
+      "from": "us_tech_spending",
+      "to": "sector_it",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Deal ramps and discretionary spend set revenue; Q2 is seasonally a stronger quarter than Q1."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "export_demand",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Red Sea disruptions raise shipping cost and delay export cargoes."
+    },
+    {
+      "from": "export_demand",
+      "to": "sector_chemicals_paints",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Specialty chem exporters depend on EU/US orders."
+    },
+    {
+      "from": "monsoon_rainfall",
+      "to": "kharif_output",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "2026: ~14% deficit to early Sept, south peninsula -27%, El Nino; sowing -1.6% vs normal."
+    },
+    {
+      "from": "monsoon_rainfall",
+      "to": "reservoir_levels",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Deficit rain means lower storage going into rabi."
+    },
+    {
+      "from": "kharif_output",
+      "to": "rural_wage_income",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Harvest income lands Oct-Nov, so Q2 feels sentiment/prices more than cash."
+    },
+    {
+      "from": "kharif_output",
+      "to": "food_inflation",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Lower output lifts cereal/pulse/edible-oil/sugar prices."
+    },
+    {
+      "from": "rural_wage_income",
+      "to": "rural_demand",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Primary rural consumption driver."
+    },
+    {
+      "from": "food_inflation",
+      "to": "rural_demand",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Erodes discretionary wallet share."
+    },
+    {
+      "from": "food_inflation",
+      "to": "urban_demand",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Same channel for lower-income urban households."
+    },
+    {
+      "from": "food_inflation",
+      "to": "rbi_policy_rate",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Delays any easing; RBI on hold at 5.25%, MPC 5-7 Oct."
+    },
+    {
+      "from": "monsoon_rainfall",
+      "to": "tractor_agri_input_demand",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Sowing area and farmer sentiment set tractor/agrochem off-take."
+    },
+    {
+      "from": "tractor_agri_input_demand",
+      "to": "sector_agri_inputs",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Agrochem is a direct monsoon play; fertilisers are volume-stable (subsidy) but subsidy dues matter."
+    },
+    {
+      "from": "tractor_agri_input_demand",
+      "to": "sector_auto",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Tractors are the most monsoon-exposed auto segment."
+    },
+    {
+      "from": "rural_demand",
+      "to": "volume_growth",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rural is ~35-40% of FMCG and a large share of 2W demand."
+    },
+    {
+      "from": "urban_demand",
+      "to": "volume_growth",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Urban premium demand has carried volumes when rural lags."
+    },
+    {
+      "from": "festive_season_timing",
+      "to": "volume_growth",
+      "relation": "distorts",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "2026 Diwali (~Nov 8) falls in Q3: Q2 gets channel pre-stocking but YoY compare depends on last year's calendar."
+    },
+    {
+      "from": "volume_growth",
+      "to": "sector_fmcg",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Volume is the headline FMCG metric."
+    },
+    {
+      "from": "operating_margin",
+      "to": "sector_fmcg",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Q1 showed healthy demand offset by input-cost margin pressure."
+    },
+    {
+      "from": "volume_growth",
+      "to": "sector_auto",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Q1 had mid-to-high-teens volume across 2W, PV, CV, tractors."
+    },
+    {
+      "from": "operating_margin",
+      "to": "sector_auto",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Q1 auto EBITDA margin ~-160 bps YoY on commodity/energy cost."
+    },
+    {
+      "from": "petchem_feedstock_cost",
+      "to": "sector_auto",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Rubber, plastics and paint costs; steel via metal_prices."
+    },
+    {
+      "from": "metal_prices",
+      "to": "sector_auto",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Steel/aluminium are the largest auto input costs."
+    },
+    {
+      "from": "urban_demand",
+      "to": "sector_consumer_discretionary",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Discretionary spend is urban-led."
+    },
+    {
+      "from": "festive_season_timing",
+      "to": "sector_consumer_discretionary",
+      "relation": "distorts",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Jewellery/durables inventory build shows in Q2, sell-through in Q3."
+    },
+    {
+      "from": "gold_price",
+      "to": "domestic_gold_price_inr",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rupee gold price = USD price x USD/INR, plus duty."
+    },
+    {
+      "from": "inr_strength",
+      "to": "domestic_gold_price_inr",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The oil-driven rupee weakness adds to rupee gold prices."
+    },
+    {
+      "from": "import_duty_gold",
+      "to": "domestic_gold_price_inr",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The duty hike earlier in 2026 feeds straight into the rupee price."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "government_gold_conservation_campaign",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The oil bill widens the CAD; the PM's Sept appeal to hold back on gold buying targets the other big import."
+    },
+    {
+      "from": "domestic_gold_price_inr",
+      "to": "sector_gold_jewellery",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Revenue is priced on gold: Q1 FY27 revenue +38-60% (Senco 60, Titan 41, Kalyan 38/46 consolidated) was mostly higher average selling prices."
+    },
+    {
+      "from": "domestic_gold_price_inr",
+      "to": "inventory_gain_loss",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Jewellers holding unhedged inventory book gains as gold rises; reverses on a correction."
+    },
+    {
+      "from": "domestic_gold_price_inr",
+      "to": "gold_exchange_old_jewellery",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "High prices push customers to pay with old gold: Kalyan's share went from 30% to 46% YoY in Q1."
+    },
+    {
+      "from": "gold_exchange_old_jewellery",
+      "to": "operating_margin",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Exchange sales plus promotional offers cut Kalyan's gross margin from 13.9% to 11.9% in Q1."
+    },
+    {
+      "from": "operating_margin",
+      "to": "sector_gold_jewellery",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Revenue growth turns into profit only as far as the gross margin holds."
+    },
+    {
+      "from": "hallmarking_mandate",
+      "to": "sector_gold_jewellery",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Hallmarking shifts share to organised jewellers, but BIS raised the fee 67% (Rs 45 to Rs 75 per article, effective 14 Sept) -- a small cost."
+    },
+    {
+      "from": "government_gold_conservation_campaign",
+      "to": "sector_gold_jewellery",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "The PM's appeal and the duty hike weigh on sentiment; stocks fell up to 8% on 16-17 Sept."
+    },
+    {
+      "from": "rural_demand",
+      "to": "sector_gold_jewellery",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Gold is rural savings; South India (Thangamayil, Kalyan's core market) is where the monsoon deficit is worst (-27%)."
+    },
+    {
+      "from": "festive_season_timing",
+      "to": "sector_gold_jewellery",
+      "relation": "distorts",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Onam falls in Q2, but Navratri, Dhanteras and Diwali fall in Q3; Q2 carries inventory build."
+    },
+    {
+      "from": "bank_credit_growth",
+      "to": "sector_banks",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "~19% non-food credit growth supports NII."
+    },
+    {
+      "from": "rbi_policy_rate",
+      "to": "interest_rate_cycle",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Repo sets the cycle direction."
+    },
+    {
+      "from": "interest_rate_cycle",
+      "to": "net_interest_margin",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "After cuts, EBLR loans reprice before deposits: Q1 NIM compressed (HDFC 3.26%, BoM 3.79%); deposit repricing catches up over Q2-Q3, so NIMs bottom."
+    },
+    {
+      "from": "net_interest_margin",
+      "to": "sector_banks",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Q1 market punished margin misses even with headline profit growth."
+    },
+    {
+      "from": "credit_cost",
+      "to": "sector_banks",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Low provisions flattered Q1 profits."
+    },
+    {
+      "from": "rural_wage_income",
+      "to": "unsecured_microfinance_stress",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Deficient monsoon hurts MFI/rural repayment capacity with a 1-2 quarter lag."
+    },
+    {
+      "from": "unsecured_microfinance_stress",
+      "to": "credit_cost",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Feeds slippages in rural/unsecured books."
+    },
+    {
+      "from": "unsecured_microfinance_stress",
+      "to": "sector_nbfc_mfi",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Most exposed lender cohort."
+    },
+    {
+      "from": "bank_credit_growth",
+      "to": "sector_nbfc_mfi",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Healthy system credit demand; NBFC Q1 strong despite margin pressure."
+    },
+    {
+      "from": "sector_banks",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (high weight)."
+    },
+    {
+      "from": "sector_oil_gas_refining",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (high weight)."
+    },
+    {
+      "from": "sector_it",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (high weight)."
+    },
+    {
+      "from": "sector_omc",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (medium weight)."
+    },
+    {
+      "from": "sector_metals",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (medium weight)."
+    },
+    {
+      "from": "sector_auto",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (medium weight)."
+    },
+    {
+      "from": "sector_fmcg",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (medium weight)."
+    },
+    {
+      "from": "sector_telecom",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (medium weight)."
+    },
+    {
+      "from": "sector_cement",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (low weight)."
+    },
+    {
+      "from": "sector_upstream",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (low weight)."
+    },
+    {
+      "from": "sector_chemicals_paints",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (low weight)."
+    },
+    {
+      "from": "sector_nbfc_mfi",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (low weight)."
+    },
+    {
+      "from": "sector_consumer_discretionary",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (low weight)."
+    },
+    {
+      "from": "sector_aviation_logistics",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (low weight)."
+    },
+    {
+      "from": "sector_agri_inputs",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (low weight)."
+    },
+    {
+      "from": "sector_gold_jewellery",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Contribution weighted by the sector's Nifty profit share (low weight)."
+    },
+    {
+      "from": "q1_earnings_base",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "18% Q1 print and ex-OMC PAT +22% set the run-rate; consensus anchors to it."
+    },
+    {
+      "from": "q1_earnings_base",
+      "to": "earnings_revision_momentum",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "19 sector beats lifted the upgrade:downgrade ratio to 1.5x."
+    },
+    {
+      "from": "earnings_revision_momentum",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Higher post-Q1 estimates raise the bar: a strong print can still be a miss."
+    },
+    {
+      "from": "inventory_gain_loss",
+      "to": "q2fy27_nifty_earnings_growth",
+      "relation": "distorts",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Oil-sector inventory gains can flatter the aggregate headline."
+    }
+  ]
+}

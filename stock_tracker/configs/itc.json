@@ -1,0 +1,54 @@
+{
+  "slug": "itc",
+  "display_name": "ITC Limited",
+  "yf_ticker": "ITC.NS",
+"exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=ITC",
+  "bse_scrip_code": "500875",
+  "db_path": "~/project-companion/data/itc.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "fno": true,
+  "sector": {
+    "name": "FMCG (Tobacco/Diversified Consumer)",
+    "cyclicality": "defensive",
+    "peer_tickers": [
+      "HINDUNILVR.NS",
+      "NESTLEIND.NS",
+      "GODREJCP.NS"
+    ],
+    "benchmark_ticker": "FMCGIETF.NS",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "No traditional promoter/controlling shareholder -- widely held institutionally, largest single shareholder historically British American Tobacco (BAT), which has been steadily reducing its stake (~3.5% divested in March 2024 for ~$2B)",
+    "track_record": "Professionally managed, diversified conglomerate (cigarettes/FMCG/hotels/agri/paperboards) under a one-share-one-vote structure with no dual-class shares or promoter-family control. No SEBI action or major related-party controversy found in this review.",
+    "governance_flags": [],
+    "last_reviewed": "2026-08-07"
+  },
+  "news_queries": [
+    "ITC Limited news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "ITC Limited block deal OR bulk deal",
+    "ITC Limited promoter stake OR pledge OR BAT stake sale",
+    "ITC Limited hotel demerger OR cigarette tax OR FMCG segment 2026",
+    "ITC Limited governance OR SEBI OR related party OR board"
+  ],
+  "watch_level": 275,
+  "watch_level_label": "52-week low / range floor (Feb-Jul 2026 lows clustering Rs275-282)",
+  "invalidation_trigger": "Weekly close below Rs275 on volume > 2x 20-week avg (Sign of Weakness confirming further distribution/breakdown) [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "baseline_date": "2026-08-04",
+  "baseline_notes": "Wyckoff analyzer (1y) anchors an SC at Rs345.83 (2026-01-01, 34x avg volume) with prior downtrend from a 52wk high of Rs407 -- but price has since fallen a further 17% below that SC low and the analyzer flags 'Structure Violated' (score 25/100). Zooming out: price has actually been range-bound Rs275-320 for ~5 months (Mar-Aug 2026) rather than making fresh sharp lows, which reads more as a broad low-volatility distribution range than an active breakdown. Treating as distribution_watch: the SC-based accumulation read is stale/invalidated, the real level to watch is the Rs275 range floor.",
+  "accumulation_trigger": {
+    "status": "range_forming",
+    "why_not_yet": "A range floor near Rs275 has held since Feb-Mar 2026 (~5 months) without a sharp new low -- past step 1 (floor forming). No Secondary Test on lighter volume, Spring, SOS, or LPS has been confirmed yet.",
+    "sequence_required": [
+      "1. AR/floor found -- DONE, Rs275-282 has held since Feb-Mar 2026",
+      "2. Secondary Test (ST) -- a retest of the Rs275-282 floor on materially lower volume than prior tests",
+      "3. Spring (optional) -- a brief false breakdown below Rs275 that quickly reclaims it within days on light volume",
+      "4. Sign of Strength (SOS) -- a strong rally off the floor on expanding volume, breaking back above range resistance (~Rs320)",
+      "5. Last Point of Support (LPS) -- a pullback after the SOS that holds well above the floor, on light volume -- the actual entry trigger"
+    ],
+    "update_instructions": "Advance status only as each step actually prints on the chart -- do not backfill or skip ahead. If step 5 (confirmed LPS) is reached, flag prominently per skill Step 4b and ask before flipping thesis_mode to accumulation_watch."
+  }
+}

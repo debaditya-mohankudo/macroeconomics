@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "title": "Market Signals dashboard — ontology graph",
+    "as_of": "2026-11-11",
+    "frame": "A standalone graph, in the same schema as dxy-rise-signal-domain.json, of how the Market Signals dashboard is fed: each of its six tiles, the source graph and watch_next row it reads, the run skill that refreshes it and the cadence that skill runs on. Structure only: values live in watch_next and are not copied here. Terminal node market_signals_dashboard. Nothing in the codebase consumes this file; it is reference material for adding or changing a tile, tracked in git, and an update needs its own commit.",
+    "seed_terms": [
+      "market_signals_dashboard",
+      "fill_market_tiles",
+      "stale_rule",
+      "cadence_event_driven"
+    ],
+    "how_to_read": {
+      "convention": "An edge says what fixes or gates the target. Trace a tile upstream: row -> graph -> skill -> cadence to see what feeds it and when it goes stale.",
+      "unverified": [
+        "fed-hike and ai-rotation cadence is inferred from the skill description; neither SKILL.md has a cadence section.",
+        "dxy mixes daily and weekly nodes, so its row can be partly fresh."
+      ],
+      "to_add_a_tile": "Add an entry to tiles.json, add the tile, graph, row and skill nodes here with the cadence edge, and fix the tile count in templates/README.md."
+    }
+  },
+  "relation_types": {
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "market_signals_dashboard",
+      "label": "Market Signals dashboard",
+      "category": "outcome",
+      "proxy": "published Artifact 'Market Signals', doc files/index.html in the artifact database",
+      "definition": "The terminal node: the six-tile page a reader checks to see which signals are fresh and which have gone stale. Structure only -- no live values; those stay in watch_next."
+    },
+    {
+      "id": "tile_takeaway",
+      "label": "Hand-written takeaway",
+      "category": "signal",
+      "proxy": "takeaway field in dashboards/market-signals/templates/tiles.json",
+      "definition": "The one-sentence summary above the tiles. The only tile-page input that is hand-written rather than read from watch_next, so it can contradict the tiles until someone rewrites it."
+    },
+    {
+      "id": "fill_market_tiles",
+      "label": "fill_market_tiles.py",
+      "category": "process",
+      "proxy": "scripts/fill_market_tiles.py",
+      "definition": "Reads each tile's watch_next row, takes value = headline of regime, date and pill from the shared market_tiles module, and renders index.html plus artifact_index.json. Pushing artifact_index.json to the artifact database is a manual ArtifactData update with if_version."
+    },
+    {
+      "id": "market_tiles",
+      "label": "market_tiles.py",
+      "category": "process",
+      "proxy": "stock_tracker/utils/market_tiles.py",
+      "definition": "Shared loading for the fill script, datasheet and TUI: reads each watch_next row, takes the first YYYY-MM-DD in as_of, else updated, else session, applies the stale rule, and makes the tile object safe to render. Only as_of is a data date."
+    },
+    {
+      "id": "market_tui",
+      "label": "Terminal view",
+      "category": "process",
+      "proxy": "stock_tracker/market_tui.py",
+      "definition": "Terminal view of the tiles. Works out age when shown, and says whether the date is the data's or the run's. Viewing writes nothing; on confirmation it hands the terminal to Claude Code to run a tile's skill."
+    },
+    {
+      "id": "stale_rule",
+      "label": "Stale rule (per-tile stale_days)",
+      "category": "rule",
+      "proxy": "staleness in stock_tracker/utils/market_tiles.py",
+      "definition": "Each tile sets stale_days in tiles.json (3 if unset). Age in calendar days above it shows Stale, otherwise Fresh; a missing, invalid or future date shows No data."
+    },
+    {
+      "id": "cadence_daily",
+      "label": "Daily cadence",
+      "category": "state",
+      "proxy": "refresh cadence stated in the run skill",
+      "definition": "Refreshed every trading day."
+    },
+    {
+      "id": "cadence_weekly",
+      "label": "Weekly cadence",
+      "category": "state",
+      "proxy": "refresh cadence stated in the run skill",
+      "definition": "Refreshed once a week."
+    },
+    {
+      "id": "cadence_market_morning",
+      "label": "Market morning cadence",
+      "category": "state",
+      "proxy": "refresh cadence stated in the run skill",
+      "definition": "Refreshed each market morning before the 09:15 IST open."
+    },
+    {
+      "id": "cadence_event_driven",
+      "label": "Event-driven cadence",
+      "category": "state",
+      "proxy": "refresh cadence stated in the run skill",
+      "definition": "Refreshed when a print, meeting or shock lands, with no fixed schedule. For fed-hike and ai-rotation this is inferred from the skill description, not an authored cadence."
+    },
+    {
+      "id": "tile_india_open",
+      "label": "India open tile",
+      "category": "signal",
+      "proxy": "tile id 'india-open' in tiles.json",
+      "definition": "The India open tile. Value and pill come from the watch_next row of india-market-open-signal-domain.json; cadence: each market morning before 09:15 IST."
+    },
+    {
+      "id": "graph_india_open",
+      "label": "india-market-open-signal-domain.json",
+      "category": "reference",
+      "proxy": "ontology/india-market-open-signal-domain.json",
+      "definition": "The source graph behind the India open tile. Its watch_next row is keyed by this file name, so tile, graph and row are 1:1:1."
+    },
+    {
+      "id": "row_india_open",
+      "label": "watch_next row: india-market-open-signal-domain.json",
+      "category": "instrument",
+      "proxy": "watch_next_store row 'india-market-open-signal-domain.json' in ~/project-companion/data/watch_next.db",
+      "definition": "The living row the tile reads: regime for the headline, the date fields for the pill and a top-level tile object for the figures."
+    },
+    {
+      "id": "skill_india_open",
+      "label": "/india-market-open-signal",
+      "category": "process",
+      "proxy": "skills/india-market-open-signal/SKILL.md",
+      "definition": "The run skill that refreshes the graph and writes its watch_next row."
+    },
+    {
+      "id": "tile_fed_hike",
+      "label": "Fed hike odds tile",
+      "category": "signal",
+      "proxy": "tile id 'fed-hike' in tiles.json",
+      "definition": "The Fed hike odds tile. Value and pill come from the watch_next row of fed-rate-hike-signal-domain.json; cadence: no cadence section in the skill; event-driven is inferred from its description (FOMC, CPI/PCE, Fed speak)."
+    },
+    {
+      "id": "graph_fed_hike",
+      "label": "fed-rate-hike-signal-domain.json",
+      "category": "reference",
+      "proxy": "ontology/fed-rate-hike-signal-domain.json",
+      "definition": "The source graph behind the Fed hike odds tile. Its watch_next row is keyed by this file name, so tile, graph and row are 1:1:1."
+    },
+    {
+      "id": "row_fed_hike",
+      "label": "watch_next row: fed-rate-hike-signal-domain.json",
+      "category": "instrument",
+      "proxy": "watch_next_store row 'fed-rate-hike-signal-domain.json' in ~/project-companion/data/watch_next.db",
+      "definition": "The living row the tile reads: regime for the headline, the date fields for the pill and a top-level tile object for the figures."
+    },
+    {
+      "id": "skill_fed_hike",
+      "label": "/fed-rate-hike-odds",
+      "category": "process",
+      "proxy": "skills/fed-rate-hike-odds/SKILL.md",
+      "definition": "The run skill that refreshes the graph and writes its watch_next row."
+    },
+    {
+      "id": "tile_fii_dii",
+      "label": "FII/DII flow tile",
+      "category": "signal",
+      "proxy": "tile id 'fii-dii' in tiles.json",
+      "definition": "The FII/DII flow tile. Value and pill come from the watch_next row of fii-flows-domain.json; cadence: daily, after ~18:00 IST on an NSE session."
+    },
+    {
+      "id": "graph_fii_dii",
+      "label": "fii-flows-domain.json",
+      "category": "reference",
+      "proxy": "ontology/fii-flows-domain.json",
+      "definition": "The source graph behind the FII/DII flow tile. Its watch_next row is keyed by this file name, so tile, graph and row are 1:1:1."
+    },
+    {
+      "id": "row_fii_dii",
+      "label": "watch_next row: fii-flows-domain.json",
+      "category": "instrument",
+      "proxy": "watch_next_store row 'fii-flows-domain.json' in ~/project-companion/data/watch_next.db",
+      "definition": "The living row the tile reads: regime for the headline, the date fields for the pill and a top-level tile object for the figures."
+    },
+    {
+      "id": "skill_fii_dii",
+      "label": "/fii-dii-flow-outlook",
+      "category": "process",
+      "proxy": "skills/fii-dii-flow-outlook/SKILL.md",
+      "definition": "The run skill that refreshes the graph and writes its watch_next row."
+    },
+    {
+      "id": "tile_risk_regime",
+      "label": "Risk regime tile",
+      "category": "signal",
+      "proxy": "tile id 'risk-regime' in tiles.json",
+      "definition": "The Risk regime tile. Value and pill come from the watch_next row of risk-regime-tier-allocation-domain.json; cadence: overseas-ETF premiums daily, full refresh weekly or on a shock."
+    },
+    {
+      "id": "graph_risk_regime",
+      "label": "risk-regime-tier-allocation-domain.json",
+      "category": "reference",
+      "proxy": "ontology/risk-regime-tier-allocation-domain.json",
+      "definition": "The source graph behind the Risk regime tile. Its watch_next row is keyed by this file name, so tile, graph and row are 1:1:1."
+    },
+    {
+      "id": "row_risk_regime",
+      "label": "watch_next row: risk-regime-tier-allocation-domain.json",
+      "category": "instrument",
+      "proxy": "watch_next_store row 'risk-regime-tier-allocation-domain.json' in ~/project-companion/data/watch_next.db",
+      "definition": "The living row the tile reads: regime for the headline, the date fields for the pill and a top-level tile object for the figures."
+    },
+    {
+      "id": "skill_risk_regime",
+      "label": "/india-risk-regime",
+      "category": "process",
+      "proxy": "skills/india-risk-regime/SKILL.md",
+      "definition": "The run skill that refreshes the graph and writes its watch_next row."
+    },
+    {
+      "id": "tile_dxy",
+      "label": "DXY tile",
+      "category": "signal",
+      "proxy": "tile id 'dxy' in tiles.json",
+      "definition": "The DXY tile. Value and pill come from the watch_next row of dxy-rise-signal-domain.json; cadence: per-node table in the skill: funding stress daily, US growth lead weekly."
+    },
+    {
+      "id": "graph_dxy",
+      "label": "dxy-rise-signal-domain.json",
+      "category": "reference",
+      "proxy": "ontology/dxy-rise-signal-domain.json",
+      "definition": "The source graph behind the DXY tile. Its watch_next row is keyed by this file name, so tile, graph and row are 1:1:1."
+    },
+    {
+      "id": "row_dxy",
+      "label": "watch_next row: dxy-rise-signal-domain.json",
+      "category": "instrument",
+      "proxy": "watch_next_store row 'dxy-rise-signal-domain.json' in ~/project-companion/data/watch_next.db",
+      "definition": "The living row the tile reads: regime for the headline, the date fields for the pill and a top-level tile object for the figures. It also carries the top-level field tile_funding, shown as the Funding line."
+    },
+    {
+      "id": "skill_dxy",
+      "label": "/dxy-rise-odds-signals",
+      "category": "process",
+      "proxy": "skills/dxy-rise-odds-signals/SKILL.md",
+      "definition": "The run skill that refreshes the graph and writes its watch_next row."
+    },
+    {
+      "id": "tile_ai_rotation",
+      "label": "AI rotation tile",
+      "category": "signal",
+      "proxy": "tile id 'ai-rotation' in tiles.json",
+      "definition": "The AI rotation tile. Value and pill come from the watch_next row of ai-capex-cycle-domain.json; cadence: no cadence section in the skill; event-driven is inferred from its description (hyperscaler/semis print, AI financing event)."
+    },
+    {
+      "id": "graph_ai_rotation",
+      "label": "ai-capex-cycle-domain.json",
+      "category": "reference",
+      "proxy": "ontology/ai-capex-cycle-domain.json",
+      "definition": "The source graph behind the AI rotation tile. Its watch_next row is keyed by this file name, so tile, graph and row are 1:1:1."
+    },
+    {
+      "id": "row_ai_rotation",
+      "label": "watch_next row: ai-capex-cycle-domain.json",
+      "category": "instrument",
+      "proxy": "watch_next_store row 'ai-capex-cycle-domain.json' in ~/project-companion/data/watch_next.db",
+      "definition": "The living row the tile reads: regime for the headline, the date fields for the pill and a top-level tile object for the figures."
+    },
+    {
+      "id": "skill_ai_rotation",
+      "label": "/ai-capex-cycle-n-bubble",
+      "category": "process",
+      "proxy": "skills/ai-capex-cycle-n-bubble/SKILL.md",
+      "definition": "The run skill that refreshes the graph and writes its watch_next row."
+    },
+    {
+      "id": "graph_index_inflows",
+      "label": "index-inflows-domain.json",
+      "category": "reference",
+      "proxy": "ontology/index-inflows-domain.json",
+      "definition": "Also refreshed by /fii-dii-flow-outlook (its investor_matrix). No tile reads it."
+    },
+    {
+      "id": "graph_ai_capex_bubble",
+      "label": "ai-capex-bubble-domain.json",
+      "category": "reference",
+      "proxy": "ontology/ai-capex-bubble-domain.json",
+      "definition": "Also refreshed by /ai-capex-cycle-n-bubble. No tile reads it; the AI rotation tile reads the cycle graph only."
+    }
+  ],
+  "edges": [
+    {
+      "from": "market_tiles",
+      "to": "fill_market_tiles",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Supplies each tile's row, date and pill state."
+    },
+    {
+      "from": "market_tiles",
+      "to": "market_tui",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Supplies each tile's row, date and pill state."
+    },
+    {
+      "from": "market_tui",
+      "to": "market_signals_dashboard",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A second view of the same tiles, computed when opened."
+    },
+    {
+      "from": "graph_india_open",
+      "to": "row_india_open",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The row is keyed by the graph file name, so the graph fixes which row the tile reads."
+    },
+    {
+      "from": "skill_india_open",
+      "to": "row_india_open",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The skill's run writes the row; a skill that stops writing the tile object leaves a headline-only tile."
+    },
+    {
+      "from": "row_india_open",
+      "to": "tile_india_open",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+    },
+    {
+      "from": "tile_india_open",
+      "to": "market_signals_dashboard",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The tile is one of the six on the page."
+    },
+    {
+      "from": "cadence_market_morning",
+      "to": "skill_india_open",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Decides when the skill is run and so how old the row can get before the stale rule flags it."
+    },
+    {
+      "from": "stale_rule",
+      "to": "tile_india_open",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Turns the row's date into the Fresh / Stale pill."
+    },
+    {
+      "from": "graph_fed_hike",
+      "to": "row_fed_hike",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The row is keyed by the graph file name, so the graph fixes which row the tile reads."
+    },
+    {
+      "from": "skill_fed_hike",
+      "to": "row_fed_hike",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The skill's run writes the row; a skill that stops writing the tile object leaves a headline-only tile."
+    },
+    {
+      "from": "row_fed_hike",
+      "to": "tile_fed_hike",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+    },
+    {
+      "from": "tile_fed_hike",
+      "to": "market_signals_dashboard",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The tile is one of the six on the page."
+    },
+    {
+      "from": "cadence_event_driven",
+      "to": "skill_fed_hike",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Decides when the skill is run and so how old the row can get before the stale rule flags it."
+    },
+    {
+      "from": "stale_rule",
+      "to": "tile_fed_hike",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Turns the row's date into the Fresh / Stale pill."
+    },
+    {
+      "from": "graph_fii_dii",
+      "to": "row_fii_dii",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The row is keyed by the graph file name, so the graph fixes which row the tile reads."
+    },
+    {
+      "from": "skill_fii_dii",
+      "to": "row_fii_dii",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The skill's run writes the row; a skill that stops writing the tile object leaves a headline-only tile."
+    },
+    {
+      "from": "row_fii_dii",
+      "to": "tile_fii_dii",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+    },
+    {
+      "from": "tile_fii_dii",
+      "to": "market_signals_dashboard",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The tile is one of the six on the page."
+    },
+    {
+      "from": "cadence_daily",
+      "to": "skill_fii_dii",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Decides when the skill is run and so how old the row can get before the stale rule flags it."
+    },
+    {
+      "from": "stale_rule",
+      "to": "tile_fii_dii",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Turns the row's date into the Fresh / Stale pill."
+    },
+    {
+      "from": "graph_risk_regime",
+      "to": "row_risk_regime",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The row is keyed by the graph file name, so the graph fixes which row the tile reads."
+    },
+    {
+      "from": "skill_risk_regime",
+      "to": "row_risk_regime",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The skill's run writes the row; a skill that stops writing the tile object leaves a headline-only tile."
+    },
+    {
+      "from": "row_risk_regime",
+      "to": "tile_risk_regime",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+    },
+    {
+      "from": "tile_risk_regime",
+      "to": "market_signals_dashboard",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The tile is one of the six on the page."
+    },
+    {
+      "from": "cadence_daily",
+      "to": "skill_risk_regime",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Decides when the skill is run and so how old the row can get before the stale rule flags it."
+    },
+    {
+      "from": "cadence_weekly",
+      "to": "skill_risk_regime",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Decides when the skill is run and so how old the row can get before the stale rule flags it."
+    },
+    {
+      "from": "cadence_event_driven",
+      "to": "skill_risk_regime",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Decides when the skill is run and so how old the row can get before the stale rule flags it."
+    },
+    {
+      "from": "stale_rule",
+      "to": "tile_risk_regime",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Turns the row's date into the Fresh / Stale pill."
+    },
+    {
+      "from": "graph_dxy",
+      "to": "row_dxy",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The row is keyed by the graph file name, so the graph fixes which row the tile reads."
+    },
+    {
+      "from": "skill_dxy",
+      "to": "row_dxy",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The skill's run writes the row; a skill that stops writing the tile object leaves a headline-only tile."
+    },
+    {
+      "from": "row_dxy",
+      "to": "tile_dxy",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+    },
+    {
+      "from": "tile_dxy",
+      "to": "market_signals_dashboard",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The tile is one of the six on the page."
+    },
+    {
+      "from": "cadence_daily",
+      "to": "skill_dxy",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Decides when the skill is run and so how old the row can get before the stale rule flags it."
+    },
+    {
+      "from": "cadence_weekly",
+      "to": "skill_dxy",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Decides when the skill is run and so how old the row can get before the stale rule flags it."
+    },
+    {
+      "from": "stale_rule",
+      "to": "tile_dxy",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Turns the row's date into the Fresh / Stale pill."
+    },
+    {
+      "from": "graph_ai_rotation",
+      "to": "row_ai_rotation",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The row is keyed by the graph file name, so the graph fixes which row the tile reads."
+    },
+    {
+      "from": "skill_ai_rotation",
+      "to": "row_ai_rotation",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The skill's run writes the row; a skill that stops writing the tile object leaves a headline-only tile."
+    },
+    {
+      "from": "row_ai_rotation",
+      "to": "tile_ai_rotation",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+    },
+    {
+      "from": "tile_ai_rotation",
+      "to": "market_signals_dashboard",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The tile is one of the six on the page."
+    },
+    {
+      "from": "cadence_event_driven",
+      "to": "skill_ai_rotation",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Decides when the skill is run and so how old the row can get before the stale rule flags it."
+    },
+    {
+      "from": "stale_rule",
+      "to": "tile_ai_rotation",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Turns the row's date into the Fresh / Stale pill."
+    },
+    {
+      "from": "skill_fii_dii",
+      "to": "graph_index_inflows",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The skill writes more graphs than its tile reads; this one feeds no tile."
+    },
+    {
+      "from": "skill_ai_rotation",
+      "to": "graph_ai_capex_bubble",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The skill writes more graphs than its tile reads; this one feeds no tile."
+    },
+    {
+      "from": "fill_market_tiles",
+      "to": "market_signals_dashboard",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Renders the tiles into the page document pushed to the artifact database."
+    },
+    {
+      "from": "stale_rule",
+      "to": "market_tiles",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "The threshold is applied in the shared module the script loads tiles through."
+    },
+    {
+      "from": "tile_takeaway",
+      "to": "market_signals_dashboard",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Hand-written, so it can lag the tiles beneath it."
+    }
+  ]
+}

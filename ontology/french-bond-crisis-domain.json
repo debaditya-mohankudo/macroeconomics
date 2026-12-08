@@ -1,0 +1,510 @@
+{
+  "meta": {
+    "title": "French sovereign bond crisis — ontology graph",
+    "as_of": "2026-10-05",
+    "frame": "A standalone graph of what sets French sovereign bond stress — the OAT-Bund premium — through the fiscal snowball (deficit, debt, interest burden vs nominal growth), political fragmentation and 2027 election risk, OAT supply/demand, and the ECB backstop gated by TPI eligibility. Reference material only; nothing in the codebase consumes it.",
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target. Trace paths into french_bond_stress; the snowball loop (oat_10y_yield -> interest_burden -> budget_deficit -> public_debt_ratio -> interest_burden) is the self-reinforcing core, and tpi_eligibility is the gate on the only external brake."
+    },
+    "how_to_run": {
+      "protocol": "No dedicated skill; follow docs/graph_run_protocol.md by hand. Only watch_next is overwritten (splice as text, no json.dump); nodes/edges change only in their own commit.",
+      "pre_flight": "Recall memory 'french bond crisis'; read watch_next; `uv run python scripts/merge_graphs.py ontology/french-bond-crisis-domain.json --plug-status` (owners: ecb-policy-domain.json, fii-flows-domain.json); read market-watch calendar notes for today..+30 (ECB, rating reviews, PLF vote).",
+      "live_prints": {
+        "oat_bund_spread / oat_10y_yield / bund_yield": "ideal-investisseur.fr/en/markets/oat-bund-spread.html (dated history table), cross-checked against a dated wire; search-summary spread lines have been wrong (150bp vs 146.9bp)",
+        "rating_downgrade": "agency calendars directly (Moody's, S&P, Fitch); date single-sourced items as unverified",
+        "tpi_eligibility / ecb_deposit_facility_rate": "ecb.europa.eu meeting calendar and Lagarde presser; EDP status from the Commission",
+        "political_fragmentation / fiscal_consolidation_plan / election_risk": "PLF vote timetable, 49.3 / censure motions, polls"
+      },
+      "close_out": "merge_graphs.py --validate with the two plug-owner graphs; own commit `task:<id> french-bond-crisis: <date> refresh -- <finding>`; dated catalysts to market-watch (ECB 10-29, rating reviews, PLF vote); memory add tagged stock-tracker-mcp + french bond crisis."
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "dampens": "an increase in the source causally pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "drives": "an increase in the source causally pushes the target",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "exposes": "source creates or widens a structural vulnerability in the target that need not fire immediately but can trigger sharply",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "suppresses": "source mechanically dampens the target's normal behaviour (liquidity, price discovery) independent of fundamentals",
+    "transmits_to": "source passes through to the target via a named channel or mechanism"
+  },
+  "nodes": [
+    {
+      "id": "bund_yield",
+      "label": "German 10y Bund yield (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ecb-policy-domain.json",
+      "definition": "The risk-free euro benchmark that oat_bund_spread is measured against.",
+      "external_plug": "ecb-policy-domain.json"
+    },
+    {
+      "id": "periphery_sovereign_spread",
+      "label": "Periphery sovereign spread (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ecb-policy-domain.json",
+      "definition": "Italy/Spain/Greece spreads over Bunds; the contagion read of french_bond_stress.",
+      "external_plug": "ecb-policy-domain.json"
+    },
+    {
+      "id": "fragmentation_risk",
+      "label": "Euro-area fragmentation risk (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ecb-policy-domain.json",
+      "definition": "Divergent sovereign funding costs impairing single monetary-policy transmission; french_bond_stress feeds it.",
+      "external_plug": "ecb-policy-domain.json"
+    },
+    {
+      "id": "transmission_protection_instrument",
+      "label": "ECB Transmission Protection Instrument (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ecb-policy-domain.json",
+      "definition": "The ECB backstop whose eligibility gate tpi_eligibility decides for France.",
+      "external_plug": "ecb-policy-domain.json"
+    },
+    {
+      "id": "ecb_deposit_facility_rate",
+      "label": "ECB deposit facility rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ecb-policy-domain.json",
+      "definition": "Policy-rate level setting the base of oat_10y_yield.",
+      "external_plug": "ecb-policy-domain.json"
+    },
+    {
+      "id": "eur_usd",
+      "label": "EUR/USD (imported)",
+      "category": "external_plug",
+      "proxy": "imported from ecb-policy-domain.json",
+      "definition": "Euro exchange rate, pressured when french_bond_stress raises fragmentation_risk.",
+      "external_plug": "ecb-policy-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment (imported)",
+      "category": "external_plug",
+      "proxy": "imported from fii-flows-domain.json",
+      "definition": "Risk-on/off state scaling foreign_holder_demand for OATs.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "french_bond_stress",
+      "label": "French sovereign bond stress",
+      "category": "outcome",
+      "proxy": "OAT-Bund 10y spread level and pace; OAT 10y yield vs its 2002/2012 highs",
+      "definition": "The terminal node: how far the market charges France a credit/political premium over Germany, read off oat_bund_spread, oat_10y_yield and france_cds. Driven by debt_sustainability, political_fragmentation and election_risk; backstopped only if tpi_eligibility opens the transmission_protection_instrument."
+    },
+    {
+      "id": "oat_bund_spread",
+      "label": "OAT-Bund 10y spread",
+      "category": "price",
+      "proxy": "France 10y minus Germany 10y, bp",
+      "definition": "The French risk premium over bund_yield; the headline gauge of french_bond_stress."
+    },
+    {
+      "id": "oat_10y_yield",
+      "label": "French 10y OAT yield",
+      "category": "price",
+      "proxy": "Bloomberg/Trading Economics FR10Y",
+      "definition": "The all-in French 10y borrowing rate: bund_yield plus oat_bund_spread; determines marginal interest_burden."
+    },
+    {
+      "id": "france_cds",
+      "label": "France 5y sovereign CDS",
+      "category": "price",
+      "proxy": "5y senior CDS, bp",
+      "definition": "Market-implied default insurance on France; corroborates oat_bund_spread as a pure credit (not liquidity) read."
+    },
+    {
+      "id": "budget_deficit",
+      "label": "French general-government deficit",
+      "category": "fiscal",
+      "proxy": "% of GDP (INSEE / PLF)",
+      "definition": "The annual financing gap; persistently above the 3% EU ceiling, feeding public_debt_ratio and gross_issuance."
+    },
+    {
+      "id": "public_debt_ratio",
+      "label": "French public debt / GDP",
+      "category": "balance_sheet",
+      "proxy": "Maastricht debt % GDP",
+      "definition": "The debt stock; grows when budget_deficit exceeds what nominal_growth absorbs."
+    },
+    {
+      "id": "interest_burden",
+      "label": "Debt-service cost",
+      "category": "cost",
+      "proxy": "annual interest outlay, EUR bn / % of revenue",
+      "definition": "Interest on public_debt_ratio at the rolling oat_10y_yield; widens budget_deficit — the snowball loop."
+    },
+    {
+      "id": "nominal_growth",
+      "label": "French nominal GDP growth",
+      "category": "macro_data",
+      "proxy": "INSEE real GDP + deflator",
+      "definition": "The denominator that stabilises public_debt_ratio; anaemic growth lets the interest-growth gap turn adverse."
+    },
+    {
+      "id": "debt_sustainability",
+      "label": "Debt-sustainability gap",
+      "category": "state",
+      "proxy": "r minus g on public debt vs primary balance",
+      "definition": "Whether public_debt_ratio is on a stable path, set by interest_burden versus nominal_growth and the primary budget_deficit."
+    },
+    {
+      "id": "fiscal_consolidation_plan",
+      "label": "Fiscal consolidation budget",
+      "category": "policy_action",
+      "proxy": "PLF consolidation size, EUR bn",
+      "definition": "The government's deficit-reduction package; credible passage lowers budget_deficit, failure feeds political_fragmentation."
+    },
+    {
+      "id": "political_fragmentation",
+      "label": "Hung-parliament fragmentation",
+      "category": "political",
+      "proxy": "no-confidence motions, art. 49.3 use, PM turnover",
+      "definition": "A National Assembly with no majority; blocks fiscal_consolidation_plan and erodes fiscal credibility."
+    },
+    {
+      "id": "no_confidence_vote",
+      "label": "Government no-confidence motion",
+      "category": "trigger",
+      "proxy": "motion de censure outcome",
+      "definition": "Proximate event that can topple the government and void a pending fiscal_consolidation_plan."
+    },
+    {
+      "id": "election_risk",
+      "label": "2027 presidential election risk",
+      "category": "political",
+      "proxy": "polling lead of anti-fiscal-rule candidates; election 2027",
+      "definition": "Odds that the April-May 2027 election delivers a government that loosens budget_deficit discipline or confronts EU fiscal rules."
+    },
+    {
+      "id": "rating_downgrade",
+      "label": "Sovereign rating downgrade",
+      "category": "signal",
+      "proxy": "S&P / Moody's / Fitch / Scope / DBRS actions",
+      "definition": "An agency verdict on debt_sustainability; can force rating-constrained holders to trim OATs."
+    },
+    {
+      "id": "excessive_deficit_procedure",
+      "label": "EU excessive deficit procedure",
+      "category": "rule",
+      "proxy": "EU Council EDP status",
+      "definition": "The EU fiscal-rule breach status set by budget_deficit; non-compliance blocks tpi_eligibility."
+    },
+    {
+      "id": "tpi_eligibility",
+      "label": "France TPI eligibility",
+      "category": "rule",
+      "proxy": "EDP compliance, sustainability and absence of imbalances",
+      "definition": "Whether France meets the conditions for the transmission_protection_instrument; without it the ECB backstop is unavailable."
+    },
+    {
+      "id": "gross_issuance",
+      "label": "AFT gross issuance",
+      "category": "supply",
+      "proxy": "Agence France Trésor annual programme, EUR bn",
+      "definition": "OAT supply to fund budget_deficit plus redemptions; record supply needs a widening oat_bund_spread to clear."
+    },
+    {
+      "id": "foreign_holder_demand",
+      "label": "Non-resident OAT demand",
+      "category": "demand",
+      "proxy": "share of OATs held by non-residents; auction bid-to-cover",
+      "definition": "Foreign appetite for OATs; roughly half the stock is held abroad, so its retreat widens oat_bund_spread fast."
+    },
+    {
+      "id": "french_bank_exposure",
+      "label": "French bank sovereign exposure",
+      "category": "banking",
+      "proxy": "domestic banks' OAT holdings; bank equity/CDS",
+      "definition": "The sovereign-bank doom loop: stress on OATs marks down French bank capital."
+    }
+  ],
+  "edges": [
+    {
+      "from": "oat_bund_spread",
+      "to": "french_bond_stress",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The spread is the headline measure of the French premium."
+    },
+    {
+      "from": "oat_10y_yield",
+      "to": "french_bond_stress",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Absolute borrowing cost is the second gauge."
+    },
+    {
+      "from": "france_cds",
+      "to": "oat_bund_spread",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "CDS widening alongside the spread confirms a credit, not technical, move."
+    },
+    {
+      "from": "bund_yield",
+      "to": "oat_10y_yield",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "OAT yield = Bund yield + spread."
+    },
+    {
+      "from": "oat_bund_spread",
+      "to": "oat_10y_yield",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "OAT yield = Bund yield + spread."
+    },
+    {
+      "from": "ecb_deposit_facility_rate",
+      "to": "bund_yield",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Policy-rate path anchors the euro risk-free curve."
+    },
+    {
+      "from": "oat_10y_yield",
+      "to": "interest_burden",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rolling debt at higher yields lifts annual interest cost."
+    },
+    {
+      "from": "public_debt_ratio",
+      "to": "interest_burden",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A larger stock scales the cost of any yield rise."
+    },
+    {
+      "from": "interest_burden",
+      "to": "budget_deficit",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Interest is a growing slice of spending — the snowball."
+    },
+    {
+      "from": "budget_deficit",
+      "to": "public_debt_ratio",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Deficits accumulate into debt."
+    },
+    {
+      "from": "nominal_growth",
+      "to": "public_debt_ratio",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Growth in the denominator stabilises the ratio."
+    },
+    {
+      "from": "interest_burden",
+      "to": "debt_sustainability",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "r above g makes the debt path explosive."
+    },
+    {
+      "from": "nominal_growth",
+      "to": "debt_sustainability",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "g above r makes the path stable."
+    },
+    {
+      "from": "debt_sustainability",
+      "to": "oat_bund_spread",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A credible path compresses the premium."
+    },
+    {
+      "from": "debt_sustainability",
+      "to": "rating_downgrade",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Worsening sustainability invites downgrades."
+    },
+    {
+      "from": "rating_downgrade",
+      "to": "foreign_holder_demand",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Rating-constrained mandates trim holdings."
+    },
+    {
+      "from": "foreign_holder_demand",
+      "to": "oat_bund_spread",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Non-resident buyers are the marginal clearer of OAT supply."
+    },
+    {
+      "from": "budget_deficit",
+      "to": "gross_issuance",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Bigger deficits mean more OAT supply."
+    },
+    {
+      "from": "gross_issuance",
+      "to": "oat_bund_spread",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Record supply needs a cheaper price to clear."
+    },
+    {
+      "from": "fiscal_consolidation_plan",
+      "to": "budget_deficit",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Credible passage narrows the deficit."
+    },
+    {
+      "from": "political_fragmentation",
+      "to": "fiscal_consolidation_plan",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "No majority blocks or waters down consolidation."
+    },
+    {
+      "from": "no_confidence_vote",
+      "to": "political_fragmentation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A toppled government deepens the deadlock."
+    },
+    {
+      "from": "political_fragmentation",
+      "to": "oat_bund_spread",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Governance risk is priced directly into the premium."
+    },
+    {
+      "from": "election_risk",
+      "to": "oat_bund_spread",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Odds of a fiscally looser 2027 government widen the premium now."
+    },
+    {
+      "from": "election_risk",
+      "to": "political_fragmentation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Pre-election positioning makes parties refuse budget compromises."
+    },
+    {
+      "from": "budget_deficit",
+      "to": "excessive_deficit_procedure",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Deficit above 3% keeps France in the EDP."
+    },
+    {
+      "from": "excessive_deficit_procedure",
+      "to": "tpi_eligibility",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "EDP non-compliance fails a core TPI criterion."
+    },
+    {
+      "from": "tpi_eligibility",
+      "to": "transmission_protection_instrument",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The backstop can only be used on an eligible sovereign."
+    },
+    {
+      "from": "transmission_protection_instrument",
+      "to": "oat_bund_spread",
+      "relation": "suppresses",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Activation (or credible threat) caps the spread; currently out of reach."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "foreign_holder_demand",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Risk-off pulls money from lower-rated sovereigns."
+    },
+    {
+      "from": "french_bond_stress",
+      "to": "french_bank_exposure",
+      "relation": "exposes",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "OAT losses hit bank capital — doom loop."
+    },
+    {
+      "from": "french_bank_exposure",
+      "to": "french_bond_stress",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Bank stress feeds back into sovereign risk via implicit support."
+    },
+    {
+      "from": "french_bond_stress",
+      "to": "fragmentation_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The second-largest euro sovereign widening is fragmentation by definition."
+    },
+    {
+      "from": "french_bond_stress",
+      "to": "periphery_sovereign_spread",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Contagion to Italy/Spain spreads."
+    },
+    {
+      "from": "fragmentation_risk",
+      "to": "eur_usd",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Break-up risk weighs on the euro."
+    }
+  ]
+}

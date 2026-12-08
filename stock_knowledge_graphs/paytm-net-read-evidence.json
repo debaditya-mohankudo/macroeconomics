@@ -1,0 +1,63 @@
+{
+  "_note": "Snapshot mapping of paytm-fintech-value-domain.json watch_next.net_read (nodes + events) to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "as_of": "2026-09-28",
+  "source": "watch_next.net_read (updated 2026-09-28) of paytm-fintech-value-domain.json",
+  "evidence": {
+    "operating_revenue": {
+      "state": 1,
+      "why": "Rs 8,437 Cr FY26, +22% YoY"
+    },
+    "financial_services_revenue": {
+      "state": 1,
+      "why": "Rs 750 Cr Q4_FY26, +38% YoY"
+    },
+    "take_rate": {
+      "state": 1,
+      "why": "+~188bp QoQ on 80% FLDG mix"
+    },
+    "device_deployments": {
+      "state": 1,
+      "why": "still net-adding"
+    },
+    "earnings_power": {
+      "state": 0,
+      "why": "well below reported pat once one-offs (Zomato sale gain, esop step-down) stripped"
+    },
+    "valuation_multiple": {
+      "state": 1,
+      "why": "re-rating thesis intact on paper: broker targets avg Rs2250 (Jefferies/JM 2150, Investec 2300, Emkay 2400) vs Rs1635.80 close, but the multiple has compressed with the ~10% price fall since 09-16 -- kept HIGH, weakest-conviction node"
+    },
+    "mdr_policy": {
+      "state": 1,
+      "why": "0.4% P2M above Rs2,000 confirmed permanent 09-16, effective 2026-10-15; 09-28 Supreme Court reportedly refused to stay it on the PIL -- legal overhang reduced (HIGH = monetised regime)"
+    },
+    "news_flow": {
+      "state": 1,
+      "why": "events 09-09..09-28: Pi launch, Jefferies upgrade, MDR resolved, SC stay refused 09-28; policy/news flow net positive though price is not reflecting it"
+    },
+    "price_momentum": {
+      "state": 0,
+      "why": "09-28 close Rs1635.80, -2.28% d/d, marginally below the 0.236 fib, well below the 09-24 Rs1735.50; largely beta (Nifty -1.56%, crude/US-Iran risk-off) but the mdr_policy catalyst is not showing in price. LOW"
+    },
+    "bulk_block_deals": {
+      "state": 1,
+      "why": "09-09 GS/BNP/SocGen ~Rs2,949cr accumulation. NB its only edges are ± so it is inert in inference"
+    },
+    "total_addressable_market": {
+      "state": 1,
+      "why": "09-09 Pi enterprise agentic-AI launch (banks/lenders/insurers, India+UAE) widens scope beyond India payments+credit; unquantified, no revenue/pipeline disclosed -- added on user's call"
+    },
+    "operating_leverage": {
+      "state": 1,
+      "why": "efficient operating model: FY26 first full-year profit, contribution_margin high-50s in line with guide, adj EBITDA ~6-8% with 15-20% guided -- added on user's call"
+    }
+  },
+  "skipped": {
+    "pat": "flattered by one-offs; earnings_power carries the read, clamping both double-counts",
+    "adjusted_ebitda": "~6% margin, no clear high/low",
+    "contribution_margin": "58.5% vs 60.1% QoQ, in line with guide",
+    "merchant_base": "level given (~1.51 Cr), no direction",
+    "ebitda_margin": "15-20% is guidance, not current",
+    "fii_holding / dii_holding / promoter_pledge": "flagged not in snapshot -- pull fresh"
+  }
+}

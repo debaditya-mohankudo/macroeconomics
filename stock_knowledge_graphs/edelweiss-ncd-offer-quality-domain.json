@@ -1,0 +1,749 @@
+{
+ "meta": {
+  "title": "Edelweiss Financial Services Sep-2026 NCD -- offer quality ontology graph",
+  "as_of": "2026-09-29",
+  "frame": "Standalone graph, same schema as ../ontology graphs, specialised to EFSL's 21st public NCD issue (Rs150cr base + Rs150cr green shoe, CRISIL A+/Stable, open 21-Sep to 5-Oct-2026, BSE-listed, 8.65-10.00% coupons over 24/36/60/120 months). Terminal node edelweiss_ncd_offer_quality is risk_adjusted_carry (coupon spread over G-sec) net of default_risk, secondary_liquidity_risk and holdco_structural_subordination. Credit arm reuses accounting-fundamentals-domain.json ids (total_debt, debt_to_equity, net_worth, net_income, interest_coverage_ratio, equity_multiplier, return_on_equity, earnings_quality, segment_reporting_transparency) and imports fundamental_accounting_value as an external_plug into debt_servicing_capacity; gsec_yield_level plugs in from ../ontology/large-cap-bank-domain.json and nbfc_regulation from ../ontology/rbi-functions-domain.json. Debt-instrument (bond) graph, not an equity valuation graph: no valuation_multiple. Reference material only -- nothing in the codebase consumes it; tracked in git, an update needs its own commit.",
+  "how_to_read": {
+   "compensation": "coupon_yield -> credit_spread_over_gsec -> risk_adjusted_carry",
+   "credit_safety": "debt_servicing_capacity, gearing_headroom and liquidity_buffer against debt_to_equity, gross_stage3_ratio and earnings_lumpiness -> default_risk",
+   "structure_and_exit": "holdco_structural_subordination, security_cover, secondary_liquidity_risk, tenor_choice",
+   "consensus_dangerous": "subscription_demand: 2.28x cover is not a value signal"
+  }
+ },
+ "relation_types": {
+  "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+  "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+  "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+  "de_risks": "source structurally reduces the target's exposure to a specific execution or supply risk, without directly raising its output",
+  "determines": "source is a formal, arithmetic or definitional input to the target's value",
+  "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+  "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+  "lowers": "an increase in the source pushes the target down (inverse)",
+  "masks": "source hides the target's true state from an observer, making it look healthier or clearer than it is, without changing the underlying position",
+  "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+  "pressures": "directional but lagged or conditional push; see sign + mechanism",
+  "raises": "an increase in the source pushes the target up",
+  "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+  "threatens": "source is a new, not-yet-realised competitive force whose materialisation would degrade the target"
+ },
+ "nodes": [
+  {
+   "id": "edelweiss_ncd_offer_quality",
+   "label": "Edelweiss Sep-2026 NCD offer quality",
+   "category": "outcome",
+   "signal": "context",
+   "definition": "The outcome node: carry earned per unit of credit and exit risk for a retail investor in EFSL's 21st public NCD issue (Rs300cr incl. green shoe, open 21-Sep to 5-Oct-2026). Read as risk_adjusted_carry net of default_risk, secondary_liquidity_risk and holdco_structural_subordination. Verdict as of 2026-09-29: fair, not cheap -- adequate compensation for A+ paper, no margin of safety on credit."
+  },
+  {
+   "id": "risk_adjusted_carry",
+   "label": "Risk-adjusted carry",
+   "category": "returns",
+   "signal": "growth_driver",
+   "definition": "Coupon spread over the risk-free rate net of expected credit loss. Determined by credit_spread_over_gsec; lowered by default_risk; compared against opportunity_cost_vs_higher_rated_paper."
+  },
+  {
+   "id": "coupon_yield",
+   "label": "Series coupon / yield",
+   "category": "returns",
+   "signal": "growth_driver",
+   "definition": "8.65% (24m annual) to 10.00% (120m annual); 36m 8.80% monthly / 9.15% annual; 60m 9.21% monthly / 9.60% annual. Face value Rs1,000, min 10 NCDs."
+  },
+  {
+   "id": "tenor_choice",
+   "label": "Series tenor choice",
+   "category": "instrument",
+   "signal": "context",
+   "definition": "24 / 36 / 60 / 120-month series. Longer tenor buys a higher coupon but lengthens exposure to default_risk and duration_and_reinvestment_risk."
+  },
+  {
+   "id": "payout_frequency_effect",
+   "label": "Payout frequency (monthly / annual / cumulative)",
+   "category": "instrument",
+   "signal": "context",
+   "definition": "Annual-payout series pay roughly 0.3-0.4pp more than monthly ones at the same tenor (9.60 vs 9.21 at 60m; 9.15 vs 8.80 at 36m). Monthly is only worth it for income need."
+  },
+  {
+   "id": "gsec_yield_level",
+   "label": "India 10y G-sec yield (external)",
+   "category": "external_plug",
+   "signal": "context",
+   "definition": "Domestic risk-free rate (~5.2% per the india-market-open-signal graph's 2026-09-29 read), the base that credit_spread_over_gsec is measured from.",
+   "external_plug": "large-cap-bank-domain.json"
+  },
+  {
+   "id": "credit_spread_over_gsec",
+   "label": "Coupon spread over G-sec",
+   "category": "returns",
+   "signal": "growth_driver",
+   "definition": "coupon_yield minus gsec_yield_level: roughly 3.4pp (24m) to 4.8pp (120m) at issue. Raised by coupon_yield; lowered by a rising gsec_yield_level."
+  },
+  {
+   "id": "opportunity_cost_vs_higher_rated_paper",
+   "label": "Opportunity cost vs AA-rated paper",
+   "category": "returns",
+   "signal": "headwind",
+   "definition": "Approximate, not verified in fetched sources: AA-rated NBFC paper yields ~7.5-8.5%, so this A+ issue pays ~1-1.5pp extra for a material step down in credit quality. Lowers risk_adjusted_carry whenever the extra spread is smaller than the added expected loss."
+  },
+  {
+   "id": "default_risk",
+   "label": "Issuer default / rating-migration risk",
+   "category": "risk",
+   "signal": "overhang",
+   "definition": "Chance EFSL fails to service the NCDs, or is downgraded so the paper marks down. Raised by high debt_to_equity, gross_stage3_ratio and earnings_lumpiness; cushioned by liquidity_buffer and capital_raise_flexibility."
+  },
+  {
+   "id": "credit_rating",
+   "label": "CRISIL A+/Stable (PPMLD A+, A1+)",
+   "category": "balance_sheet",
+   "signal": "context",
+   "definition": "Reaffirmed 2026-01-09; adequate safety, low-but-real credit risk. Only CRISIL rating found for this issue (no ICRA rating in fetched sources)."
+  },
+  {
+   "id": "rating_downgrade_trigger",
+   "label": "CRISIL downgrade triggers",
+   "category": "risk",
+   "signal": "overhang",
+   "definition": "Downside per CRISIL: material profitability deterioration, gearing above 4.0x, recovery delays. Upside: sustained ROE >15% or sharp monitorable-portfolio reduction."
+  },
+  {
+   "id": "debt_to_equity",
+   "label": "Consolidated debt / equity",
+   "category": "balance_sheet",
+   "signal": "overhang",
+   "definition": "Reused id from accounting-fundamentals-domain.json. 3.34x at 30-Jun-2026, rising to 3.39x post-issue (CRISIL gearing 3.4x at Sep-2025 vs 3.0x Mar-2025). Raised by this issue since proceeds are net new borrowing at the margin."
+  },
+  {
+   "id": "gearing_headroom",
+   "label": "Headroom to CRISIL 4.0x gearing trigger",
+   "category": "balance_sheet",
+   "signal": "overhang",
+   "definition": "About 0.6x of headroom; it narrows as debt_to_equity rises and widens with retained profit or equity raises."
+  },
+  {
+   "id": "gross_stage3_ratio",
+   "label": "Gross Stage III assets / loans",
+   "category": "asset_quality",
+   "signal": "overhang",
+   "definition": "8.0% at Sep-2025 (7.9% Mar-2025; 13.0% Mar-2024). Elevated for a lender at A+."
+  },
+  {
+   "id": "monitorable_portfolio",
+   "label": "Monitorable (stressed) portfolio",
+   "category": "asset_quality",
+   "signal": "overhang",
+   "definition": "Rs7,089cr at Sep-2025, down from Rs12,097cr at Mar-2022 -- improving but still large relative to net worth of ~Rs5,400cr."
+  },
+  {
+   "id": "return_on_assets",
+   "label": "Return on assets",
+   "category": "earnings",
+   "signal": "headwind",
+   "definition": "Reused id from the bank graphs. ~1.3% (FY25, Sep-2025) -- thin, offers little internal buffer against credit losses."
+  },
+  {
+   "id": "net_income",
+   "label": "Consolidated net income",
+   "category": "earnings",
+   "signal": "tailwind",
+   "definition": "Reused id from accounting-fundamentals-domain.json. Rs212cr FY22 -> Rs536cr FY25 -> Rs680cr FY26; Q1 FY27 Rs134cr. Improving trend, and the retained slice feeds net_worth. Ignore the '962% PAT growth' line on Chittorgarh, which looks like a standalone-entity artefact."
+  },
+  {
+   "id": "total_debt",
+   "label": "Consolidated total borrowings",
+   "category": "balance_sheet",
+   "signal": "overhang",
+   "definition": "Reused id. Gross borrowings on a ~Rs42,000cr balance sheet (total assets Rs42,177cr at Sep-2025); this issue adds up to Rs300cr, mostly refinancing. Raised by new issuance; determines debt_to_equity and interest_coverage_ratio."
+  },
+  {
+   "id": "net_worth",
+   "label": "Net worth",
+   "category": "balance_sheet",
+   "signal": "context",
+   "definition": "Reused id. Paid-up Rs94.65cr + other equity Rs5,328.68cr at 30-Jun-2026 (~Rs5,423cr). The loss-absorbing base under all creditors; grown by net_income retention."
+  },
+  {
+   "id": "interest_coverage_ratio",
+   "label": "Interest coverage",
+   "category": "balance_sheet",
+   "signal": "context",
+   "definition": "Reused id. Not disclosed in the sources fetched -- a gap; for a lender-holdco, read it through return_on_assets and spread economics rather than EBIT cover."
+  },
+  {
+   "id": "equity_multiplier",
+   "label": "Equity multiplier (assets / equity)",
+   "category": "returns",
+   "signal": "overhang",
+   "definition": "Reused id. ~7.8x (Rs42,177cr assets over ~Rs5,400cr equity): the leverage term that lets a 1.3% return_on_assets reach a mid-teens-or-lower return_on_equity, and that magnifies any credit loss against net_worth."
+  },
+  {
+   "id": "return_on_equity",
+   "label": "Return on equity",
+   "category": "returns",
+   "signal": "headwind",
+   "definition": "Reused id. Well below CRISIL's 15% upgrade threshold; the upside trigger to watch."
+  },
+  {
+   "id": "earnings_quality",
+   "label": "Earnings quality",
+   "category": "earnings_quality",
+   "signal": "headwind",
+   "definition": "Reused id. Recovery- and fund-performance-linked profit (arc_amc_profit_concentration) is less repeatable than spread income; feeds default_risk through earnings_lumpiness."
+  },
+  {
+   "id": "segment_reporting_transparency",
+   "label": "Segment disclosure transparency",
+   "category": "governance",
+   "signal": "context",
+   "definition": "Reused id. A multi-business financial group; the ARC / AMC / credit / insurance split is what lets an outsider judge which entity's cash flows actually service holdco debt."
+  },
+  {
+   "id": "fundamental_accounting_value",
+   "label": "Fundamental accounting value (external)",
+   "category": "external_plug",
+   "signal": "context",
+   "definition": "Earnings-quality / leverage / forensic read from accounting-fundamentals-domain.json, imported as a plug into debt_servicing_capacity.",
+   "external_plug": "accounting-fundamentals-domain.json"
+  },
+  {
+   "id": "debt_servicing_capacity",
+   "label": "Debt-servicing capacity",
+   "category": "balance_sheet",
+   "signal": "growth_driver",
+   "definition": "Ability to meet NCD coupons and principal from recurring cash: determined by net_income, net_worth, interest_coverage_ratio and liquidity_buffer, net of debt_to_equity and refinancing_dependence."
+  },
+  {
+   "id": "arc_amc_profit_concentration",
+   "label": "ARC + asset-management profit concentration",
+   "category": "business_model",
+   "signal": "overhang",
+   "definition": "CRISIL: ~90% of operating profit comes from asset reconstruction and asset management, not the lending book."
+  },
+  {
+   "id": "earnings_lumpiness",
+   "label": "Earnings lumpiness",
+   "category": "risk",
+   "signal": "overhang",
+   "definition": "Recovery- and fund-performance-driven profit is uneven quarter to quarter. Raised by arc_amc_profit_concentration."
+  },
+  {
+   "id": "liquidity_buffer",
+   "label": "Liquidity buffer",
+   "category": "balance_sheet",
+   "signal": "tailwind",
+   "definition": "Rs5,090cr at 15-Dec-2025, ~7 months of obligations (CRISIL). Cushions a funding squeeze but is finite."
+  },
+  {
+   "id": "capital_raise_flexibility",
+   "label": "Capital-raise / monetisation flexibility",
+   "category": "funding",
+   "signal": "tailwind",
+   "definition": "~Rs6,000cr raised since 2016 plus ability to monetise stakes in subsidiaries; a main reason CRISIL holds a Stable outlook."
+  },
+  {
+   "id": "refinancing_dependence",
+   "label": "Refinancing dependence",
+   "category": "funding",
+   "signal": "overhang",
+   "definition": "At least 75% of proceeds repay existing borrowings and this is the 21st public NCD issue in ~6 years: the group keeps rolling debt through retail markets. Raised by debt_to_equity; makes market access itself a risk."
+  },
+  {
+   "id": "holdco_structural_subordination",
+   "label": "Holdco structural subordination",
+   "category": "structural",
+   "signal": "overhang",
+   "definition": "EFSL is the holding company: NCD holders are repaid from dividends, fees and monetisation of subsidiaries, ranking behind subsidiary-level creditors on subsidiary assets."
+  },
+  {
+   "id": "security_cover",
+   "label": "Security cover / charge on assets",
+   "category": "structural",
+   "signal": "context",
+   "definition": "Issue is 'secured' but the asset cover and charge terms in the prospectus were NOT read for this graph -- unverified. Sets the recovery floor if default_risk crystallises."
+  },
+  {
+   "id": "secondary_liquidity_risk",
+   "label": "Secondary-market exit risk",
+   "category": "risk",
+   "signal": "overhang",
+   "definition": "Listed on BSE only; retail NCDs of A+ NBFC groups trade thinly, so exit before maturity may need a discount. Worst for the 120-month series."
+  },
+  {
+   "id": "duration_and_reinvestment_risk",
+   "label": "Duration / reinvestment risk",
+   "category": "risk",
+   "signal": "headwind",
+   "definition": "Long series lock in a coupon while gsec_yield_level and credit spreads move. Raised by tenor_choice length."
+  },
+  {
+   "id": "subscription_demand",
+   "label": "Issue subscription",
+   "category": "positioning",
+   "signal": "context",
+   "definition": "2.28x overall at 2026-09-28 (retail 1.58x, HNI 3.09x, non-institutional 1.14x, institutional 0.00x); first-come-first-served allotment, so early close is possible."
+  },
+  {
+   "id": "institutional_participation",
+   "label": "Institutional participation",
+   "category": "positioning",
+   "signal": "context",
+   "definition": "0.00x institutional bids means demand is retail/HNI; typical at A+ but no institutional credit endorsement of the pricing."
+  },
+  {
+   "id": "legacy_stress_track_record",
+   "label": "2018-20 group stress history",
+   "category": "governance",
+   "signal": "overhang",
+   "definition": "From general knowledge, not the fetched sources (low confidence): the group went through a funding/asset-quality stress episode in 2018-20; the recovery (Stage III 13.0% -> 8.0%) is still being proven."
+  },
+  {
+   "id": "nbfc_regulation",
+   "label": "RBI NBFC regulation (external)",
+   "category": "external_plug",
+   "signal": "context",
+   "definition": "RBI's oversight of non-bank lenders under the scale-based framework; sets capital, provisioning and governance norms EFSL's NBFC subsidiaries must meet.",
+   "external_plug": "rbi-functions-domain.json"
+  }
+ ],
+ "edges": [
+  {
+   "from": "coupon_yield",
+   "to": "credit_spread_over_gsec",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Spread is coupon minus the risk-free rate."
+  },
+  {
+   "from": "gsec_yield_level",
+   "to": "credit_spread_over_gsec",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Spread is measured from the G-sec yield; a higher base leaves less excess coupon."
+  },
+  {
+   "from": "tenor_choice",
+   "to": "coupon_yield",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Longer series carry higher coupons (8.65% at 24m to 10.00% at 120m)."
+  },
+  {
+   "from": "payout_frequency_effect",
+   "to": "coupon_yield",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Annual payout pays ~0.3-0.4pp more than monthly at the same tenor."
+  },
+  {
+   "from": "credit_spread_over_gsec",
+   "to": "risk_adjusted_carry",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Excess coupon over risk-free is the raw compensation."
+  },
+  {
+   "from": "default_risk",
+   "to": "risk_adjusted_carry",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Expected credit loss is subtracted from the spread."
+  },
+  {
+   "from": "opportunity_cost_vs_higher_rated_paper",
+   "to": "risk_adjusted_carry",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "If AA paper gets most of the yield with far less default_risk, the A+ extra spread is poor value."
+  },
+  {
+   "from": "risk_adjusted_carry",
+   "to": "edelweiss_ncd_offer_quality",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Compensation for the risk taken is the core of offer quality."
+  },
+  {
+   "from": "credit_rating",
+   "to": "default_risk",
+   "relation": "signals",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "A+/Stable is an outside read of low-but-real risk; informs, does not prove."
+  },
+  {
+   "from": "rating_downgrade_trigger",
+   "to": "credit_rating",
+   "relation": "threatens",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Gearing above 4.0x, profit deterioration or recovery delays would end A+/Stable."
+  },
+  {
+   "from": "rating_downgrade_trigger",
+   "to": "default_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A downgrade marks the NCDs down and tightens EFSL's funding access."
+  },
+  {
+   "from": "total_debt",
+   "to": "debt_to_equity",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "More borrowings over the same equity lifts leverage; this issue moves 3.34x to 3.39x."
+  },
+  {
+   "from": "net_worth",
+   "to": "debt_to_equity",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Larger equity base lowers leverage."
+  },
+  {
+   "from": "debt_to_equity",
+   "to": "gearing_headroom",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Each turn of gearing uses up the room under CRISIL's 4.0x trigger."
+  },
+  {
+   "from": "gearing_headroom",
+   "to": "rating_downgrade_trigger",
+   "relation": "cushions",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "About 0.6x of headroom stands between EFSL and the gearing trigger."
+  },
+  {
+   "from": "debt_to_equity",
+   "to": "default_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Higher leverage leaves less equity to absorb losses before creditors are hit."
+  },
+  {
+   "from": "equity_multiplier",
+   "to": "return_on_equity",
+   "relation": "amplifies",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Leverage scales the return earned on assets into equity return, and equally scales losses."
+  },
+  {
+   "from": "return_on_assets",
+   "to": "return_on_equity",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "DuPont: ROE = ROA x equity_multiplier."
+  },
+  {
+   "from": "return_on_assets",
+   "to": "default_risk",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Thin ~1.3% ROA gives little earnings buffer, so in this direction a higher ROA reduces risk."
+  },
+  {
+   "from": "net_income",
+   "to": "net_worth",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Retained profit builds the equity cushion."
+  },
+  {
+   "from": "net_income",
+   "to": "debt_servicing_capacity",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Recurring profit and dividends up from subsidiaries service holdco debt."
+  },
+  {
+   "from": "net_worth",
+   "to": "debt_servicing_capacity",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A larger loss-absorbing base supports debt service in a bad year."
+  },
+  {
+   "from": "interest_coverage_ratio",
+   "to": "debt_servicing_capacity",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "More cover over interest cost means more debt-service margin (figure undisclosed in sources)."
+  },
+  {
+   "from": "liquidity_buffer",
+   "to": "debt_servicing_capacity",
+   "relation": "cushions",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Rs5,090cr of liquidity covers ~7 months of obligations."
+  },
+  {
+   "from": "capital_raise_flexibility",
+   "to": "liquidity_buffer",
+   "relation": "funds",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Monetisation and capital raises refill liquidity when it is drawn."
+  },
+  {
+   "from": "refinancing_dependence",
+   "to": "debt_servicing_capacity",
+   "relation": "pressures",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Repaying old debt with new retail issuance means service depends on continued market access."
+  },
+  {
+   "from": "refinancing_dependence",
+   "to": "default_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "If market access closes, a maturity wall becomes a liquidity event."
+  },
+  {
+   "from": "total_debt",
+   "to": "refinancing_dependence",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A large stock of maturing borrowings needs recurring rollover."
+  },
+  {
+   "from": "debt_servicing_capacity",
+   "to": "default_risk",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Stronger servicing capacity directly lowers default probability."
+  },
+  {
+   "from": "fundamental_accounting_value",
+   "to": "debt_servicing_capacity",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Accounting-quality read from the generic graph informs the servicing view."
+  },
+  {
+   "from": "earnings_quality",
+   "to": "debt_servicing_capacity",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "More repeatable, cash-backed profit is more reliable for coupons."
+  },
+  {
+   "from": "arc_amc_profit_concentration",
+   "to": "earnings_lumpiness",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "~90% of operating profit from recoveries and fund income is uneven by nature."
+  },
+  {
+   "from": "earnings_lumpiness",
+   "to": "earnings_quality",
+   "relation": "erodes",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Lumpy, recovery-driven profit is less repeatable."
+  },
+  {
+   "from": "earnings_lumpiness",
+   "to": "default_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A weak recovery quarter can hit the profit that services holdco debt."
+  },
+  {
+   "from": "gross_stage3_ratio",
+   "to": "default_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "8.0% Stage III means a large slice of the lending book may need provisions."
+  },
+  {
+   "from": "monitorable_portfolio",
+   "to": "gross_stage3_ratio",
+   "relation": "pressures",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Monitorable assets can slip into Stage III if recoveries slow."
+  },
+  {
+   "from": "gross_stage3_ratio",
+   "to": "net_worth",
+   "relation": "erodes",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Provisions on stressed assets come out of equity."
+  },
+  {
+   "from": "gross_stage3_ratio",
+   "to": "return_on_assets",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Credit cost on stressed loans drags ROA."
+  },
+  {
+   "from": "legacy_stress_track_record",
+   "to": "default_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "A prior stress episode raises the prior on a repeat until the recovery is proven (from general knowledge, not fetched sources)."
+  },
+  {
+   "from": "holdco_structural_subordination",
+   "to": "default_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Holdco creditors are paid last from subsidiary value, so recovery on default is lower."
+  },
+  {
+   "from": "segment_reporting_transparency",
+   "to": "holdco_structural_subordination",
+   "relation": "masks",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Coarse segment disclosure obscures which entity's cash flows actually reach the holdco."
+  },
+  {
+   "from": "security_cover",
+   "to": "holdco_structural_subordination",
+   "relation": "cushions",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "A strong asset charge would soften subordination, but the prospectus terms were not verified."
+  },
+  {
+   "from": "security_cover",
+   "to": "default_risk",
+   "relation": "de_risks",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "A strong charge lowers loss-given-default; unverified for this issue."
+  },
+  {
+   "from": "tenor_choice",
+   "to": "duration_and_reinvestment_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Longer series lock in the coupon for years."
+  },
+  {
+   "from": "tenor_choice",
+   "to": "default_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Longer exposure gives more time for the credit to deteriorate; 120m is the extreme."
+  },
+  {
+   "from": "duration_and_reinvestment_risk",
+   "to": "risk_adjusted_carry",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Coupon locked while rates and spreads move."
+  },
+  {
+   "from": "secondary_liquidity_risk",
+   "to": "edelweiss_ncd_offer_quality",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Thin BSE trading makes early exit costly; matters most for long series."
+  },
+  {
+   "from": "tenor_choice",
+   "to": "secondary_liquidity_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Longer series are harder to exit at par."
+  },
+  {
+   "from": "holdco_structural_subordination",
+   "to": "edelweiss_ncd_offer_quality",
+   "relation": "overhangs",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "A standing discount on holdco paper until asset cover is confirmed."
+  },
+  {
+   "from": "default_risk",
+   "to": "edelweiss_ncd_offer_quality",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Credit loss risk is the main negative in offer quality."
+  },
+  {
+   "from": "subscription_demand",
+   "to": "secondary_liquidity_risk",
+   "relation": "signals",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Strong retail demand hints at some post-listing bid, but says little about depth."
+  },
+  {
+   "from": "institutional_participation",
+   "to": "credit_rating",
+   "relation": "corroborates",
+   "sign": "±",
+   "confidence": "low",
+   "mechanism": "0.00x institutional bids means no institutional endorsement beyond CRISIL's rating."
+  },
+  {
+   "from": "subscription_demand",
+   "to": "edelweiss_ncd_offer_quality",
+   "relation": "signals",
+   "sign": "±",
+   "confidence": "low",
+   "mechanism": "2.28x subscription can force an early close; it shows demand, not value."
+  },
+  {
+   "from": "nbfc_regulation",
+   "to": "default_risk",
+   "relation": "cushions",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Scale-based supervision limits reckless growth at the regulated subsidiaries."
+  },
+  {
+   "from": "nbfc_regulation",
+   "to": "gross_stage3_ratio",
+   "relation": "pressures",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Provisioning norms push stressed assets to be recognised and cleaned up."
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "tmcv",
+  "display_name": "Tata Motors Ltd (Commercial Vehicles)",
+  "yf_ticker": "TMCV.NS",
+  "exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=TMCV",
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/tmcv.db",
+  "knowledge_graph": "stock_knowledge_graphs/tata-motors-cv-growth-prospects-domain.json",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "sector": {
+    "name": "Commercial Vehicles / Auto OEM",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "ASHOKLEY.NS",
+      "EICHERMOT.NS",
+      "M&M.NS"
+    ],
+    "benchmark_ticker": "AUTOBEES.NS",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Tata Sons / Tata Motors group (CV-only entity carved out in the October 2025 Tata Motors demerger; promoter holding mirrors the pre-demerger Tata Motors structure -- exact current % not verified this run, backfill from the first standalone shareholding filing).",
+    "track_record": "Newly listed standalone (12 Nov 2025). No standalone governance history yet. Group-level precedent worth carrying: the 2008 JLR acquisition (debt-funded, timed into a demand collapse) sits with the sibling entity TMPV but is the family's own base rate for how a debt-funded European-marque buy plays out -- relevant to reading the in-progress EUR3.8bn Iveco tender offer.",
+    "governance_flags": [],
+    "last_reviewed": "2026-09-07"
+  },
+  "news_queries": [
+    "Tata Motors CV stock news",
+    "Tata Motors commercial vehicles news site:economictimes.com OR site:moneycontrol.com OR site:business-standard.com",
+    "Tata Motors Iveco acquisition tender offer",
+    "Tata Motors CV monthly sales SCV HCV market share",
+    "TMCV block deal OR bulk deal",
+    "Tata Motors CV analyst rating OR coverage OR target price"
+  ],
+  "watch_level": 385,
+  "watch_level_label": "2026-03 post-listing shakeout low / base of the Mar-Sep 2026 range",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 385 on volume > 2x 20-week avg' could not fire -- weekly volume has NEVER exceeded 2x the 20-week average in this stock's entire post-demerger history (0 of 28 weeks; max 0.76x since the 2026-09-07 baseline), so the trigger was arithmetically incapable of firing. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 357.05, the 2026-06-11 post-demerger swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 385. NOT MET (spot 419.45), though four weekly closes in May-June 2026 fell below it and were all vetoed on volume. Spot is below the 50DMA (448.74) and the 200DMA (431.08). VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-09-07",
+  "baseline_notes": "First tracked run. Post-listing tape: debut 12 Nov 2025 at ~Rs330 (28% premium to the Rs261 discovered price) -> sharp markup Dec 2025-Feb 2026 to an all-time high ~Rs503 -> -22% break in March 2026 to a ~Rs384 shakeout low -> Apr-Jun 2026 base (Apr low 372, May low 362, Jun intraday low 353 = the analyzer's 2026-06-17 'Spring') -> recovery with rising lows, reclaiming the 50/100/200 DMAs -> Aug 2026 push to ~Rs488 on a 23M-share volume spike (Aug 13) that then faded -> now ~Rs460, mid-to-upper of a broad ~Rs355-503 six-month range, below the 20DMA (468) but above the 50 (443) / 100 (419) / 200 (420). Analyzer verdict: Distribution-B, score 50 (dead neutral), confidence 65 -- superseding an earlier Accumulation-C (Spring/shakeout) that resolved at the March low. Read is genuinely contested and low-conviction; distribution_watch is the cautious default, not an active markdown call. Fundamental backdrop is in stock_knowledge_graphs/tata-motors-cv-growth-prospects-domain.json (watch_next pulled 2026-09-07): pure-play demerger re-rating (net cash Rs7,433cr at end-FY26 vs Rs4,616cr net debt a year earlier; 48.8% HCV share; FY26 EBITDA margin 13.2% +120bps) now overlaid by a live EUR3.8bn all-cash tender offer for Iveco Group (window 7 Sep - 26 Oct 2026, last regulatory approval cleared 3 Sep), double-edged: global-scale/EV-tech upside vs a debt-funded bridge loan that reverses the net-cash position plus integration-execution risk. SCV share loss to M&M is the live domestic weak spot under the bigger story.",
+  "results_history": [
+    {
+      "period": "Q1 FY27",
+      "result_date": "2026-08-12",
+      "headline": "beat",
+      "stock_reaction_pct": null,
+      "note": "Standalone (secondary-source, not filing-level): revenue Rs19,329cr (+23% YoY from Rs15,682cr); CV wholesales 108,700 units (+26% YoY); EBITDA ~Rs2,300cr, margin 11.7% (-60bps YoY vs 12.3%); PBT before exceptional items Rs2,057cr (+26%); PAT ~Rs1,500cr. Consolidated: revenue ~Rs20,700cr (+19%), EBITDA margin 10.9% (-90bps), PAT ~Rs2,600cr (+83% YoY) -- the widely-quoted '+83% to Rs2,600cr' headline is the CONSOLIDATED figure, not standalone. Margin compression attributed to steel/rubber input-cost inflation, partly offset by pricing/cost actions + operating leverage; eCV momentum called out as strengthening. Press coverage cited ~Rs10,533cr market-cap gain on the print. FY26 full-year context: revenue ~Rs77.4K cr (+11% YoY), EBITDA ~Rs10.2K cr (+22%), margin 13.2%. Still owed: read against the filed NSE/BSE results presentation (figures above are from Autocar Professional / autopunditz / Investing.com / cv.tatamotors.com coverage)."
+    }
+  ],
+  "sector_context": {
+    "last_updated": "2026-09-07",
+    "theme": "Indian CV up-cycle: FY26 industry M&HCV volumes strong (Tata's own domestic M&HCV +26% YoY in Q4 FY26), scrappage-policy fleet replacement, freight/infra-capex demand. Nifty Auto +12%/6m, +5.6%/3m. TMCV is NOT participating -- -1.5%/6m, -1.2%/3m, lagging the index, Eicher (+12.2%) and M&M (+9.6%); only Ashok Leyland (-7.5%) is weaker. The laggard behaviour reads as stock-specific (Iveco-deal overhang + an already-priced post-IPO re-rating) rather than sector weakness.",
+    "read": "Sector tailwind is intact but the stock is sitting it out -- consistent with the contested/cautious Wyckoff read. A resumption of markup would most credibly show up first as TMCV starting to close the relative-strength gap to Nifty Auto."
+  },
+  "perspective": {
+    "summary": "Ten-month-old standalone listing in a wide, choppy post-IPO range, with the dominant near-term driver being a live cross-border M&A event rather than the domestic CV cycle -- generic Wyckoff timing assumptions calibrated to a long-listed large-cap understate how much a single deal headline can move this tape.",
+    "why_generic_rules_dont_fully_apply": "(1) Short history -- only ~207 daily bars since the Nov-2025 listing, so the 200DMA is barely computable and long-range Wyckoff structure (a multi-year cause) simply doesn't exist yet; the analyzer is reconciling accumulation vs distribution off less than a year of data. (2) The Iveco tender offer (open 7 Sep - 26 Oct 2026) is a binary-ish overhang: acceptance level, the defence-business carve-out to Leonardo, and the bridge-loan refinancing path can each move the stock on a headline independent of price structure. (3) Post-demerger index/portfolio repositioning is still washing through FII/DII flows, so volume and delivery prints carry more mechanical noise than for a settled constituent.",
+    "specific_risks": [
+      "Deal risk: the EUR3.8bn Iveco purchase is ~2/3 bridge-loan-funded (Morgan Stanley/MUFG, one year), reversing the net-cash balance sheet until a targeted 12-18 month equity+debt refinancing completes; sell-side is explicitly split on synergy achievability.",
+      "Segment risk: SCV market-share loss to Mahindra & Mahindra has continued through FY26 -- a real competitive weak spot the blended ~37% overall share figure masks.",
+      "Valuation risk: the stock is already ~+75% above its Rs261 discovered price and ~8% off its all-time high; much of the clean 'pure-play re-rating' thesis may be priced, capping upside even if fundamentals keep improving.",
+      "Data risk: two different FY26 overall CV market-share figures (37.1% vs 33.04%) appear unreconciled across sources -- treat share numbers as directional."
+    ],
+    "conviction_notes": "As of 2026-09-07 baseline: no strong directional lean. The bear (distribution) case rests on two failed breakouts near Rs500 and sector-laggard behaviour; the bull case rests on rising lows since June, reclaimed long DMAs, healthy delivery, a net-cash balance sheet and broadening bullish coverage. Genuinely two-sided -- this baseline exists to start the running log, not to assert markdown is underway."
+  }
+}

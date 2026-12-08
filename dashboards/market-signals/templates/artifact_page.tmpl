@@ -1,0 +1,32 @@
+<meta name="dash-one-writer">
+<style>
+.ms{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.ms h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.ms .sub{color:var(--color-fg-muted);margin:4px 0 0}
+.ms-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.ms-tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-left:5px solid var(--c);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-sm);min-width:0;align-content:start}
+.ms-up{--c:var(--color-ok)}.ms-down{--c:var(--color-bad)}.ms-flat{--c:var(--color-fg-muted)}.ms-warn{--c:var(--color-warn)}
+.ms-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ms-top h2{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.ms-pill{font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:99px;padding:0 var(--cds-pad-sm);color:var(--color-fg-muted);white-space:nowrap}
+.ms-stale{color:var(--color-warn);border-color:var(--color-warn)}
+.ms-dir{display:flex;align-items:baseline;gap:8px;color:var(--c);font-weight:var(--cds-font-weight-medium)}
+.ms-arrow{font-size:28px;line-height:1}
+.ms-big{font-family:var(--font-anthropic-serif);font-size:40px;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--color-fg)}
+.ms-chg{color:var(--c);font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.ms-bar{height:8px;border-radius:4px;background:var(--color-border-line);position:relative;overflow:hidden}
+.ms-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--c);width:var(--w)}
+.ms-bar b{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--color-fg-muted)}
+.ms-stats{display:grid;gap:4px;margin:0;padding:0;list-style:none;border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-sm)}
+.ms-stats li{display:flex;justify-content:space-between;gap:12px;font-size:var(--cds-font-size-body)}
+.ms-stats span{color:var(--color-fg-muted)}
+.ms-stats strong{font-variant-numeric:tabular-nums;text-align:right;font-weight:var(--cds-font-weight-medium)}
+.ms-watch{font-size:var(--cds-font-size-caption);color:var(--color-warn);margin:0}
+.ms-meta{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+</style>
+<div class="ms">
+<div><h1 id="title">Market and graph signals</h1>
+<p class="sub" id="takeaway">{{sub}}</p></div>
+<div class="ms-tiles">
+{{tiles}}
+</div></div>

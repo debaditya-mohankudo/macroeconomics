@@ -1,0 +1,65 @@
+{
+  "slug": "enrin",
+  "display_name": "Siemens Energy India",
+  "yf_ticker": "ENRIN.NS",
+  "exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=ENRIN",
+  "bse_scrip_code": "544390",
+  "db_path": "~/project-companion/data/enrin.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "knowledge_graph": "stock_knowledge_graphs/siemens-energy-india-growth-prospects-domain.json",
+  "sector": {
+    "name": "Power Equipment / Capital Goods",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "ABB.NS",
+      "CGPOWER.NS",
+      "THERMAX.NS"
+    ],
+    "benchmark_ticker": "ENERGY.NS",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Siemens Energy AG (Germany) -- global energy-equipment group demerged from Siemens AG in 2020, itself demerged from Siemens Ltd (India) in June 2025 to list ENRIN separately on NSE/BSE",
+    "track_record": "Newly listed in India (June 2025) via demerger; no standalone India-specific governance history yet. Parent Siemens Energy AG is a long-established, professionally run global industrial group with no major governance controversy on record.",
+    "governance_flags": [],
+    "last_reviewed": "2026-08-21"
+  },
+  "news_queries": [
+    "Siemens Energy India news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "ENRIN block deal OR bulk deal",
+    "Siemens Energy India order win OR contract",
+    "Siemens Energy India promoter governance OR SEBI OR related party",
+    "India government capex power transmission grid scheme Cabinet approval",
+    "India renewable energy evacuation transmission scheme outlay OR tender awards",
+    "Power Grid OR state discom transmission capex order award transformers"
+  ],
+  "watch_level": 3068.65,
+  "watch_level_label": "Wyckoff support (dynamic) -- close 3123.30 on 2026-10-13 is 1.78% above it; 10-13 low 3006.60 broke it intraday, closed back above; w/e 10-09 close 3101.00 is 1.05% above",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below the current Wyckoff SC/support level on volume > 2x avg' could not fire -- 2x-average weeks ran 5/49 = 10% and the max since the 2026-08-21 baseline was 0.99x -- never satisfiable in the life of this thesis. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 2968.00, the 2026-09-16 swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 3068.65 (Wyckoff support, dynamic -- re-derived each run from wyckoff_state.support_level; the 200DMA ~3091 effectively coincides with it). NOT MET -- 2026-10-07 close 3344.00 is 8.98% above it. Latent, not tripped. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-08-21",
+  "baseline_notes": "Only ~1y2mo of trading history (listed June 2025 via Siemens Ltd demerger). Price fell from listing-era peak ~3510 (Sep 2025) to a low of 2122 (Jan 2026), then rallied to 3872 (May 2026) and has since chopped 3230-3833, currently 3483 (2026-08-19 close), sitting almost exactly on its 50DMA and above its 20DMA -- read as a pullback within an established uptrend, not a breakdown. 6-month relative strength vs peers (ABB +26.9%, CG Power +23%, Thermax +28.5%, ENRIN +23.8%) shows this is a sector-wide capital-goods rally, not stock-specific outperformance or underperformance. Set to accumulation_watch given the uptrend structure since the Jan 2026 low; not enough history yet for a full Wyckoff accumulation-range read -- first few runs should treat any phase label from the analyzer cautiously given the short lookback.",
+  "results_history": [],
+  "sector_context": {
+    "as_of": "2026-10-13",
+    "source": "sector_relative_strength MCP tool (yfinance)",
+    "pct_6mo": {
+      "ENRIN": 3.4,
+      "ABB": 0.8,
+      "CGPOWER": 10.2,
+      "THERMAX": -20.0,
+      "NIFTY_ENERGY": -7.5
+    },
+    "pct_3mo": {
+      "ENRIN": -3.6,
+      "ABB": -4.3,
+      "CGPOWER": -1.6,
+      "THERMAX": -26.9,
+      "NIFTY_ENERGY": -7.4
+    },
+    "notes": "10-13: ENRIN +0.72% vs Nifty +1.60%; ABB +2.91%, CGPOWER -0.18%, Thermax +1.30%, Nifty Energy +0.22%. Still ahead of the benchmark on 3mo and 6mo."
+  }
+}

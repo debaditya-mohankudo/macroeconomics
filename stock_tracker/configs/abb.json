@@ -1,0 +1,52 @@
+{
+  "slug": "abb",
+  "display_name": "ABB India",
+  "yf_ticker": "ABB.NS",
+"exchange": "NSE",
+  "fno": true,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=ABB",
+  "bse_scrip_code": "500002",
+  "db_path": "~/project-companion/data/abb.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "sector": {
+    "name": "Capital Goods / Electrical Equipment",
+    "cyclicality": "cyclical",
+    "peer_tickers": ["SIEMENS.NS", "CGPOWER.NS", "THERMAX.NS", "HAVELLS.NS"],
+    "benchmark_ticker": "^NSEI",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "ABB Ltd (Switzerland, global parent)",
+    "track_record": "Long-tenured MNC-controlled subsidiary; no major governance controversies on record. Standard MNC-subsidiary structure with periodic promoter stake adjustments via OFS.",
+    "governance_flags": [],
+    "last_reviewed": "2026-08-21"
+  },
+  "news_queries": [
+    "ABB India news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "ABB India block deal OR bulk deal",
+    "ABB India promoter stake OR OFS OR buyback",
+    "ABB India order book OR margin guidance 2026",
+    "ABB India promoter pledge OR SEBI OR governance OR related party"
+  ],
+  "watch_level": 6660.5,
+  "watch_level_label": "2026-09-29 swing low, with the 200DMA (~6597) just beneath. Set 2026-10-05: this config previously carried no watch_level at all, only a dynamic re-derive instruction.",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below the current Wyckoff support level on volume > 2x avg' could not fire -- 2x-average weeks ran 12/138 = 9% and the max since the 2026-08-20 baseline was 0.61x -- never once satisfiable in the life of this thesis; the level was also carried only as dynamic prose with no number in watch_level. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 6171.50, the 2026-05-12 swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 6660.50, the 2026-09-29 swing low (the 200DMA ~6597 sits just under it). NOT MET -- spot 6894.50 on 2026-10-05, but that is below the 50DMA (7361.96) and only 3.5% above this tier. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "Large-cap precision: alert when close is within 1% of fib level AND that level is within 1% of Wyckoff support/resistance"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": true,
+    "notes": "Require ≥10pp above 10d avg AND at a fib/Wyckoff confluence AND divergent from peer trends (SIEMENS, CGPOWER, THERMAX, HAVELLS) to flag as stock-specific accumulation"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-08-20",
+  "baseline_notes": "Analyzer reads Accumulation-D (score 70/100, confidence 90) off 1y history: SOS confirmed 2026-07-16 (close=7578.29), 1 LPS detected, BUEC 2026-07-17. Swing for fib: low 4564.87 (2026-01-21) -> high 7832.29 (2026-07-16), an 71.6% rally -- this is a well-developed, later-stage accumulation structure (SC/AR/ST/SOS/LPS sequence largely already played out), not an early-stage setup like tcs.json. Wyckoff support 6249.92, resistance 7254.6. Last usable close 7430 (2026-08-19, down from a recent high near 7825 on 2026-08-14) -- 2026-08-20's yfinance daily bar was empty at analysis time (data-availability lag, not a real gap; live quote showed ~7479). VPOC 5088.51 sits well below current price at low confidence (only 7% of period volume, POC likely reflects the pre-rally base) -- not a near-term magnet. DMA signal unavailable this run (tool reported insufficient history despite 251 bars -- likely tripped by the NaN 2026-08-20 bar breaking the rolling window; retry next run once yfinance's cache catches up). No delivery %, shareholding, or quarterly data yet -- first run for this config."
+}

@@ -1,0 +1,852 @@
+{
+  "meta": {
+    "title": "CoreWeave (CRWV, NASDAQ) GPU-cloud growth-prospects ontology graph",
+    "as_of": "2026-10-17",
+    "frame": "Graph of the terms that set CoreWeave's stock value (terminal node crwv_stock_value = earnings_power x valuation_multiple). Demand is not in doubt, since a ~$104B backlog is signed; the contested questions are whether CoreWeave can build and power capacity fast enough (backlog_conversion) and fund it at a survivable cost (funding_cost_stress, net_debt, interest_expense) while its counterparties (OpenAI, Meta, Microsoft) stay good. It is wired into ontology/ai-capex-cycle-domain.json and ontology/us-macro-domain.json through the external_plug nodes.",
+    "seed_terms": [
+      "crwv_stock_value",
+      "earnings_power",
+      "valuation_multiple",
+      "revenue",
+      "revenue_backlog",
+      "backlog_conversion",
+      "ai_lab_customer_contracts",
+      "customer_concentration_risk",
+      "openai_counterparty_creditworthiness",
+      "inference_demand",
+      "gpu_rental_price",
+      "contract_renewal_risk",
+      "contracted_power_mw",
+      "active_power_mw",
+      "datacenter_delivery_delays",
+      "gpu_supply_allocation",
+      "nvidia_capacity_backstop",
+      "capex_intensity",
+      "free_cash_flow",
+      "operating_cash_flow",
+      "gpu_cloud_margin",
+      "gpu_useful_life_assumption",
+      "depreciation_earnings_drag",
+      "interest_expense",
+      "net_income",
+      "net_debt",
+      "delayed_draw_asset_financing",
+      "unsecured_bond_issuance",
+      "funding_cost_stress",
+      "credit_rating",
+      "equity_issuance_ai",
+      "insider_lockup_selling",
+      "market_sentiment",
+      "price_momentum",
+      "analyst_consensus",
+      "guidance_credibility",
+      "ai_credit_stress_breadth",
+      "ai_capex_cycle_trajectory",
+      "ai_capex_bubble_risk",
+      "circular_ai_financing",
+      "fed_funds_rate",
+      "us_treasury_yields",
+      "corporate_credit_spreads"
+    ],
+    "sources": [
+      "CoreWeave Q2-26 8-K / press release (2026-08-11)",
+      "CoreWeave 10-Q 2026-06-30 and 2026-03-31",
+      "CNBC 2026-08-11",
+      "Quartr / Investing.com Q2-26 summaries",
+      "memory: project_ai_selloff_haven_bid_2026_10_15, ai-capex-bubble-cds-breadth-nodes",
+      "Tikr 2026-10-01; Weiss Ratings notes (undated); web reports 2026-10-14/15 on bond selloff"
+    ],
+    "caveats": "Secondary-source figures; Q2 revenue, share price, market cap and customer-concentration percentages differ across outlets. The 9.625% 2032 notes cited in a memory note were not confirmed by web search."
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "de_risks": "source structurally reduces the target's exposure to a specific execution or supply risk, without directly raising its output",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "dilutes": "growth in the source shifts the mix and pulls the target (a blended margin or return) down without the source itself falling",
+    "drives": "an increase in the source causally pushes the target",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "exposes": "source creates or widens a structural vulnerability in the target that need not fire immediately but can trigger sharply",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows"
+  },
+  "nodes": [
+    {
+      "id": "crwv_stock_value",
+      "label": "CoreWeave share price / market cap",
+      "category": "outcome",
+      "metric": "~$80-87 in Oct 2026 (about -36% over 12 months); ~$46-51B market cap (undated Weiss notes, unverified)",
+      "proxy": "CRWV share price and market capitalisation",
+      "definition": "The outcome node. Fundamental value = earnings_power x valuation_multiple. CoreWeave is GAAP-loss-making with a ~$104B backlog, so the multiple (what the market pays for backlog_conversion net of funding risk) swings far more than current earnings. Near term, market_sentiment, price_momentum and the credit tape (bond yields, CDS) move the traded price around that anchor."
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "proxy": "adjusted operating income less interest and D&A",
+      "definition": "Through-cycle profit the market capitalises. Still prospective: Q2-26 adjusted operating income is positive (FY26 guide $0.96-1.15B) but GAAP net loss was $626M because interest_expense and depreciation consume the operating profit. Built from revenue x gpu_cloud_margin less depreciation_earnings_drag and interest_expense."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Forward EV/sales and EV/backlog multiple",
+      "category": "valuation",
+      "proxy": "EV / NTM revenue; EV / revenue_backlog",
+      "definition": "The multiple applied to forward revenue and contracted backlog. Raised by backlog visibility, hyperscaler and frontier-lab customer quality, and AI capex momentum. Lowered by customer_concentration_risk, funding_cost_stress, ai_capex_bubble_risk and cost_of_capital."
+    },
+    {
+      "id": "revenue",
+      "label": "Revenue",
+      "category": "earnings",
+      "metric": "Q2-26 ~$2.58B; FY26 guide $12.4-13.2B",
+      "definition": "Consolidated top line, shared id with the accounting base graph. Q2-26 about $2.58B (+112% YoY, +24% QoQ); FY26 guide $12.4-13.2B; Q3 guide $3.4-3.6B. Equals active_power_mw x revenue per MW at utilisation, so it is gated by capacity coming online."
+    },
+    {
+      "id": "revenue_backlog",
+      "label": "Revenue backlog (RPO)",
+      "category": "demand",
+      "metric": "$104.2B at 2026-06-30",
+      "definition": "Signed take-or-pay contract value not yet recognised: $104.2B at 2026-06-30 (+246% YoY), with more than $25B of net new commitments added in early Q3 (some outlets sum to ~$129B; that sum is derived, not the official figure). It is the demand leg of the thesis and is not in doubt as a signed number; the contested half is conversion."
+    },
+    {
+      "id": "backlog_conversion",
+      "label": "Backlog-to-revenue conversion",
+      "category": "growth",
+      "definition": "How fast signed backlog turns into recognised revenue: reported roughly 36% within 24 months and ~75% within four years. It runs at the pace of powered shells and delivered GPUs, not of demand, so it is gated by contracted_power_mw, datacenter_delivery_delays and gpu_supply_allocation."
+    },
+    {
+      "id": "ai_lab_customer_contracts",
+      "label": "Frontier-lab and hyperscaler contracts",
+      "category": "demand",
+      "definition": "The named offtake: Microsoft (historically the dominant customer), Meta (up to ~$21B, March 2026 order form), OpenAI (up to ~$6.5B under the Sept 2025 order form, ~$22B cumulative per Sacra), Anthropic and Google reported added. Each contract is take-or-pay and multi-year."
+    },
+    {
+      "id": "customer_concentration_risk",
+      "label": "Customer concentration",
+      "category": "valuation",
+      "definition": "Share of revenue and backlog from a few buyers. Microsoft was ~62-72% of revenue in 2024-25 and fell to ~45% by Q1-26 with a second customer at ~20%; management says no single customer will exceed ~35% of contracted revenue after the Meta expansion. Sources do not reconcile cleanly. Falling Microsoft share de-risks, but OpenAI and Meta now carry the counterparty weight."
+    },
+    {
+      "id": "openai_counterparty_creditworthiness",
+      "label": "OpenAI as counterparty",
+      "category": "risk",
+      "definition": "OpenAI is a cash-burning lab whose ability to honour committed compute depends on its own funding. A 2026-10-08 FT report put OpenAI annualised revenue near $50B versus ~$70B assumed, which fed the neocloud selloff. Shared concept with Oracle and Stargate lenders."
+    },
+    {
+      "id": "inference_demand",
+      "label": "AI inference and training compute demand",
+      "category": "demand",
+      "definition": "End demand for GPU hours from labs and enterprises, from ontology/ai-capex-cycle-domain.json; sets how much capacity customers will contract and how long they keep it."
+    },
+    {
+      "id": "gpu_rental_price",
+      "label": "GPU rental price per hour",
+      "category": "unit_economics",
+      "definition": "Spot and contract price per accelerator-hour. Contracts lock price for the term, so the exposure is at renewal and on uncontracted capacity."
+    },
+    {
+      "id": "contract_renewal_risk",
+      "label": "Renewal and re-pricing risk",
+      "category": "risk",
+      "definition": "Older-generation GPUs (H100-era) come off contract at lower rates if rental prices have deflated or newer chips displace them; the backlog protects only the contracted term."
+    },
+    {
+      "id": "contracted_power_mw",
+      "label": "Contracted power (MW)",
+      "category": "power",
+      "definition": "Total grid power capacity secured under lease or ownership, mostly ahead of energisation. A multiple of active_power_mw; the gap between them is the build queue."
+    },
+    {
+      "id": "active_power_mw",
+      "label": "Active (energised) power (MW)",
+      "category": "power",
+      "definition": "Capacity actually live and billing. Revenue is roughly active MW x revenue per MW, so this is the near-term revenue governor."
+    },
+    {
+      "id": "datacenter_delivery_delays",
+      "label": "Data-center delivery delays",
+      "category": "risk",
+      "definition": "Third-party shell and powering slippage (developers, utilities, electrical equipment lead times). CoreWeave has already cited delay-driven guidance trims; any slip pushes revenue right while debt interest and lease costs keep running."
+    },
+    {
+      "id": "gpu_supply_allocation",
+      "label": "Nvidia GPU supply and allocation",
+      "category": "supply_chain",
+      "definition": "Access to Blackwell and Rubin-class systems. CoreWeave is an Nvidia-favoured buyer (Nvidia is an investor and has backstopped unused capacity), which is both a supply advantage and a circular_ai_financing link."
+    },
+    {
+      "id": "nvidia_capacity_backstop",
+      "label": "Nvidia investment and capacity backstop",
+      "category": "financing",
+      "definition": "Nvidia equity stake plus an agreement to take unused capacity. It lowers the demand-side tail risk but ties CoreWeave's survival to its main supplier and counts as circular financing."
+    },
+    {
+      "id": "capex_intensity",
+      "label": "Capex intensity",
+      "category": "cash_flow",
+      "metric": "FY26 capex guide $35-39B",
+      "definition": "Capex relative to revenue: Q2-26 capex $9.4B (above guide) on $2.58B revenue; FY26 guide raised to $35-39B from $31-35B. Spend runs well ahead of revenue by design, which is why free cash flow is deeply negative."
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "cash_flow",
+      "definition": "Operating cash flow less capex; deeply negative while the build runs ahead of billing, so the gap is filled by debt and equity issuance."
+    },
+    {
+      "id": "operating_cash_flow",
+      "label": "Operating cash flow",
+      "category": "cash_flow",
+      "definition": "Cash from billing under prepayments and take-or-pay; customer prepayments partly fund the build."
+    },
+    {
+      "id": "gpu_cloud_margin",
+      "label": "GPU cloud gross and adjusted operating margin",
+      "category": "unit_economics",
+      "definition": "Contract revenue less data-center rent, power and ops cost; adjusted operating income FY26 guide $0.96-1.15B on $12.4-13.2B revenue, so roughly 8-9% before interest and D&A. Thin relative to the capital base."
+    },
+    {
+      "id": "gpu_useful_life_assumption",
+      "label": "GPU useful-life assumption",
+      "category": "unit_economics",
+      "definition": "Accounting life over which accelerators are depreciated (shared id with Oracle and the AI-capex graph). Longer life lowers reported depreciation; if hardware obsoletes faster, depreciation_earnings_drag and impairment risk rise."
+    },
+    {
+      "id": "depreciation_earnings_drag",
+      "label": "Depreciation drag",
+      "category": "unit_economics",
+      "definition": "GPU and infrastructure depreciation that scales with the capex programme and sits between adjusted operating income and GAAP profit."
+    },
+    {
+      "id": "interest_expense",
+      "label": "Interest expense",
+      "category": "earnings",
+      "metric": "Q2-26 $640M",
+      "definition": "Q2-26 net interest expense $640M versus $267M a year earlier, on roughly $35B of debt; it is what turns an adjusted operating profit into a GAAP net loss ($626M in Q2)."
+    },
+    {
+      "id": "net_income",
+      "label": "Net income",
+      "category": "earnings",
+      "definition": "GAAP result: Q2-26 net loss $626M (vs $290M a year earlier)."
+    },
+    {
+      "id": "net_debt",
+      "label": "Net debt",
+      "category": "balance_sheet",
+      "metric": "~$35B debt (Q2-26)",
+      "definition": "Total borrowings less cash, ~ $35B gross debt in mid-2026 and rising with the build. Much of it is asset-level debt secured on GPUs and contracts."
+    },
+    {
+      "id": "delayed_draw_asset_financing",
+      "label": "Contract-backed delayed-draw facilities (DDTL / SPV)",
+      "category": "financing",
+      "definition": "Debt raised per contract or per facility, secured on that offtake's cash flows and the GPUs, drawn as hardware is delivered. Lenders underwrite the customer (Microsoft, Meta, OpenAI) more than CoreWeave itself, so the cost depends on offtake credit; shared concept with special_purpose_vehicle_financing in the AI-capex graph."
+    },
+    {
+      "id": "unsecured_bond_issuance",
+      "label": "High-yield unsecured notes",
+      "category": "financing",
+      "definition": "Corporate bonds such as $2.75B 9.75% notes due 2031 (April 2026) and a $3.5B offering in June. Marginal cost of unsecured funding is the sharpest read of market trust in the model."
+    },
+    {
+      "id": "funding_cost_stress",
+      "label": "Funding cost and credit-market stress",
+      "category": "risk",
+      "metric": "Oct 2026: ~14.5-15% yield, CDS >1,000bp",
+      "definition": "The yield and spread the market demands. On 2026-10-14/15 CoreWeave bonds sold off to roughly 14.5-15% yield (edge of the 1,000bp distressed line; 10/2031 bonds ~82.8 cents, 6/2030 ~91.3), and 5y CDS passed 1,000bp, before a partial rebound. Management says backlog 'more than supports all of our debt obligations'."
+    },
+    {
+      "id": "credit_rating",
+      "label": "Credit rating",
+      "category": "balance_sheet",
+      "definition": "S&P B+ (already sub-investment grade); no new downgrade was found in the 10-15 sell-off. A cut raises borrowing cost and may trigger covenants or collateral terms."
+    },
+    {
+      "id": "equity_issuance_ai",
+      "label": "Equity issuance and dilution",
+      "category": "financing",
+      "definition": "ATM, converts and follow-ons to fund the gap; dilutive when raised at a depressed price, and a conversion overhang on the stock."
+    },
+    {
+      "id": "insider_lockup_selling",
+      "label": "Insider and early-holder selling",
+      "category": "positioning",
+      "definition": "Sales by founders and early holders (Magnetar, insiders) through the 10b5-1 flow; a standing supply overhang on the shares."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "Market sentiment",
+      "category": "sentiment",
+      "definition": "Risk appetite for AI infrastructure names; CRWV trades as a high-beta proxy for the AI funding trade (-15.5% on 2026-10-14)."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum",
+      "category": "positioning",
+      "definition": "Trend and relative strength; the stock is down ~36% over 12 months."
+    },
+    {
+      "id": "analyst_consensus",
+      "label": "Analyst consensus",
+      "category": "sentiment",
+      "definition": "Sell-side targets and ratings; dispersion is wide because the bull case is backlog and the bear case is leverage."
+    },
+    {
+      "id": "guidance_credibility",
+      "label": "Guidance credibility",
+      "category": "sentiment",
+      "definition": "Record on hitting revenue and capex guidance; delivery-delay misses and capex overshoot cost credibility."
+    },
+    {
+      "id": "ai_credit_stress_breadth",
+      "label": "Credit stress breadth",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-bubble-domain.json",
+      "definition": "Whether CDS and spread stress stays in the counterparty tier (Oracle ~288bp record, CoreWeave >1,000bp) or reaches the hyperscaler basket. Contained stress = digestion; spread to AMZN/GOOGL/META/MSFT = disorderly repricing."
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI-infrastructure capex cycle trajectory",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "Terminal node of the AI-capex cycle graph; the demand backdrop for every contract renewal and new order."
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI-infrastructure overbuild / bubble risk",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "Widens the risk premium on all AI infrastructure, hits hardest on leveraged neoclouds."
+    },
+    {
+      "id": "circular_ai_financing",
+      "label": "Circular AI financing",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "Vendor-to-customer money loops (Nvidia equity and backstops, lab prepayments) that inflate reported demand."
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed funds rate",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "us-macro-domain.json",
+      "definition": "Policy rate; with a hot Sep CPI (3.7% y/y) the 10y is ~5%, lifting the base for floating and new fixed debt."
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "us-macro-domain.json",
+      "definition": "Risk-free base of CoreWeave's cost of debt; the 2032 notes priced ~930-980bp over Treasuries."
+    },
+    {
+      "id": "corporate_credit_spreads",
+      "label": "Corporate credit spreads",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "us-macro-domain.json",
+      "definition": "Spread over Treasuries in high yield; IG OAS flat at ~0.83% while neocloud spreads blew out shows stress is idiosyncratic so far."
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "crwv_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash-flow half of value, still prospective."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "crwv_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Multiple half of value, the dominant swing term for a loss-making, backlog-rich name."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "crwv_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "High-beta to the AI funding trade."
+    },
+    {
+      "from": "price_momentum",
+      "to": "crwv_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Trend flows move the tape around value."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Target and rating changes move the multiple, not cash flows."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Hitting guide is rewarded; misses compress the multiple."
+    },
+    {
+      "from": "insider_lockup_selling",
+      "to": "crwv_stock_value",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Standing supply from early holders caps rallies."
+    },
+    {
+      "from": "equity_issuance_ai",
+      "to": "crwv_stock_value",
+      "relation": "dilutes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "New shares at depressed prices dilute holders."
+    },
+    {
+      "from": "equity_issuance_ai",
+      "to": "net_debt",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Equity raised reduces the debt needed."
+    },
+    {
+      "from": "inference_demand",
+      "to": "ai_lab_customer_contracts",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Compute demand is what labs sign take-or-pay for."
+    },
+    {
+      "from": "ai_lab_customer_contracts",
+      "to": "revenue_backlog",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Backlog is the sum of signed offtake."
+    },
+    {
+      "from": "revenue_backlog",
+      "to": "backlog_conversion",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Larger signed pool, more to convert."
+    },
+    {
+      "from": "contracted_power_mw",
+      "to": "active_power_mw",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Only energised power can bill."
+    },
+    {
+      "from": "datacenter_delivery_delays",
+      "to": "active_power_mw",
+      "relation": "gates",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Slippage in shells and power delays energisation."
+    },
+    {
+      "from": "gpu_supply_allocation",
+      "to": "active_power_mw",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Powered shells earn nothing without GPUs installed."
+    },
+    {
+      "from": "active_power_mw",
+      "to": "backlog_conversion",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Conversion rate is capacity-limited."
+    },
+    {
+      "from": "backlog_conversion",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Converted backlog is recognised revenue."
+    },
+    {
+      "from": "gpu_rental_price",
+      "to": "revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Price per hour on uncontracted and renewed capacity."
+    },
+    {
+      "from": "contract_renewal_risk",
+      "to": "gpu_rental_price",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Older GPUs reprice lower at renewal."
+    },
+    {
+      "from": "revenue",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Top line to profit pool."
+    },
+    {
+      "from": "revenue_backlog",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Visibility supports a higher multiple."
+    },
+    {
+      "from": "customer_concentration_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A few counterparties hold the downside."
+    },
+    {
+      "from": "openai_counterparty_creditworthiness",
+      "to": "customer_concentration_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "OpenAI's funding strain amplifies the concentration it creates."
+    },
+    {
+      "from": "openai_counterparty_creditworthiness",
+      "to": "backlog_conversion",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A lab that cannot pay cuts or defers commitments."
+    },
+    {
+      "from": "ai_lab_customer_contracts",
+      "to": "customer_concentration_risk",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Contract mix sets concentration."
+    },
+    {
+      "from": "nvidia_capacity_backstop",
+      "to": "customer_concentration_risk",
+      "relation": "de_risks",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Backstops unused capacity."
+    },
+    {
+      "from": "nvidia_capacity_backstop",
+      "to": "gpu_supply_allocation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Supplier favour."
+    },
+    {
+      "from": "nvidia_capacity_backstop",
+      "to": "circular_ai_financing",
+      "relation": "exposes",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Supplier-as-investor is the circular loop."
+    },
+    {
+      "from": "revenue",
+      "to": "gpu_cloud_margin",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Operating leverage on fixed site cost as sites fill."
+    },
+    {
+      "from": "gpu_cloud_margin",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Contribution before interest and D&A."
+    },
+    {
+      "from": "gpu_useful_life_assumption",
+      "to": "depreciation_earnings_drag",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Longer life, lower annual depreciation."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "depreciation_earnings_drag",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More hardware, more depreciation."
+    },
+    {
+      "from": "depreciation_earnings_drag",
+      "to": "earnings_power",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Depreciation sits between adjusted and GAAP profit."
+    },
+    {
+      "from": "interest_expense",
+      "to": "earnings_power",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "$640M a quarter exceeds the adjusted operating profit."
+    },
+    {
+      "from": "interest_expense",
+      "to": "net_income",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Interest turns profit into a $626M Q2 loss."
+    },
+    {
+      "from": "earnings_power",
+      "to": "net_income",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Earnings power reconciled to GAAP."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "free_cash_flow",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Spend runs ahead of billing."
+    },
+    {
+      "from": "operating_cash_flow",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Billing cash offsets capex."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "net_debt",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Negative FCF is filled with borrowing."
+    },
+    {
+      "from": "delayed_draw_asset_financing",
+      "to": "capex_intensity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Per-contract debt pays for the build."
+    },
+    {
+      "from": "unsecured_bond_issuance",
+      "to": "capex_intensity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Corporate notes fill the equity-like gap."
+    },
+    {
+      "from": "delayed_draw_asset_financing",
+      "to": "net_debt",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Draws add debt."
+    },
+    {
+      "from": "unsecured_bond_issuance",
+      "to": "net_debt",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Notes add debt."
+    },
+    {
+      "from": "net_debt",
+      "to": "interest_expense",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More debt, more interest."
+    },
+    {
+      "from": "funding_cost_stress",
+      "to": "interest_expense",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Higher coupon on each new issue and refinancing."
+    },
+    {
+      "from": "funding_cost_stress",
+      "to": "unsecured_bond_issuance",
+      "relation": "gates",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "At ~15% yields, new unsecured issuance is hard to do."
+    },
+    {
+      "from": "funding_cost_stress",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Distressed credit compresses the equity multiple."
+    },
+    {
+      "from": "credit_rating",
+      "to": "funding_cost_stress",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A higher rating narrows spreads; a downgrade widens them."
+    },
+    {
+      "from": "net_debt",
+      "to": "credit_rating",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Leverage versus EBITDA drives rating pressure."
+    },
+    {
+      "from": "net_debt",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Leverage caps what the market pays for the backlog."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "funding_cost_stress",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Risk-free base of the cost of debt."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_treasury_yields",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Policy path anchors yields."
+    },
+    {
+      "from": "corporate_credit_spreads",
+      "to": "funding_cost_stress",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Spread over Treasuries on high yield."
+    },
+    {
+      "from": "ai_credit_stress_breadth",
+      "to": "funding_cost_stress",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "CDS and bond stress move together."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Risk premium on all AI infrastructure."
+    },
+    {
+      "from": "circular_ai_financing",
+      "to": "ai_capex_bubble_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Circular loops inflate apparent demand."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "inference_demand",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cycle sets compute demand."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "market_sentiment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Cycle headlines move the sector tape."
+    },
+    {
+      "from": "funding_cost_stress",
+      "to": "market_sentiment",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Bond stress headlines feed back to the equity."
+    },
+    {
+      "from": "gpu_rental_price",
+      "to": "gpu_useful_life_assumption",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Price deflation challenges the assumed life."
+    },
+    {
+      "from": "equity_issuance_ai",
+      "to": "funding_cost_stress",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Equity availability eases the debt dependence."
+    }
+  ]
+}

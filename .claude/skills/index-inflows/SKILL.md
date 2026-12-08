@@ -1,0 +1,1 @@
+../../../skills/index-inflows/SKILL.md

@@ -1,0 +1,806 @@
+{
+  "meta": {
+    "title": "Broadcom (AVGO, NASDAQ) business growth + future-prospects ontology graph",
+    "as_of": "2026-10-06",
+    "frame": "Standalone graph, same schema as the sibling company graphs (nvidia-, amd-, micron-growth-prospects-domain.json), of the terms that decide Broadcom's growth trajectory and stock outlook. Terminal node is avgo_stock_value; fundamental value = earnings_power x valuation_multiple. Broadcom is the custom-silicon (XPU) and AI-networking supplier, not a merchant-GPU vendor: its AI revenue rides a few hyperscaler programs (chiefly Google TPU, with Anthropic-linked capacity behind it), layered on a high-margin VMware software annuity. The contested axes are (1) whether the XPU pipeline converts at the guided cadence (Q4 AI semis guide $21.7B) against Marvell/alternative-vendor share risk at Google, (2) how much AI mix dilutes gross_margin, (3) the reported up-to-~$100B Anthropic-linked debt package as a financing overhang, and (4) why a beat-and-raise sold off on 3x volume (09-03): the multiple, not the estimates, is the marginal variable. Reuses ai_compute_demand, hyperscaler_capex, custom_silicon_share, cowos_advanced_packaging, hbm_supply, leading_edge_foundry_capacity by id from ontology/ai-capex-cycle-domain.json and the AMD/NVDA sibling graphs, and free_cash_flow, buyback_activity, debt_to_equity from accounting-fundamentals-domain.json. Imports ai_capex_cycle_trajectory and ai_capex_bubble_risk from ontology/ai-capex-cycle-domain.json and fed_funds_rate / us_treasury_yields from ontology/us-macro-domain.json as external_plug. Reference material only, tracked in git; an update needs its own commit.",
+    "seed_terms": [
+      "avgo_stock_value",
+      "earnings_power",
+      "valuation_multiple",
+      "cost_of_capital",
+      "customer_concentration_risk",
+      "guidance_credibility",
+      "revenue",
+      "ai_semiconductor_revenue",
+      "non_ai_semiconductor_revenue",
+      "infrastructure_software_revenue",
+      "ai_compute_demand",
+      "hyperscaler_capex",
+      "custom_xpu_design_wins",
+      "anthropic_tpu_capacity",
+      "ai_networking_demand",
+      "marvell_google_share_risk",
+      "custom_silicon_share",
+      "cowos_advanced_packaging",
+      "hbm_supply",
+      "leading_edge_foundry_capacity",
+      "shippable_volume",
+      "ai_mix_margin_dilution",
+      "ai_infra_debt_overhang",
+      "debt_to_equity",
+      "gross_margin",
+      "operating_margin",
+      "net_income",
+      "diluted_eps",
+      "free_cash_flow",
+      "buyback_activity",
+      "analyst_consensus",
+      "ai_revenue_long_range_target",
+      "earnings_surprise",
+      "price_momentum",
+      "market_sentiment",
+      "ai_capex_cycle_trajectory",
+      "ai_capex_bubble_risk",
+      "fed_funds_rate",
+      "us_treasury_yields"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target. Terminal target is avgo_stock_value. Fundamental value = earnings_power x valuation_multiple. Trace into earnings_power via ai_semiconductor_revenue / infrastructure_software_revenue / non_ai_semiconductor_revenue -> revenue and via gross_margin -> operating_margin -> net_income -> diluted_eps; trace into valuation_multiple via guidance_credibility (re-rating) net of marvell_google_share_risk, customer_concentration_risk, ai_infra_debt_overhang, ai_capex_bubble_risk and cost_of_capital (de-rating). The demand chain -- ai_compute_demand -> hyperscaler_capex -> custom_xpu_design_wins / ai_networking_demand -> ai_semiconductor_revenue -- is gated by shippable_volume (cowos_advanced_packaging / hbm_supply / leading_edge_foundry_capacity).",
+      "state_2026_10": "Q3 FY26 (8-K 2026-09-02): revenue $29.6B (+86% YoY), AI semis $16.7B (+221%); Q4 guide revenue $34.8B, AI semis $21.7B (quarter ends 2026-11-01; report estimated 2026-12-10, unconfirmed). Stock fell -2.7% on 60.2M shares (3x average) on 2026-09-03 despite the beat-and-raise. 2026-08-19: -5% on Marvell winning Google custom-silicon work plus the reported up-to-~$100B debt package. Anthropic: ~1GW Ironwood TPU capacity in 2026, multi-GW TPU v8i planned 2027, Google supply agreement through 2031. Close 362.51 on 2026-10-05 inside a 343-377 post-peak range (config thesis_mode distribution_watch; no position). Secondary-source claims of ~$115B/~$230B FY27/FY28 AI revenue are unverified.",
+      "uncertainties": [
+        "Whether Marvell is a minor second source or a real share loss at Google",
+        "Who carries the reported ~$100B Anthropic-linked debt, and whether Broadcom guarantees it",
+        "How far ai_mix_margin_dilution pulls gross_margin and whether operating leverage offsets it",
+        "Whether the 09-03 sell-the-news was positioning (one-off) or a ceiling on the multiple"
+      ]
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target"
+  },
+  "nodes": [
+    {
+      "id": "avgo_stock_value",
+      "label": "AVGO share price / market cap",
+      "category": "outcome",
+      "metric": "AVGO close 362.51 on 2026-10-05; post-peak range 343-377 after a 2026-05/06 high (swing high 493.32); ~21% below the peak",
+      "proxy": "AVGO share price and market capitalisation",
+      "definition": "The outcome node. Fundamental value equals earnings_power times valuation_multiple; market_sentiment and price_momentum move the traded price around that anchor near-term. Raised by ai_semiconductor_revenue compounding, custom_xpu_design_wins converting to shipped volume and free_cash_flow; lowered by marvell_google_share_risk, customer_concentration_risk, ai_infra_debt_overhang, ai_capex_bubble_risk and a wider cost_of_capital."
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "proxy": "normalised net income and free cash flow through the AI-XPU ramp and the VMware software annuity",
+      "definition": "The through-cycle recurring profit the market capitalises. Built from net_income and diluted_eps on a blended gross_margin that the ai_mix_margin_dilution debate pulls down while infrastructure_software_revenue pulls up. The cash-flow half of avgo_stock_value. The live uncertainty is not whether AI revenue is real (it is, and guided higher) but how much of it is durable per-unit profit vs low-margin pass-through of rack-scale content."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Valuation multiple",
+      "category": "valuation",
+      "proxy": "forward P/E and EV/sales vs semis peers (NVDA, AMD, MRVL, TSM)",
+      "definition": "What the market pays per dollar of earnings_power. The re-rating half of avgo_stock_value. Re-rated by guidance_credibility, the strength of the custom_xpu_design_wins pipeline and the durability read on ai_capex_cycle_trajectory; de-rated by marvell_google_share_risk, ai_infra_debt_overhang and ai_capex_bubble_risk. The 09-03 sell-the-news on a beat-and-raise says the multiple, not the estimates, was the marginal variable."
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital / discount rate",
+      "category": "valuation",
+      "proxy": "implied cost of equity; risk-free rate plus equity risk premium on the name",
+      "definition": "The required return used to discount earnings_power. Raised by rising us_treasury_yields and by ai_capex_bubble_risk widening the equity risk premium on the AI complex; a somewhat heavier channel than for the net-cash NVDA sibling given AMD's residual post-Xilinx-merger debt/goodwill load. A higher cost_of_capital compresses valuation_multiple on the long-dated growth."
+    },
+    {
+      "id": "customer_concentration_risk",
+      "label": "Customer-concentration / counterparty risk",
+      "category": "valuation",
+      "proxy": "share of incremental Data Center GPU growth attributable to OpenAI, Meta and Oracle specifically",
+      "definition": "The structural risk that the newly-disclosed mi400_mi450_hyperscaler_backlog growth is concentrated in three anchor customers, none of it yet signed-and-paid revenue. A funding stumble, workload-porting delay or strategy change at any one of the three removes a large forward block at once. Overhangs valuation_multiple until the backlog broadens or converts."
+    },
+    {
+      "id": "guidance_credibility",
+      "label": "Management guidance credibility",
+      "category": "sentiment",
+      "proxy": "track record of beating the revenue guide and the next-quarter number",
+      "definition": "How much weight the market puts on AMD's forward guide -- currently high after the Q2 CY2026 beat and the Advancing AI 2026 backlog disclosure. Raised by consecutive earnings_surprise beats and the MI400 launch landing on schedule; damaged by any miss to the ~$13.0B Q3 guide or a walked-back backlog timeline. Re_rates valuation_multiple and feeds market_sentiment."
+    },
+    {
+      "id": "revenue",
+      "label": "Total revenue",
+      "category": "earnings",
+      "metric": "Q3 FY26 (8-K 2026-09-02): $29.6B, +86% YoY; Q4 guide $34.8B",
+      "proxy": "consolidated quarterly revenue",
+      "definition": "Sum of ai_semiconductor_revenue, non_ai_semiconductor_revenue and infrastructure_software_revenue."
+    },
+    {
+      "id": "ai_semiconductor_revenue",
+      "label": "AI semiconductor revenue",
+      "category": "segment",
+      "metric": "Q3 FY26 $16.7B, +221% YoY; Q4 guide $21.7B",
+      "proxy": "custom XPU accelerators plus AI networking silicon, reported inside Semiconductor Solutions",
+      "definition": "The growth engine: hyperscaler custom accelerators (XPUs) and the AI Ethernet switching/connectivity silicon that clusters them. Driven by custom_xpu_design_wins and ai_networking_demand, gated by shippable_volume. Raises revenue and, via mix, moves gross_margin."
+    },
+    {
+      "id": "non_ai_semiconductor_revenue",
+      "label": "Non-AI semiconductor revenue",
+      "category": "segment",
+      "proxy": "broadband, wireless, server storage, industrial",
+      "definition": "The cyclical, mature semis base. Small relative to AI now and not what the stock trades on, but a recovery or a slump here moves the blended mix."
+    },
+    {
+      "id": "infrastructure_software_revenue",
+      "label": "Infrastructure software revenue (VMware)",
+      "category": "segment",
+      "proxy": "VMware / CA / Symantec subscription renewals",
+      "definition": "The acquired-software annuity: high-margin, recurring, and the reason blended gross_margin and operating_margin stay above a pure-semis profile. Growth is renewal- and price-driven, not volume-driven, and the VMware customer pushback on pricing is a standing watch item."
+    },
+    {
+      "id": "ai_compute_demand",
+      "label": "AI training + inference compute demand",
+      "category": "demand",
+      "proxy": "frontier-lab training cluster demand plus production inference workloads",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. Aggregate demand for accelerator compute; the exogenous-facing pull behind mi400_mi450_hyperscaler_backlog, expressed for AMD alongside second_source_gpu_demand and hyperscaler_capex."
+    },
+    {
+      "id": "hyperscaler_capex",
+      "label": "Hyperscaler capex",
+      "category": "spender",
+      "metric": "big-five 2026 capex guided ~$660-725B, +~70-80% YoY",
+      "proxy": "combined Microsoft / Alphabet / Amazon / Meta (+ Oracle) capital expenditure directed at AI datacenters",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. The pool of spending that both Nvidia and AMD compete for; raises data_center_gpu_revenue directly through the specific OpenAI/Meta/Oracle commitments captured in mi400_mi450_hyperscaler_backlog."
+    },
+    {
+      "id": "custom_xpu_design_wins",
+      "label": "Custom XPU design wins and ramp",
+      "category": "demand",
+      "proxy": "multi-generation hyperscaler custom-accelerator programs (Google TPU, Meta, ByteDance, OpenAI and others) and their volume ramps",
+      "definition": "The backlog-like pipeline of hyperscaler-specific accelerators Broadcom co-designs. Multi-year and lumpy: a win is a commitment to design, volume depends on the customer's own deployment. Raises ai_semiconductor_revenue; concentrated in a handful of customers so it feeds customer_concentration_risk."
+    },
+    {
+      "id": "anthropic_tpu_capacity",
+      "label": "Anthropic-linked Google TPU capacity",
+      "category": "demand",
+      "proxy": "~1GW Ironwood TPU capacity in 2026, further multi-GW TPU v8i planned for 2027; Google long-term TPU supply agreement through 2031",
+      "definition": "A single large, named end-demand thread: Anthropic buying Google TPUs that Broadcom builds. Strong visibility (reported by DatacenterDynamics 2026-09-02) but it is a second-hand route to Broadcom revenue through Google, so it raises custom_xpu_design_wins while also sharpening customer_concentration_risk and tying into the ai_infra_debt_overhang financing."
+    },
+    {
+      "id": "ai_networking_demand",
+      "label": "AI networking (Ethernet scale-up/scale-out) demand",
+      "category": "demand",
+      "proxy": "Tomahawk/Jericho-class switch and connectivity silicon attach to AI clusters",
+      "definition": "The second AI leg beside XPUs: as clusters grow, network silicon per accelerator grows. Less tied to any one XPU customer than custom_xpu_design_wins, so it dilutes customer_concentration_risk somewhat."
+    },
+    {
+      "id": "marvell_google_share_risk",
+      "label": "Marvell / alternative-vendor share risk at Google",
+      "category": "competition",
+      "proxy": "Marvell winning Google custom-silicon work (Google warrant for ~59M MRVL shares, reported 2026-08-19); MediaTek and in-house efforts",
+      "definition": "The risk that Google dual-sources or shifts part of the TPU roadmap away from Broadcom. The 2026-08-19 -5% day was this headline. Whether it is a modest second source or a real share loss is the key unknown; it lowers custom_xpu_design_wins at the margin and re_rates valuation_multiple down regardless."
+    },
+    {
+      "id": "custom_silicon_share",
+      "label": "Custom-silicon share of accelerator demand",
+      "category": "supply_chain",
+      "proxy": "share of total accelerator demand met by hyperscaler in-house chips (TPU/Trainium/MTIA/Maia) vs merchant GPUs (Nvidia + AMD combined)",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. The aggregate share of accelerator demand met by in-house ASICs rather than merchant GPUs. Rises with hyperscaler custom-silicon programs; erodes the total merchant-GPU TAM that Nvidia and AMD both compete for, so it caps data_center_gpu_revenue growth even when AMD is winning share within the merchant-GPU pool."
+    },
+    {
+      "id": "cowos_advanced_packaging",
+      "label": "CoWoS / advanced packaging capacity",
+      "category": "supply_chain",
+      "proxy": "TSMC CoWoS (and successor) capacity allocated to AMD",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. TSMC advanced-packaging capacity that integrates the logic die with HBM stacks. Gates shippable_volume; AMD competes with Nvidia and others for the same finite pool."
+    },
+    {
+      "id": "hbm_supply",
+      "label": "High-bandwidth memory supply",
+      "category": "supply_chain",
+      "proxy": "HBM3E / HBM4 stack output from SK Hynix, Samsung, Micron allocated to AMD",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. Gates shippable_volume, and rising HBM content/cost per unit is a direct drag on gross_margin unless offset by chip_price_increase or mix."
+    },
+    {
+      "id": "leading_edge_foundry_capacity",
+      "label": "Leading-edge foundry capacity",
+      "category": "supply_chain",
+      "proxy": "TSMC 3nm / 2nm wafer capacity available to AMD",
+      "definition": "Shared id with ontology/ai-capex-cycle-domain.json and the NVDA sibling graph. Advanced-node wafer capacity, competed for by phones, PCs and hyperscaler custom silicon as well as Nvidia. Gates shippable_volume at the front end."
+    },
+    {
+      "id": "shippable_volume",
+      "label": "Shippable accelerator volume",
+      "category": "supply_chain",
+      "proxy": "units Broadcom's foundry/packaging allocation lets it ship per quarter",
+      "definition": "Revenue cannot be recognised faster than TSMC leading-edge wafers, CoWoS packaging and HBM allow. Gates ai_semiconductor_revenue the same way it gates the merchant-GPU vendors."
+    },
+    {
+      "id": "ai_mix_margin_dilution",
+      "label": "AI mix gross-margin dilution",
+      "category": "business_model",
+      "proxy": "blended gross margin as rack-scale/XPU content outgrows software and legacy semis",
+      "definition": "Custom accelerators and rack-scale content carry lower gross margin than the software and legacy semis base. As ai_semiconductor_revenue becomes the majority of revenue the blended gross_margin drifts down even while absolute profit grows. A familiar bear framing; the counter is that operating leverage keeps operating_margin high."
+    },
+    {
+      "id": "ai_infra_debt_overhang",
+      "label": "AI-infrastructure debt package overhang",
+      "category": "financing",
+      "proxy": "reported up-to-~$100B debt package (initial ~$60B tranche) tied to Anthropic-linked AI infrastructure (24/7 Wall St, 2026-08-19)",
+      "definition": "A reported, not company-confirmed, financing arrangement that would put large leverage behind the AI build-out Broadcom supplies. It overhangs valuation_multiple on balance-sheet and circular-financing grounds even if the debt sits off Broadcom's own books; the open question is who carries it."
+    },
+    {
+      "id": "debt_to_equity",
+      "label": "Debt-to-equity",
+      "category": "balance_sheet",
+      "proxy": "total debt / shareholders equity",
+      "definition": "Shared id with accounting-fundamentals-domain.json. Broadcom carries acquisition-stacked debt from VMware; the leverage trend and any guarantee or support of the AI financing is what makes ai_infra_debt_overhang matter to its own balance sheet."
+    },
+    {
+      "id": "gross_margin",
+      "label": "Gross margin",
+      "category": "earnings",
+      "proxy": "consolidated GAAP and non-GAAP gross margin",
+      "definition": "Revenue less cost of goods. Lifted by infrastructure_software_revenue, pulled down by ai_mix_margin_dilution. A dominant lever on operating_margin and earnings_power."
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating margin",
+      "category": "earnings",
+      "proxy": "consolidated operating margin",
+      "definition": "Held high by software mix and operating leverage on a fixed R&D/SG&A base even as gross_margin drifts down. Raises net_income."
+    },
+    {
+      "id": "net_income",
+      "label": "Net income",
+      "category": "earnings",
+      "proxy": "GAAP/non-GAAP net income",
+      "definition": "Operating profit less interest, which now includes the VMware-era debt service, and tax. Raises diluted_eps."
+    },
+    {
+      "id": "diluted_eps",
+      "label": "Diluted EPS",
+      "category": "earnings",
+      "proxy": "non-GAAP diluted EPS",
+      "definition": "Per-share earnings the analyst_consensus is built on. Raises earnings_power; the print-day gap between EPS and consensus is earnings_surprise."
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "cash_flow",
+      "proxy": "operating cash flow less capex",
+      "definition": "Shared id with stock_knowledge_graphs/accounting-fundamentals-domain.json. Scaling with the Data Center mix shift and asset-light fabless model (capex is modest relative to revenue since AMD, like Nvidia, does not own fabs). Funds buyback_activity and R&D."
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Share buyback activity",
+      "category": "cash_flow",
+      "proxy": "quarterly repurchase dollars and share-count trend",
+      "definition": "Shared id with stock_knowledge_graphs/accounting-fundamentals-domain.json. A steady support for diluted_eps and amd_stock_value, funded from free_cash_flow; smaller in scale than Nvidia's given AMD's lower absolute cash generation and residual debt service."
+    },
+    {
+      "id": "analyst_consensus",
+      "label": "Analyst consensus (rating / target / estimates)",
+      "category": "sentiment",
+      "proxy": "mean rating, consensus target, estimate revisions",
+      "definition": "Sell-side view of AVGO. Not captured numerically here (no clean dated source at baseline); moved by earnings_surprise and custom_xpu_design_wins disclosures, and a readout of market_sentiment."
+    },
+    {
+      "id": "ai_revenue_long_range_target",
+      "label": "Management multi-year AI revenue target (unverified)",
+      "category": "sentiment",
+      "metric": "unverified",
+      "proxy": "secondary sources quote Hock Tan AI revenue ~$115B FY27 / ~$230B FY28",
+      "definition": "Reported by secondary sources only; the 8-K carries no such figure, so treat it as unverified. If real, it frames the bull case and is what guidance_credibility is tested against on each print."
+    },
+    {
+      "id": "earnings_surprise",
+      "label": "Earnings surprise and post-print reaction",
+      "category": "sentiment",
+      "proxy": "EPS/revenue vs consensus and the next-session price/volume response",
+      "definition": "Q3 FY26 was a beat-and-raise, yet the stock fell -2.7% on 60.2M shares (3x the 20d average) the next session: a sell-the-news that pinned the ~357 low. Shows the print is judged against positioning, not just consensus."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum / technical structure",
+      "category": "positioning",
+      "proxy": "Wyckoff phase, DMA stack, fib and VPOC from the stock-tracker run",
+      "definition": "Post-peak 343-377 range; price near the 50/200DMA (371.90/366.57). Context only, per the stock-tracker skill's Step 3d rule; not a fundamental driver."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "AI-trade market sentiment",
+      "category": "sentiment",
+      "proxy": "AI/semis beta and narrative; crowding in the AI complex",
+      "definition": "The sector-wide mood toward AI hardware that moves AVGO with NVDA/AMD/MRVL independent of its own news."
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI-infrastructure capex cycle trajectory",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "Does aggregate AI-infrastructure investment keep expanding, plateau, or draw down over the next 4-8 quarters -- the source graph's terminal node. The demand-side backdrop for mi400_mi450_hyperscaler_backlog and hyperscaler_capex: sustained expansion keeps both firm; a plateau or drawdown hits data_center_gpu_revenue directly, and AMD (as the newer, less-entrenched merchant-GPU vendor) is arguably more exposed to a demand pause than Nvidia is.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI-infrastructure overbuild / bubble risk",
+      "category": "external_plug",
+      "signal": "de_rating",
+      "definition": "The sector-wide risk that AI-infrastructure capacity is built faster than durable paying demand, so returns on the collective capex disappoint (same node id as the source graph and the NVDA sibling graph). Independent of AMD's own execution -- a de-rating force on the whole semiconductor complex. Overhangs valuation_multiple, raises cost_of_capital and lowers market_sentiment.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate",
+      "category": "external_plug",
+      "proxy": "FOMC target range / effective fed funds rate",
+      "definition": "The US overnight policy rate set by the FOMC. Front-end anchor for us_treasury_yields, which is the transmission into AMD's cost_of_capital -- a somewhat heavier channel than for the net-cash NVDA sibling given AMD's residual debt load, though still secondary to the demand/margin story.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "The risk-free USD term rate = expected fed_funds_rate path + term premium. The risk-free component of the discount rate applied to AMD's long-dated growth; a higher 10y compresses valuation_multiple.",
+      "external_plug": "us-macro-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "avgo_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The cash-flow half: fundamental value is capitalised recurring earnings_power times valuation_multiple."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "avgo_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The re-rating half: the same earnings_power is worth more or less as the multiple changes."
+    },
+    {
+      "from": "ai_semiconductor_revenue",
+      "to": "revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "AI semis is now the largest and fastest-growing revenue line."
+    },
+    {
+      "from": "non_ai_semiconductor_revenue",
+      "to": "revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Cyclical base adds to total revenue but is a small marginal driver."
+    },
+    {
+      "from": "infrastructure_software_revenue",
+      "to": "revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Recurring VMware/CA/Symantec renewals add steady revenue."
+    },
+    {
+      "from": "revenue",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More revenue at held margins scales recurring profit."
+    },
+    {
+      "from": "infrastructure_software_revenue",
+      "to": "gross_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Software carries far higher gross margin than semis, lifting the blend."
+    },
+    {
+      "from": "ai_mix_margin_dilution",
+      "to": "gross_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Custom-accelerator and rack-scale content carries lower gross margin than the software/legacy base."
+    },
+    {
+      "from": "ai_semiconductor_revenue",
+      "to": "ai_mix_margin_dilution",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The larger AI semis grows as a share of revenue, the more the blended margin mix shifts."
+    },
+    {
+      "from": "gross_margin",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Gross margin falls through to operating margin on a largely fixed opex base."
+    },
+    {
+      "from": "operating_margin",
+      "to": "net_income",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Operating profit is the main input to net income."
+    },
+    {
+      "from": "debt_to_equity",
+      "to": "net_income",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher leverage means more interest expense against operating profit."
+    },
+    {
+      "from": "net_income",
+      "to": "diluted_eps",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "EPS is net income over diluted share count."
+    },
+    {
+      "from": "diluted_eps",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Per-share earnings is the recurring-profit measure the multiple is applied to."
+    },
+    {
+      "from": "net_income",
+      "to": "free_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Cash generation tracks profit in an asset-light fabless + software model."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "buyback_activity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Repurchases and dividends are paid from free cash flow."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "debt_to_equity",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Free cash flow is applied to paying down acquisition debt."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "diluted_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A shrinking share count lifts EPS at constant net income."
+    },
+    {
+      "from": "debt_to_equity",
+      "to": "buyback_activity",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Acquisition-stacked leverage sets a ceiling on how much free cash flow can go to repurchases rather than debt paydown."
+    },
+    {
+      "from": "ai_mix_margin_dilution",
+      "to": "earnings_power",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Lower-margin AI content erodes the profit quality of each incremental revenue dollar even as revenue grows."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash earnings anchor the quality of recurring profit."
+    },
+    {
+      "from": "ai_compute_demand",
+      "to": "hyperscaler_capex",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Demand for AI compute is what hyperscalers spend capex to meet."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "custom_xpu_design_wins",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Capex budgets fund the custom-accelerator programs Broadcom co-designs."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "ai_networking_demand",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Bigger clusters need proportionally more network silicon."
+    },
+    {
+      "from": "custom_silicon_share",
+      "to": "custom_xpu_design_wins",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A rising share of accelerator demand met by in-house ASICs is the TAM Broadcom sells into."
+    },
+    {
+      "from": "custom_xpu_design_wins",
+      "to": "ai_semiconductor_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Wins convert into XPU revenue as volumes ramp."
+    },
+    {
+      "from": "ai_networking_demand",
+      "to": "ai_semiconductor_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Network silicon is the second AI semis leg."
+    },
+    {
+      "from": "anthropic_tpu_capacity",
+      "to": "custom_xpu_design_wins",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Anthropic TPU capacity via Google is named, multi-year end demand for Broadcom-built TPUs."
+    },
+    {
+      "from": "anthropic_tpu_capacity",
+      "to": "customer_concentration_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Large demand routed through one customer (Google) deepens single-customer exposure."
+    },
+    {
+      "from": "custom_xpu_design_wins",
+      "to": "customer_concentration_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A handful of hyperscalers account for most XPU volume."
+    },
+    {
+      "from": "ai_networking_demand",
+      "to": "customer_concentration_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Network silicon sells across many more buyers than XPUs, diluting exposure."
+    },
+    {
+      "from": "marvell_google_share_risk",
+      "to": "custom_xpu_design_wins",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A second source at Google can take part of the TPU roadmap."
+    },
+    {
+      "from": "marvell_google_share_risk",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "The 2026-08-19 -5% day shows the market de-rates on any hint of share loss at the anchor customer."
+    },
+    {
+      "from": "customer_concentration_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Dependence on a few hyperscalers caps the multiple until the base broadens."
+    },
+    {
+      "from": "shippable_volume",
+      "to": "ai_semiconductor_revenue",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Revenue cannot be recognised faster than units can be built and shipped."
+    },
+    {
+      "from": "cowos_advanced_packaging",
+      "to": "shippable_volume",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Packaging capacity is a hard ceiling on accelerator assembly."
+    },
+    {
+      "from": "hbm_supply",
+      "to": "shippable_volume",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "No HBM, no shippable accelerator."
+    },
+    {
+      "from": "leading_edge_foundry_capacity",
+      "to": "shippable_volume",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Leading-edge wafer allocation sets the volume ceiling."
+    },
+    {
+      "from": "ai_infra_debt_overhang",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Reported ~$100B of AI-infrastructure financing invites circular-financing and counterparty-risk discounts."
+    },
+    {
+      "from": "ai_infra_debt_overhang",
+      "to": "debt_to_equity",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Only if Broadcom guarantees or consolidates the debt; reported, not confirmed, who carries it."
+    },
+    {
+      "from": "anthropic_tpu_capacity",
+      "to": "ai_infra_debt_overhang",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The Anthropic-linked capacity is the demand the reported financing would pay for."
+    },
+    {
+      "from": "ai_infra_debt_overhang",
+      "to": "ai_capex_bubble_risk",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Debt-funded AI capacity is a classic late-cycle signature."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A guide that is met or beaten lets the market extrapolate the AI ramp."
+    },
+    {
+      "from": "ai_revenue_long_range_target",
+      "to": "guidance_credibility",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "If management really set a multi-year AI target, each print is a test of it; unverified."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "guidance_credibility",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A beat-and-raise that sells off says guidance is credible but already priced."
+    },
+    {
+      "from": "earnings_surprise",
+      "to": "price_momentum",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The 09-03 sell-the-news on 3x volume set the post-peak low; the reaction, not the beat, set structure."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Target and estimate revisions move the multiple the market is willing to pay."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "price_momentum",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "AI-complex risk appetite moves AVGO with the group."
+    },
+    {
+      "from": "price_momentum",
+      "to": "avgo_stock_value",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Near-term price structure moves the traded price around the fundamental anchor."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "avgo_stock_value",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Sector-wide AI sentiment moves the price independent of company news."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "hyperscaler_capex",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The sector capex path is the aggregate of hyperscaler budgets."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A standing de-rating force on the whole AI hardware complex."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "market_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Bubble concerns weigh on AI-trade sentiment."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Policy rate anchors the front of the curve and, with term premium, the long end."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Higher yields lift the discount rate on long-dated AI cash flows."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher discount rate compresses the multiple on long-dated growth."
+    }
+  ]
+}

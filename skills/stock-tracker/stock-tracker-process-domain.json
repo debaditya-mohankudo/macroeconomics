@@ -1,0 +1,382 @@
+{
+  "meta": {
+    "note": "Process graph for the stock-tracker skill's run sequence -- the ordered steps a run walks, which MCP tool (if any) mechanically covers each one, what gates a step (skip conditions), what each step writes, and which domain-ontology term (stock-tracker-domain.json) it reasons about. This is deliberately NOT a replacement for docs/methodology/*.md: worked precedents, hard-rule caveats, judgment calls ('read X alongside Y'), and the actual code/API snippets stay prose-only there, pointed to here via doc_ref. This file only carries what graphs cleanly -- order, gating, tool bindings, write targets. SKILL.md's run sequence is a thin walk of this graph plus 'read doc_ref for the step you're on'.",
+    "repo": "stock-tracker-mcp",
+    "created_at": "2026-09-05",
+    "consumed_by": "skills/stock-tracker/SKILL.md's run sequence -- walk nodes in edge order, honor gated_by, call mcp_tool where set (skipping duplicate calls within the same same_call_as group), read doc_ref for the manual/judgment part of each step.",
+    "companion": "skills/stock-tracker/stock-tracker-domain.json holds the vocabulary + signal relations (corroborates/contradicts/calibrates) each step reasons about; refers_to_term edges below point into it rather than restating a definition here.",
+    "node_types": {
+      "step": "A unit of work performed once per run, in order.",
+      "gate": "A boolean check that determines whether one or more steps run at all this pass -- not itself a unit of work."
+    },
+    "gate_polarity": {
+      "_note": "Every gate node carries `polarity`; a consumer must fail on a gate without it rather than guess. What a TRUE condition means:",
+      "enabling": "the gated step runs only when the condition holds (most gates).",
+      "blocking": "the gated step AND every later step are skipped when the condition holds (gate_already_covered).",
+      "annotation": "never skips anything; the condition is reported as context (gate_weekend_holiday: the run resolves to the last trading day instead of being skipped; gate_market_closed: gates step_2's write, not the step)."
+    },
+    "step_gate_mode": {
+      "all": "default: a step with several gated_by gates runs only when every enabling gate holds.",
+      "any": "set `gate_mode: any` on the step: it runs when at least one enabling gate holds (step_5b)."
+    },
+    "edge_types": {
+      "precedes": "Run order -- the target step only makes sense once the source has completed (or been skipped) this run.",
+      "gated_by": "The source step/range does not run unless the named gate's condition holds -- see the gate node's `condition`.",
+      "same_call_as": "These step nodes are covered by one single MCP call, not one call each -- calling it once satisfies all members.",
+      "writes": "The DB table (or config file) this step writes to, and under what condition (see node's `write_condition`).",
+      "refers_to_term": "Points at the term in stock-tracker-domain.json this step's reasoning is actually about."
+    }
+  },
+
+  "nodes": {
+    "gate_weekend_holiday": {
+      "type": "gate",
+      "polarity": "annotation",
+      "label": "Weekend / holiday / pre-open run",
+      "condition": "trading_calendar.should_skip() is True for the wall-clock day",
+      "effect": "Annotation only: a run is keyed to the trading date it analyses, not the day it is run, so the run resolves to the last real session (effective_trading_date) and gate_already_covered stops a duplicate. Nothing is skipped.",
+      "doc_ref": "skills/stock-tracker/SKILL.md#invocation"
+    },
+    "gate_already_covered": {
+      "type": "gate",
+      "polarity": "blocking",
+      "label": "Already-covered gate",
+      "condition": "prior_checkpoint.date == effective_trading_date(exchange)",
+      "effect": "Skip step_2 through step_7; show the stored checkpoint instead.",
+      "doc_ref": "docs/methodology/00-overview.md#step-1b"
+    },
+    "gate_market_closed": {
+      "type": "gate",
+      "polarity": "annotation",
+      "label": "Session closed",
+      "condition": "now.time() >= market_close(exchange)",
+      "effect": "Only once true may step_2's fetch be written to price_history -- an intraday read is reported inline only.",
+      "doc_ref": "docs/methodology/00-overview.md#step-2"
+    },
+    "gate_nse_listed": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "NSE-listed config",
+      "condition": "cfg.yf_ticker does not end in .BO with no NSE listing",
+      "doc_ref": "docs/methodology/20-signals.md#step-2b"
+    },
+    "gate_us_listed": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "US-listed config",
+      "condition": "cfg.exchange in (NYSE, NASDAQ)",
+      "doc_ref": "docs/methodology/20-signals.md#step-2b-us"
+    },
+    "gate_has_disclosed_shareholding": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "Exchange publishes a shareholding-pattern filing",
+      "condition": "cfg.exchange not in (NYSE, NASDAQ)",
+      "effect": "US listings have no BSE/NSE shareholding filing, so Step 5 does not apply. Gated on exchange, not on bse_scrip_code being null (an NSE config with a null code still needs a lookup, per Step 5).",
+      "doc_ref": "docs/methodology/20-signals.md#step-5"
+    },
+    "gate_fno_eligible": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "F&O-eligible config",
+      "condition": "cfg.fno is true (and cfg.exchange == 'NSE' with a parseable ?symbol= in cfg.nse_url)",
+      "doc_ref": "docs/methodology/20-signals.md#step-2c"
+    },
+    "gate_has_sector": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "Config has a sector block",
+      "condition": "cfg.sector is not null",
+      "doc_ref": "docs/methodology/20-signals.md#step-3b"
+    },
+    "gate_sector_forecast_stale": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "Sector forecast not yet logged this quarter",
+      "condition": "prior_sector_forecast.quarter != current_quarter",
+      "doc_ref": "docs/methodology/20-signals.md#step-3c"
+    },
+    "gate_has_knowledge_graph": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "Config names an existing knowledge-graph file",
+      "condition": "cfg.knowledge_graph is set and the referenced repo-relative file exists",
+      "doc_ref": "docs/methodology/20-signals.md#step-3d"
+    },
+    "gate_distribution_with_trigger": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "distribution_watch config with an accumulation_trigger",
+      "condition": "cfg.thesis_mode == 'distribution_watch' and cfg.accumulation_trigger is not null",
+      "doc_ref": "docs/methodology/10-wyckoff.md#step-4b"
+    },
+    "gate_shareholding_stale": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "New shareholding quarter available",
+      "condition": "prior_shareholding.quarter != current_quarter",
+      "doc_ref": "docs/methodology/20-signals.md#step-5"
+    },
+    "gate_quarterly_stale": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "New quarterly result published",
+      "condition": "prior_quarterly.quarter != latest_published_quarter",
+      "doc_ref": "docs/methodology/20-signals.md#step-5b"
+    },
+    "gate_forecast_stale": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "Analyst forecast >7 days old",
+      "condition": "prior_forecast.date is more than 7 days old",
+      "doc_ref": "docs/methodology/20-signals.md#step-5b"
+    },
+
+    "step_0": {
+      "type": "step",
+      "label": "Load config, init DB",
+      "mcp_tool": "db_init_state(slug)",
+      "manual_fallback": "load_config(slug) + init_db(cfg.db_path) applying schema/schema.sql",
+      "doc_ref": "docs/methodology/00-overview.md#step-0"
+    },
+    "step_1": {
+      "type": "step",
+      "label": "Read prior state",
+      "mcp_tool": "db_init_state(slug)",
+      "same_call_as": "step_0",
+      "doc_ref": "docs/methodology/00-overview.md#step-1"
+    },
+    "step_2": {
+      "type": "step",
+      "label": "Fetch live price",
+      "mcp_tool": "update_run(slug)",
+      "manual_fallback": "price_tools fetch + price_tools write",
+      "writes": "price_history",
+      "write_condition": "gate_market_closed only -- never an intraday read",
+      "doc_ref": "docs/methodology/00-overview.md#step-2"
+    },
+    "step_2b": {
+      "type": "step",
+      "label": "Delivery %",
+      "mcp_tool": "update_run(slug) / update_delivery(slug)",
+      "writes": "delivery_data",
+      "write_condition": "every run (one new daily point, not recomputed state)",
+      "refers_to_term": ["DeliveryPercentage", "DeliveryVsAverage", "ExpiryDayDistortion", "PeerCheck"],
+      "doc_ref": "docs/methodology/20-signals.md#step-2b"
+    },
+    "step_2b_us": {
+      "type": "step",
+      "label": "FINRA short-sale volume (US-listed, context-only)",
+      "mcp_tool": "update_run(slug) / update_short_volume(slug)",
+      "gated_by": "gate_us_listed",
+      "writes": "short_volume",
+      "write_condition": "every run for US configs (one new daily point); never a Step 6b signal",
+      "doc_ref": "docs/methodology/20-signals.md#step-2b-us"
+    },
+    "step_2c": {
+      "type": "step",
+      "label": "F&O positioning",
+      "mcp_tool": "update_fno(slug)",
+      "note": "Standalone -- NOT part of update_run(slug)'s call. Invoked only when gate_fno_eligible holds.",
+      "writes": "fno_data",
+      "write_condition": "every run (one new daily point, not recomputed state)",
+      "note_scoring": "Asymmetric weighted input (like price_extension): only ever drags the Step 6b score on a fresh counter-thesis buildup, never lifts it.",
+      "refers_to_term": ["FnOPositioning", "FuturesBuildupLabel", "PutCallRatio", "FnORolloverDistortion"],
+      "doc_ref": "docs/methodology/20-signals.md#step-2c"
+    },
+    "step_3": {
+      "type": "step",
+      "label": "Fetch news",
+      "mcp_tool": null,
+      "manual_only": "NSE announcements AND Board Meetings tab, plus the company IR site (Pass 0, first-hand before any web search) + DuckDuckGo via Safari (Pass 1 web, Pass 2 news vertical) + classify_announcements(slug, items) validate/gate/insert/log (agent supplies labels; judge needs_review only)",
+      "writes": "news",
+      "refers_to_term": ["Catalyst", "NewsSentiment"],
+      "doc_ref": "docs/methodology/20-signals.md#step-3"
+    },
+    "step_3a": {
+      "type": "step",
+      "label": "Sector demand-driver news sweep (govt / private capex)",
+      "mcp_tool": null,
+      "manual_only": "search the sector's demand driver, not the ticker: government capex (Cabinet approvals, scheme outlays, CGA capex pace, tender awards) and private capex (orders, capacity plans, pledges); read the knowledge graph's external_plug owner watch_next first; classify hits as sector_demand context",
+      "context_only": true,
+      "refers_to_term": ["SectorDemandDriver", "Catalyst"],
+      "doc_ref": "docs/methodology/20-signals.md#step-3"
+    },
+    "step_3b": {
+      "type": "step",
+      "label": "Sector & relative-strength context",
+      "mcp_tool": "sector_relative_strength(slug)",
+      "context_only": true,
+      "refers_to_term": ["Sector", "Cyclicality", "CapTier", "RelativeStrength", "SectorRotation", "PeerCheck"],
+      "doc_ref": "docs/methodology/20-signals.md#step-3b"
+    },
+    "step_3c": {
+      "type": "step",
+      "label": "Sector forecast for next quarter",
+      "mcp_tool": null,
+      "manual_only": "web search for forward-looking brokerage/sector commentary",
+      "writes": "sector_forecasts",
+      "context_only": true,
+      "refers_to_term": ["SectorForecast"],
+      "doc_ref": "docs/methodology/20-signals.md#step-3c"
+    },
+    "step_3d": {
+      "type": "step",
+      "label": "Knowledge-graph watch_next check",
+      "mcp_tool": null,
+      "manual_only": "read cfg.knowledge_graph's watch_next (regime / tailwind / overhang / relative_strength / flags); calibrate the news pass and the Step 6b confidence call against it; refresh watch_next as its own git commit if this run's findings materially diverge",
+      "gated_by": "gate_has_knowledge_graph",
+      "context_only": true,
+      "writes": "knowledge-graph file (watch_next section only), own commit -- conditional",
+      "write_condition": "this run's findings materially diverge from watch_next (stale relative_strength, filled flags gap, triggered/lapsed overhang or tailwind)",
+      "refers_to_term": ["Catalyst", "NewsSentiment", "PriceExtension", "ContextOnlySignal"],
+      "doc_ref": "docs/methodology/20-signals.md#step-3d"
+    },
+    "step_4": {
+      "type": "step",
+      "label": "Wyckoff phase update",
+      "mcp_tool": "update_run(slug)",
+      "same_call_as": "step_2",
+      "writes": "wyckoff_state",
+      "write_condition": "phase changed, score moved +/-10, or support/resistance moved +/-2%",
+      "refers_to_term": ["WyckoffPhase", "WyckoffScore", "AccumulationSchematic", "DistributionSchematic", "StructureViolated"],
+      "doc_ref": "docs/methodology/10-wyckoff.md#step-4"
+    },
+    "step_4b": {
+      "type": "step",
+      "label": "Accumulation-trigger sequence check",
+      "mcp_tool": null,
+      "manual_only": "chart inspection against cfg.accumulation_trigger.sequence_required; advance at most one step per run",
+      "gated_by": "gate_distribution_with_trigger",
+      "writes": "config file (accumulation_trigger.status)",
+      "refers_to_term": ["AccumulationTriggerSequence", "SecondaryTest", "Spring", "SignOfStrength", "LastPointOfSupport"],
+      "doc_ref": "docs/methodology/10-wyckoff.md#step-4b"
+    },
+    "step_4a": {
+      "type": "step",
+      "label": "Fibonacci retracement levels",
+      "mcp_tool": "update_run(slug)",
+      "same_call_as": "step_2",
+      "writes": "fib_levels",
+      "write_condition": "swing high/low changed, or nearest_level/distance_pct moved +/-0.5pp",
+      "refers_to_term": ["FibonacciRetracement", "SwingHighLow", "Confluence", "SupportResistanceLevel"],
+      "doc_ref": "docs/methodology/20-signals.md#step-4a"
+    },
+    "step_4c": {
+      "type": "step",
+      "label": "DMA (moving average) signal",
+      "mcp_tool": "update_run(slug)",
+      "same_call_as": "step_2",
+      "writes": "dma_levels",
+      "write_condition": "crossover_state != none, or gap_20_50_pct moved >=1pp",
+      "refers_to_term": ["MovingAverage", "GoldenDeathCross", "DMAStacking"],
+      "doc_ref": "docs/methodology/20-signals.md#step-4c"
+    },
+    "step_4d": {
+      "type": "step",
+      "label": "VPOC read",
+      "mcp_tool": "update_run(slug)",
+      "same_call_as": "step_2",
+      "writes": "vpoc_state",
+      "write_condition": "vpoc_price moved more than 1% from prior_vpoc",
+      "context_only": true,
+      "refers_to_term": ["VPOC"],
+      "doc_ref": "docs/methodology/20-signals.md#step-4d"
+    },
+    "step_5": {
+      "type": "step",
+      "label": "Shareholding",
+      "mcp_tool": null,
+      "manual_only": "BSE shareholding-pattern filing fetch",
+      "gated_by": ["gate_shareholding_stale", "gate_has_disclosed_shareholding"],
+      "writes": "shareholding",
+      "refers_to_term": ["ShareholdingPattern", "InstitutionalHolding", "InstDelta", "PromoterHolding", "MacroBenchmarkCheck"],
+      "doc_ref": "docs/methodology/20-signals.md#step-5"
+    },
+    "step_5b": {
+      "type": "step",
+      "gate_mode": "any",
+      "label": "Quarterly results and analyst forecasts",
+      "mcp_tool": null,
+      "manual_only": "BSE result filing / Moneycontrol / Tickertape",
+      "gated_by": ["gate_quarterly_stale", "gate_forecast_stale"],
+      "writes": ["quarterly_results", "analyst_forecasts"],
+      "refers_to_term": ["QuarterlyResult", "BeatMiss", "AnalystConsensus"],
+      "doc_ref": "docs/methodology/20-signals.md#step-5b"
+    },
+    "step_6": {
+      "type": "step",
+      "label": "Diff and flag",
+      "mcp_tool": "update_run(slug)",
+      "note": "update_run's flags result pre-computes the mechanical rows only -- news classification, promoter/quarterly/analyst/sector-forecast deltas, and the macro-benchmark FII/DII check still need manual synthesis this step.",
+      "refers_to_term": ["Flag", "Corroboration"],
+      "doc_ref": "docs/methodology/30-confidence.md#step-6"
+    },
+    "step_6b": {
+      "type": "step",
+      "label": "Composite confidence score",
+      "mcp_tool": "signal_weight_table() (weights) + update_run's confidence_signals (4 mechanical rows: fib x Wyckoff, Wyckoff phase, DMA, VPOC)",
+      "note": "Qualitative weighted synthesis, not a formula -- everything beyond the 4 mechanical rows (delivery, shareholding, quarterly, sector forecast, management, news, price extension) is manual.",
+      "refers_to_term": ["SignalWeightTable", "ConfidenceScore", "ConfidenceBreakdown", "ContextOnlySignal"],
+      "doc_ref": "docs/methodology/30-confidence.md#step-6b"
+    },
+    "step_7": {
+      "type": "step",
+      "label": "Update thesis checkpoint",
+      "mcp_tool": null,
+      "writes": "thesis_checkpoints (DB, append-only) + the live block (a live_store put into the watch_next DB each run -- the human-readable record; there is no vault daily note)",
+      "refers_to_term": ["ThesisCheckpoint", "BullCaseIntact", "WatchItems", "InvalidationTrigger", "Thesis", "AccumulationWatch", "DistributionWatch", "WatchLevel"],
+      "doc_ref": "docs/methodology/30-confidence.md#step-7"
+    }
+  },
+
+  "edges": [
+    {"from": "gate_weekend_holiday", "type": "gated_by", "to": "step_0"},
+    {"from": "step_0", "type": "precedes", "to": "step_1"},
+    {"from": "step_1", "type": "precedes", "to": "gate_already_covered"},
+    {"from": "gate_already_covered", "type": "gated_by", "to": "step_2"},
+
+    {"from": "step_2", "type": "precedes", "to": "step_2b"},
+    {"from": "gate_nse_listed", "type": "gated_by", "to": "step_2b"},
+    {"from": "step_2b", "type": "precedes", "to": "step_2b_us"},
+    {"from": "gate_us_listed", "type": "gated_by", "to": "step_2b_us"},
+    {"from": "step_2b_us", "type": "precedes", "to": "step_2c"},
+    {"from": "step_2b", "type": "precedes", "to": "step_2c"},
+    {"from": "gate_fno_eligible", "type": "gated_by", "to": "step_2c"},
+    {"from": "step_2c", "type": "precedes", "to": "step_3"},
+    {"from": "step_2b", "type": "precedes", "to": "step_3"},
+    {"from": "step_3", "type": "precedes", "to": "step_3a"},
+    {"from": "gate_has_sector", "type": "gated_by", "to": "step_3a"},
+    {"from": "step_3a", "type": "precedes", "to": "step_3b"},
+    {"from": "gate_has_sector", "type": "gated_by", "to": "step_3b"},
+    {"from": "step_3b", "type": "precedes", "to": "step_3c"},
+    {"from": "gate_has_sector", "type": "gated_by", "to": "step_3c"},
+    {"from": "gate_sector_forecast_stale", "type": "gated_by", "to": "step_3c"},
+
+    {"from": "step_3c", "type": "precedes", "to": "step_3d"},
+    {"from": "gate_has_knowledge_graph", "type": "gated_by", "to": "step_3d"},
+    {"from": "step_3d", "type": "precedes", "to": "step_4"},
+    {"from": "step_4", "type": "precedes", "to": "step_4b"},
+    {"from": "gate_distribution_with_trigger", "type": "gated_by", "to": "step_4b"},
+    {"from": "step_4b", "type": "precedes", "to": "step_4a"},
+    {"from": "step_4a", "type": "precedes", "to": "step_4c"},
+    {"from": "step_4c", "type": "precedes", "to": "step_4d"},
+
+    {"from": "step_4d", "type": "precedes", "to": "step_5"},
+    {"from": "gate_shareholding_stale", "type": "gated_by", "to": "step_5"},
+    {"from": "gate_has_disclosed_shareholding", "type": "gated_by", "to": "step_5"},
+    {"from": "step_5", "type": "precedes", "to": "step_5b"},
+    {"from": "gate_quarterly_stale", "type": "gated_by", "to": "step_5b"},
+    {"from": "gate_forecast_stale", "type": "gated_by", "to": "step_5b"},
+
+    {"from": "step_5b", "type": "precedes", "to": "step_6"},
+    {"from": "step_6", "type": "precedes", "to": "step_6b"},
+    {"from": "step_6b", "type": "precedes", "to": "step_7"},
+
+    {"from": "step_2", "type": "same_call_as", "to": "step_2b_us"},
+    {"from": "step_2", "type": "same_call_as", "to": "step_4"},
+    {"from": "step_2", "type": "same_call_as", "to": "step_4a"},
+    {"from": "step_2", "type": "same_call_as", "to": "step_4c"},
+    {"from": "step_2", "type": "same_call_as", "to": "step_4d"}
+  ]
+}

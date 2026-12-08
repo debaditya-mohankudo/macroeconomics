@@ -1,0 +1,40 @@
+{
+  "slug": "mongodb",
+  "display_name": "MongoDB, Inc.",
+  "yf_ticker": "MDB",
+  "exchange": "NASDAQ",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/mongodb.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "sector": {
+    "name": "Database / Data Infrastructure Software",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "SNOW",
+      "DDOG",
+      "ORCL",
+      "ESTC",
+      "CFLT",
+      "MSFT"
+    ],
+    "benchmark_ticker": "IGV",
+    "cap_tier": "mid",
+    "cap_tier_benchmark_ticker": "^NDX"
+  },
+  "news_queries": [
+    "MongoDB news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "MongoDB earnings OR guidance Atlas growth",
+    "MongoDB AI database OR vector search customers",
+    "MongoDB analyst upgrade OR downgrade price target"
+  ],
+  "results_history": [],
+  "sector_context": null,
+  "knowledge_graph": "stock_knowledge_graphs/mongodb-growth-prospects-domain.json",
+  "watch_level": 314.0,
+  "watch_level_label": "0.618 fib of the Apr-2026 spring (215.68) -> 473.10 markup; with VPOC 327 just above it, the 314-327 band is the high-volume shelf the CEO-exit gap is testing. Analyzer support 229.6 / resistance 279.98 are stale (fitted to the pre-markup range).",
+  "invalidation_trigger": "TWO TIERS, both able to fire (set 2026-10-05 by the trigger audit; the previous 'weekly close below 314.0 on volume > 2x avg' could not fire -- 2x-average weeks ran 9/138 = 7%. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 291.79, the 2026-07-24 swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 314.00. NOT MET -- w/e 2026-10-09 closed 385.93, weeks_below = 0 on both tiers (24.4% / 18.6% headroom from the 10-13 close 373.07). Spot 373.07 sits below the 20/50 DMA (378.66/396.35) and above the 10/100/200 (365.29/366.10/340.83). bull_case_intact is already 0 on other grounds. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-09-25",
+  "baseline_notes": "First tracker pass, run 2026-09-28 IST in the US pre-market. Settled close 2026-09-25: 410.44 (price_history). Analyzer: Distribution-C, score 52, confidence 70 (Spring 04-10 at 215.68, SOS 05-07, BUEC 05-08). The +119% markup off the spring topped at 473.10, and price was sitting at the 0.236 fib (412.35). It was above all DMAs (10/20/50/100/200 = 401/396/386/359/345) with no crossover. VPOC 327.03, POC share 6.5% -> Low weight. FINRA short volume 41.7% on the first print, no baseline yet. US-listed, so delivery % and BSE shareholding are structurally skipped. Pre-market shock, NOT persisted: 2026-09-28 pre-market was about 310 (-24.5%) after CEO CJ Desai resigned effective immediately to join Meta. Dev Ittycheria returns as interim CEO. Q3/FY guidance reaffirmed. This landed the day before the 09-29 Investor Day, which JMP/Citizens ($519 PTs) had cited as the catalyst. Peers pre-market: IGV -2.5, SNOW -4.4, DDOG -5.4, ORCL -3.1. So roughly 20pp of the drop is idiosyncratic. thesis_mode=distribution_watch was chosen from the analyzer's phase plus the gap, which breaks the 0.236 fib and lands at the 0.618 fib / VPOC shelf."
+}

@@ -1,0 +1,513 @@
+{
+  "meta": {
+    "title": "KOSPI market open behavior — overnight-US-transmission signal graph",
+    "as_of": "2026-11-06",
+    "frame": "Maps how last night's US session, the KOSPI 200 night futures and the won transmit into today's KRX open (09:00 KST / 05:30 IST). Terminal node is the KOSPI opening gap, not fair value; same-day footing, so as_of expires at the next KRX session. Korea is close to a single-sector market (memory chips), so a US semis night is mostly a Samsung / SK hynix call. Differs from the India graph in timing: the FOMC lands inside the night session, before the open, so there is no decision-timing gate.",
+    "external_plugs_from": [
+      "india-market-open-signal-domain.json",
+      "us-market-open-signal-domain.json",
+      "us-macro-domain.json",
+      "ai-capex-cycle-domain.json",
+      "ai-capex-bubble-domain.json"
+    ],
+    "resources": {
+      "night_futures": "stockhub.kr/en/night (KIS feed): KOSPI 200 night futures, US after-hours chips, ES/NQ, USD/KRW. Read via Safari; it is the source the 2026-11-06 call used.",
+      "krx_data": "KRX Data Marketplace (data.krx.co.kr): investor-type net flows, index weights, futures settlement. Investing.com / yfinance ^KS11 and ^KS200 for index closes; EWY and Micron via yfinance.",
+      "press": "Korea JoongAng Daily, Yonhap, Korea Times, SBS for the prior session's flows and any FSC / MOEF statements."
+    },
+    "how_to_read": {
+      "risk_off_signals": [
+        "kospi200_night_futures (down vs its own day close)",
+        "ewy_overnight_residual (negative)",
+        "usd_krw_spot (rising)",
+        "foreign_net_flow_korea (selling streak)",
+        "korea_vkospi (rising)"
+      ],
+      "risk_on_offsets": [
+        "market_stabilization_backstop (announced pre-open)",
+        "us_equity_futures (recovering after 06:00 KST)"
+      ],
+      "basis_check": "Read the night future against its own day-session close, never against the KOSPI 200 spot close. The night future prices KOSPI 200; convert to the composite KOSPI with a beta near 1 but slightly under on chip nights.",
+      "two_gauges": "kospi200_night_futures and ewy_overnight_residual are independent: one is a KRX future, the other a New York ETF net of Korea's own session. When they agree the call deserves more confidence; when they split, trust the night future for the level and say so.",
+      "after_06_kst": "The night session stops at 06:00 KST. Anything after it (ES/NQ drift, a Samsung preliminary result at ~08:00 KST, an FSC statement) reaches the open only through krx_pre_open_auction or a separate weight-times-gap line."
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "diverts": "source reallocates a fixed pool of capital between competing destinations",
+    "co_moves_with": "the two move together during the target regime via a shared driver (forced selling, common demand shock), not direct causation — states the empirical joint movement itself; pair with a 'classifies' edge from the same source to a regime node to say what that movement is diagnostic of",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "transmits_to": "source passes through to the target via a named channel or mechanism"
+  },
+  "nodes": [
+    {
+      "id": "us_overnight_equity_close",
+      "label": "US overnight equity close",
+      "category": "external_plug",
+      "proxy": "S&P 500 / Nasdaq / Dow % change at the prior US close",
+      "definition": "The prior US cash close, which ends at 06:00 KST (05:00 KST in US summer time), three hours before the KRX open. Keep the index split: a Nasdaq/SOX-led fall hits Korea through memory_chip_heavyweights far harder than a Dow-led one. Live prints in watch_next.",
+      "external_plug": "india-market-open-signal-domain.json"
+    },
+    {
+      "id": "us_equity_futures",
+      "label": "US equity index futures (ES/NQ/YM)",
+      "category": "external_plug",
+      "proxy": "ES / NQ futures, live through the Asia morning",
+      "definition": "The only US price still trading after the KOSPI 200 night session stops at 06:00 KST. Their drift from 06:00 KST to the 08:30 KST auction is news the night futures never saw.",
+      "external_plug": "us-market-open-signal-domain.json"
+    },
+    {
+      "id": "ai_trade_rotation",
+      "label": "AI-trade allocation rotation",
+      "category": "external_plug",
+      "proxy": "Taiwan/Korea vs India EM fund positioning; the Nifty minus KOSPI 5-session spread (mac kospi pair)",
+      "definition": "Reallocation of EM-equity money between AI-hardware markets (Korea, Taiwan) and non-AI EM, India first. Positive means money moving toward India, so it is a drain on foreign_net_flow_korea. Seen 2026-11-02..11-06: foreigners sold ~10.4 trn KRW of KOSPI while FIIs bought Indian cash and covered Nifty shorts; the 5-session spread reached +20 points (z ~2.9).",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "tech_semis_futures_beta",
+      "label": "Nasdaq futures open beta to Asian semiconductor supply chain",
+      "category": "external_plug",
+      "proxy": "NQ / SOX vs TSMC / Samsung / SK hynix",
+      "definition": "The semiconductor link between the US and the Korea/Taiwan chip supply chain, read here in the US-to-Korea direction: the overnight SOX and AI-capex names set the bid for Samsung Electronics and SK hynix.",
+      "external_plug": "us-market-open-signal-domain.json"
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate (priced odds)",
+      "category": "external_plug",
+      "proxy": "CME FedWatch",
+      "definition": "The FOMC rate and its priced odds. Unlike the India graph, there is no timing gate: a 2pm ET statement lands at 03:00-04:00 KST, inside the KOSPI 200 night session and five hours before the KRX open, so the decision itself reaches today's kospi_opening_gap.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "The 10y UST yield at the prior US close; the discount-rate channel into growth and chip valuations.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US dollar (DXY)",
+      "category": "external_plug",
+      "proxy": "DXY",
+      "definition": "The broad dollar; feeds usd_krw_spot directly.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "usd_jpy",
+      "label": "USD/JPY",
+      "category": "external_plug",
+      "proxy": "USD/JPY spot",
+      "definition": "The yen cross. The won and the yen trade as one Asia FX bloc in a dollar move, and a sharp yen rally (carry unwind) is an Asia-wide risk-off tell.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment",
+      "category": "external_plug",
+      "proxy": "VIX, credit spreads, equity breadth",
+      "definition": "Risk-on / risk-off state of global markets going into the KRX open.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "em_capital_flows",
+      "label": "EM portfolio flows",
+      "category": "external_plug",
+      "proxy": "foreign portfolio flow into EM equities",
+      "definition": "Cross-border portfolio flow into EM. Korea is the highest-beta large EM equity market to the global chip cycle, so it moves first when EM tech allocations are cut.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "hbm_price",
+      "label": "HBM price per bit / stack",
+      "category": "external_plug",
+      "proxy": "contract HBM pricing",
+      "definition": "Annually negotiated HBM pricing: the earnings base under SK hynix and Samsung. A slow variable; it moves the open only on news (a contract reset, a hyperscaler order cut).",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "hyperscaler_capex",
+      "label": "Hyperscaler capex",
+      "category": "external_plug",
+      "proxy": "MSFT / GOOGL / AMZN / META capex guidance",
+      "definition": "The AI infrastructure spend that drives HBM and server DRAM demand. A capex cut or a regulatory threat to data-center buildout reads straight through to the Korean memory names.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "china_compute_decoupling",
+      "label": "China compute decoupling",
+      "category": "external_plug",
+      "proxy": "US export controls on chips and tools to China",
+      "definition": "US export-control escalation against China. Samsung and SK hynix run China fabs (Xi'an, Wuxi, Dalian) under licence, so a tightening is a Korea-specific chip risk on top of the US tape.",
+      "external_plug": "ai-capex-bubble-domain.json"
+    },
+    {
+      "id": "kospi200_night_futures",
+      "label": "KOSPI 200 night futures",
+      "category": "signal",
+      "proxy": "KRX KOSPI 200 futures night session, 18:00-06:00 KST (stockhub.kr/en/night, KIS feed)",
+      "definition": "The KRX's own after-hours session of the near-month KOSPI 200 future. It trades through the whole US cash session and stops at 06:00 KST, so it is the direct GIFT-Nifty analogue: the most-watched single input for the Korea open. Read its change against the futures' own day-session close, NOT against the KOSPI 200 spot close (that adds the basis). It prices KOSPI 200, not the composite KOSPI; the composite has slightly less chip weight. Live print in watch_next."
+    },
+    {
+      "id": "kospi200_futures_basis",
+      "label": "KOSPI 200 futures basis",
+      "category": "price",
+      "proxy": "near-month KOSPI 200 future close minus KOSPI 200 spot close, index points",
+      "definition": "The carry and dividend spread between the near-month KOSPI 200 future and the spot index. Usually small and can be negative into the December dividend season, when the future trades below spot. Must be netted off any futures-quoted level before an implied spot open is stated. Resets at the quarterly expiry (second Thursday of Mar/Jun/Sep/Dec); weekly options expire each Thursday."
+    },
+    {
+      "id": "ewy_overnight_residual",
+      "label": "EWY overnight residual",
+      "category": "signal",
+      "proxy": "iShares MSCI South Korea ETF (EWY) % change at the US close, in won terms, minus KOSPI's own same-day % change",
+      "definition": "EWY trades in New York after Seoul closes, so its daily change contains the Korean session already traded plus the US-hours move still to come. Translated to won terms (add back the USD/KRW move) and net of KOSPI's own same-day change, the remainder is the US-hours bid for Korean equities not yet in the cash index. Built independently of the night futures, so when the two agree it is a real second confirmation, unlike two reads of one futures price."
+    },
+    {
+      "id": "usd_krw_spot",
+      "label": "USD/KRW",
+      "category": "price",
+      "proxy": "USD/KRW onshore spot and the overnight NDF / night FX session (onshore trades to 02:00 KST)",
+      "definition": "The won against the dollar. A weaker won (higher USD/KRW) pushes foreigners out of Korean equities and is the FX leg of any foreign-selling day. Also the conversion factor for ewy_overnight_residual. Live level in watch_next."
+    },
+    {
+      "id": "memory_chip_heavyweights",
+      "label": "Memory-chip heavyweights (Samsung Electronics, SK hynix)",
+      "category": "sector",
+      "proxy": "Samsung Electronics + SK hynix opening move, weighted by their KOSPI share",
+      "definition": "Korea's index is dominated by two memory makers (roughly a third of KOSPI's market cap together; assumption, check the KRX index weight before sizing). Their overnight read comes from Micron, the SOX and the AI-capex names, so a US chip night is mostly a Samsung/SK hynix call. Weight times stock gap is the index effect, stated as its own line, not folded into the futures read."
+    },
+    {
+      "id": "heavyweight_results_gap",
+      "label": "Index-heavyweight results and news gap",
+      "category": "signal",
+      "proxy": "stock-specific overnight news or results in the KOSPI top 10 (Samsung Electronics, SK hynix, LG Energy Solution, Samsung Biologics, Hyundai Motor, Kia, KB Financial, Celltrion, Naver, Hanwha Aerospace)",
+      "definition": "A gap in one heavyweight from its own news: Samsung's preliminary quarterly earnings (early Jan/Apr/Jul/Oct, before the open), SK hynix results, a large contract or a regulator action. The night futures price it only if it broke before 06:00 KST. Weight times stock gap, added as its own line."
+    },
+    {
+      "id": "foreign_net_flow_korea",
+      "label": "Foreign net buying on KOSPI",
+      "category": "flow",
+      "proxy": "KRX investor-type net buy/sell, foreigners vs institutions vs retail, prior session (won)",
+      "definition": "The prior session's foreign net flow and its streak. Foreigners hold about a third of KOSPI's market cap (assumption) and are the marginal seller on a chip-led selloff; retail is the usual buyer. A trend read, not today's print."
+    },
+    {
+      "id": "retail_credit_leverage",
+      "label": "Retail margin-loan leverage",
+      "category": "positioning",
+      "proxy": "KOFIA credit-loan balance (margin loans) and forced-sale (반대매매) volume",
+      "definition": "Korean retail carries a large margin-loan book. After a sharp down day, accounts below maintenance are force-sold at the next open, which deepens a second-day gap down. Hypothesis, untested in this graph."
+    },
+    {
+      "id": "korea_vkospi",
+      "label": "VKOSPI",
+      "category": "signal",
+      "proxy": "VKOSPI (KOSPI 200 implied volatility)",
+      "definition": "Korean implied volatility. A spike alongside a falling night future confirms stress; a falling VKOSPI after a big down day says hedges are being lifted, not that the selloff is over."
+    },
+    {
+      "id": "krx_pre_open_auction",
+      "label": "KRX pre-open single-price auction",
+      "category": "signal",
+      "proxy": "KRX indicative opening price, 08:30-09:00 KST order book (expected opening index)",
+      "definition": "Orders collect from 08:30 KST and the opening price is fixed by one single-price auction at 09:00. The indicative level moves while orders are entered; take only the read from about 08:50 on. It is the opening price in the making, so it outranks every overnight gauge once it settles."
+    },
+    {
+      "id": "krx_price_limit_mechanics",
+      "label": "KRX sidecar, circuit breaker and price limits",
+      "category": "structural",
+      "proxy": "sidecar: KOSPI 200 futures +/-5% for 1 min halts program trading 5 min; circuit breaker: KOSPI -8% / -15% / -20% vs previous close for 1 min halts trading 20 min (level 3 ends the day); stock price limit +/-30%",
+      "definition": "The exchange rules that pause or end trading once a move passes set thresholds. They do not change the auction-set opening price, but they decide whether a gap can run on into the session or is halted at it."
+    },
+    {
+      "id": "market_stabilization_backstop",
+      "label": "Korea market-stabilization backstop",
+      "category": "policy",
+      "proxy": "FSC / MOEF emergency statements, the stock-market stabilization fund, NPS domestic buying, short-selling rules",
+      "definition": "The state's willingness to step in after a crash: an emergency FSC meeting, a stabilization-fund deployment, NPS buying, or short-sale curbs. It cushions a second-day gap only when announced before the open; a statement during the session acts on the intraday path."
+    },
+    {
+      "id": "kospi_opening_gap",
+      "label": "KOSPI opening gap",
+      "category": "outcome",
+      "proxy": "KOSPI open vs previous close, % (09:00 KST)",
+      "definition": "Today's terminal node: the KOSPI composite opening print from the 09:00 KST auction. Anchored by kospi200_night_futures and krx_pre_open_auction, sized by memory_chip_heavyweights, and checked against ewy_overnight_residual."
+    }
+  ],
+  "edges": [
+    {
+      "from": "us_treasury_yields",
+      "to": "us_overnight_equity_close",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Same edge as india-market-open-signal-domain.json: rising yields tighten financial conditions and pull the US session down."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "us_overnight_equity_close",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A risk-off tape and the equity fall are one event, not two inputs."
+    },
+    {
+      "from": "us_overnight_equity_close",
+      "to": "kospi200_night_futures",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The night session trades through the whole US cash session and absorbs its move before 06:00 KST: the primary channel from last night's US close to the Korea open."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "kospi200_night_futures",
+      "relation": "transmits_to",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A 2pm ET FOMC statement lands at 03:00-04:00 KST, inside the night session, so the decision is priced before the open rather than deferred to the next session as on NSE."
+    },
+    {
+      "from": "tech_semis_futures_beta",
+      "to": "memory_chip_heavyweights",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The SOX and AI-capex names set the overnight bid for Samsung Electronics and SK hynix; Micron is the closest single peer."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "memory_chip_heavyweights",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Hyperscaler capex is the demand behind HBM and server DRAM; a cut, or a threat to data-center buildout, hits the memory names first (2026-11-05)."
+    },
+    {
+      "from": "hbm_price",
+      "to": "memory_chip_heavyweights",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "HBM pricing is the earnings base under SK hynix; it moves the open only on news."
+    },
+    {
+      "from": "china_compute_decoupling",
+      "to": "memory_chip_heavyweights",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Export-control tightening threatens the Korean makers' China fabs, which run under US licence."
+    },
+    {
+      "from": "memory_chip_heavyweights",
+      "to": "kospi_opening_gap",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Index arithmetic: roughly a third of KOSPI's weight, so their opening move times weight is most of the index gap on a chip night."
+    },
+    {
+      "from": "memory_chip_heavyweights",
+      "to": "kospi200_night_futures",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The night future already prices the heavyweights' overnight move; do not add the weight-times-gap line on top of a futures read for the same news, only for news after 06:00 KST."
+    },
+    {
+      "from": "heavyweight_results_gap",
+      "to": "kospi_opening_gap",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Weight times stock gap for a heavyweight's own news, added as a separate line when it broke after the night session or is stock-specific."
+    },
+    {
+      "from": "kospi200_night_futures",
+      "to": "kospi_opening_gap",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The night futures' change against their own day close is the standard anchor for the KOSPI open."
+    },
+    {
+      "from": "kospi200_futures_basis",
+      "to": "kospi200_night_futures",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "A futures level must be judged against the same-expiry future's day close, not the spot index close; the basis is the gap between the two references."
+    },
+    {
+      "from": "kospi200_futures_basis",
+      "to": "kospi_opening_gap",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Arithmetic: for a given futures level, a wider basis means a lower implied spot open."
+    },
+    {
+      "from": "ewy_overnight_residual",
+      "to": "kospi_opening_gap",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "An independent second gauge of the US-hours bid for Korea; on 2026-11-06 it read about -7% against the night futures' -7.9%."
+    },
+    {
+      "from": "ewy_overnight_residual",
+      "to": "kospi200_night_futures",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Built from a different market (NYSE Arca ETF vs KRX future), so agreement is a real second confirmation."
+    },
+    {
+      "from": "usd_krw_spot",
+      "to": "ewy_overnight_residual",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "EWY is quoted in dollars; its change must be put into won terms (add back the USD/KRW move) before KOSPI's own change is netted off."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "usd_krw_spot",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Broad dollar strength weakens the won mechanically."
+    },
+    {
+      "from": "usd_jpy",
+      "to": "usd_krw_spot",
+      "relation": "co_moves_with",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The won and the yen move together as an Asia FX bloc in a dollar move; a split (yen up, won down) is a Korea-specific risk-off."
+    },
+    {
+      "from": "foreign_net_flow_korea",
+      "to": "usd_krw_spot",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Foreign equity selling is converted out of won, weakening it; inflows support it."
+    },
+    {
+      "from": "em_capital_flows",
+      "to": "foreign_net_flow_korea",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The broad EM allocation backdrop sets whether foreigners are net buyers of Korea."
+    },
+    {
+      "from": "ai_trade_rotation",
+      "to": "foreign_net_flow_korea",
+      "relation": "diverts",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Within a fixed EM allocation, money rotated out of AI-hardware markets toward India is money foreigners sell in Korea; the mirror of fii-flows' ai_trade_rotation -> fii_equity_flows edge. One observed episode (2026-11), so low confidence."
+    },
+    {
+      "from": "usd_krw_spot",
+      "to": "foreign_net_flow_korea",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A falling won erodes foreigners' dollar returns and feeds further selling: the loop that turns one bad day into a streak."
+    },
+    {
+      "from": "foreign_net_flow_korea",
+      "to": "kospi_opening_gap",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A foreign-selling streak says the open is meeting a marginal seller, not a one-day shock."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "korea_vkospi",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Risk-off bids Korean implied volatility."
+    },
+    {
+      "from": "korea_vkospi",
+      "to": "kospi200_night_futures",
+      "relation": "corroborates",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "VKOSPI up with the night future down is one stress event seen in options and futures."
+    },
+    {
+      "from": "retail_credit_leverage",
+      "to": "kospi_opening_gap",
+      "relation": "amplifies",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Forced margin sales at the open after a sharp down day deepen a gap down; heavy leverage into a rally can add to a gap up. Untested; first test 2026-11-06 (second-day gap after -5.3% on 11-05)."
+    },
+    {
+      "from": "us_equity_futures",
+      "to": "krx_pre_open_auction",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "After the night session stops at 06:00 KST, ES/NQ are the only live US price; their drift to 08:30 KST reaches the open only through the auction."
+    },
+    {
+      "from": "kospi200_night_futures",
+      "to": "krx_pre_open_auction",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The night close is where auction orders start from."
+    },
+    {
+      "from": "krx_pre_open_auction",
+      "to": "kospi_opening_gap",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 09:00 single-price auction sets the opening price; its settled indicative level is the open in all but the last minutes."
+    },
+    {
+      "from": "krx_price_limit_mechanics",
+      "to": "kospi_opening_gap",
+      "relation": "constrains",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "A sidecar or circuit breaker does not move the auction price but halts trading once the gap passes -5% (futures) or -8% (index), so it decides whether the gap can extend into the session."
+    },
+    {
+      "from": "market_stabilization_backstop",
+      "to": "kospi_opening_gap",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "An FSC / stabilization-fund / NPS announcement before the open absorbs part of a second-day gap down; it has no upside effect."
+    },
+    {
+      "from": "market_stabilization_backstop",
+      "to": "foreign_net_flow_korea",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Short-sale curbs and state buying slow foreign-led selling by changing who takes the other side, not by changing foreigners' view."
+    }
+  ]
+}

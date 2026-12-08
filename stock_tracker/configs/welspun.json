@@ -1,0 +1,60 @@
+{
+  "slug": "welspun",
+  "display_name": "Welspun Corp",
+  "yf_ticker": "WELCORP.NS",
+  "exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=WELCORP",
+  "bse_scrip_code": "532144",
+  "db_path": "~/project-companion/data/welspun.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "sector": {
+    "name": "Pipes / Steel Infrastructure",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "JINDALSAW.NS",
+      "APLAPOLLO.NS",
+      "MANINDS.NS"
+    ],
+    "benchmark_ticker": "METALIETF.NS",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Welspun Group (B.K. Goenka family) via Welspun Investments and Commercials Ltd and related entities",
+    "track_record": "Long-established diversified industrial group (line/DI/stainless pipes, steel, home textiles, infra as separately-listed entities); no fraud/SEBI-enforcement-grade controversy found for Welspun Corp itself. One concrete recent flag below.",
+    "governance_flags": [
+      "2026-08-26: promoter-group entity Welspun Investments and Commercials Ltd (direct stake cut from 2.56% to 0.29%) and MD/CEO Vipul Mathur sold a combined ~63 lakh shares (~2.4% of equity, ~Rs1,433 cr) via block deal near the stock's all-time highs, days after the $1.8bn US order announcement -- large, dated insider/promoter-group sell into strength, not a violation but a material sentiment overhang the market is still digesting."
+    ],
+    "last_reviewed": "2026-09-15"
+  },
+  "news_queries": [
+    "\"Welspun Corp\" news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "\"Welspun Corp\" block deal OR bulk deal",
+    "\"Welspun Corp\" order book OR order win",
+    "\"Welspun Corp\" earnings OR results",
+    "\"Welspun Corp\" US tariff OR anti-dumping",
+    "\"Welspun Corp\" promoter governance OR SEBI OR related party"
+  ],
+  "watch_level": 2294.59,
+  "watch_level_label": "Fib 0.236 retracement of the 1yr rally (swing low 707.65 on 2026-09-15's lookback -> swing high 2784.80) -- used in place of the Wyckoff analyzer's own support/resistance (730.37/866.92), which reference a stale pre-breakout range from early 2026 and are not meaningful at current price levels",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 2294.59 on volume > 2x 20-week avg' could not fire -- 2x-average weeks ran 13/138 = 9% and the max since the 2026-09-15 baseline was 1.23x. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 1520.10, the 2026-07-08 swing low and the base of the July-September markup leg, no volume qualifier. The gap to tier 2 is deliberately wide: a 710 -> 2605 run in eight months left no intervening structure to use. (2) SOFT, stress-confirmed: two consecutive weekly closes below 2294.59 (2026-09-15 Wyckoff support, which the 50DMA ~2284 now effectively coincides with). NOT MET -- spot 2493.80. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "No confluence this run -- fib 0.236 (2294.59) sits nowhere near the Wyckoff analyzer's stale support/resistance (730.37/866.92); treat fib level standalone until the analyzer's range resets to the post-breakout price zone"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": true,
+    "notes": "Require ≥10pp above 10d avg AND at the fib confluence AND divergent from peer trends (JINDALSAW, APLAPOLLO, MANINDS) to flag as stock-specific; delivery fetch failed this run (404), no baseline yet"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-09-15",
+  "baseline_notes": "Baseline set the day of an -8.2% drop (close 2454.60 vs prior close 2676.60) that ended a huge run: swing low 707.65 -> swing high 2784.80 over the trailing 1yr (~4x). Drop is a convergence of (1) profit-booking after a fresh 52-week high driven by the record $1.8bn ($1.8bn/Rs17,200cr) US pipe order announced ~2026-08-21, (2) a broader same-day selloff across metal/capital-goods names (Jindal Steel, SAIL, Hindustan Zinc etc, though most peers fell only 1-2% vs Welspun's -6 to -8%), and (3) the market still digesting the 2026-08-26 promoter/CEO block deal (see governance_flags). Wyckoff analyzer's own current phase read is Distribution-B (score 50, confidence 65), but its support_level/resistance_level (730.37/866.92) and SOS note (2026-04-08 close=933.95) describe a range from well before the breakout to current prices -- treated as stale/historical, not live risk, per the same discipline as prior stale-structure precedents. Price still closed above the 20/50/200 DMA (2423/1988/1254) with no crossover, so no confirmed trend break -- this reads as a sharp reaction inside an intact uptrend, not yet a confirmed top. VPOC (784.07, 9% of period volume) is far below current price and low-weight -- of little use until a new post-breakout volume shelf builds. No delivery-% or shareholding data available this run (delivery fetch 404'd; shareholding not yet fetched) -- confidence score below is provisional. Watching for either a weekly close below the fib 2294.59 level on heavy volume (confirms breakdown) or a reclaim of ~2660-2718 (today's open/high) on strong volume+delivery (would argue the drop was just noise inside the rally).",
+  "results_history": []
+}

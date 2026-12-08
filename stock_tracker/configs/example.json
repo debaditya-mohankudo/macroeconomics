@@ -1,0 +1,74 @@
+{
+  "slug": "template_stock",
+  "display_name": "Template Stock Ltd",
+  "yf_ticker": "TEMPL.NS",
+"exchange": "NSE",
+  "bse_scrip_code": "000000",
+  "db_path": "~/project-companion/data/template_stock.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "sector": {
+    "name": "IT Services",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "INFY.NS",
+      "HCLTECH.NS",
+      "WIPRO.NS"
+    ],
+    "benchmark_ticker": "^CNXIT",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "<promoter/founder name(s) or 'no single promoter -- widely held', researched not guessed>",
+    "track_record": "<one-line qualitative summary -- prose, not a score>",
+    "governance_flags": ["<concrete, dated items only -- SEBI actions, pledges, RPT concerns, auditor resignations; leave [] if none found, don't pad>"],
+    "last_reviewed": "2026-08-01"
+  },
+  "news_queries": [
+    "\"Template Stock\" news site:economictimes.com OR site:moneycontrol.com",
+    "\"Template Stock\" block deal OR bulk deal",
+    "\"Template Stock\" earnings OR results",
+    "\"Template Stock\" product launch OR announcement",
+    "\"Template Stock\" promoter governance OR SEBI OR related party"
+  ],
+  "watch_level": null,
+  "watch_level_label": null,
+  "invalidation_trigger": "Weekly close below the current Wyckoff SC/support level (dynamic -- re-derived each run from wyckoff_state.support_level) on volume > 2x avg",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "Alert when close is within 1% of fib level AND that level is within 1% of Wyckoff support/resistance"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": true,
+    "notes": "Require ≥10pp above 10d avg AND at a fib/Wyckoff confluence AND divergent from peer trends"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-08-01",
+  "baseline_notes": "Initial setup date. Accumulation-mode thesis: watch for Spring/SOS/LPS events from Wyckoff analyzer. See thesis_checkpoints history in DB for running narrative. Keep this field to qualitative narrative only -- numeric results go in results_history, sector/peer numbers go in sector_context.",
+  "results_history": [
+    {
+      "period": "<e.g. 'Q1 FY27'>",
+      "result_date": "<YYYY-MM-DD, or null if not yet known>",
+      "revenue_cr": "<number, or omit fields you don't have>",
+      "revenue_yoy_pct": "<number>",
+      "pat_cr": "<number>",
+      "pat_yoy_pct": "<number>",
+      "stock_reaction_pct": "<number, price move on result day>",
+      "note": "<one-line qualitative note -- why the number matters, not what it is>"
+    }
+  ],
+  "sector_context": {
+    "last_updated": "<YYYY-MM-DD>",
+    "theme": "<one-line: what macro/sector factor is driving this stock's peers too>",
+    "peer_comparison": [
+      {"company": "<peer name>", "pre_results_pe_ttm": "<e.g. '40-47x'>", "pat_yoy_pct": "<number>", "stock_reaction_pct": "<number or null>", "note": "<optional>"}
+    ],
+    "read": "<one-line synthesis of what the comparison implies for this stock's thesis>"
+  }
+}

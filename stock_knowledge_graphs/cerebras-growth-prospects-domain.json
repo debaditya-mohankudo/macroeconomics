@@ -1,0 +1,559 @@
+{
+  "meta": {
+    "title": "Cerebras Systems (CBRS, NASDAQ) wafer-scale inference growth-prospects ontology graph",
+    "as_of": "2026-10-05",
+    "frame": "Graph of the terms that set Cerebras's stock value (terminal node cbrs_stock_value = earnings_power x valuation_multiple). The contested question is not demand, since $25.4B of RPO is already signed, but backlog_conversion and customer_concentration: whether wafer-scale speed keeps OpenAI and adds new buyers while Cerebras builds the datacenters to deliver. It is wired into ontology/ai-capex-cycle-domain.json through the external_plug nodes.",
+    "seed_terms": [
+      "cbrs_stock_value",
+      "earnings_power",
+      "valuation_multiple",
+      "wafer_scale_engine",
+      "inference_speed_moat",
+      "cloud_inference_revenue",
+      "hardware_system_revenue",
+      "revenue",
+      "gaap_core_revenue_gap",
+      "core_gross_margin",
+      "remaining_performance_obligations",
+      "openai_compute_agreement",
+      "backlog_conversion",
+      "customer_concentration",
+      "uae_g42_dependence",
+      "datacenter_capex",
+      "ipo_proceeds_liquidity",
+      "ipo_lockup_overhang",
+      "nvidia_competition",
+      "market_sentiment",
+      "price_momentum",
+      "ai_capex_cycle_trajectory",
+      "ai_capex_bubble_risk",
+      "inference_demand",
+      "model_lab_compute_commitments",
+      "circular_ai_financing",
+      "counterparty_creditworthiness",
+      "custom_silicon_share",
+      "token_price_deflation",
+      "datacenter_power_demand",
+      "equity_issuance_ai"
+    ],
+    "sources": [
+      "SEC 10-Q 2026-06-30 (cbrs-20260630.htm)",
+      "S-1 April 2026",
+      "424B4 prospectus",
+      "Q2-26 8-K / press release 2026-08-12",
+      "CNBC 2026-10-05",
+      "financefeeds 2026-10"
+    ]
+  },
+  "relation_types": {
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "obscures": "source makes the target harder to read accurately from filed statements, independent of the target's true level",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows"
+  },
+  "nodes": [
+    {
+      "id": "cbrs_stock_value",
+      "label": "Cerebras share price / market cap",
+      "category": "outcome",
+      "metric": "IPO $185 (2026-05-14), day-one high $386.34, 10-02 close $166.43, ~$44B market cap",
+      "proxy": "CBRS share price and market capitalisation",
+      "definition": "The outcome node. Fundamental value = earnings_power x valuation_multiple. For a pre-profit company with a $25B backlog, nearly all of the value sits in the multiple the market puts on backlog_conversion, so valuation_multiple swings far more than earnings_power. Near term, market_sentiment, price_momentum and the ipo_lockup_overhang move the traded price around that anchor."
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "proxy": "non-GAAP operating income / FCF trajectory",
+      "definition": "Through-cycle recurring profit the market capitalises. For Cerebras it is still prospective: FY25 GAAP net income of $237.8M was almost entirely a ~$363M one-off non-cash gain (non-GAAP loss ~$75.7M). It is built from revenue x core_gross_margin minus opex, so it depends on backlog_conversion reaching scale before the cost of new datacenters lands."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Forward EV/sales multiple",
+      "category": "valuation",
+      "proxy": "EV / NTM revenue vs NVDA, AMD and AI-cloud peers",
+      "definition": "The multiple applied to forward revenue while earnings are negative. Raised by inference_speed_moat, backlog visibility and AI capex momentum. Lowered by customer_concentration, ai_capex_bubble_risk and gaap_core_revenue_gap (a market that discounts adjusted figures). At ~$44B on ~$885M FY26 core revenue guidance, it is ~50x trailing-year sales, so it is the dominant term."
+    },
+    {
+      "id": "wafer_scale_engine",
+      "label": "Wafer-scale engine (WSE-3 / CS-3)",
+      "category": "product",
+      "definition": "Cerebras's single-wafer processor: one 46,225 mm2 chip with on-wafer SRAM in place of off-chip HBM. That gives very high memory bandwidth per token and so very fast single-stream inference. It avoids the HBM and CoWoS supply chain, but it is fabbed only at TSMC on a custom wafer-scale flow and has to be cooled and powered as a whole system."
+    },
+    {
+      "id": "inference_speed_moat",
+      "label": "Inference speed lead (tokens/s)",
+      "category": "moat",
+      "definition": "The commercial edge: tokens per second per user on large models, often several times faster than GPU serving. It is worth most for latency-sensitive workloads (agents, coding, real-time voice), and it is what OpenAI's 'frontiers of speed' engagement buys. It erodes if Nvidia's fast-decode tiers (the GPT-6.1 Sol Ultrafast report) or custom silicon close the gap."
+    },
+    {
+      "id": "cloud_inference_revenue",
+      "label": "Cloud and services revenue",
+      "category": "segment",
+      "metric": "Q2-26 $127.7M core, +287% YoY",
+      "definition": "Pay-per-token, monthly or annual reserved capacity sold from Cerebras-run datacenters (and via AWS). Q2-26 core cloud and services revenue was $127.7M, +287% YoY and ~61% of core revenue. It is recurring, but it needs Cerebras's own datacenter capex, so its growth draws on datacenter_capex and power."
+    },
+    {
+      "id": "hardware_system_revenue",
+      "label": "Hardware system revenue",
+      "category": "segment",
+      "metric": "Q2-26 $82.1M core, +17% YoY",
+      "definition": "CS-3 systems sold outright, historically to G42 and MBZUAI. It is lumpy and front-loaded. Q2-26 core hardware revenue was $82.1M, +17% YoY."
+    },
+    {
+      "id": "revenue",
+      "label": "Revenue",
+      "category": "earnings",
+      "metric": "FY26 core guide $880-890M",
+      "definition": "Total revenue. FY25 $510.0M (+76%). Q2-26 GAAP $180.1M (+74%), core $209.9M (+103%). FY26 core guidance raised to $880-890M, and management projects >3x growth in 2027 as OpenAI capacity comes online."
+    },
+    {
+      "id": "gaap_core_revenue_gap",
+      "label": "GAAP vs core revenue gap (OpenAI warrant contra-revenue)",
+      "category": "earnings_quality",
+      "definition": "OpenAI holds warrants on up to 33.4M shares that vest with its compute purchases. Their value is booked as contra-revenue, so GAAP revenue runs below the 'core' figure ($180.1M vs $209.9M in Q2-26), and GAAP gross margin (14%) is far below core (41%). The gap widens as OpenAI volume grows, so judging quality means tracking both figures."
+    },
+    {
+      "id": "core_gross_margin",
+      "label": "Core gross margin",
+      "category": "earnings",
+      "definition": "Core (adjusted) gross margin: 41% in Q2-26, up ~940bp YoY, against 14% GAAP. It rises with utilisation of the cloud fleet and falls while new datacenters ramp ahead of load."
+    },
+    {
+      "id": "remaining_performance_obligations",
+      "label": "RPO backlog",
+      "category": "demand",
+      "metric": "$25.4B (Q2-26); $5.59B within 24 months",
+      "definition": "Contracted but undelivered revenue: $25.4B at Q2-26, of which ~$5.59B is expected within 24 months. It is mostly the OpenAI 750 MW agreement through 2028, with options on ~3 GW more by 2030. It gives visibility, but it is only as good as the buyer's ability to pay and the capacity Cerebras can build."
+    },
+    {
+      "id": "openai_compute_agreement",
+      "label": "OpenAI 750 MW compute agreement",
+      "category": "demand",
+      "definition": "Multi-year deal signed in Dec 2025 and announced 2026-01-14: OpenAI buys up to 750 MW of Cerebras inference capacity through 2028, with options for ~3 GW more by 2030, and the purchases vest OpenAI warrants. It is the core of RPO and the main bull driver. The 09-30 report that OpenAI's GPT-6.1 Sol Ultrafast tier runs on Nvidia questioned its exclusivity; Altman's 10-05 'close partner' statement reaffirmed the relationship, not its size."
+    },
+    {
+      "id": "backlog_conversion",
+      "label": "Backlog-to-revenue conversion",
+      "category": "growth",
+      "definition": "How fast RPO becomes recognised revenue. It is gated by datacenter_capex (powered capacity built), wafer supply and customer draw-down. The >3x 2027 growth projection is a conversion bet: the backlog is already signed, so execution decides the outcome."
+    },
+    {
+      "id": "customer_concentration",
+      "label": "Customer concentration",
+      "category": "business_model",
+      "definition": "Revenue and receivables depend on very few buyers. MBZUAI was 34% of Q2-26 revenue (70% a year earlier); MBZUAI, G42, OpenAI and AWS are the named significant customers; two customers held 76% of receivables at 2026-06-30. The mix is moving from UAE-linked buyers to OpenAI, but it stays concentrated."
+    },
+    {
+      "id": "uae_g42_dependence",
+      "label": "G42 / MBZUAI (UAE) dependence",
+      "category": "risk",
+      "definition": "The historical base: G42 and Abu Dhabi's MBZUAI bought most early systems. That concentration and the foreign-ownership angle drew CFIUS review and delayed the first IPO attempt (S-1 2024, withdrawn 2025). Its revenue share is falling as OpenAI ramps."
+    },
+    {
+      "id": "datacenter_capex",
+      "label": "Cerebras datacenter build-out capex",
+      "category": "investment",
+      "definition": "Cerebras-owned or leased inference datacenters needed to deliver cloud revenue and the OpenAI megawatts. It consumes IPO proceeds, is exposed to the same power and construction bottlenecks as the rest of AI infrastructure, and if conversion lags it opens a funding gap."
+    },
+    {
+      "id": "ipo_proceeds_liquidity",
+      "label": "IPO proceeds / liquidity runway",
+      "category": "balance_sheet",
+      "definition": "Cash raised at the $185 May-2026 IPO plus prior private rounds. It funds datacenter_capex until cloud revenue self-funds. A shortfall would mean secondary issuance (dilution) or debt."
+    },
+    {
+      "id": "ipo_lockup_overhang",
+      "label": "IPO lock-up expiry overhang",
+      "category": "positioning",
+      "definition": "The 180-day lock-up ends at the earlier of 6:00 ET on the 2nd trading day after Q3-26 earnings (est. 10-30) or 2026-11-09. VC and insider supply comes onto a low float; the COO's 396k-share Form 144 on 09-29 is an early tell."
+    },
+    {
+      "id": "nvidia_competition",
+      "label": "Nvidia / GPU inference competition",
+      "category": "competition",
+      "definition": "Nvidia's fast-decode inference (Blackwell/Rubin plus software) and GPU clouds compete for the same latency-premium workloads. The 09-30 report that OpenAI's fast tier runs on Nvidia is the live example."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "Market sentiment",
+      "category": "sentiment",
+      "definition": "Narrative-driven positioning: a recent IPO with a short tape, swinging on OpenAI headlines (-3 sessions after 09-30, +6-8% on Altman's 10-05 comment)."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum / technical structure",
+      "category": "positioning",
+      "definition": "Post-IPO structure from the stock tracker (stock_tracker/configs/cbrs.json): selling-climax low $160.81 (06-25), automatic-rally high $265.63, Accumulation-B unconfirmed at 10-02."
+    },
+    {
+      "id": "ai_capex_cycle_trajectory",
+      "label": "AI-infrastructure capex cycle trajectory",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "Terminal node of ontology/ai-capex-cycle-domain.json. The demand backdrop: OpenAI's willingness to keep paying for 750 MW, and the market's willingness to fund pre-profit AI hardware, both track it."
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI-infrastructure overbuild / bubble risk",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. It widens the risk premium on all AI hardware, and hits hardest on a ~50x-sales name whose backlog is one AI lab."
+    },
+    {
+      "id": "inference_demand",
+      "label": "Inference / serving demand",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. Cerebras is a pure inference play, so this is its direct end market."
+    },
+    {
+      "id": "model_lab_compute_commitments",
+      "label": "Model-lab compute commitments",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. The OpenAI agreement is one such commitment. Its health (OpenAI funding, other labs' take-or-pay deals) sets how good the RPO is."
+    },
+    {
+      "id": "circular_ai_financing",
+      "label": "Circular / counterparty-linked financing",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. OpenAI's purchase-vesting warrants on Cerebras equity are a mild form: the customer gains equity in its supplier by buying from it."
+    },
+    {
+      "id": "counterparty_creditworthiness",
+      "label": "Offtaker creditworthiness",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. OpenAI's ability to fund its compute commitments across many suppliers is the credit behind most of Cerebras's RPO."
+    },
+    {
+      "id": "custom_silicon_share",
+      "label": "Custom-silicon share",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. Hyperscaler and lab ASICs (TPU, Trainium, OpenAI's own chip) compete for the inference budget Cerebras targets."
+    },
+    {
+      "id": "token_price_deflation",
+      "label": "Token / inference price deflation",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. Falling per-token prices squeeze pay-per-token cloud margin unless the speed premium holds."
+    },
+    {
+      "id": "datacenter_power_demand",
+      "label": "Datacenter power demand",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. Delivering 750 MW is a power-procurement problem as much as a chip problem."
+    },
+    {
+      "id": "equity_issuance_ai",
+      "label": "AI-infra equity issuance",
+      "category": "external_plug",
+      "signal": "context",
+      "external_plug": "ai-capex-cycle-domain.json",
+      "definition": "From ontology/ai-capex-cycle-domain.json. The CBRS IPO was one such issuance; the window being open or shut sets the follow-on funding option."
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "cbrs_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash-flow half of value, still prospective."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "cbrs_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Multiple half of value, and the dominant term while the company is pre-profit."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "cbrs_stock_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Headline-driven swings on a short post-IPO tape."
+    },
+    {
+      "from": "price_momentum",
+      "to": "cbrs_stock_value",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Technical structure from the tracker, context only."
+    },
+    {
+      "from": "ipo_lockup_overhang",
+      "to": "cbrs_stock_value",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Insider/VC supply on a thin float into early Nov 2026."
+    },
+    {
+      "from": "wafer_scale_engine",
+      "to": "inference_speed_moat",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "On-wafer SRAM bandwidth is the source of the speed lead."
+    },
+    {
+      "from": "inference_speed_moat",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A durable speed premium supports a scarcity multiple."
+    },
+    {
+      "from": "inference_speed_moat",
+      "to": "openai_compute_agreement",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Speed is what OpenAI is buying."
+    },
+    {
+      "from": "nvidia_competition",
+      "to": "inference_speed_moat",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "GPU fast-decode tiers narrow the gap (09-30 GPT-6.1 report)."
+    },
+    {
+      "from": "custom_silicon_share",
+      "to": "inference_speed_moat",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Lab and hyperscaler ASICs target the same inference budget."
+    },
+    {
+      "from": "openai_compute_agreement",
+      "to": "remaining_performance_obligations",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The OpenAI 750 MW deal is most of the $25.4B RPO."
+    },
+    {
+      "from": "model_lab_compute_commitments",
+      "to": "openai_compute_agreement",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Lab compute appetite is the backdrop for the deal holding up."
+    },
+    {
+      "from": "counterparty_creditworthiness",
+      "to": "remaining_performance_obligations",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "RPO is only as good as OpenAI's funding."
+    },
+    {
+      "from": "remaining_performance_obligations",
+      "to": "backlog_conversion",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Backlog is the stock that conversion draws down."
+    },
+    {
+      "from": "datacenter_capex",
+      "to": "backlog_conversion",
+      "relation": "constrains",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Powered capacity built sets the conversion pace."
+    },
+    {
+      "from": "datacenter_power_demand",
+      "to": "datacenter_capex",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Grid and power scarcity slows and raises the cost of the build."
+    },
+    {
+      "from": "ipo_proceeds_liquidity",
+      "to": "datacenter_capex",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "IPO cash pays for the build until cloud revenue self-funds."
+    },
+    {
+      "from": "equity_issuance_ai",
+      "to": "ipo_proceeds_liquidity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "An open equity window refills liquidity, with dilution."
+    },
+    {
+      "from": "backlog_conversion",
+      "to": "cloud_inference_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Delivered megawatts become recurring cloud revenue."
+    },
+    {
+      "from": "inference_demand",
+      "to": "cloud_inference_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Direct end market."
+    },
+    {
+      "from": "token_price_deflation",
+      "to": "cloud_inference_revenue",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Lower per-token prices on pay-per-token volume."
+    },
+    {
+      "from": "cloud_inference_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "~61% of Q2-26 core revenue and rising."
+    },
+    {
+      "from": "hardware_system_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Lumpy system sales, mostly UAE buyers."
+    },
+    {
+      "from": "uae_g42_dependence",
+      "to": "hardware_system_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "G42/MBZUAI are the system buyers."
+    },
+    {
+      "from": "gaap_core_revenue_gap",
+      "to": "revenue",
+      "relation": "obscures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Warrant contra-revenue makes GAAP revenue understate core revenue; the gap grows with OpenAI volume."
+    },
+    {
+      "from": "circular_ai_financing",
+      "to": "gaap_core_revenue_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Purchase-vesting warrants are the mechanism behind the gap."
+    },
+    {
+      "from": "revenue",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Top line."
+    },
+    {
+      "from": "core_gross_margin",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Margin on the top line, 41% core vs 14% GAAP."
+    },
+    {
+      "from": "datacenter_capex",
+      "to": "core_gross_margin",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "New datacenters ramp ahead of load and depreciate before they are full."
+    },
+    {
+      "from": "customer_concentration",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A single-lab backlog earns a discount."
+    },
+    {
+      "from": "uae_g42_dependence",
+      "to": "customer_concentration",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Historical UAE-linked concentration."
+    },
+    {
+      "from": "openai_compute_agreement",
+      "to": "customer_concentration",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The new concentration replaces the old one."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "model_lab_compute_commitments",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Capex momentum keeps lab commitments funded."
+    },
+    {
+      "from": "ai_capex_cycle_trajectory",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "AI-hardware multiples move with the capex-cycle read."
+    },
+    {
+      "from": "ai_capex_bubble_risk",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A bubble scare compresses pre-profit AI multiples first."
+    }
+  ]
+}

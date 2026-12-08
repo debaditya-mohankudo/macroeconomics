@@ -1,0 +1,510 @@
+{
+  "meta": {
+    "title": "ECB policy decision — ontology graph",
+    "as_of": "2026-09-10",
+    "frame": "A standalone graph, in the same schema as us-macro-domain.json / fed-rate-hike-signal-domain.json (meta / relation_types / nodes / edges), of what sets the direction of the European Central Bank's Governing Council decision on the deposit facility rate at its next meeting -- the euro-area analogue of fed-rate-hike-signal-domain.json's Fed graph. Every term is defined only in terms of other terms in this graph or an explicitly imported external_plug; bridge terms were added where the seed variables could not be connected without an undefined concept. Nothing in the codebase consumes this file -- it is reference material for reading the ECB decision regime, tracked in git, and an update needs its own commit.",
+    "seed_terms": [
+      "ecb_deposit_facility_rate",
+      "hicp_inflation",
+      "core_hicp_inflation",
+      "euro_area_growth",
+      "german_manufacturing_pmi",
+      "eur_usd",
+      "periphery_sovereign_spread",
+      "eu_natural_gas_price"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target. Trace every path into ecb_policy_decision: the net of the restrictive signals (which push toward a hike or a longer hold) and the accommodative offsets (which push toward a cut) is the decision-direction reading.",
+      "restrictive_signals": [
+        "core_hicp_inflation above the 2% governing_council_mandate band or re-accelerating; firm eurozone_wage_growth with low eurozone_unemployment",
+        "a hawkish ecb_communication tone",
+        "resilient euro_area_growth / german_manufacturing_pmi back in expansion",
+        "contained fragmentation_risk (transmission_protection_instrument credible) -- the Governing Council can tighten without a periphery crisis",
+        "a geopolitical or supply shock lifting eu_natural_gas_price and de-anchoring inflation expectations"
+      ],
+      "accommodative_signals": [
+        "hicp_inflation and core_hicp_inflation running at or below target with soft eurozone_wage_growth",
+        "weak german_manufacturing_pmi / euro_area_growth contraction",
+        "a sharp tightening in eurozone_financial_conditions -- wide periphery_sovereign_spread, strong eur_usd, higher bund_yield -- substituting for a policy hike",
+        "rising fragmentation_risk even with the transmission_protection_instrument in place",
+        "dovish ecb_communication"
+      ],
+      "cross_graph_link": "eur_usd feeds back into us-macro-domain.json's us_dollar_index (the euro is its largest single component), and fed_funds_rate / us_treasury_yields / us_dollar_index / crude_oil_price / global_risk_sentiment are imported here as external_plug nodes -- the two-way bridge merge_graphs.py needs matching ids for."
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "mandates": "source is the statutory or policy mandate that authorises, requires or bounds the scope of the target"
+  },
+  "nodes": [
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "The US-EU policy-rate differential this graph reads through eur_usd.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Global term-rate spillover into bund_yield.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US dollar / DXY (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Eur_usd feeds back into this node -- the euro is DXY's largest single-currency weight.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "A smaller euro-area inflation channel than eu_natural_gas_price, but still a direct HICP input.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Risk-off tightens eurozone_financial_conditions alongside the domestic drivers.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "geopolitical_risk",
+      "label": "Geopolitical risk (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "The proximate driver of an eu_natural_gas_price shock -- the Russia-Ukraine precedent.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "ecb_policy_decision",
+      "label": "ECB Governing Council rate decision",
+      "category": "outcome",
+      "proxy": "OIS-implied probability of a hike/hold/cut at the next Governing Council meeting",
+      "definition": "The terminal node -- the direction and odds of the next ecb_deposit_facility_rate move. Set by governing_council_mandate against core_hicp_inflation and hicp_inflation, shaped by euro_area_growth and eurozone_financial_conditions, and guided in advance by ecb_communication."
+    },
+    {
+      "id": "ecb_deposit_facility_rate",
+      "label": "ECB deposit facility rate",
+      "category": "policy",
+      "proxy": "ECB deposit facility rate",
+      "definition": "The ECB's key policy rate, the euro-area front-end anchor. Set by ecb_policy_decision; anchors bund_yield and, via the rate differential with fed_funds_rate, eur_usd."
+    },
+    {
+      "id": "governing_council_mandate",
+      "label": "ECB price-stability mandate",
+      "category": "mandate",
+      "proxy": "symmetric 2% HICP medium-term target",
+      "definition": "The ECB's primary statutory objective. Mandates the existence of ecb_policy_decision and calibrates the inflation band core_hicp_inflation and hicp_inflation are judged against."
+    },
+    {
+      "id": "ecb_communication",
+      "label": "ECB communication",
+      "category": "signal",
+      "proxy": "press conference, account of the meeting, Governing Council member speeches",
+      "definition": "The observable channel revealing where the Governing Council's reaction function currently sits. Signals ecb_policy_decision ahead of the formal vote."
+    },
+    {
+      "id": "hicp_inflation",
+      "label": "Euro-area HICP inflation",
+      "category": "macro_data",
+      "proxy": "flash and final HICP, year-on-year",
+      "definition": "Euro-area headline consumer inflation. Determined by core_hicp_inflation and by eu_natural_gas_price / crude_oil_price pass-through; the formal input to governing_council_mandate."
+    },
+    {
+      "id": "core_hicp_inflation",
+      "label": "Euro-area core HICP inflation",
+      "category": "macro_data",
+      "proxy": "HICP ex energy and unprocessed food, year-on-year",
+      "definition": "The demand-driven, stickier component of euro-area inflation. Raised by eurozone_wage_growth; the component ecb_policy_decision is actually calibrated against."
+    },
+    {
+      "id": "eurozone_wage_growth",
+      "label": "Eurozone wage growth",
+      "category": "macro_data",
+      "proxy": "ECB negotiated-wage tracker, compensation per employee",
+      "definition": "Growth in euro-area labour compensation, the ECB's own named watch item for inflation persistence. Raised by tight eurozone_unemployment; feeds core_hicp_inflation."
+    },
+    {
+      "id": "eurozone_unemployment",
+      "label": "Eurozone unemployment rate",
+      "category": "macro_data",
+      "proxy": "euro-area harmonised unemployment rate",
+      "definition": "Euro-area labour-market slack. Lowered by expansion in german_manufacturing_pmi / euro_area_growth; a tight labour market raises eurozone_wage_growth."
+    },
+    {
+      "id": "euro_area_growth",
+      "label": "Euro-area GDP growth",
+      "category": "macro_data",
+      "proxy": "euro-area real GDP growth, quarterly",
+      "definition": "Aggregate euro-area output growth. Led by german_manufacturing_pmi and raised by fiscal_stance_eurozone; a growth-side signal to ecb_policy_decision alongside the inflation mandate."
+    },
+    {
+      "id": "german_manufacturing_pmi",
+      "label": "German manufacturing PMI",
+      "category": "macro_data",
+      "proxy": "HCOB/S&P Global Germany Manufacturing PMI",
+      "definition": "A leading indicator of activity in the euro area's largest and most export-exposed economy. Leads euro_area_growth and eurozone_unemployment."
+    },
+    {
+      "id": "eu_natural_gas_price",
+      "label": "European natural gas price (TTF)",
+      "category": "exogenous",
+      "proxy": "Dutch TTF front-month price",
+      "definition": "The dominant post-2022 euro-area energy-shock channel, given LNG/pipeline import dependency. Raised by geopolitical_risk; a direct driver of hicp_inflation, larger here than crude_oil_price."
+    },
+    {
+      "id": "bund_yield",
+      "label": "German Bund yield",
+      "category": "price",
+      "proxy": "10y Bund yield",
+      "definition": "The euro-area risk-free term rate. Anchored by ecb_deposit_facility_rate, pressured up by fiscal_stance_eurozone issuance and by us_treasury_yields spillover, and by quantitative_tightening_pace reinvestment runoff."
+    },
+    {
+      "id": "periphery_sovereign_spread",
+      "label": "Periphery sovereign spread",
+      "category": "price",
+      "proxy": "Italy/France 10y yield minus bund_yield",
+      "definition": "The risk premium periphery euro-area sovereigns pay over bund_yield. Widened by fiscal_stance_eurozone concerns and by quantitative_tightening_pace reducing ECB purchases; the proximate driver of fragmentation_risk."
+    },
+    {
+      "id": "fragmentation_risk",
+      "label": "Fragmentation risk",
+      "category": "state",
+      "proxy": "periphery_sovereign_spread level and pace of widening vs historical range",
+      "definition": "The euro-area-specific risk that uneven borrowing costs across member states impair monetary-policy transmission. Raised by a widening periphery_sovereign_spread; constrains how far ecb_policy_decision can tighten."
+    },
+    {
+      "id": "transmission_protection_instrument",
+      "label": "Transmission Protection Instrument (TPI)",
+      "category": "policy_action",
+      "proxy": "TPI activation status / potential purchase size",
+      "definition": "The ECB's standing backstop tool, activated to cap a disorderly periphery_sovereign_spread widening. Lowers periphery_sovereign_spread and, by capping fragmentation_risk, gates the Governing Council's room to tighten further."
+    },
+    {
+      "id": "quantitative_tightening_pace",
+      "label": "APP/PEPP reinvestment runoff pace",
+      "category": "policy",
+      "proxy": "monthly APP/PEPP portfolio runoff",
+      "definition": "The second ECB policy lever alongside the deposit rate. Raises bund_yield and periphery_sovereign_spread by removing a price-insensitive buyer from the market."
+    },
+    {
+      "id": "fiscal_stance_eurozone",
+      "label": "Euro-area fiscal stance",
+      "category": "macro_data",
+      "proxy": "aggregate euro-area government deficit/GDP and issuance calendar",
+      "definition": "Aggregate euro-area government spending intent -- German defence/infrastructure expansion, French/Italian deficit levels. Raises euro_area_growth via demand and raises bund_yield / periphery_sovereign_spread via issuance."
+    },
+    {
+      "id": "eurozone_financial_conditions",
+      "label": "Eurozone financial conditions",
+      "category": "state",
+      "proxy": "composite of bund_yield, periphery_sovereign_spread, eur_usd, bank lending conditions",
+      "definition": "The composite the Governing Council watches because a market-driven tightening substitutes for a policy hike. Raised by higher bund_yield, wider periphery_sovereign_spread, a stronger eur_usd, and risk-off global_risk_sentiment; lowers euro_area_growth."
+    },
+    {
+      "id": "eur_usd",
+      "label": "EUR/USD exchange rate",
+      "category": "price",
+      "proxy": "EUR/USD spot",
+      "definition": "The dollar price of the euro. Raised by a wider ecb_deposit_facility_rate minus fed_funds_rate differential; the FX bridge that feeds back into us-macro-domain.json's us_dollar_index, of which the euro is the largest single-currency weight."
+    }
+  ],
+  "edges": [
+    {
+      "from": "governing_council_mandate",
+      "to": "ecb_policy_decision",
+      "relation": "mandates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The statutory symmetric-2%-HICP objective is the legal basis and reference band for the Governing Council's rate decision."
+    },
+    {
+      "from": "hicp_inflation",
+      "to": "governing_council_mandate",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Headline inflation relative to the 2% medium-term target is the formal reference the Council reports against."
+    },
+    {
+      "from": "core_hicp_inflation",
+      "to": "ecb_policy_decision",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The ECB reads core, demand-driven inflation as the persistent component worth reacting to, distinct from a passing energy shock."
+    },
+    {
+      "from": "hicp_inflation",
+      "to": "ecb_policy_decision",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Headline inflation above target still pressures the Council even when the deviation is mostly energy-driven, via public/political attention to the headline print."
+    },
+    {
+      "from": "core_hicp_inflation",
+      "to": "hicp_inflation",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Core inflation is a formal, weighted component of the headline HICP basket."
+    },
+    {
+      "from": "eu_natural_gas_price",
+      "to": "hicp_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Europe's LNG/pipeline import dependency makes gas the dominant energy-price pass-through channel into headline HICP, larger than the crude_oil_price channel."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "hicp_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Fuel and transport costs pass through into headline HICP, a smaller channel here than gas."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "eu_natural_gas_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Supply-disruption risk premium on gas -- the Russia-Ukraine precedent for the euro area's post-2022 energy shock."
+    },
+    {
+      "from": "eurozone_wage_growth",
+      "to": "core_hicp_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rising negotiated wages and unit labour costs pass through into services-heavy core inflation, the ECB's own named watch item."
+    },
+    {
+      "from": "eurozone_unemployment",
+      "to": "eurozone_wage_growth",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A tighter labour market (lower unemployment) gives workers more bargaining power, lifting wage growth."
+    },
+    {
+      "from": "german_manufacturing_pmi",
+      "to": "eurozone_unemployment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Expansion in Germany's export-heavy manufacturing sector feeds hiring across the euro area's largest economy."
+    },
+    {
+      "from": "german_manufacturing_pmi",
+      "to": "euro_area_growth",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "German manufacturing leads euro-area industrial output and, given Germany's GDP weight, the aggregate growth print by one to two quarters."
+    },
+    {
+      "from": "euro_area_growth",
+      "to": "ecb_policy_decision",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Resilient growth supports a restrictive stance; a sharp deterioration argues for a cut, the secondary (growth) side of the Council's reaction function."
+    },
+    {
+      "from": "fiscal_stance_eurozone",
+      "to": "euro_area_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "German defence and infrastructure spending expansion adds directly to euro-area aggregate demand."
+    },
+    {
+      "from": "fiscal_stance_eurozone",
+      "to": "bund_yield",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Larger German issuance to fund fiscal expansion lifts the term premium on the euro-area risk-free rate."
+    },
+    {
+      "from": "fiscal_stance_eurozone",
+      "to": "periphery_sovereign_spread",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Elevated French and Italian deficit levels raise the risk premium markets demand over bund_yield for those sovereigns."
+    },
+    {
+      "from": "ecb_policy_decision",
+      "to": "ecb_deposit_facility_rate",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The Governing Council's vote sets the deposit facility rate directly."
+    },
+    {
+      "from": "ecb_deposit_facility_rate",
+      "to": "bund_yield",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The policy rate is the front-end anchor for the euro-area risk-free curve."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "bund_yield",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Global term-premium co-movement spills US yield moves into Bund yields, independent of the ECB's own rate path."
+    },
+    {
+      "from": "quantitative_tightening_pace",
+      "to": "bund_yield",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "APP/PEPP reinvestment runoff removes a large, price-insensitive buyer, adding upward pressure on yields."
+    },
+    {
+      "from": "quantitative_tightening_pace",
+      "to": "periphery_sovereign_spread",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Periphery debt loses relatively more from reduced ECB purchases than core debt, widening the spread."
+    },
+    {
+      "from": "bund_yield",
+      "to": "eurozone_financial_conditions",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A higher euro-area risk-free rate is a direct tightening of financial conditions."
+    },
+    {
+      "from": "periphery_sovereign_spread",
+      "to": "fragmentation_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A widening spread is the direct measure of uneven borrowing costs and impaired policy transmission across member states."
+    },
+    {
+      "from": "fragmentation_risk",
+      "to": "transmission_protection_instrument",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A disorderly widening is the stated trigger condition for TPI activation."
+    },
+    {
+      "from": "transmission_protection_instrument",
+      "to": "periphery_sovereign_spread",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Credible or actual ECB purchases of periphery debt cap the spread's widening."
+    },
+    {
+      "from": "fragmentation_risk",
+      "to": "ecb_policy_decision",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Elevated fragmentation risk limits how fast or far the Governing Council can tighten without triggering a periphery funding crisis, even when inflation alone would argue for a hike."
+    },
+    {
+      "from": "periphery_sovereign_spread",
+      "to": "eurozone_financial_conditions",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A wider spread is a direct component of the composite financial-conditions read."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "eurozone_financial_conditions",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Risk-off sentiment widens credit and sovereign spreads and tightens euro-area financial conditions, mirroring the equivalent us_financial_conditions channel."
+    },
+    {
+      "from": "eurozone_financial_conditions",
+      "to": "euro_area_growth",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Tighter financing conditions dampen investment and consumption, doing part of the Governing Council's work for it."
+    },
+    {
+      "from": "eurozone_financial_conditions",
+      "to": "ecb_policy_decision",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A sharp market-driven tightening substitutes for a policy hike, leaning the decision toward hold or cut even with inflation elevated."
+    },
+    {
+      "from": "ecb_communication",
+      "to": "ecb_policy_decision",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The press conference, account of the meeting and Governing Council member speeches reveal the reaction function ahead of the formal vote, the way fed_communication does for the FOMC."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "eur_usd",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A wider fed_funds_rate minus ecb_deposit_facility_rate gap pulls capital toward USD assets, weakening the euro."
+    },
+    {
+      "from": "ecb_deposit_facility_rate",
+      "to": "eur_usd",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A wider ECB-Fed differential in the euro's favour strengthens the euro against the dollar."
+    },
+    {
+      "from": "eurozone_financial_conditions",
+      "to": "eur_usd",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A flight to core euro-area assets during stress can firm the euro even as growth softens, though this is the weaker, conditional direction of the relationship."
+    },
+    {
+      "from": "eur_usd",
+      "to": "us_dollar_index",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The euro is the largest single-currency weight (~58%) in the DXY basket; a stronger euro mechanically lowers the broad dollar index."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "dks",
+  "display_name": "DICK'S Sporting Goods",
+  "yf_ticker": "DKS",
+  "exchange": "NYSE",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/dks.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "sector": {
+    "name": "Specialty Retail (Sporting Goods)",
+    "cyclicality": "cyclical",
+    "peer_tickers": ["ASO"],
+    "benchmark_ticker": "XRT",
+    "cap_tier": "mid",
+    "cap_tier_benchmark_ticker": "MDY"
+  },
+  "management": {
+    "promoter_group": "No single promoter/family bloc -- Ed Stack (Executive Chairman, founder's son) retains a significant but non-controlling stake; widely held, institutional-heavy ownership",
+    "track_record": "Long-tenured founder-family involvement (Stack family) with no SEBI-equivalent governance controversy on record. US-listed, so SEBI/BSE-style disclosure regimes (governance flags, promoter pledge, RPT filings) don't apply -- this field is qualitative-only for DKS.",
+    "governance_flags": [],
+    "last_reviewed": "2026-08-25"
+  },
+  "news_queries": [
+    "DICK'S Sporting Goods news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "DKS earnings OR guidance OR Foot Locker",
+    "sporting goods retail sector outlook promotional 2026",
+    "DICK'S Sporting Goods Ed Stack insider selling OR buyback",
+    "Academy Sports OR Foot Locker OR sporting goods retail sector 2026"
+  ],
+  "watch_level": 122.84,
+  "watch_level_label": "Wyckoff support / Sep-21 retest zone (SC low 119.27 on 2026-08-26)",
+  "invalidation_trigger": "Hard: any weekly close below 119.27 (the 2026-08-26 Selling Climax low) -- the SC failed and the decline resumes. Soft: two consecutive weekly closes below 122.84 (Wyckoff support / Sep-21 retest low). Volume reads the break's character (contracting = drift, expanding = capitulation), it is not a gate.",
+  "baseline_date": "2026-08-25",
+  "baseline_notes": "New config, scaffolded intraday on the day of a major Selling Climax -- NOT yet backed by a persisted price_history/wyckoff_state row (US market was still open at scaffold time; per the skill's intraday-write gate, the first real write happens on the next run after the 4pm ET close). Context for that first run: DKS missed Q2FY26 estimates and cut full-year guidance, driven by weakness in the Foot Locker segment (acquired 2025; comps -3.6%) amid an increasingly promotional sporting-goods/athletic-footwear environment. Stock was already down ~16% over the prior 8 trading sessions before today's gap-down; intraday on 2026-08-25 it traded as low as ~$133.90 (fresh 52w low, prior 52w high $239.17 on 2026-06-26), down ~25% vs the $179.33 prior close, on ~11.2M shares vs a 20d avg of ~2.25M (~5x). analyze_accumulation() read this as Phase A -- Selling Climax detected, awaiting AR (score 25/100, confidence 50, support ~$132.90) -- very early/unconfirmed, the earliest possible stage of a potential base. A prior Distribution structure (Phase D, Sign-of-Weakness confirmed, score 84) had already resolved 2026-05-27 -- history, not live risk, per the analyzer's reconciliation. thesis_mode set to accumulation_watch on the strength of today's SC read, but this is provisional -- an SC is not a floor until it holds; no ST/Spring/SOS/LPS has printed yet. Sector: peers FL and BGFV are both delisted on yfinance (FL because DICK'S itself acquired Foot Locker in 2025) -- ASO (Academy Sports) is the only clean surviving direct peer; XRT (SPDR S&P Retail ETF) used as sector benchmark in place of a dedicated sporting-goods index (none exists on yfinance); cap_tier set to mid given ~$12-16B market cap post-crash (verify against current AMFI/SEBI-equivalent US large/mid cutoffs if precision matters -- no direct US analogue checked yet). Next real run should confirm the settled close, run Steps 2-7 properly, and treat this baseline as the pre-analysis snapshot to diff against, not a finished checkpoint."
+}

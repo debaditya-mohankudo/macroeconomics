@@ -1,0 +1,1 @@
+../../../skills/kospi-open-signal/SKILL.md

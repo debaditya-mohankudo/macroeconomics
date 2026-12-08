@@ -1,0 +1,651 @@
+{
+  "meta": {
+    "title": "Capital outflow destinations from Indian equity — ontology graph",
+    "as_of": "2026-09-28",
+    "frame": "A standalone graph of where capital leaving Indian listed equity lands: dollar cash/T-bills, long US duration, energy/commodities, peer EMs, Indian debt, or FX repatriation. The outflow cause side is imported from fii-flows-domain.json and the regime diagnosis from equity-drawdown-classifier-domain.json as external plugs; this graph adds the destination side.",
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target. Start at fii_equity_flows (negative) and follow edges to the destination nodes; the signal nodes name the series that confirm each destination."
+    }
+  },
+  "relation_types": {
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "classifies": "source (a cross-asset tell or its sign) identifies the target drawdown regime; no causal claim, a diagnostic mapping",
+    "co_moves_with": "the two move together during the target regime via a shared driver (forced selling, common demand shock), not direct causation — states the empirical joint movement itself; pair with a 'classifies' edge from the same source to a regime node to say what that movement is diagnostic of",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "dampens": "an increase in the source causally pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "diverts": "source reallocates a fixed pool of capital between competing destinations",
+    "drives": "an increase in the source causally pushes the target",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "invites": "source creates an incentive or opening for an adversarial market action that then moves the target",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "redirects": "source shifts demand, volume or share between channels or competitors — toward the target (+) or away from it (-) — without changing the underlying demand",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "outflow_destination_mix",
+      "label": "Destination mix of capital leaving Indian equity",
+      "category": "outcome",
+      "proxy": "share of FPI equity-sale proceeds landing in each destination node (inferred; no source publishes it directly)",
+      "definition": "Where capital that exits Indian listed equity lands, split across the destination nodes of this graph."
+    },
+    {
+      "id": "fii_equity_flows",
+      "label": "FII flows into Indian equity",
+      "category": "external_plug",
+      "proxy": "NSDL / exchange provisional FPI net equity",
+      "definition": "Net foreign portfolio capital into Indian listed equity; here read on its negative (outflow) side as the source pool.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "domestic_dii_flows",
+      "label": "Domestic institutional flows",
+      "category": "external_plug",
+      "proxy": "NSE daily DII cash net",
+      "definition": "Net domestic institutional buying of Indian equity.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "china_allocation_shift",
+      "label": "China allocation shift",
+      "category": "external_plug",
+      "proxy": "EM fund China vs India overweight",
+      "definition": "Reallocation of EM-fund weight between China and India.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "ai_trade_rotation",
+      "label": "AI trade rotation",
+      "category": "external_plug",
+      "proxy": "Korea/Taiwan vs India EM-fund weights",
+      "definition": "EM money rotating toward AI-hardware markets.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "expected_usd_return",
+      "label": "Expected USD return on Indian equity",
+      "category": "external_plug",
+      "proxy": "forward earnings yield + growth - expected INR depreciation",
+      "definition": "The forward USD-denominated return foreign capital expects from Indian equity.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "india_current_account_deficit",
+      "label": "India current-account deficit",
+      "category": "external_plug",
+      "proxy": "CAD % GDP",
+      "definition": "India's current-account deficit.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "UST 10y / 30y",
+      "definition": "Yields on US government bonds.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US dollar index",
+      "category": "external_plug",
+      "proxy": "DXY",
+      "definition": "Trade-weighted value of the US dollar.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed funds rate",
+      "category": "external_plug",
+      "proxy": "FOMC target range",
+      "definition": "The US policy rate.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "gold_price",
+      "label": "Gold price",
+      "category": "external_plug",
+      "proxy": "XAU USD/oz",
+      "definition": "Spot gold price.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price",
+      "category": "external_plug",
+      "proxy": "Brent USD/bbl",
+      "definition": "Benchmark crude price.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "inr_strength",
+      "label": "INR strength",
+      "category": "external_plug",
+      "proxy": "USD/INR (inverted)",
+      "definition": "Value of the rupee against the dollar.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "geopolitical_risk",
+      "label": "Geopolitical risk",
+      "category": "external_plug",
+      "proxy": "Iran/Hormuz headlines, GPR index",
+      "definition": "Conflict and sanction risk.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment",
+      "category": "external_plug",
+      "proxy": "VIX, credit spreads",
+      "definition": "Market-wide risk appetite.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "dash_for_cash",
+      "label": "Dash for cash",
+      "category": "external_plug",
+      "proxy": "equities, gold, bonds all falling while USD rises",
+      "definition": "Indiscriminate selling of assets to raise dollar cash.",
+      "external_plug": "equity-drawdown-classifier-domain.json"
+    },
+    {
+      "id": "forced_deleveraging",
+      "label": "Forced deleveraging",
+      "category": "external_plug",
+      "proxy": "margin debt, CFTC spec positioning drops",
+      "definition": "Position cuts forced by margin calls or risk limits.",
+      "external_plug": "equity-drawdown-classifier-domain.json"
+    },
+    {
+      "id": "dollar_tightening_regime",
+      "label": "Dollar-tightening regime",
+      "category": "external_plug",
+      "proxy": "DXY up, UST up, EM equity + gold down",
+      "definition": "A drawdown regime driven by rising dollar funding costs.",
+      "external_plug": "equity-drawdown-classifier-domain.json"
+    },
+    {
+      "id": "forex_reserves_management",
+      "label": "RBI forex-reserve management",
+      "category": "external_plug",
+      "proxy": "RBI spot/forward USD sales, weekly reserves",
+      "definition": "RBI buying or selling dollars from its reserves to manage the rupee.",
+      "external_plug": "rbi-functions-domain.json"
+    },
+    {
+      "id": "retail_risk_appetite",
+      "label": "Retail risk appetite",
+      "category": "external_plug",
+      "proxy": "SIP stoppage ratio, demat adds",
+      "definition": "Domestic retail willingness to hold equity.",
+      "external_plug": "index-inflows-domain.json"
+    },
+    {
+      "id": "us_cash_yield",
+      "label": "US cash yield",
+      "category": "price",
+      "proxy": "3m T-bill / MMF 7-day yield",
+      "definition": "The yield on dollar cash instruments."
+    },
+    {
+      "id": "cash_hurdle_gap",
+      "label": "Cash-hurdle gap",
+      "category": "valuation",
+      "proxy": "us_cash_yield minus expected_usd_return",
+      "definition": "How far riskless dollar cash yields exceed the expected USD return on Indian equity."
+    },
+    {
+      "id": "usd_repatriation_demand",
+      "label": "USD repatriation demand",
+      "category": "flow",
+      "proxy": "FPI sale proceeds converted INR->USD",
+      "definition": "Dollar buying by foreign sellers taking proceeds out of India."
+    },
+    {
+      "id": "usd_cash_parking",
+      "label": "USD cash / T-bill parking",
+      "category": "flow",
+      "proxy": "US MMF assets, T-bill auction bid-to-cover",
+      "definition": "Exit proceeds held in dollar money-market funds and T-bills."
+    },
+    {
+      "id": "us_duration_bid",
+      "label": "Long-duration US bond bid",
+      "category": "flow",
+      "proxy": "TLT flows, 10y/30y auction tails",
+      "definition": "Exit proceeds buying long-dated Treasuries."
+    },
+    {
+      "id": "energy_commodity_allocation",
+      "label": "Energy / commodity allocation",
+      "category": "flow",
+      "proxy": "energy-sector ETF and oil-producer-market flows",
+      "definition": "Capital moving into oil producers, energy equities and commodity exposure."
+    },
+    {
+      "id": "em_peer_rotation",
+      "label": "EM peer rotation",
+      "category": "flow",
+      "proxy": "EPFR country flows: Korea, Taiwan, China, Gulf",
+      "definition": "Exit proceeds staying in EM but moving to another country."
+    },
+    {
+      "id": "fpi_india_debt_flows",
+      "label": "FPI India debt flows",
+      "category": "flow",
+      "proxy": "NSDL FPI debt / FAR net",
+      "definition": "Foreign money moving from Indian equity into Indian government bonds rather than leaving India."
+    },
+    {
+      "id": "precious_metals_liquidation",
+      "label": "Precious-metals liquidation",
+      "category": "flow",
+      "proxy": "gold/silver ETF outflows, COMEX long cuts",
+      "definition": "Selling of gold and silver positions to raise cash."
+    },
+    {
+      "id": "silver_price",
+      "label": "Silver price",
+      "category": "price",
+      "proxy": "XAG USD/oz",
+      "definition": "Spot silver price."
+    },
+    {
+      "id": "domestic_absorption_ratio",
+      "label": "Domestic absorption ratio",
+      "category": "state",
+      "proxy": "DII net buy / abs(FII net sell), daily",
+      "definition": "Share of foreign equity selling bought by domestic institutions."
+    },
+    {
+      "id": "us_mmf_assets",
+      "label": "US money-market fund assets",
+      "category": "signal",
+      "proxy": "ICI weekly MMF assets",
+      "definition": "Weekly total assets of US money-market funds.",
+      "source": "ici.org, Thursdays"
+    },
+    {
+      "id": "epfr_country_flows",
+      "label": "EPFR country flows",
+      "category": "signal",
+      "proxy": "EPFR weekly EM country allocations",
+      "definition": "Weekly fund-flow data by EM country.",
+      "source": "EPFR (via press)"
+    },
+    {
+      "id": "nsdl_fpi_split",
+      "label": "NSDL FPI equity/debt split",
+      "category": "signal",
+      "proxy": "NSDL daily FPI investment by asset class",
+      "definition": "Daily FPI net flows split into equity, debt and hybrid.",
+      "source": "fpi.nsdl.co.in"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fed_funds_rate",
+      "to": "us_cash_yield",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "T-bill and MMF yields track the policy rate within a few bp."
+    },
+    {
+      "from": "us_cash_yield",
+      "to": "cash_hurdle_gap",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Riskless dollar yield is the hurdle leg of the gap."
+    },
+    {
+      "from": "expected_usd_return",
+      "to": "cash_hurdle_gap",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The Indian-equity USD return is the other leg of the gap."
+    },
+    {
+      "from": "cash_hurdle_gap",
+      "to": "fii_equity_flows",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A wider gap makes it rational for foreign money to hold cash instead of Indian equity."
+    },
+    {
+      "from": "cash_hurdle_gap",
+      "to": "usd_cash_parking",
+      "relation": "redirects",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "With cash at 5%+, the default resting place for exit proceeds is money-market funds and T-bills."
+    },
+    {
+      "from": "fii_equity_flows",
+      "to": "usd_repatriation_demand",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Net FPI selling is converted to dollars before leaving; a larger outflow is more dollar demand."
+    },
+    {
+      "from": "fii_equity_flows",
+      "to": "fpi_india_debt_flows",
+      "relation": "diverts",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Some foreign money moves from Indian equity into Indian bonds, staying in the country; the sign depends on INR outlook."
+    },
+    {
+      "from": "usd_repatriation_demand",
+      "to": "inr_strength",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Dollar buying for repatriation weakens the rupee."
+    },
+    {
+      "from": "forex_reserves_management",
+      "to": "inr_strength",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "RBI dollar sales absorb repatriation demand and slow rupee depreciation."
+    },
+    {
+      "from": "inr_strength",
+      "to": "expected_usd_return",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rupee depreciation is subtracted from USD returns, feeding back into more selling."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "india_current_account_deficit",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "India imports most of its crude; a higher price widens the CAD."
+    },
+    {
+      "from": "india_current_account_deficit",
+      "to": "inr_strength",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A wider CAD is structural dollar demand on top of portfolio outflows."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "energy_commodity_allocation",
+      "relation": "invites",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising oil attracts capital to producers and energy equities, which India lacks at index weight."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "crude_oil_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Hormuz/Iran risk adds a supply premium to Brent."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_duration_bid",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Long bonds attract exit money only once yields are seen as peaking; while they are still rising, money stays short in cash."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "usd_cash_parking",
+      "relation": "redirects",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A selloff in long bonds pushes money to the short end, where there is no price risk."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "usd_cash_parking",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A rising dollar adds FX gain to holding dollar cash."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "inr_strength",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Broad dollar strength weakens EM currencies including INR."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "gold_price",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A strong dollar raises the local-currency cost of gold for non-US buyers."
+    },
+    {
+      "from": "us_cash_yield",
+      "to": "gold_price",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Higher cash yield raises the opportunity cost of holding non-yielding gold."
+    },
+    {
+      "from": "dash_for_cash",
+      "to": "precious_metals_liquidation",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Gold and silver are liquid, profitable positions sold first to raise cash."
+    },
+    {
+      "from": "forced_deleveraging",
+      "to": "precious_metals_liquidation",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Margin calls on equity losses are covered by selling gold and silver."
+    },
+    {
+      "from": "forced_deleveraging",
+      "to": "fii_equity_flows",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Leveraged EM holders cut risk positions under margin pressure."
+    },
+    {
+      "from": "precious_metals_liquidation",
+      "to": "gold_price",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Selling pressure lowers the gold price."
+    },
+    {
+      "from": "precious_metals_liquidation",
+      "to": "silver_price",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Silver, thinner and more speculative, falls further than gold."
+    },
+    {
+      "from": "gold_price",
+      "to": "fii_equity_flows",
+      "relation": "co_moves_with",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "In a dash_for_cash, gold and Indian equity are sold together; normally they diverge."
+    },
+    {
+      "from": "gold_price",
+      "to": "dollar_tightening_regime",
+      "relation": "classifies",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Gold falling together with equities marks a dollar-tightening/cash regime, not a safe-haven rotation."
+    },
+    {
+      "from": "precious_metals_liquidation",
+      "to": "usd_cash_parking",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Metal sale proceeds join equity proceeds in dollar cash."
+    },
+    {
+      "from": "china_allocation_shift",
+      "to": "em_peer_rotation",
+      "relation": "redirects",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "EM funds cutting India move weight to China when it is cheaper or stimulus is announced."
+    },
+    {
+      "from": "ai_trade_rotation",
+      "to": "em_peer_rotation",
+      "relation": "redirects",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "EM funds move weight to Korea/Taiwan AI-hardware markets."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "em_peer_rotation",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Money stays in EM only in risk-on; risk-off sends it to dollar cash instead."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "usd_cash_parking",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Risk-off raises the share of proceeds held as dollar cash."
+    },
+    {
+      "from": "domestic_dii_flows",
+      "to": "domestic_absorption_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "DII buying is the numerator of the absorption ratio."
+    },
+    {
+      "from": "fii_equity_flows",
+      "to": "domestic_absorption_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A larger foreign outflow is the denominator; ratio = DII buy / FII sell."
+    },
+    {
+      "from": "retail_risk_appetite",
+      "to": "domestic_dii_flows",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "SIP and retail inflows give DIIs the cash to absorb foreign selling."
+    },
+    {
+      "from": "usd_cash_parking",
+      "to": "outflow_destination_mix",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "usd_cash_parking is one share of the destination mix."
+    },
+    {
+      "from": "us_duration_bid",
+      "to": "outflow_destination_mix",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "us_duration_bid is one share of the destination mix."
+    },
+    {
+      "from": "energy_commodity_allocation",
+      "to": "outflow_destination_mix",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "energy_commodity_allocation is one share of the destination mix."
+    },
+    {
+      "from": "em_peer_rotation",
+      "to": "outflow_destination_mix",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "em_peer_rotation is one share of the destination mix."
+    },
+    {
+      "from": "fpi_india_debt_flows",
+      "to": "outflow_destination_mix",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "fpi_india_debt_flows is one share of the destination mix."
+    },
+    {
+      "from": "usd_repatriation_demand",
+      "to": "outflow_destination_mix",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "usd_repatriation_demand is one share of the destination mix."
+    },
+    {
+      "from": "domestic_absorption_ratio",
+      "to": "outflow_destination_mix",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "The share absorbed domestically sets how much outflow reaches price rather than just changing hands."
+    },
+    {
+      "from": "us_mmf_assets",
+      "to": "usd_cash_parking",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rising weekly MMF assets confirm cash parking."
+    },
+    {
+      "from": "epfr_country_flows",
+      "to": "em_peer_rotation",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Country-level EM fund flows show which EM receives the India cut."
+    },
+    {
+      "from": "nsdl_fpi_split",
+      "to": "fpi_india_debt_flows",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Daily NSDL debt vs equity split shows whether money is staying in Indian bonds."
+    }
+  ]
+}

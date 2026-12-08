@@ -1,0 +1,622 @@
+{
+  "meta": {
+    "title": "EIH Associated Hotels Ltd — growth prospects ontology graph",
+    "as_of": "2026-09-13",
+    "revision_note": "2026-09-13 initial version. Standalone per-company graph; no Indian luxury-hospitality sector graph exists yet to specialise from. Terminal node: eiha_stock_price.",
+    "frame": "Same meta / relation_types / nodes / edges schema as the other stock_knowledge_graphs/ company graphs. Standalone graph for EIH Associated Hotels Ltd (EIHAHOTELS.NS), a small debt-free owner of eight fixed Oberoi/Trident-branded hotels, managed under contract by its own controlling shareholder EIH Limited. Terminal node eiha_stock_price = eiha_earnings_growth x eiha_pe_multiple. Central tension: asset-rich (luxury real estate, ~21% ROCE) but structurally minority-disadvantaged (management-fee outflow to its own promoter, ~75% promoter holding, thin public float).",
+    "seed_terms": [
+      "luxury_leisure_tourism_demand",
+      "domestic_business_travel_demand",
+      "foreign_inbound_tourist_arrivals",
+      "geopolitical_travel_disruption",
+      "wedding_mice_demand",
+      "seasonality_q3_q4_skew",
+      "hotel_portfolio_composition",
+      "renovation_closure_drag",
+      "occupancy_rate",
+      "average_room_rate",
+      "revpar",
+      "operating_leverage_hotels",
+      "employee_cost_inflation",
+      "energy_utility_cost",
+      "ebitda_margin",
+      "eih_ltd_management_contract",
+      "management_fee_extraction",
+      "promoter_holding",
+      "oberoi_brand_equity",
+      "minority_shareholder_alignment",
+      "thin_free_float_liquidity",
+      "debt_to_equity",
+      "return_on_capital_employed",
+      "dividend_payout_consistency",
+      "working_capital_efficiency",
+      "asset_replacement_value",
+      "analyst_coverage_thin",
+      "eiha_earnings_growth",
+      "eiha_pe_multiple",
+      "eiha_stock_price"
+    ],
+    "how_to_read": {
+      "convention": "Every node carries a `signal` field: growth_driver (structural, earnings-side, durable), tailwind (helps now, can reverse), headwind (structural drag), overhang (standing risk that hits hard if it fires), overheat_risk (valuation ahead of fundamentals), consensus_risk (positioning / narrative crowding), context (macro / plug, no strong directional read alone). Trace the DEMAND arm (luxury_leisure_tourism_demand + wedding_mice_demand + foreign_inbound_tourist_arrivals + domestic_business_travel_demand, cut against geopolitical_travel_disruption and seasonality_q3_q4_skew) into occupancy_rate / average_room_rate -> revpar -> revenue, run through operating_leverage_hotels (fixed cost base of employee_cost_inflation + energy_utility_cost, worsened by renovation_closure_drag) into ebitda_margin -> eiha_earnings_growth. The GOVERNANCE / STRUCTURE arm (promoter_holding, eih_ltd_management_contract -> management_fee_extraction, thin_free_float_liquidity, minority_shareholder_alignment, analyst_coverage_thin) sits under eiha_pe_multiple alongside oberoi_brand_equity (a genuine subsidy from the relationship with EIH Ltd, unlike the fee it extracts) and the balance-sheet-quality nodes (debt_to_equity, return_on_capital_employed, dividend_payout_consistency, working_capital_efficiency, asset_replacement_value) that argue for a higher multiple than the thin-float structure currently earns it.",
+      "growth_prospect_up": [
+        "oberoi_brand_equity is a real, difficult-to-replicate asset: EIHAHOTELS' properties trade on the Oberoi/Trident brand's global luxury positioning without EIHAHOTELS itself having to build or maintain that brand -- it only pays for it via management_fee_extraction, at a fixed known cost",
+        "asset_replacement_value: eight owned luxury/five-star hotels across prime heritage and metro locations (Jaipur, Shimla, Udaipur, Agra, Chennai, Cochin, Bhubaneswar) would cost far more to replicate today than the company's ~Rs 1,750 Cr market cap implies -- a real-asset floor under the stock",
+        "wedding_mice_demand at the heritage leisure properties (Oberoi Rajvilas Jaipur, Oberoi Cecil Shimla, Trident Udaipur) is a high-ADR, high-margin demand pool distinct from ordinary occupancy, and continues to grow with rising Indian discretionary spend on destination events",
+        "debt_to_equity plus return_on_capital_employed (~21%) and consistent dividend_payout_consistency (23-24% payout) mark this as a quality compounder on fundamentals alone, independent of any re-rating story",
+        "working_capital_efficiency (debtor days improved to ~15) signals disciplined receivables management -- a small but real earnings-quality tailwind",
+        "domestic_business_travel_demand and foreign_inbound_tourist_arrivals into India's metro/business-mix properties (Trident Chennai, Trident Cochin, Trident Bhubaneswar) provide a second, less seasonal demand leg alongside the leisure circuit"
+      ],
+      "growth_prospect_down": [
+        "management_fee_extraction is the structural drag unique to this stock: EIHAHOTELS pays EIH Limited, its own 75%-plus controlling shareholder, a management fee to run the very hotels EIHAHOTELS owns -- a related-party value transfer that caps how much of EIHAHOTELS' own operating strength reaches its own PAT line, and that minority shareholders cannot renegotiate",
+        "thin_free_float_liquidity (public float ~11%, FII ~14%, rest promoter) means low trading volumes, wide spreads, and index-exclusion -- structurally suppresses the multiple the market is willing to assign regardless of operating performance",
+        "analyst_coverage_thin follows directly from the small float and market cap -- limited sell-side coverage means slower price discovery and a persistent information/valuation gap versus better-covered hospitality peers",
+        "renovation_closure_drag: a fixed, non-scalable portfolio means any property taken offline for renovation (precedent: Trident Jaipur closure) removes that hotel's entire revenue and margin contribution for the closure period, with no growth-capex offset since this is largely a stable estate rather than a growing one",
+        "seasonality_q3_q4_skew concentrates earnings in the Oct-Mar winter/wedding season; a weak Q3/Q4 (weather, one-off disruption) has an outsized effect on full-year results, as FY26's -8% revenue / -9% profit TTM decline against a high prior-year base illustrates",
+        "geopolitical_travel_disruption (regional conflict, visa friction, adverse travel advisories) hits foreign_inbound_tourist_arrivals and luxury_leisure_tourism_demand directly -- EIH Ltd's own Q1 FY27 commentary flagged geopolitical disruption as a headwind across the group's hotels, EIHAHOTELS included",
+        "minority_shareholder_alignment is structurally weak: with promoter_holding at 75%+ and the operator (EIH Ltd) also the controlling shareholder, there is limited external pressure to optimise EIHAHOTELS' own economics rather than the group's overall economics"
+      ],
+      "reflexive_loops": [
+        "promoter_holding -> eih_ltd_management_contract -> management_fee_extraction -> eiha_earnings_growth is the defining negative loop: the same relationship that supplies oberoi_brand_equity also caps how much of the hotels' cash flow reaches EIHAHOTELS shareholders, and neither side of that trade-off can be renegotiated by minority holders",
+        "thin_free_float_liquidity -> analyst_coverage_thin -> eiha_pe_multiple is self-reinforcing: low float discourages coverage, thin coverage discourages institutional buying, and low institutional interest keeps float effectively thin -- a structural discount that operating outperformance alone does not unwind",
+        "renovation_closure_drag -> revenue -> ebitda_margin -> eiha_earnings_growth -> eiha_stock_price -> market_sentiment is the near-term earnings loop: a soft print (like FY26's decline) reads as operating weakness even when the underlying cause is temporary and property-specific rather than structural demand loss"
+      ]
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "extracts": "source is a contractual or structural channel that routes value out of the target to a related party, permanently reducing what reaches the target's own economics"
+  },
+  "nodes": [
+    {
+      "id": "eiha_stock_price",
+      "label": "EIH Associated Hotels (EIHAHOTELS.NS) share price / market cap",
+      "category": "outcome",
+      "signal": "context",
+      "definition": "The outcome node -- eiha_earnings_growth (the fundamental side) multiplied by eiha_pe_multiple (the sentiment / structure side), net of the management_fee_extraction and thin_free_float_liquidity overhangs unique to this stock.",
+      "metric": "~Rs 287-295 / market cap ~Rs 1,750-1,800 Cr / P/E ~19.5-20.6x / P/B ~2.9x (Sep-2026)"
+    },
+    {
+      "id": "eiha_earnings_growth",
+      "label": "EIH Associated Hotels earnings growth",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "Forward earnings growth -- revpar-driven revenue passed through operating_leverage_hotels and net of management_fee_extraction. The fundamental half of eiha_stock_price.",
+      "metric": "FY26 TTM revenue ~Rs 384 Cr (-8% YoY); TTM net profit ~Rs 87 Cr (-9% YoY); EPS ~Rs 14.31"
+    },
+    {
+      "id": "eiha_pe_multiple",
+      "label": "EIH Associated Hotels P/E multiple",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "The multiple the market pays for a rupee of EIHAHOTELS earnings. Raised by oberoi_brand_equity, asset_replacement_value and quality-compounder metrics; suppressed by thin_free_float_liquidity, analyst_coverage_thin and minority_shareholder_alignment concerns.",
+      "metric": "~19.5-20.6x trailing, ~2.9x P/B (Sep-2026)"
+    },
+    {
+      "id": "luxury_leisure_tourism_demand",
+      "label": "Luxury/heritage leisure tourism demand (Jaipur, Shimla, Udaipur circuit)",
+      "category": "demand",
+      "signal": "growth_driver",
+      "definition": "Domestic and foreign discretionary demand for India's heritage-luxury leisure circuit, where EIHAHOTELS' Oberoi Rajvilas (Jaipur), Oberoi Cecil (Shimla) and Trident Udaipur sit. Rising with Indian discretionary wealth and global luxury-travel interest."
+    },
+    {
+      "id": "domestic_business_travel_demand",
+      "label": "Domestic business/corporate travel demand",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "Corporate and MICE-adjacent business travel into metro/business-city properties (Trident Chennai, Trident Cochin, Trident Bhubaneswar) -- a less seasonal, steadier demand leg than pure leisure."
+    },
+    {
+      "id": "foreign_inbound_tourist_arrivals",
+      "label": "Foreign inbound tourist arrivals to India",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "Foreign-currency-spending leisure and business travellers into India's luxury hotel segment; a high-ADR demand pool exposed to geopolitical_travel_disruption and visa/travel-advisory shifts."
+    },
+    {
+      "id": "wedding_mice_demand",
+      "label": "Destination wedding and MICE (meetings/incentives/conferences/events) demand",
+      "category": "demand",
+      "signal": "growth_driver",
+      "definition": "High-ADR, high-margin event-driven demand concentrated at the heritage leisure properties (Jaipur, Shimla, Udaipur), growing with rising Indian discretionary spend on destination events, largely independent of ordinary occupancy cycles."
+    },
+    {
+      "id": "geopolitical_travel_disruption",
+      "label": "Geopolitical disruption / travel advisories affecting India inbound travel",
+      "category": "risk",
+      "signal": "headwind",
+      "definition": "Regional conflict, visa friction or adverse travel advisories that suppress foreign_inbound_tourist_arrivals and luxury_leisure_tourism_demand; flagged explicitly in parent EIH Limited's own Q1 FY27 (Jun-2026) results commentary."
+    },
+    {
+      "id": "seasonality_q3_q4_skew",
+      "label": "Seasonality: earnings concentrated in Oct-Mar (Q3/Q4) winter and wedding season",
+      "category": "business_model",
+      "signal": "context",
+      "definition": "EIHAHOTELS' portfolio (heritage/leisure-heavy) earns disproportionately in the October-March winter and wedding season; a weak Q3/Q4 has an outsized effect on full-year results versus a hotel portfolio with flatter seasonality."
+    },
+    {
+      "id": "hotel_portfolio_composition",
+      "label": "Fixed hotel portfolio (8 owned Oberoi/Trident properties)",
+      "category": "business_model",
+      "signal": "context",
+      "definition": "EIHAHOTELS owns eight hotels under the Oberoi/Trident brands (Oberoi Cecil Shimla, Oberoi Rajvilas Jaipur, Trident Agra, Trident Bhubaneswar, Trident Chennai, Trident Jaipur, Trident Udaipur, Trident Cochin). Essentially fixed -- no active new-build expansion pipeline of its own, unlike parent EIH Limited."
+    },
+    {
+      "id": "renovation_closure_drag",
+      "label": "Renovation-driven property closure / revenue loss",
+      "category": "risk",
+      "signal": "headwind",
+      "definition": "Because the portfolio is fixed (hotel_portfolio_composition) rather than growing, any property taken offline for renovation removes that hotel's full revenue and margin contribution for the closure period with no offsetting new-capacity growth elsewhere. Precedent: Trident Jaipur closed for maintenance work in FY19."
+    },
+    {
+      "id": "occupancy_rate",
+      "label": "Occupancy rate across the owned hotel portfolio",
+      "category": "unit_economics",
+      "signal": "context",
+      "definition": "Rooms sold as a share of rooms available; a primary input to revpar alongside average_room_rate."
+    },
+    {
+      "id": "average_room_rate",
+      "label": "Average room rate (ADR)",
+      "category": "unit_economics",
+      "signal": "context",
+      "definition": "Average daily rate realised per occupied room; raised by luxury_leisure_tourism_demand, wedding_mice_demand and oberoi_brand_equity positioning."
+    },
+    {
+      "id": "revpar",
+      "label": "Revenue per available room (RevPAR)",
+      "category": "unit_economics",
+      "signal": "context",
+      "definition": "occupancy_rate x average_room_rate -- the standard hospitality-industry revenue-productivity metric, the direct input to hotel revenue.",
+      "metric": "EIH Limited group-level (Q1 FY27 commentary) cited RevPAR leadership versus industry peers"
+    },
+    {
+      "id": "operating_leverage_hotels",
+      "label": "Operating leverage in the hotel business",
+      "category": "earnings",
+      "signal": "context",
+      "definition": "Hotels carry a largely fixed cost base (staffing, maintenance, utilities); revenue swings from revpar changes pass through disproportionately to margin in either direction."
+    },
+    {
+      "id": "employee_cost_inflation",
+      "label": "Employee/staffing cost inflation",
+      "category": "cost",
+      "signal": "headwind",
+      "definition": "Luxury hospitality is service-labour-intensive; wage inflation is a persistent cost headwind against operating_leverage_hotels."
+    },
+    {
+      "id": "energy_utility_cost",
+      "label": "Energy and utility cost",
+      "category": "cost",
+      "signal": "headwind",
+      "definition": "Power, water and utility costs for large luxury properties; a variable cost pressure on ebitda_margin, partly linked to broader energy price cycles."
+    },
+    {
+      "id": "ebitda_margin",
+      "label": "EIHAHOTELS EBITDA margin",
+      "category": "earnings",
+      "signal": "context",
+      "definition": "revpar-driven revenue net of operating_leverage_hotels cost pass-through (employee_cost_inflation, energy_utility_cost) and renovation_closure_drag.",
+      "metric": "~31% operating margin (FY26 TTM)"
+    },
+    {
+      "id": "eih_ltd_management_contract",
+      "label": "Hotel management contract with EIH Limited",
+      "category": "governance",
+      "signal": "context",
+      "definition": "EIHAHOTELS' eight hotels are operated under the Oberoi/Trident brands by EIH Limited (the Oberoi Group flagship and EIHAHOTELS' own controlling shareholder) under a management contract, per the standard EIH-Group structure applied across its associate/subsidiary hotel-owning companies."
+    },
+    {
+      "id": "management_fee_extraction",
+      "label": "Management fee paid to EIH Limited",
+      "category": "governance",
+      "signal": "overhang",
+      "definition": "The related-party fee EIHAHOTELS pays EIH Limited under eih_ltd_management_contract for brand use and hotel operation -- a value-transfer channel out of EIHAHOTELS' hotel-level cash flow to its own controlling shareholder, not renegotiable by minority holders."
+    },
+    {
+      "id": "promoter_holding",
+      "label": "Promoter holding (Oberoi family / Rajan Raheja Group JV)",
+      "category": "positioning",
+      "signal": "overhang",
+      "definition": "Reused id, consistent with the promoter_holding convention across stock_knowledge_graphs/ company graphs. EIHAHOTELS is ~75% owned by a joint venture between the Oberoi family and the Rajan Raheja Group; the same Oberoi-family interest also controls EIH Limited, the entity on the other side of eih_ltd_management_contract.",
+      "metric": "~75.00%"
+    },
+    {
+      "id": "fii_holding",
+      "label": "FII holding in EIHAHOTELS",
+      "category": "positioning",
+      "signal": "context",
+      "definition": "Reused id convention from other stock_knowledge_graphs/ company graphs (e.g. paytm-fintech-value-domain.json). Foreign institutional ownership of the residual non-promoter float.",
+      "metric": "~13.65%"
+    },
+    {
+      "id": "oberoi_brand_equity",
+      "label": "Oberoi/Trident brand equity",
+      "category": "moat",
+      "signal": "growth_driver",
+      "definition": "Global luxury-hospitality brand positioning that EIHAHOTELS' properties access via eih_ltd_management_contract without having built or maintaining the brand itself -- a genuine subsidy from the relationship, distinct from and partly offsetting management_fee_extraction."
+    },
+    {
+      "id": "minority_shareholder_alignment",
+      "label": "Minority shareholder alignment / governance quality",
+      "category": "governance",
+      "signal": "overhang",
+      "definition": "The degree to which EIHAHOTELS' own economics (as opposed to the Oberoi Group's overall economics) are optimised for minority holders; structurally weak given promoter_holding combined with the operator itself being the controlling shareholder."
+    },
+    {
+      "id": "thin_free_float_liquidity",
+      "label": "Thin public float and trading liquidity",
+      "category": "positioning",
+      "signal": "overhang",
+      "definition": "Only ~11% of shares are in public hands (rest promoter + FII), producing low trading volumes, wide spreads and index-exclusion regardless of operating fundamentals.",
+      "metric": "Public float ~11.35%; FII ~13.65%"
+    },
+    {
+      "id": "analyst_coverage_thin",
+      "label": "Thin sell-side analyst coverage",
+      "category": "positioning",
+      "signal": "overhang",
+      "definition": "Limited institutional research coverage, a direct consequence of thin_free_float_liquidity and small market cap, slowing price discovery and widening any valuation/information gap versus better-covered hospitality peers."
+    },
+    {
+      "id": "debt_to_equity",
+      "label": "Debt-to-equity",
+      "category": "balance_sheet",
+      "signal": "growth_driver",
+      "definition": "Reused id, consistent with stock_knowledge_graphs/accounting-fundamentals-domain.json. EIHAHOTELS carries minimal to no debt, giving it full flexibility to absorb renovation_closure_drag cycles or demand shocks without leverage stress.",
+      "metric": "Near-zero / debt-free"
+    },
+    {
+      "id": "return_on_capital_employed",
+      "label": "Return on capital employed (ROCE)",
+      "category": "returns",
+      "signal": "growth_driver",
+      "definition": "Reused id, consistent with stock_knowledge_graphs/accounting-fundamentals-domain.json.",
+      "metric": "~21.2% (FY26)"
+    },
+    {
+      "id": "dividend_payout_consistency",
+      "label": "Consistent dividend payout",
+      "category": "cash_flow",
+      "signal": "growth_driver",
+      "definition": "A steady historical dividend payout ratio, signalling capital-allocation discipline despite management_fee_extraction reducing distributable profit.",
+      "metric": "~23-24% payout ratio; ~1.22% dividend yield (Sep-2026)"
+    },
+    {
+      "id": "working_capital_efficiency",
+      "label": "Working capital / receivables efficiency",
+      "category": "cash_flow",
+      "signal": "tailwind",
+      "definition": "Improved debtor-days management, a small earnings-quality tailwind.",
+      "metric": "Debtor days ~15.1 (improved)"
+    },
+    {
+      "id": "asset_replacement_value",
+      "label": "Replacement value of the owned hotel real estate",
+      "category": "balance_sheet",
+      "signal": "growth_driver",
+      "definition": "The cost to replicate EIHAHOTELS' eight prime-location luxury/five-star hotel properties today, which likely exceeds the company's current market capitalisation -- a real-asset floor under eiha_stock_price that the thin_free_float_liquidity discount currently obscures."
+    },
+    {
+      "id": "indian_gdp_growth",
+      "label": "Indian GDP growth",
+      "category": "macro",
+      "signal": "context",
+      "definition": "External plug, reused from ontology/india-macro-domain.json. Drives discretionary spend on luxury leisure travel and destination events."
+    },
+    {
+      "id": "inr_strength",
+      "label": "Rupee (INR) strength",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "A weaker rupee makes India relatively cheaper for foreign_inbound_tourist_arrivals but raises imported-input costs (energy_utility_cost).",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price",
+      "category": "price",
+      "signal": "context",
+      "definition": "External plug, reused from ontology/us-macro-domain.json. Affects both energy_utility_cost and global airfare costs feeding foreign_inbound_tourist_arrivals."
+    },
+    {
+      "id": "price_momentum",
+      "label": "EIHAHOTELS share price momentum",
+      "category": "positioning",
+      "signal": "context",
+      "definition": "Recent price trend; a weaker signal here than in higher-float stocks given thin_free_float_liquidity."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "General market sentiment toward EIHAHOTELS",
+      "category": "sentiment",
+      "signal": "context",
+      "definition": "Shared sentiment id convention across stock_knowledge_graphs/ company graphs."
+    }
+  ],
+  "edges": [
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "luxury_leisure_tourism_demand",
+      "to": "average_room_rate"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "wedding_mice_demand",
+      "to": "average_room_rate"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "domestic_business_travel_demand",
+      "to": "occupancy_rate"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "foreign_inbound_tourist_arrivals",
+      "to": "average_room_rate"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "foreign_inbound_tourist_arrivals",
+      "to": "occupancy_rate"
+    },
+    {
+      "relation": "lowers",
+      "sign": "-",
+      "from": "geopolitical_travel_disruption",
+      "to": "foreign_inbound_tourist_arrivals"
+    },
+    {
+      "relation": "pressures",
+      "sign": "-",
+      "from": "geopolitical_travel_disruption",
+      "to": "luxury_leisure_tourism_demand"
+    },
+    {
+      "relation": "gates",
+      "sign": "±",
+      "from": "seasonality_q3_q4_skew",
+      "to": "revpar"
+    },
+    {
+      "relation": "determines",
+      "sign": "+",
+      "from": "occupancy_rate",
+      "to": "revpar"
+    },
+    {
+      "relation": "determines",
+      "sign": "+",
+      "from": "average_room_rate",
+      "to": "revpar"
+    },
+    {
+      "relation": "constrains",
+      "sign": "±",
+      "from": "hotel_portfolio_composition",
+      "to": "revpar"
+    },
+    {
+      "relation": "lowers",
+      "sign": "-",
+      "from": "renovation_closure_drag",
+      "to": "revpar"
+    },
+    {
+      "relation": "gates",
+      "sign": "±",
+      "from": "hotel_portfolio_composition",
+      "to": "renovation_closure_drag"
+    },
+    {
+      "relation": "determines",
+      "sign": "+",
+      "from": "revpar",
+      "to": "operating_leverage_hotels"
+    },
+    {
+      "relation": "pressures",
+      "sign": "-",
+      "from": "employee_cost_inflation",
+      "to": "operating_leverage_hotels"
+    },
+    {
+      "relation": "pressures",
+      "sign": "-",
+      "from": "energy_utility_cost",
+      "to": "operating_leverage_hotels"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "crude_oil_price",
+      "to": "energy_utility_cost"
+    },
+    {
+      "relation": "determines",
+      "sign": "+",
+      "from": "operating_leverage_hotels",
+      "to": "ebitda_margin"
+    },
+    {
+      "relation": "lowers",
+      "sign": "-",
+      "from": "renovation_closure_drag",
+      "to": "ebitda_margin"
+    },
+    {
+      "relation": "cushions",
+      "sign": "+",
+      "from": "eih_ltd_management_contract",
+      "to": "oberoi_brand_equity"
+    },
+    {
+      "relation": "determines",
+      "sign": "-",
+      "from": "eih_ltd_management_contract",
+      "to": "management_fee_extraction"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "oberoi_brand_equity",
+      "to": "average_room_rate"
+    },
+    {
+      "relation": "extracts",
+      "sign": "-",
+      "from": "management_fee_extraction",
+      "to": "eiha_earnings_growth"
+    },
+    {
+      "relation": "determines",
+      "sign": "±",
+      "from": "promoter_holding",
+      "to": "eih_ltd_management_contract"
+    },
+    {
+      "relation": "overhangs",
+      "sign": "-",
+      "from": "promoter_holding",
+      "to": "minority_shareholder_alignment"
+    },
+    {
+      "relation": "determines",
+      "sign": "-",
+      "from": "promoter_holding",
+      "to": "thin_free_float_liquidity"
+    },
+    {
+      "relation": "lowers",
+      "sign": "-",
+      "from": "thin_free_float_liquidity",
+      "to": "analyst_coverage_thin"
+    },
+    {
+      "relation": "overhangs",
+      "sign": "-",
+      "from": "analyst_coverage_thin",
+      "to": "eiha_pe_multiple"
+    },
+    {
+      "relation": "overhangs",
+      "sign": "-",
+      "from": "thin_free_float_liquidity",
+      "to": "eiha_pe_multiple"
+    },
+    {
+      "relation": "overhangs",
+      "sign": "-",
+      "from": "minority_shareholder_alignment",
+      "to": "eiha_pe_multiple"
+    },
+    {
+      "relation": "determines",
+      "sign": "+",
+      "from": "ebitda_margin",
+      "to": "eiha_earnings_growth"
+    },
+    {
+      "relation": "determines",
+      "sign": "+",
+      "from": "eiha_earnings_growth",
+      "to": "eiha_stock_price"
+    },
+    {
+      "relation": "determines",
+      "sign": "+",
+      "from": "eiha_pe_multiple",
+      "to": "eiha_stock_price"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "debt_to_equity",
+      "to": "return_on_capital_employed"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "return_on_capital_employed",
+      "to": "eiha_pe_multiple"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "dividend_payout_consistency",
+      "to": "market_sentiment"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "working_capital_efficiency",
+      "to": "return_on_capital_employed"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "asset_replacement_value",
+      "to": "eiha_pe_multiple"
+    },
+    {
+      "relation": "overhangs",
+      "sign": "-",
+      "from": "thin_free_float_liquidity",
+      "to": "asset_replacement_value"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "indian_gdp_growth",
+      "to": "luxury_leisure_tourism_demand"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "indian_gdp_growth",
+      "to": "wedding_mice_demand"
+    },
+    {
+      "relation": "lowers",
+      "sign": "-",
+      "from": "inr_strength",
+      "to": "foreign_inbound_tourist_arrivals"
+    },
+    {
+      "relation": "lowers",
+      "sign": "-",
+      "from": "inr_strength",
+      "to": "energy_utility_cost"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "eiha_stock_price",
+      "to": "price_momentum"
+    },
+    {
+      "relation": "corroborates",
+      "sign": "+",
+      "from": "price_momentum",
+      "to": "market_sentiment"
+    },
+    {
+      "relation": "raises",
+      "sign": "+",
+      "from": "market_sentiment",
+      "to": "eiha_pe_multiple"
+    }
+  ]
+}

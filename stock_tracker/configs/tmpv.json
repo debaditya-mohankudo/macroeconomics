@@ -1,0 +1,72 @@
+{
+  "slug": "tmpv",
+  "display_name": "Tata Motors Passenger Vehicles Ltd (JLR + India PV/EV)",
+  "yf_ticker": "TMPV.NS",
+  "exchange": "NSE",
+  "fno": true,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=TMPV",
+  "bse_scrip_code": "500570",
+  "db_path": "~/project-companion/data/tmpv.db",
+  "knowledge_graph": "stock_knowledge_graphs/tata-motors-pv-jlr-value-domain.json",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "watch_level": 272.2,
+  "watch_level_label": "Rs272.20, the 2026-09-29 low -- a fresh post-demerger 52-week low. Replaced Rs294 on 2026-10-05: that was labelled 'the floor being defended Jun-Sep 2026' and it is no longer defended -- two consecutive weekly closes below it (w/e 2026-09-25 Rs290.45, w/e 2026-10-02 Rs279.40) and a lower low printed beneath. A lost floor is a broken level, not a watch level.",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below ~Rs290 on volume > 2x 20-week avg' could not fire -- 2x-average weeks ran 3/138 = 2% in this series and the max ratio since the 2026-09-08 baseline was 1.17x. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. The old trigger also quoted ~Rs290 while watch_level said 294 -- the config-vs-trigger drift the hard rules forbid. See docs/methodology/30-confidence.md.) TIER 2 WAS ALREADY MET BEFORE THIS REVISION, which is why bull_case_intact flips to 0: two consecutive weekly closes below the Rs294 floor -- w/e 2026-09-25 Rs290.45 (weekly volume 0.97x the 20-week average) and w/e 2026-10-02 Rs279.40 (1.14x) -- each of which the volume gate had vetoed, plus a fresh post-demerger low at Rs272.20 on 2026-09-29. The accumulation_watch premise ('a base is forming at the Rs294 floor') is therefore falsified by price: no base, lower low, markdown extending. (1) HARD, thesis-dead: any weekly close below Rs272.20, the 2026-09-29 post-demerger 52-week low, no volume qualifier = markdown extending with no base at all; at that point revisit as markdown_watch -- but do not flip thesis_mode unilaterally, flag it for the user (Step 4b). (2) MIRROR UPSIDE FLIP, unchanged: a weekly close above the ~Rs345-350 VPOC / 100-200DMA cluster on expanding volume = the first structural evidence an accumulation base is taking hold -- flag for a mode review. Here, and only here, expanding volume IS required: a markup needs demand, whereas a markdown does not need supply. VOLUME IS EVIDENCE, NOT A GATE on the downside tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid (which is what the 0.97x / 1.14x breach weeks were).",
+  "baseline_date": "2026-09-08",
+  "baseline_notes": "First tracked run. TMPV retained the original Tata Motors listing after the 1 Oct 2025 demerger (1:1 swap, record date 14 Oct 2025, price-discovered at Rs400 on 14 Oct 2025); ticker changed from TATAMOTORS to TMPV on 24 Oct 2025. IMPORTANT CALIBRATION CAVEAT: yfinance TMPV.NS history is spliced across the demerger, so the analyzer's fib swing_high of 733.61 is the pre-demerger COMBINED Tata Motors price and its 'Distribution-A' phase label (score 35, conf 55) is an artifact of that contaminated downtrend -- you do not distribute ~2.5% off an all-time low. Read the real post-demerger structure: grind down from the ~Rs447.79 post-demerger high (late 2025) to a Rs294.30 low, an Apr-2026 bounce attempt (analyzer's 'Spring 2026-04-09 @ 327.73') that has since FAILED (close 306.45 sits below it), fresh drift toward the lows Jun-Sep 2026. DMAs: 10=311.7, 20=319.3, 50=330.5, 100=346.7, 200=347.4 -- bearishly stacked, price below all five, no crossover. VPOC Rs350.42 (poc_volume_share 0.156), price 12.5% below. Delivery 46.2% on the baseline day (no 10d avg yet). Sector: TMPV -1.6%/6m, -9.5%/3m -- laggard to Nifty Auto (+14.8% / +7.2%) and every peer (MARUTI +1.4% / -4.1%, M&M +8.9% / +3.1%, EICHERMOT +16.1% / +10.1%); the laggard behaviour is stock-specific (JLR overhang), not sector weakness. Fundamental backdrop is in stock_knowledge_graphs/tata-motors-pv-jlr-value-domain.json (watch_next pulled 2026-09-08): the period is dominated by JLR's Aug-Sep 2025 cyberattack -- a five-week UK production halt that dragged consolidated FY26 FCF from +Rs22,236cr to -Rs26,823cr and flipped the balance sheet from Rs1,018cr net cash (end-FY25) to Rs30,710cr net debt (end-FY26), worsening further to ~Rs42.2K cr at end-Q1 FY27. Q1 FY27: consol revenue Rs95.8K cr (+9.3% YoY), consol EBIT margin 2.4% (-90bps), PAT Rs775cr (-80% YoY); JLR revenue GBP6.0bn (-9.6%), JLR EBIT margin 2.8% (vs ~4.0% PY). JLR 'Growth Reimagined' hardened into ~4,000 role cuts confirmed 7 Sep 2026 (GBP1.7bn savings, 300,000-unit break-even). Structural JLR pressures intact: China local manufacturing ended July 2026 (sales ~-26%), Range Rover Electric orders only opened early Sep 2026 with volumes capped, US tariff capped (not removed) at 10% under a 100,000-unit quota. India PV/EV arm is the offset and delivering on volume (Aug 2026 PV 67,753 +56% YoY, EV 16,549 +94%) BUT EV Vahan share compressed to ~43.7% in Aug 2026 from the ~66% previously cited. Analyst opinion unusually split: CLSA Outperform ~Rs453 vs Citi Sell Rs320 vs Nomura Neutral.",
+  "results_history": [
+    {
+      "period": "Q1 FY27",
+      "result_date": null,
+      "headline": "miss",
+      "stock_reaction_pct": null,
+      "note": "Consolidated revenue ~Rs95.8K cr (+9.3% YoY), EBIT margin 2.4% (-90bps YoY), EBITDA margin -130bps YoY, PAT ~Rs775cr (-80% YoY). JLR: revenue GBP6.0bn (-9.6% YoY), wholesales -9.2%, EBIT margin 2.8% (vs ~4.0% PY), PBT before exceptionals GBP109m (-69%). India domestic revenue +65% YoY, India EV volume +46% YoY ('record EV volumes'). Consolidated net debt ~Rs42.2K cr at period end (from Rs30,710cr at end-FY26). Figures from results-coverage secondary sources (Upstox, ANI, Investing.com, GuruFocus earnings-call notes), NOT the filed results presentation -- backfill from the NSE/BSE disclosure."
+    }
+  ],
+  "sector_context": {
+    "last_updated": "2026-09-08",
+    "theme": "Indian PV/auto-OEM tape strong: Nifty Auto +14.8%/6m, +7.2%/3m, with EICHERMOT (+16.1%/6m) and M&M (+8.9%) leading and MARUTI roughly flat. India PV demand supported by GST 2.0 (sub-4m cars 28% -> 18% from 22 Sep 2025) and a strong festive booking response. TMPV is NOT participating -- -1.6%/6m, -9.5%/3m, the clear laggard of the set and worsening over the 3-month window.",
+    "read": "Sector tailwind is intact but TMPV is sitting it out -- the laggard behaviour is stock-specific (JLR cyberattack drag, ballooning net debt, structural China retreat, EV-share erosion at home) rather than sector weakness. A resumption toward a base would most credibly first show up as TMPV starting to close the relative-strength gap to Nifty Auto."
+  },
+  "perspective": {
+    "summary": "An eleven-month-old standalone listing whose price series is mechanically spliced across the Oct-2025 demerger, so generic long-listed-large-cap Wyckoff structure does not exist yet and the analyzer's phase label is unreliable. The dominant near-term driver is JLR's post-cyberattack P&L and balance-sheet repair, not the (strong) Indian PV cycle.",
+    "why_generic_rules_dont_fully_apply": "(1) The yfinance TMPV.NS history stitches pre-demerger combined Tata Motors prices onto the post-demerger PV-entity series, so the analyzer's 733.61 swing high and 'Distribution-A' downtrend are partly the mechanical CV-carve-out drop, not a genuine markdown -- discount the phase label and the fib confluence signal. (2) Only ~11 months of clean post-demerger bars, so the 200DMA is barely meaningful and multi-year Wyckoff cause simply isn't there. (3) The JLR cyberattack (Aug-Sep 2025) is a large one-off whose P&L and cash-flow tail is still unwinding quarter by quarter -- net debt, FCF and EBIT margin are all in an abnormal state that makes normal valuation and structure reads noisy. (4) Analyst dispersion is unusually wide (CLSA Rs453 Outperform vs Citi Rs320 Sell), a signal the market itself has not settled on one-off vs structural.",
+    "specific_risks": [
+      "Balance sheet: consolidated net debt swung from Rs1,018cr net cash (end-FY25) to Rs30,710cr net debt (end-FY26) to ~Rs42.2K cr (end-Q1 FY27) and is still rising; the FY29 net-debt-free ambition now runs against the tide, with analysts modelling FY28 at best.",
+      "JLR structural: China local manufacturing ended July 2026 (14-year effort, sales ~-26%); JLR EV platform launches repeatedly slipped (Range Rover Electric only opened for orders early Sep 2026, electric Jaguar and Defender EV still pending); US tariff capped at 10% under a 100,000-unit quota, not removed.",
+      "India EV erosion: EV Vahan market share compressed to ~43.7% in Aug 2026 from the ~66% previously cited, as Mahindra, MG and others take share of a fast-growing segment -- now a live story, not a medium-term risk.",
+      "Restructuring signal: ~4,000 JLR role cuts confirmed 7 Sep 2026 and a lowered 300,000-unit break-even -- management is treating the demand/cost squeeze as structural, not a post-cyberattack blip.",
+      "Data risk: Q1 FY27 and Aug-2026 figures are from results-coverage / monthly-sales secondary sources, not filing-level; JLR EBIT-margin figures vary by source and framing."
+    ],
+    "conviction_notes": "As of the 2026-09-08 baseline: no directional lean toward a base forming. thesis_mode = accumulation_watch is a watch posture, not a call -- price is on a multi-quarter floor (Rs294 area) where value coverage sees support and the India franchise is delivering volume, but nothing structural (spring hold, SOS, LPS, RS turn) has printed and the fundamental + sentiment backdrop is firmly negative. The mirror risk -- a break below Rs290 into continued markdown -- is at least as live as a base. This baseline exists to start the running log."
+  },
+  "sector": {
+    "name": "Passenger Vehicles / Auto OEM",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "MARUTI.NS",
+      "M&M.NS",
+      "EICHERMOT.NS"
+    ],
+    "benchmark_ticker": "AUTOBEES.NS",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Tata Sons / Tata Motors group. TMPV retained the original Tata Motors listing after the October 2025 demerger (1:1 swap, effective 1 Oct 2025, record date 14 Oct 2025, price-discovered at Rs400 on 14 Oct 2025); ticker changed from TATAMOTORS to TMPV on 24 Oct 2025. Promoter holding ~42.5% (Jun 2026 quarter, per the knowledge graph -- backfill exact % from the first standalone shareholding filing).",
+    "track_record": "N. Chandrasekaran chairs; long-covered large-cap institutional history inherited from pre-demerger Tata Motors. The 2008 JLR acquisition (debt-funded into a demand collapse) sits with THIS entity -- the family's own base rate for a debt-funded European-marque buy, directly relevant to reading the Aug-Sep 2025 JLR cyberattack net-debt swing and the FY29 net-debt-free ambition.",
+    "governance_flags": [],
+    "last_reviewed": "2026-09-08"
+  },
+  "news_queries": [
+    "Tata Motors PV TMPV stock news",
+    "Tata Motors Passenger Vehicles news site:economictimes.com OR site:moneycontrol.com OR site:business-standard.com",
+    "JLR Jaguar Land Rover cyberattack recovery production",
+    "JLR Growth Reimagined restructuring job cuts",
+    "Tata Motors PV EV monthly sales market share Vahan",
+    "TMPV block deal OR bulk deal OR analyst rating OR target price",
+    "JLR net debt FY27 deleveraging",
+    "Range Rover Electric launch deliveries"
+  ]
+}

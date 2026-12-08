@@ -1,0 +1,63 @@
+{
+  "slug": "mu",
+  "display_name": "Micron Technology, Inc.",
+  "yf_ticker": "MU",
+  "exchange": "NASDAQ",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/mu.db",
+  "knowledge_graph": "stock_knowledge_graphs/micron-growth-prospects-domain.json",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "sector": {
+    "name": "Semiconductors (memory)",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "000660.KS",
+      "005930.KS",
+      "WDC",
+      "SNDK"
+    ],
+    "benchmark_ticker": "^SOX",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Sanjay Mehrotra (Chair, President & CEO): no single promoter or family bloc; widely held, with index-heavy institutional ownership",
+    "track_record": "Mehrotra (co-founder of SanDisk) has run Micron since 2017, through the 2019 and 2023 memory downturns and the HBM pivot. Micron is US-listed, so SEBI/BSE disclosure regimes (promoter pledge, RPT filings) don't apply and this field is qualitative-only.",
+    "governance_flags": [],
+    "last_reviewed": "2026-09-24"
+  },
+  "news_queries": [
+    "Micron news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "Micron earnings OR guidance",
+    "Micron HBM4 OR HBM pricing OR Nvidia qualification",
+    "DRAM contract prices OR memory prices TrendForce",
+    "Samsung HBM4 Nvidia OR SK Hynix capex OR memory capex"
+  ],
+  "watch_level": 1055.47,
+  "watch_level_label": "2026-09-29 Wyckoff support (10DMA proxy) -- SOFT TIER FIRED w/e 2026-10-16: second consecutive weekly close below (10-09 1,029.00, 10-16 878.84); hard tier weekly close < 737.88",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 1055.47 on volume > 2x 20-week avg' could not fire -- 2x-average weeks ran 4/138 = 3%, so the volume leg was a ~1-in-35 event that had to coincide with a price level. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 737.88, the 2026-07-29 swing low and the last base before the July-September markup leg, no volume qualifier. The 50DMA (~956) is the intervening shelf -- the gap is wide because a markup this steep leaves no structure behind it. (2) SOFT, stress-confirmed: two consecutive weekly closes below 1055.47 (2026-09-29 Wyckoff support). FIRED 2026-10-16: w/e 2026-10-09 closed 1029.00 and w/e 2026-10-16 closed 878.84 (two consecutive). VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-09-29",
+  "baseline_notes": "Config created 2026-09-24 ahead of the FQ4-26 print (2026-09-30 after close, already on the market-watch calendar). The setup is a late-stage memory supercycle at record margins: FQ3-26 revenue $41.5B with 84.9% gross margin; FQ4 guide $50.0B +/- 1.0B at ~86% GM; consensus ~$50.4B revenue, EPS ~$31.14; HBM sold out through 2026. The stock reclaimed ~$1,000 at about +266% YTD (secondary sources, not yet checked against a quote). thesis_mode is distribution_watch because this is a cyclical near its peak (per the cyclical-peak caution feedback). Delivery %, shareholding and F&O signals don't apply to a US listing and are skipped structurally on every run. The Korean peer tickers (SK Hynix, Samsung) are KRX-listed, so sector RS against them may need a currency caveat.",
+  "results_history": [
+    {
+      "quarter": "FQ4-2026",
+      "report_date": "2026-09-30",
+      "revenue_usd_m": 54229,
+      "revenue_est_usd_m": 50450,
+      "non_gaap_gross_margin_pct": 87.0,
+      "non_gaap_eps": 33.42,
+      "eps_est": 31.16,
+      "yoy_revenue_pct": 379.0,
+      "beat_miss": "beat",
+      "guide_next_q_usd_m": 61500,
+      "guide_next_q_band_usd_m": 1500,
+      "guide_next_q_gm_pct": 86.25,
+      "guide_next_q_eps": 38.15,
+      "fy27_capex_note": "guided above mid-$40B vs FY26 $27.37B; >half construction",
+      "notes": "Beat above the top of its own $50.0B +/-1.0B guide. FY26 revenue $133.188B (+256%). FQ1-27 guide cleared the ~$55B secondary-preview bar by ~12%."
+    }
+  ],
+  "sector_context": null
+}

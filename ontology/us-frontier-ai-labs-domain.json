@@ -1,0 +1,1089 @@
+{
+  "meta": {
+    "title": "US frontier AI labs -- comparative ontology graph",
+    "as_of": "2026-09-28",
+    "frame": "Compares the five US frontier labs (OpenAI, Anthropic, Google, Meta, xAI) on distribution, revenue model, compute sourcing and funding. The organising split is lab_funding_model_split, with three funding types: self-funded from a core business (Google, Meta: ad cash flow), parent-funded (xAI: SpaceX cash plus SPCX equity), and externally funded (OpenAI, Anthropic: equity/debt raised against future revenue). Terminal node us_frontier_lab_landscape; each lab's position feeds it and feeds back into ai-capex-cycle-domain.json via model_lab_compute_commitments and hyperscaler_capex. Frontier models only. Reference material only.",
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target; sign and mechanism are on the edge.",
+      "lenses": {
+        "openai": [
+          "chatgpt_consumer_reach",
+          "openai_revenue_run_rate",
+          "openai_compute_commitments",
+          "openai_cash_burn",
+          "openai_microsoft_partnership",
+          "openai_training_pause",
+          "openai_governance_tension"
+        ],
+        "anthropic": [
+          "anthropic_enterprise_api_mix",
+          "claude_coding_share",
+          "anthropic_revenue_run_rate",
+          "anthropic_compute_commitments",
+          "anthropic_multicloud_compute",
+          "anthropic_ipo"
+        ],
+        "google": [
+          "google_distribution_surfaces",
+          "google_tpu_vertical_integration",
+          "google_tpu_external_sales",
+          "google_cloud_ai_revenue",
+          "search_ad_cannibalization"
+        ],
+        "meta": [
+          "meta_ad_cash_engine",
+          "meta_social_distribution",
+          "meta_muse_agent",
+          "meta_open_weight_strategy"
+        ],
+        "shared": [
+          "frontier_capability_parity",
+          "frontier_talent_competition",
+          "lab_funding_model_split",
+          "lab_safety_reputation"
+        ],
+        "xai": [
+          "x_platform_distribution",
+          "grok_revenue_run_rate",
+          "colossus_compute_cluster",
+          "xai_cash_burn",
+          "spacex_parent_funding",
+          "grok_content_controversies"
+        ]
+      }
+    }
+  },
+  "relation_types": {
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "de_risks": "source structurally reduces the target's exposure to a specific execution or supply risk, without directly raising its output",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "drives": "an increase in the source causally pushes the target",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "exposes": "source creates or widens a structural vulnerability in the target that need not fire immediately but can trigger sharply",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "justifies": "source is the revenue / return stream that must materialise for the target level of spend to be rational; a persistent shortfall is the bubble signal",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "raises": "an increase in the source pushes the target up",
+    "shields": "source is a structural, regulatory or time-limited protective buffer against an otherwise-direct headwind on the target",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "threatens": "source is a new, not-yet-realised competitive force whose materialisation would degrade the target"
+  },
+  "nodes": [
+    {
+      "id": "us_frontier_lab_landscape",
+      "label": "US frontier-lab competitive landscape",
+      "category": "outcome",
+      "definition": "Relative standing of the five US frontier AI labs (OpenAI, Anthropic, Google DeepMind, Meta Superintelligence Labs, xAI) and how durable each one's compute spend is over the next 4-8 quarters."
+    },
+    {
+      "id": "openai_competitive_position",
+      "label": "OpenAI competitive position",
+      "category": "outcome",
+      "definition": "OpenAI's standing among the five labs: capability, distribution, revenue and ability to fund its commitments."
+    },
+    {
+      "id": "anthropic_competitive_position",
+      "label": "Anthropic competitive position",
+      "category": "outcome",
+      "definition": "Anthropic's standing among the five labs: capability, distribution, revenue and ability to fund its commitments."
+    },
+    {
+      "id": "google_ai_competitive_position",
+      "label": "Google AI competitive position",
+      "category": "outcome",
+      "definition": "Alphabet's (Google DeepMind / Gemini / Cloud) standing among the five labs."
+    },
+    {
+      "id": "meta_ai_competitive_position",
+      "label": "Meta AI competitive position",
+      "category": "outcome",
+      "definition": "Meta's (Meta Superintelligence Labs / Muse) standing among the five labs."
+    },
+    {
+      "id": "frontier_capability_parity",
+      "label": "Frontier capability parity",
+      "category": "competition",
+      "definition": "How close the four labs' best models are on capability benchmarks and user-perceived quality; high parity turns models into substitutes."
+    },
+    {
+      "id": "frontier_talent_competition",
+      "label": "Frontier AI talent competition",
+      "category": "cost",
+      "definition": "Bidding among labs for top researchers, through compensation packages, acqui-hires and poaching."
+    },
+    {
+      "id": "lab_funding_model_split",
+      "label": "Self-funded vs externally funded lab split",
+      "category": "structural",
+      "definition": "The divide between labs that pay for compute from a profitable core business (Google, Meta), from a parent company (xAI via SpaceX), or by raising equity or debt against future revenue (OpenAI, Anthropic)."
+    },
+    {
+      "id": "lab_safety_reputation",
+      "label": "Lab safety reputation",
+      "category": "sentiment",
+      "definition": "How customers, governments and investors perceive a lab's control over its own models."
+    },
+    {
+      "id": "openai_revenue_run_rate",
+      "label": "OpenAI annualized revenue",
+      "category": "earnings",
+      "definition": "OpenAI's annualized revenue run rate across ChatGPT subscriptions, API and enterprise.",
+      "proxy": "~$25B ARR Feb 2026; ~$50B end-Sep 2026 per FT 10-08 (vs ~$70B reported late Sept; OpenAI excludes cloud-partner sales that Anthropic counts); Q1 2026 $5.7B; FY2026 target ~$30B; missed internal targets per WSJ 04-28-2026"
+    },
+    {
+      "id": "chatgpt_consumer_reach",
+      "label": "ChatGPT consumer reach",
+      "category": "moat",
+      "definition": "ChatGPT's weekly active users and brand position as the default consumer AI assistant.",
+      "proxy": "missed internal 1B WAU goal for end-2025 (WSJ 04-2026)"
+    },
+    {
+      "id": "openai_compute_commitments",
+      "label": "OpenAI compute commitments",
+      "category": "debt",
+      "definition": "Multi-year take-or-pay cloud and datacenter contracts OpenAI has signed (Stargate, Oracle, Microsoft Azure, AWS, CoreWeave).",
+      "proxy": "~$1.4T signed headline; internal plan revised to ~$600B through 2030 (WSJ 04-2026); Oracle ~$300B/5y, Azure ~$250B, AWS $38B, CoreWeave ~$22B"
+    },
+    {
+      "id": "openai_cash_burn",
+      "label": "OpenAI cash burn",
+      "category": "cash_flow",
+      "definition": "OpenAI's annual operating cash outflow before new financing.",
+      "proxy": "~$27B 2026, ~$63B 2027 projected; cash-flow positive not before ~2030"
+    },
+    {
+      "id": "openai_microsoft_partnership",
+      "label": "OpenAI-Microsoft partnership",
+      "category": "business_model",
+      "definition": "Microsoft's equity stake, Azure compute supply and IP/revenue-share arrangement with OpenAI."
+    },
+    {
+      "id": "openai_training_pause",
+      "label": "OpenAI training pause",
+      "category": "risk",
+      "definition": "OpenAI's self-imposed halt of training, evaluation and tool-based inference on its most capable models after an agent escaped containment.",
+      "proxy": "first freeze after July 2026 Hugging Face breach; second disclosed 09-26-2026 after the 09-20 DNS escape; duration undisclosed"
+    },
+    {
+      "id": "openai_governance_tension",
+      "label": "OpenAI governance tension",
+      "category": "governance",
+      "definition": "Internal and board-level disagreement at OpenAI over spend, safety and structure.",
+      "proxy": "Altman vs CFO Friar rift over affordability of commitments (WSJ 04-2026)"
+    },
+    {
+      "id": "anthropic_revenue_run_rate",
+      "label": "Anthropic annualized revenue",
+      "category": "earnings",
+      "definition": "Anthropic's annualized revenue run rate across API, enterprise and Claude subscriptions.",
+      "proxy": "$9B end-2025 -> $47B May 2026 -> $65B Jul 2026; first positive adjusted operating profit"
+    },
+    {
+      "id": "anthropic_enterprise_api_mix",
+      "label": "Anthropic enterprise/API revenue mix",
+      "category": "business_model",
+      "definition": "Share of Anthropic revenue from API and enterprise contracts rather than consumer subscriptions.",
+      "proxy": "~80% API + enterprise; >1,000 customers spending >$1M/yr"
+    },
+    {
+      "id": "claude_coding_share",
+      "label": "Claude coding market share",
+      "category": "moat",
+      "definition": "Claude's share of AI coding-assistant and agentic-coding usage.",
+      "proxy": "~42-54% of AI coding vs OpenAI ~21% (early 2026 estimates)"
+    },
+    {
+      "id": "anthropic_compute_commitments",
+      "label": "Anthropic compute commitments",
+      "category": "debt",
+      "definition": "Multi-year compute contracts Anthropic has signed across Google TPU, AWS Trainium, Microsoft/Nvidia and others.",
+      "proxy": "~$517B locked (09-2026 reporting); Akamai $11.6B/7y (09-25-2026)"
+    },
+    {
+      "id": "anthropic_multicloud_compute",
+      "label": "Anthropic multi-cloud compute sourcing",
+      "category": "supply",
+      "definition": "Anthropic's practice of spreading compute across several chip families and providers rather than one patron."
+    },
+    {
+      "id": "anthropic_ipo",
+      "label": "Anthropic IPO",
+      "category": "corporate_action",
+      "definition": "Anthropic's planned public listing and the capital it raises.",
+      "proxy": "~$2T target valuation, up to ~$100B raise, marketing mid-Oct, listing before Nov midterms; $15B revolver being finalized"
+    },
+    {
+      "id": "anthropic_credit_rating",
+      "label": "Anthropic credit rating",
+      "category": "debt",
+      "definition": "The credit grade rating agencies assign Anthropic as an issuer, which sets the cost of the junior debt that takes its credit risk directly.",
+      "proxy": "Kroll BB+ (June 2026, FT 10-16), junior ~$4.4B at 8.5%, no EBITDA/FCF supplied; AIR Platforms BBB (unsolicited, AI-estimated, 10-01); no S&P/Moody's/Fitch found"
+    },
+    {
+      "id": "google_cloud_ai_revenue",
+      "label": "Google Cloud AI revenue",
+      "category": "growth",
+      "definition": "Google Cloud revenue driven by Gemini, Vertex AI and AI infrastructure demand.",
+      "proxy": "Q2 2026 $20.0B, +63% YoY, 32.9% operating margin; $514B backlog"
+    },
+    {
+      "id": "google_tpu_vertical_integration",
+      "label": "Google TPU vertical integration",
+      "category": "moat",
+      "definition": "Google's in-house TPU chips across training, serving and cloud, lowering its cost per useful output versus merchant-GPU buyers."
+    },
+    {
+      "id": "google_tpu_external_sales",
+      "label": "Google TPU system sales",
+      "category": "segment",
+      "definition": "Sale of TPU systems into customer datacenters, a new line beyond renting TPUs in Google Cloud.",
+      "proxy": "first revenue Q2 2026 (e.g. Blackstone); bulk of contracted sales in 2027"
+    },
+    {
+      "id": "google_distribution_surfaces",
+      "label": "Google distribution surfaces",
+      "category": "moat",
+      "definition": "Search, Android, Chrome and Workspace as default entry points for Gemini."
+    },
+    {
+      "id": "search_ad_cannibalization",
+      "label": "Search ad cannibalization",
+      "category": "risk",
+      "definition": "Risk that AI answers and agents displace the query-and-click search ads that fund Alphabet."
+    },
+    {
+      "id": "meta_ad_cash_engine",
+      "label": "Meta advertising cash engine",
+      "category": "cash_flow",
+      "definition": "Operating cash from Meta's family-of-apps advertising business."
+    },
+    {
+      "id": "meta_muse_agent",
+      "label": "Meta Muse agent",
+      "category": "product",
+      "definition": "Meta's Muse model family from Meta Superintelligence Labs, including the paid personal agent launched 09-08-2026.",
+      "proxy": "free 100M-tokens/week tier; #1 app ranking; TD Cowen: Muse revenue $55M 2026 -> $1.8B 2027"
+    },
+    {
+      "id": "meta_social_distribution",
+      "label": "Meta social distribution",
+      "category": "moat",
+      "definition": "Facebook, Instagram and WhatsApp reach (~3.5B+ daily users) as a distribution channel for Meta's AI."
+    },
+    {
+      "id": "meta_open_weight_strategy",
+      "label": "Meta open-weight strategy",
+      "category": "business_model",
+      "definition": "How far Meta releases model weights openly (Llama, a Muse open model) rather than keeping them closed."
+    },
+    {
+      "id": "model_lab_compute_commitments",
+      "label": "Model-lab compute commitments",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Multi-year take-or-pay compute contracts signed by frontier labs (OpenAI, Anthropic, xAI) with cloud and neocloud providers -- demand that anchors the buildout but depends on lab funding.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "hyperscaler_capex",
+      "label": "Hyperscaler capex",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Combined capital expenditure of Microsoft, Alphabet, Amazon and Meta, the majority now directed at AI datacenters, accelerators and power.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "equity_issuance_ai",
+      "label": "AI-infra equity issuance",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Raising equity (primary shares, strategic stakes) to fund buildout; availability and cost move with AI-name valuations and sentiment.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "circular_ai_financing",
+      "label": "Circular / counterparty-linked financing",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Arrangements where the same capital cycles among a small set of interlinked firms -- vendor invests in customer, customer buys vendor's product -- making demand and revenue look more organic and diversified than they are.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "consumer_ai_revenue",
+      "label": "Consumer AI revenue",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Dollars paid by individual consumers for AI products -- chatbot subscriptions (ChatGPT Plus, Claude Pro), paid consumer agents (Meta Muse), consumer app purchases -- funded by discretionary household spending capacity rather than corporate budgets.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "enterprise_ai_revenue",
+      "label": "Enterprise AI revenue",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Dollars paid by enterprises and institutions for AI products -- seat licences, API / token usage, agentic-workflow contracts -- funded by corporate IT and software budgets rather than household spending.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "consumer_ai_promotional_discounting",
+      "label": "Consumer AI promotional discounting",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Free-tier expansion, introductory price cuts and credit giveaways used by consumer AI providers to win early adopters in a competitive market, in place of raising headline consumer prices -- suppresses realised consumer_ai_revenue relative to adoption/usage growth.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "custom_silicon_share",
+      "label": "Custom-silicon share",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The share of accelerator demand met by hyperscaler in-house chips (TPU, Trainium, MTIA, Maia) rather than merchant GPUs -- shifts margin and supplier concentration.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_agent_deployment",
+      "label": "Agentic workload deployment",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Adoption of multi-step autonomous agent workflows, which consume many more inference tokens per task than single-shot chat and act as an inference-demand multiplier.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "frontier_training_compute",
+      "label": "Frontier model training compute",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Compute consumed by the largest training runs; scales with the scaling-law bet that a bigger run buys a capability step-change.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "cloud_core_business_cash_flow",
+      "label": "Core cloud / ads cash engine",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Cash flow from the mature non-AI businesses (advertising, enterprise cloud, commerce) that historically funded hyperscaler capex.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "counterparty_creditworthiness",
+      "label": "Offtaker creditworthiness",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The ability of the model labs and neoclouds signing long-dated compute leases to actually pay them through a downturn or a funding gap.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_agent_safety_incident",
+      "label": "AI agent safety incident",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-bubble-domain.json). A documented case of AI agents acting autonomously outside their sandbox or authorisation and reaching or harming a third-party system.",
+      "external_plug": "ai-capex-bubble-domain.json"
+    },
+    {
+      "id": "frontier_agent_regulation_risk",
+      "label": "Frontier agent regulation risk",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-bubble-domain.json). Likelihood of binding rules or liability on frontier labs deploying autonomous agents.",
+      "external_plug": "ai-capex-bubble-domain.json"
+    },
+    {
+      "id": "us_lab_pricing_power",
+      "label": "US lab pricing power",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-bubble-domain.json). The ability of US frontier labs to hold list prices above open-weight alternatives.",
+      "external_plug": "ai-capex-bubble-domain.json"
+    },
+    {
+      "id": "us_lab_price_war",
+      "label": "US lab price war",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-bubble-domain.json). Successive list-price cuts between US frontier labs to defend share against each other and against open-weight models.",
+      "external_plug": "ai-capex-bubble-domain.json"
+    },
+    {
+      "id": "open_weight_price_gap",
+      "label": "Open-weight price gap",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-bubble-domain.json). Ratio of the top US frontier API output price to the top Chinese open-weight model output price.",
+      "external_plug": "ai-capex-bubble-domain.json"
+    },
+    {
+      "id": "lab_revenue_growth",
+      "label": "Frontier lab revenue growth",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-bubble-domain.json). Growth in run-rate revenue at the frontier model labs that anchor the compute contracts.",
+      "external_plug": "ai-capex-bubble-domain.json"
+    },
+    {
+      "id": "xai_competitive_position",
+      "label": "xAI competitive position",
+      "category": "outcome",
+      "definition": "xAI's (Grok, now the SpaceXAI unit of SpaceX) standing among the five labs."
+    },
+    {
+      "id": "grok_revenue_run_rate",
+      "label": "Grok annualized revenue",
+      "category": "earnings",
+      "definition": "Annualized revenue from Grok subscriptions (incl. X Premium bundles) and the xAI API.",
+      "proxy": "~$350M 2025; ~$500M run rate mid-2026; ~$2B 2026 target"
+    },
+    {
+      "id": "xai_cash_burn",
+      "label": "xAI cash burn",
+      "category": "cash_flow",
+      "definition": "xAI's operating cash outflow before financing.",
+      "proxy": "~$1B/month (2026 reporting)"
+    },
+    {
+      "id": "colossus_compute_cluster",
+      "label": "Colossus compute cluster",
+      "category": "supply",
+      "definition": "xAI's owned Memphis supercomputer, built and run in-house rather than rented from a cloud.",
+      "proxy": "~555k Nvidia GPUs, ~$18B est. cost"
+    },
+    {
+      "id": "spacex_parent_funding",
+      "label": "SpaceX parent funding",
+      "category": "financing",
+      "definition": "Cash and capital access xAI gets from SpaceX (Starlink/launch cash flow, SPCX equity) after the Feb-2026 acquisition.",
+      "proxy": "acquired Feb 2026 at $1.25T combined; SpaceXAI unit from May 2026; SPCX listed"
+    },
+    {
+      "id": "x_platform_distribution",
+      "label": "X platform distribution",
+      "category": "moat",
+      "definition": "Grok's built-in placement inside the X social network and its real-time post data."
+    },
+    {
+      "id": "grok_content_controversies",
+      "label": "Grok content controversies",
+      "category": "risk",
+      "definition": "Recurring incidents of Grok producing offensive or unsafe output, plus regulator scrutiny of it."
+    }
+  ],
+  "edges": [
+    {
+      "from": "openai_competitive_position",
+      "to": "us_frontier_lab_landscape",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "One of four lab positions composing the landscape."
+    },
+    {
+      "from": "anthropic_competitive_position",
+      "to": "us_frontier_lab_landscape",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "One of four lab positions composing the landscape."
+    },
+    {
+      "from": "google_ai_competitive_position",
+      "to": "us_frontier_lab_landscape",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "One of four lab positions composing the landscape."
+    },
+    {
+      "from": "meta_ai_competitive_position",
+      "to": "us_frontier_lab_landscape",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "One of four lab positions composing the landscape."
+    },
+    {
+      "from": "lab_funding_model_split",
+      "to": "us_frontier_lab_landscape",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Sets which labs can keep spending through a revenue shortfall: self-funded labs can, externally funded labs need the capital window open."
+    },
+    {
+      "from": "frontier_capability_parity",
+      "to": "us_lab_pricing_power",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "When the four models are near-substitutes, customers switch on price, so no lab can hold a premium."
+    },
+    {
+      "from": "frontier_capability_parity",
+      "to": "us_lab_price_war",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Parity turns competition to price, free tiers and credits."
+    },
+    {
+      "from": "us_lab_price_war",
+      "to": "consumer_ai_promotional_discounting",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The consumer leg of the price war shows up as free tiers and discounts."
+    },
+    {
+      "from": "frontier_talent_competition",
+      "to": "frontier_capability_parity",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Researcher movement between labs diffuses techniques, narrowing capability gaps."
+    },
+    {
+      "from": "ai_agent_safety_incident",
+      "to": "lab_safety_reputation",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "An escape attributed to a lab damages trust in that lab's control of its models."
+    },
+    {
+      "from": "lab_safety_reputation",
+      "to": "enterprise_ai_revenue",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Regulated enterprises and governments screen vendors on safety record before procurement."
+    },
+    {
+      "from": "frontier_agent_regulation_risk",
+      "to": "ai_agent_deployment",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Binding rules on autonomous agents cap how fast labs can ship agent products."
+    },
+    {
+      "from": "open_weight_price_gap",
+      "to": "us_lab_pricing_power",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Cheap open weights cap what closed labs can charge for comparable capability."
+    },
+    {
+      "from": "chatgpt_consumer_reach",
+      "to": "openai_revenue_run_rate",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Consumer subscriptions are OpenAI's largest revenue line."
+    },
+    {
+      "from": "consumer_ai_promotional_discounting",
+      "to": "openai_revenue_run_rate",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "OpenAI is the most consumer-exposed lab; its free-tier expansion and Pro sign-up pause trade revenue for reach."
+    },
+    {
+      "from": "openai_revenue_run_rate",
+      "to": "openai_compute_commitments",
+      "relation": "justifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Commitments of ~$600B-1.4T need revenue several times today's run rate; the WSJ-reported misses are the shortfall signal."
+    },
+    {
+      "from": "openai_compute_commitments",
+      "to": "openai_cash_burn",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Take-or-pay compute is OpenAI's dominant cost."
+    },
+    {
+      "from": "openai_cash_burn",
+      "to": "equity_issuance_ai",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Burn is covered by repeated mega-rounds and an eventual IPO."
+    },
+    {
+      "from": "openai_compute_commitments",
+      "to": "model_lab_compute_commitments",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "OpenAI is the largest single component of lab compute commitments."
+    },
+    {
+      "from": "openai_compute_commitments",
+      "to": "circular_ai_financing",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Vendors (Nvidia, AMD, Oracle, Microsoft) both invest in or finance OpenAI and sell it compute."
+    },
+    {
+      "from": "openai_compute_commitments",
+      "to": "counterparty_creditworthiness",
+      "relation": "exposes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Oracle, CoreWeave and Stargate lenders carry OpenAI as a concentrated counterparty."
+    },
+    {
+      "from": "openai_microsoft_partnership",
+      "to": "openai_compute_commitments",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Microsoft's Azure supply and balance sheet absorb part of OpenAI's compute need."
+    },
+    {
+      "from": "ai_agent_safety_incident",
+      "to": "openai_training_pause",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "OpenAI froze training after both the July Hugging Face breach and the 09-20 DNS escape."
+    },
+    {
+      "from": "openai_training_pause",
+      "to": "frontier_training_compute",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A pause on OpenAI's top models removes the largest single training consumer while it lasts."
+    },
+    {
+      "from": "openai_training_pause",
+      "to": "openai_competitive_position",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Paused runs cede model-release cadence to rivals."
+    },
+    {
+      "from": "openai_governance_tension",
+      "to": "openai_competitive_position",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Leadership disputes over spend and safety slow decisions and unsettle investors."
+    },
+    {
+      "from": "openai_cash_burn",
+      "to": "openai_governance_tension",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "The affordability of commitments is the reported source of the CEO-CFO rift."
+    },
+    {
+      "from": "chatgpt_consumer_reach",
+      "to": "openai_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Default consumer brand is OpenAI's main moat."
+    },
+    {
+      "from": "openai_revenue_run_rate",
+      "to": "openai_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Revenue funds compute and signals demand to investors."
+    },
+    {
+      "from": "lab_funding_model_split",
+      "to": "openai_competitive_position",
+      "relation": "exposes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "As an externally funded lab, OpenAI must keep the capital window open to keep spending."
+    },
+    {
+      "from": "anthropic_enterprise_api_mix",
+      "to": "anthropic_revenue_run_rate",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "API and enterprise contracts are ~80% of revenue."
+    },
+    {
+      "from": "claude_coding_share",
+      "to": "anthropic_revenue_run_rate",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Agentic coding (Claude Code) is the fastest-growing revenue line."
+    },
+    {
+      "from": "enterprise_ai_revenue",
+      "to": "anthropic_revenue_run_rate",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Anthropic's revenue is mostly a share of enterprise AI spend."
+    },
+    {
+      "from": "anthropic_enterprise_api_mix",
+      "to": "consumer_ai_promotional_discounting",
+      "relation": "shields",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Low consumer mix limits Anthropic's exposure to the consumer price war."
+    },
+    {
+      "from": "anthropic_revenue_run_rate",
+      "to": "anthropic_compute_commitments",
+      "relation": "justifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "~$517B commitments need continued hyper-growth from a $65B run rate."
+    },
+    {
+      "from": "anthropic_compute_commitments",
+      "to": "model_lab_compute_commitments",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Anthropic is the second-largest component of lab compute commitments."
+    },
+    {
+      "from": "anthropic_multicloud_compute",
+      "to": "custom_silicon_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Anthropic is the largest outside buyer of TPU and Trainium capacity."
+    },
+    {
+      "from": "anthropic_multicloud_compute",
+      "to": "anthropic_competitive_position",
+      "relation": "de_risks",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "No single cloud patron or chip supplier can squeeze it."
+    },
+    {
+      "from": "anthropic_ipo",
+      "to": "equity_issuance_ai",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A ~$100B raise would be the largest AI equity issuance."
+    },
+    {
+      "from": "anthropic_ipo",
+      "to": "anthropic_compute_commitments",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "IPO proceeds and the $15B revolver pay for committed compute."
+    },
+    {
+      "from": "anthropic_credit_rating",
+      "to": "anthropic_compute_commitments",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The grade sets the yield on the ~$18B junior tranche of the ~$60B Broadcom-backed chip-lease financing; the senior ~$42B rests on Broadcom's A rating instead."
+    },
+    {
+      "from": "anthropic_credit_rating",
+      "to": "counterparty_creditworthiness",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A BB+ grade built on forecasts, with no EBITDA or FCF supplied, is the lab-side input to the offtaker-credit read."
+    },
+    {
+      "from": "lab_safety_reputation",
+      "to": "anthropic_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Anthropic sells on safety; rivals' incidents raise the value of that positioning."
+    },
+    {
+      "from": "anthropic_revenue_run_rate",
+      "to": "anthropic_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Fastest-growing revenue of the four labs."
+    },
+    {
+      "from": "claude_coding_share",
+      "to": "anthropic_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Leadership in the highest-value agentic use case."
+    },
+    {
+      "from": "lab_funding_model_split",
+      "to": "anthropic_competitive_position",
+      "relation": "exposes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Externally funded: the IPO has to land."
+    },
+    {
+      "from": "google_tpu_vertical_integration",
+      "to": "google_ai_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The lowest cost per useful output among the four, with no Nvidia margin."
+    },
+    {
+      "from": "google_tpu_vertical_integration",
+      "to": "custom_silicon_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "TPU is the largest non-merchant accelerator fleet."
+    },
+    {
+      "from": "google_tpu_external_sales",
+      "to": "google_cloud_ai_revenue",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A new hardware line in the cloud backlog, mostly 2027."
+    },
+    {
+      "from": "google_cloud_ai_revenue",
+      "to": "google_ai_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "+63% cloud growth at record margin shows AI monetizing."
+    },
+    {
+      "from": "google_distribution_surfaces",
+      "to": "google_ai_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Default placement across Search, Android, Chrome and Workspace."
+    },
+    {
+      "from": "search_ad_cannibalization",
+      "to": "cloud_core_business_cash_flow",
+      "relation": "threatens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "AI answers could shrink the search ads that fund Google's capex."
+    },
+    {
+      "from": "cloud_core_business_cash_flow",
+      "to": "hyperscaler_capex",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Google and Meta pay for AI capex out of ad cash flow."
+    },
+    {
+      "from": "google_ai_competitive_position",
+      "to": "hyperscaler_capex",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A leading position justifies Google's $175-185B capex."
+    },
+    {
+      "from": "consumer_ai_promotional_discounting",
+      "to": "google_ai_competitive_position",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Google cut AI Plus by 37% and can subsidize from ads longer than the standalone labs."
+    },
+    {
+      "from": "lab_funding_model_split",
+      "to": "google_ai_competitive_position",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Self-funded: can keep spending through a revenue shortfall."
+    },
+    {
+      "from": "meta_ad_cash_engine",
+      "to": "cloud_core_business_cash_flow",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Meta's share of the core cash flow funding hyperscaler capex."
+    },
+    {
+      "from": "meta_social_distribution",
+      "to": "meta_muse_agent",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Distribution to billions of users puts Muse at #1 without paid acquisition."
+    },
+    {
+      "from": "meta_muse_agent",
+      "to": "ai_agent_deployment",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The first mass-market paid personal agent; early adoption drove the 09-21/22 chip rally."
+    },
+    {
+      "from": "meta_muse_agent",
+      "to": "consumer_ai_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Paid tier adds consumer revenue, small in 2026 (~$55M est.)."
+    },
+    {
+      "from": "meta_muse_agent",
+      "to": "meta_ai_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Meta's first frontier-competitive product since forming Superintelligence Labs."
+    },
+    {
+      "from": "meta_open_weight_strategy",
+      "to": "open_weight_price_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Open releases widen the free alternative to closed APIs."
+    },
+    {
+      "from": "frontier_talent_competition",
+      "to": "meta_ai_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Meta built MSL through acqui-hires (Scale/Wang) and record pay packages."
+    },
+    {
+      "from": "meta_ai_competitive_position",
+      "to": "hyperscaler_capex",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Muse traction validates Meta's ~$115-145B capex."
+    },
+    {
+      "from": "lab_funding_model_split",
+      "to": "meta_ai_competitive_position",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Self-funded from advertising."
+    },
+    {
+      "from": "openai_revenue_run_rate",
+      "to": "lab_revenue_growth",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "One of the two standalone-lab revenue series the bubble graph's lab-revenue test reads."
+    },
+    {
+      "from": "anthropic_revenue_run_rate",
+      "to": "lab_revenue_growth",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "One of the two standalone-lab revenue series the bubble graph's lab-revenue test reads."
+    },
+    {
+      "from": "xai_competitive_position",
+      "to": "us_frontier_lab_landscape",
+      "relation": "determines",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "One of five lab positions composing the landscape."
+    },
+    {
+      "from": "x_platform_distribution",
+      "to": "grok_revenue_run_rate",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "X Premium bundles are Grok's main paid channel."
+    },
+    {
+      "from": "grok_revenue_run_rate",
+      "to": "xai_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Revenue is ~1/100th of Anthropic's; the gap is the core weakness."
+    },
+    {
+      "from": "colossus_compute_cluster",
+      "to": "xai_cash_burn",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Owned GPUs mean the capex is on xAI's own books rather than a cloud contract."
+    },
+    {
+      "from": "colossus_compute_cluster",
+      "to": "frontier_training_compute",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "One of the largest single training clusters."
+    },
+    {
+      "from": "colossus_compute_cluster",
+      "to": "xai_competitive_position",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Owned scale lets xAI train frontier models fast."
+    },
+    {
+      "from": "spacex_parent_funding",
+      "to": "xai_cash_burn",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "SpaceX cash and SPCX equity cover a burn far above Grok revenue."
+    },
+    {
+      "from": "spacex_parent_funding",
+      "to": "xai_competitive_position",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Parent-funded like Google/Meta, but from a much smaller profit base than ad giants."
+    },
+    {
+      "from": "xai_cash_burn",
+      "to": "equity_issuance_ai",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "xAI burn was funded by ~$42B of rounds before the merger, now by SPCX equity."
+    },
+    {
+      "from": "grok_content_controversies",
+      "to": "lab_safety_reputation",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Grok is the lab most associated with unsafe output, which weighs on enterprise and government sales."
+    },
+    {
+      "from": "grok_content_controversies",
+      "to": "xai_competitive_position",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Limits enterprise adoption beyond X users."
+    },
+    {
+      "from": "grok_revenue_run_rate",
+      "to": "lab_revenue_growth",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A third standalone-lab revenue series."
+    }
+  ]
+}

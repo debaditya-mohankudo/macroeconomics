@@ -1,0 +1,59 @@
+{
+  "slug": "pine_labs",
+  "display_name": "Pine Labs Ltd",
+  "yf_ticker": "PINELABS.NS",
+  "exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=PINELABS",
+  "bse_scrip_code": "544606",
+  "db_path": "~/project-companion/data/pine_labs.db",
+  "wyckoff_period": "1y",
+  "news_queries": [
+    "Pine Labs Ltd news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "\"Pine Labs\" share price OR shares fall OR shares surge",
+    "\"Pine Labs\" block deal OR bulk deal",
+    "Pine Labs earnings OR results OR quarterly",
+    "Pine Labs promoter OR anchor investor OR lock-in expiry",
+    "Pine Labs merchant payments OR Setu OR product launch",
+    "Pine Labs promoter governance OR SEBI OR related party"
+  ],
+  "thesis_mode": "accumulation_watch",
+  "accumulation_trigger": {
+    "status": "sos_confirmed",
+    "ar_low": 139.51,
+    "sequence_required": [
+      "1. Spring -- DONE, 2026-07-30 low=139.51, a false breakdown below the post-listing decline low that reclaimed quickly",
+      "2. Sign of Strength (SOS) -- DONE, 2026-09-08 close=169.55, rally off the Spring low breaking back above range resistance on expanding volume; confirmed further by the 2026-09-11 ~13% breakout candle through the Rs171 resistance that had capped the stock since May 2026",
+      "3. Back-Up to Edge of Creek (BUEC) -- DONE, 2026-09-10, the pullback/retest of the broken resistance shelf immediately after SOS",
+      "4. Last Point of Support (LPS) -- not yet printed; watch for a pullback that holds well above the BUEC/SOS breakout shelf (~Rs169-171) on light volume -- the actual continuation-confirming step",
+      "5. Markup -- not yet confirmed; would need a sustained series of higher highs/higher lows above the LPS"
+    ],
+    "update_instructions": "Analyzer's own phase label currently reads 'Distribution-B' (score 40, confidence 50) despite the Spring/SOS/BUEC sequence it detected -- likely an artifact of the fib/phase window still anchored to the post-IPO decline (swing_high=284 from the Nov 2025 listing pop, swing_low=134.73 from the Jul 2026 low) rather than the new post-Spring base. Treat the mechanical 'Distribution-B' phase label as suspect pending a second run's confirmation, not as a reason to doubt the printed Spring/SOS/BUEC sequence itself. Do not advance status to 'lps_confirmed' or beyond until an actual LPS prints -- no backfilling."
+  },
+  "watch_level": 151.16,
+  "watch_level_label": "Wyckoff support (Spring/AR base) -- a close back below here would undo the Spring low reclaim",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 151.16 on volume > 2x avg' could not fire -- 2x-average weeks ran 12/28 = 43% on a 6-month listing history, which makes the gate noise rather than confirmation, and the max ratio since the 2026-09-22 baseline was 0.53x. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 134.73, the 2026-05-27 post-listing low, no volume qualifier; 138.29 (2026-07-31 low) is the shelf just above it. (2) SOFT, stress-confirmed: two consecutive weekly closes below 151.16. NOT MET (spot 167.64, 10.9% above). Note spot sits right on the 50DMA (167.54) and below the 200DMA (179.50). VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "management": {
+    "promoter_group": "No single promoter -- confirmed via the FY27-Q1 BSE shareholding filing that Category (A) Promoter & Promoter Group is entirely blank/zero, not just informally 'widely held.' PE/strategic-backed cap table: Peak XV Partners 16.7%, PayPal 4.9%, Mastercard 4.3%, Temasek-linked MacRitchie Investments 5.8%, Alpha Wave Ventures 3.1%, Sofina 1.5% (all filed as 'Foreign Companies' under non-institutional, not FPI). Amrish Rau (CEO since 2020, MD & Chairman since 2025; founder of Citrus Pay, sold to PayU 2016) personally holds 2.29%; founder Lokvir Kapoor holds 1.62%.",
+    "track_record": "Rau has one prior successful exit (Citrus Pay -> PayU, 2016) but no long public-company track record at Pine Labs itself -- first full year as a listed-company CEO/Chairman. Company itself founded 1998 (Lokvir Kapoor, Rajul Garg, Tarun Upadhyay), so operating history predates current leadership by two decades.",
+    "governance_flags": [
+      "2026-09-21/22: Mastercard Asia/Pacific exiting its entire Pine Labs stake (49,724,182 shares, 4.31% as of Jun-2026) via a Citi-led block deal, floor price Rs179.50/share (~11.5% discount to the Rs202.71 09-22 baseline close), ~Rs892cr total. Books opened 09-21, closed 09-22 ~07:30 IST, trade expected 09-22 settling 09-23. Full strategic exit by one of the pre-IPO cap-table investors named in the FY27-Q1 shareholding baseline -- watch next filing for whether this drops Mastercard's 4.3% line to zero and who absorbs the block (early reports suggest institutional demand, not distress)."
+    ],
+    "last_reviewed": "2026-09-22"
+  },
+  "baseline_date": "2026-09-22",
+  "baseline_notes": "First tracker run. Pine Labs listed on NSE/BSE 2026-11-14 (10% listing-day premium), raised ~US$450m; IPO ticker PINELABS.NS / BSE 544606. Merchant payments/POS + BNPL + gift-card/loyalty fintech, ~30% of revenue from prepaid gift cards historically, shifting toward Digital Checkout Points subscription fees (29% of Q1 FY27 revenue per company commentary). Stock declined from the post-listing high (fib swing_high Rs284) to a Jul 2026 low (Rs134.73), then printed a Wyckoff Spring (2026-07-30, Rs139.51) and has since staged a genuine re-accumulation sequence: SOS 2026-09-08 (close Rs169.55) confirmed by a ~13% breakout candle 2026-09-11 through the Rs171 resistance that had capped the stock since May 2026, then BUEC 2026-09-10 retest. Now Rs202.71 (2026-09-22), above all DMAs (20/50/200), 20/50 DMA gap +7.89% (bullish stacking), no crossover event yet. VPOC sits well below current price (Rs153.02, price 32.5% above, POC holds only ~12% of period volume -- low-weight signal, flags this rally as extended vs the period's volume center of gravity). Fib: downtrend-anchored levels still dominant given the post-IPO decline (0.5 retrace = Rs209.36, 3.28% above current close -- nearest fib level, not yet reached). Two large post-IPO share-lock-in unlocks have already passed and are priced-in history, not live overhangs: the Nov 2025 anchor-investor lock-ins (~Dec 2025) and the larger 6-month pre-offer/promoter lock-in (~923.6m shares, ~80% of equity) that expired 2026-05-12 -- the latter reportedly triggered a post-expiry selloff/valuation-worry episode that likely explains part of the Jul 2026 low this Spring formed against. Q1 FY27 (Jun-2026 quarter, reported 2026-07-28/29): revenue Rs736.92cr (+19.6% YoY), PAT Rs19.57cr (+308.6% YoY off a weak base but -67% QoQ vs Q4 FY26's Rs59.36cr), adj. EBITDA Rs126cr (+4.1% YoY). Delivery % archive fetch failed both via update_run and update_delivery (NSE MTO archive 404 for today) -- no delivery baseline exists yet regardless (first run), report as unavailable this run and retry next session. No sector block set -- no clean listed peer set for Pine Labs' specific merchant-payments/POS/BNPL mix (Paytm is the closest listed comparable but a materially different business mix and is already tracked separately in this repo per paytm.json); revisit if a cleaner peer set emerges. Knowledge graph created 2026-09-22: stock_knowledge_graphs/pine-labs-value-domain.json (terminal node pine_labs_stock_value; see its README section for the summary -- no-promoter cap table / strategic-investor-exit-risk is the distinguishing structural node vs other tracked names). Analyst context (not scored, background only): MOFSL initiated/reiterated bullish (2026-09-21) citing India digital-payments tailwinds and multiple monetization levers, ~30% further upside cited in coverage -- treat as sentiment context per hard rules, never as a signal input.",
+  "results_history": [
+    {
+      "period": "Q1 FY27",
+      "result_date": "2026-07-28",
+      "revenue_cr": 736.92,
+      "revenue_yoy_pct": 19.64,
+      "pat_cr": 19.57,
+      "pat_yoy_pct": 308.55,
+      "stock_reaction_pct": null,
+      "note": "PAT growth is off a very weak Q1 FY26 base (Rs4.79cr); PBT flipped from a Rs4.84cr loss to Rs37.73cr profit YoY. QoQ PAT down 67% vs Q4 FY26's Rs59.36cr -- sequential softness not yet explained, watch for commentary in the next filed quarter."
+    }
+  ],
+  "sector_context": null
+}

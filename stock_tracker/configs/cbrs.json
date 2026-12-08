@@ -1,0 +1,27 @@
+{
+  "slug": "cbrs",
+  "display_name": "Cerebras Systems Inc.",
+  "yf_ticker": "CBRS",
+  "exchange": "NASDAQ",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/cbrs.db",
+  "knowledge_graph": "stock_knowledge_graphs/cerebras-growth-prospects-domain.json",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "news_queries": [
+    "Cerebras news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "Cerebras CBRS stock",
+    "Cerebras OpenAI OR inference contract OR G42",
+    "Cerebras lock-up expiry OR insider selling OR Form 144"
+  ],
+  "watch_level": 160.81,
+  "watch_level_label": "2026-06-25 post-IPO selling-climax low (21.4M/18.4M vol on 06-24/25) -- floor of the 3-month range; 10-02 close 166.43 is 3.5% above it",
+  "invalidation_trigger": "TWO TIERS, volume is evidence not a gate. (1) SOFT: two consecutive weekly closes below 160.81 (06-25 SC low) = the post-IPO range failed, markdown resumes. A single undercut that reclaims the range inside a week is a Spring candidate, not a failure. (2) HARD: any weekly close below ~145 (about 10% under the SC low; no structure exists below 160.81 since the 05-14 listing, so this is a placeholder to re-anchor once price prints one).",
+  "baseline_date": "2026-10-02",
+  "baseline_notes": "Config created 2026-10-05. IPO priced $185 on 2026-05-14, opened $350, high $386.34 day one, so the whole tape is 98 sessions old: no 100/200DMA, no quarterly history in the DB. Shape: a day-one blow-off then markdown to a selling climax at $160.81 (06-25, 2-3x volume), automatic rally to $220.57 (06-29) and a later high of $265.63 (08-12, 11.3M), then a $161-265 range. The 09-30 to 10-02 leg broke under the $185 IPO price on 12-14M shares a day (1.7-2.0x the 20d avg), triggered by a report that OpenAI's GPT-6.1 Sol Ultrafast tier runs on Nvidia GPUs, not Cerebras, plus a 396k-share COO Form 144 (09-29). thesis_mode is accumulation_watch because the range sits after a markdown, but it is unproven: the supply on the retest is heavy, and the IPO lock-up expires at the earlier of 6:00 ET on the 2nd trading day after Q3 earnings (est. 10-30 to 11-02) or 11-09, a known supply overhang. Delivery %, shareholding and F&O don't apply (US listing); FINRA short volume is the stand-in, context only. No sector block yet: the obvious peers (NVDA, AMD, Groq is private) differ in scale; add one once a clean benchmark is chosen.",
+  "next_watch_dates": {
+    "q3_earnings_est": "2026-10-30",
+    "lockup_expiry_latest": "2026-11-09"
+  }
+}

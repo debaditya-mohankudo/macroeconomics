@@ -1,0 +1,842 @@
+{
+  "concepts": {
+    "announcement-classifier-decision-log": {
+      "confidence": 0.7,
+      "contracts": [
+        "classify_announcements(slug, items, threshold=0.8) validates each agent-labelled item against DECISION_SCHEMA (category/sentiment mirror news_events CHECK enums; thesis_effect, materiality, confidence 0-1), and returns {inserted, duplicates, needs_review, skipped_seen}; the MCP wrapper adds status and the schema.",
+        "Only items valid and >= threshold are passed to news_tools.insert_news_events (dedup is reused, not reimplemented); every decision except seen-skips is logged to classifier_decisions in mcp_tool_log.db."
+      ],
+      "created_at": "2026-09-21T00:00:00.000000+00:00",
+      "description": "Keyless typed gate for skill Step 3: the session agent supplies labels, the tool owns schema, validation, confidence gating, insert and a calibration trail (human_override / price_ret_* empty for later back-fill).",
+      "evidence": [
+        "stock_tracker/utils/announcement_classifier.py:classify_announcements",
+        "stock_tracker/utils/announcement_classifier.py:validate_item",
+        "stock_tracker/mcp_server.py:classify_announcements"
+      ],
+      "invariants": [
+        "needs_review and invalid URLs are never passed to insert_news_events, because it marks every URL it receives as seen -- doing so would stop them being re-judged next run.",
+        "Validation is per item; one malformed item never fails the batch.",
+        "classifier_decisions is a new table in mcp_tool_log_schema.sql (reaches existing DBs via CREATE IF NOT EXISTS on init_tool_log_db); thesis_effect/materiality live only there, not in news_events."
+      ],
+      "last_validated": "2026-09-21T00:00:00.000000+00:00",
+      "module": "stock_tracker/utils/announcement_classifier.py",
+      "name": "announcement-classifier-decision-log"
+    },
+    "bhavcopy-backfill-loop": {
+      "confidence": 0.8,
+      "contracts": [],
+      "created_at": "2026-10-01T02:19:06.943433+00:00",
+      "description": "Paced, resumable backfill of NSE's UDiFF F&O bhavcopy archive into graph_metrics' node_metrics, giving nifty_futures_basis and option_chain_positioning the cross-session depth a calibrated threshold needs (the store held 2 sessions before this; 2025-01-01..2026-09-30 is 431). Three phases: plan (pure calendar validation, no network), resume (skip terminal outcomes already recorded), fetch (paced, bounded retries, circuit breaker). Parsing is NOT new code -- each session's bytes go to graph_metrics.load_bhavcopy; only the loop is here. CLI: plan / run / status / distribution.",
+      "evidence": [
+        "stock_tracker/utils/bhavcopy_backfill.py:plan",
+        "stock_tracker/utils/bhavcopy_backfill.py:fetch_session",
+        "stock_tracker/utils/bhavcopy_backfill.py:backfill",
+        "stock_tracker/utils/bhavcopy_backfill.py:distribution",
+        "stock_tracker/utils/bhavcopy_backfill.py:CircuitBreakerTripped",
+        "tests/test_graph_metrics_bhavcopy.py"
+      ],
+      "invariants": [
+        "The HTTP status is read as DATA, not inferred from an exit code: fetch_session runs curl WITHOUT -f, with -o <file> -w '%{http_code}'. This is the whole reason update_run._fetch_bytes_via_curl is not reused despite sharing the URL template -- its -f collapses an HTTP 404 and a dropped connection into the same exit 56, and those two need opposite handling (one date is done, the other must be retried).",
+        "A 404 is terminal ONLY for a date that has already settled. NSE publishes post-close (~18:00 IST), so a 404 on today's session records the non-terminal `not_yet_published`, which is also NOT counted as a failure and so cannot trip the breaker. Treating every 404 as terminal permanently retires the newest session on the first run of any day -- observed live on 2026-10-01, before the distinction existed.",
+        "The plan phase runs should_skip over the WHOLE range before the first network call, so an unsupported year (trading_calendar has no NSE_HOLIDAYS_2024, and raises for any year > YEAR) is refused by name up front rather than 200 sessions in. EARLIEST = 2025-01-01 names that floor.",
+        "Every attempted date writes a backfill_progress row (published | holiday_404 | not_yet_published | calendar_skip | failed), so a gap in node_metrics is always explained by a row rather than being silent. The table lives in graph_metrics.db on the same connection as node_metrics -- no second DB to keep in sync -- and is keyed (feed, as_of) so a future backfill of a different NSE archive cannot collide.",
+        "Zips are NOT persisted by default (431 x ~1.2MB); each session streams to a temp file NAMED EXACTLY as NSE names it. The name, not the path, is load-bearing: load_bhavcopy derives `source` from path.name, and that deterministic per-session string is what makes a re-run an INSERT OR REPLACE over the same primary key instead of a duplicate row.",
+        "`fetch` is an injectable parameter so the loop's branching -- 404 vs fault, retry, breaker, resume -- is tested without network or subprocess mocks (tests/test_graph_metrics_bhavcopy.py)."
+      ],
+      "last_validated": "2026-10-01T02:19:06.943465+00:00",
+      "module": "stock_tracker/utils/bhavcopy_backfill.py",
+      "name": "bhavcopy-backfill-loop",
+      "related": [
+        "fno-positioning-signal",
+        "trading-calendar-expiry-day-check"
+      ]
+    },
+    "chart-tools-sr-charting": {
+      "confidence": 0.8,
+      "contracts": [
+        "draw_sr_chart(plt_target, df, levels, ticker) is the shared drawing sequence, parameterized on any plotext-compatible target (the plain plotext module, or a textual-plotext widget's .plt) -- both render_terminal_chart (MCP path) and tui.py (TUI path) call it rather than duplicating candlestick/hline/title/theme calls",
+        "analyze_sr_chart(ticker, period, interval, db_path) computes levels/phase/narrative and persists to chart_analysis.db but does not render or save an image -- for callers (the TUI) that draw the chart themselves via draw_sr_chart onto their own plt-like target",
+        "S/R levels are auto-detected bands, never manually overridden",
+        "Persists to ~/project-companion/data/chart_analysis.db (index_price_history, index_sr_levels, index_chart_analysis tables), not the per-stock schema.sql DBs"
+      ],
+      "created_at": "2026-08-22T05:50:09.616029+00:00",
+      "description": "Generic S/R-annotated candlestick chart + narrative generator for any yfinance ticker/index, backed by a shared cross-ticker DB (schema/chart_analysis_schema.sql), separate from per-stock position DBs. Has two callers: the one-shot MCP tool (plot_sr_chart, prints+saves PNG) and stock_tracker/tui.py's interactive Textual app (analyze_sr_chart + draw_sr_chart, no PNG, renders into a textual-plotext widget for retype-and-rerun iteration).",
+      "evidence": [
+        "stock_tracker/utils/chart_tools.py:classify_phase",
+        "stock_tracker/utils/chart_tools.py:build_narrative",
+        "stock_tracker/utils/chart_tools.py:draw_sr_chart",
+        "stock_tracker/utils/chart_tools.py:analyze_sr_chart",
+        "stock_tracker/mcp_server.py:plot_sr_chart",
+        "stock_tracker/tui.py:ChartApp.run_chart"
+      ],
+      "invariants": [
+        "build_narrative() currently emits only a generic current-phase snapshot template, NOT a multi-era historical narrative matching docs/niftyIT-chart-analsyis.md's style -- known gap, follow-up needed",
+        "Auto-detected levels are bands/clusters, not exact single prices, and may omit levels outside the fetched period window (e.g. all-time-high zones beyond a 3y period)",
+        "tui.py's TUI path only accepts ticker as retypeable input -- period/interval stay fixed at analyze_sr_chart's defaults (3y/1wk), never exposed to the user (task:43608c31's open question on this was never resolved, just left at 'ticker only')"
+      ],
+      "last_validated": "2026-08-22T06:09:54.298851+00:00",
+      "module": "stock_tracker/utils/chart_tools.py",
+      "name": "chart-tools-sr-charting"
+    },
+    "cross-graph-backbone-builder": {
+      "confidence": 0.8,
+      "contracts": [
+        "python3 scripts/build_backbone.py rewrites the backbone; --check exits 1 when the committed file differs from a fresh build; --stats prints coverage and writes nothing",
+        "node pick per graph = terminal outcome, native node reaching the most other graphs within 3 hops, most-connected remaining native node; an id is used by one graph only",
+        "edge origins: derived (1-3 hop path existing in the source graphs, relation transmits_to), curated (from scripts/backbone_curated_edges.json), overlap (each graph to its 2 most-overlapping peers by shared-id count, relation shares_drivers_with, low confidence, only for pairs with no other edge)",
+        "any two graphs are linked by at most PAIR_CAP=3 edges; when trimming, curated first, then derived by fewer hops and higher confidence, then overlap"
+      ],
+      "created_at": "2026-09-30T16:47:07.261146+00:00",
+      "description": "Rebuilds ontology/cross-graph-backbone-domain.json, one overview graph of all ontology/ and stock_knowledge_graphs/ graphs: three picked nodes per graph (every node an external_plug naming its owner file) linked by derived, curated and overlap edges. Dev/reference tooling only; nothing in the MCP server or skills imports it.",
+      "evidence": [
+        "scripts/build_backbone.py:Backbone",
+        "scripts/build_backbone.py:main",
+        "scripts/backbone_curated_edges.json",
+        "ontology/taxonomy.json"
+      ],
+      "invariants": [
+        "ids defined natively in 2+ stock_knowledge_graphs files are never picked and never passed through, because merge_graphs fuses them across unrelated companies",
+        "curated links are used only when both endpoints are in the current pick; unused ones are reported and stay in the JSON, never deleted",
+        "output must not depend on set or hash order: ties break on a stable key, so --check is stable across PYTHONHASHSEED",
+        "every relation used must exist in ontology/taxonomy.json; the output's relation_types block is the verbatim subset its edges use",
+        "after a rebuild, run merge_graphs.py --validate over the full ontology/*.json + stock_knowledge_graphs/*.json set and update the backbone entry (counts) in ontology/README.md"
+      ],
+      "last_validated": "2026-09-30T16:47:07.261589+00:00",
+      "module": "scripts/build_backbone.py",
+      "name": "cross-graph-backbone-builder",
+      "related": [
+        "ontology-graph-tooling"
+      ]
+    },
+    "db-bootstrap-and-prior-state-baseline": {
+      "confidence": 0.8,
+      "contracts": [
+        "load_config(slug) reads stock_tracker/configs/<slug>.json (canonical location in this repo, not ~/project-companion/data/) and raises FileNotFoundError if missing.",
+        "init_db(db_path) expands ~, creates parent dirs, applies schema.sql idempotently (CREATE TABLE IF NOT EXISTS-style), and returns an open connection.",
+        "read_prior_state(db) returns the latest row (as dict, {} if none) from every tracked table -- this is the baseline every later Step in a /stock-tracker run diffs against.",
+        "read_prior_state(db) returns the latest row (as dict, {} if none) from every tracked table -- the baseline every later Step diffs against. Keys include prior_fno (fno_data, ordered by date) as of task:9f87a362.",
+        "init_db(db_path) applies schema.sql idempotently (CREATE TABLE IF NOT EXISTS). A new table like fno_data appears automatically on the next run for every existing per-stock DB; a new COLUMN on an existing table would NOT (needs an explicit ALTER), but fno_data was added whole so no migration was required."
+      ],
+      "created_at": "2026-08-11T00:00:00.000000+00:00",
+      "description": "db_init.py bootstraps a tracked stock's SQLite DB from schema.sql and reads back the latest row per table as the prior-state baseline for a run. Ordering column choice matters: quarterly_results/sector_forecasts order by quarter (not report_date, frequently NULL) now that quarter strings are canonicalized so string ORDER BY sorts chronologically.",
+      "evidence": [
+        "stock_tracker/utils/db_init.py:load_config",
+        "stock_tracker/utils/db_init.py:init_db",
+        "stock_tracker/utils/db_init.py:read_prior_state",
+        "schema/schema.sql:fno_data",
+        "schema/schema.sql:short_volume"
+      ],
+      "invariants": [
+        "quarterly_results/sector_forecasts must order by `quarter`, never report_date, because report_date is frequently NULL and quarter is always populated",
+        "quarterly_results/sector_forecasts must order by quarter, never report_date, because report_date is frequently NULL and quarter is always populated.",
+        "fno_data only ever holds rows for F&O-eligible configs (cfg['fno']); for every other slug prior_fno stays {} permanently, which is correct, not a gap.",
+        "short_volume (added whole, 2026-09-15) appears on every existing DB via init_db's idempotent schema apply, but read_prior_state does NOT expose it (no prior_short_volume key) -- write_short_volume reads its own trailing rows directly, so nothing needs it in the prior-state dict. Only US-listed configs ever hold rows."
+      ],
+      "last_validated": "2026-09-15T03:50:56.030292+00:00",
+      "module": "stock_tracker/utils/db_init.py",
+      "name": "db-bootstrap-and-prior-state-baseline",
+      "related": []
+    },
+    "fed-turing-reader": {
+      "confidence": 0.8,
+      "contracts": [
+        "Takes the export JSON path, evidence as node=0/1, and optional --target/--chains/--iters; prints P(target HIGH) per chain plus mean and range.",
+        "Errors on an evidence node not in the export."
+      ],
+      "created_at": "2026-11-10T23:51:20.708144+00:00",
+      "description": "Standalone Turing.jl reader for the factor_graph.py build -o export. Samples the unnormalised factor product with Gibbs/MH, so cycles are not cut and the target equals factor_graph.py check. Interval is the spread across independent chains.",
+      "evidence": [
+        "scripts/julia/fed_turing.jl",
+        "scripts/factor_graph.py"
+      ],
+      "invariants": [
+        "Does not modify factor_graph.py or the ontology JSON; nothing in the repo imports it.",
+        "Point estimates match factor_graph.py check within 0.001 (11-10 evidence); it adds no point estimate beyond BP+Gibbs. Edge-weight uncertainty would need the cf27b6fa calibration sidecar."
+      ],
+      "last_validated": "2026-11-10T23:51:20.708648+00:00",
+      "module": "scripts/julia/fed_turing.jl",
+      "name": "fed-turing-reader",
+      "related": [
+        "ontology-factor-graph-inference"
+      ]
+    },
+    "fill-market-tiles": {
+      "confidence": 0.8,
+      "contracts": [
+        "Each tile in dashboards/market-signals/templates/tiles.json maps 1:1:1 to a graph file and its watch_next row, keyed by the graph file basename.",
+        "Value, date and Fresh/Stale pill come from wn.read(<graph>); a row with no `tile` object renders 'No `tile` object in watch_next yet' rather than erroring.",
+        "dxy additionally reads the watch_next field tile_funding via the tile's `extra` spec."
+      ],
+      "created_at": "2026-11-11T06:49:34.903397+00:00",
+      "description": "Fills the Market Signals dashboard tiles from each source graph's watch_next row. Loading and the staleness rule live in stock_tracker/utils/market_tiles.py, shared with the datasheet script and the TUI.",
+      "evidence": [
+        "scripts/fill_market_tiles.py:main",
+        "ontology/market-signals-dashboard-domain.json",
+        "stock_tracker/utils/market_tiles.py:load_tile",
+        "stock_tracker/utils/market_tiles.py:staleness",
+        "stock_tracker/market_tui.py:MarketApp",
+        "tests/test_market_tiles.py"
+      ],
+      "invariants": [
+        "Only `takeaway` (tiles.json) and the artifact_page.tmpl layout are not sourced from watch_next.",
+        "Refresh cadence is not stored in tiles.json; it lives as prose in each run skill, and fed-hike and ai-rotation have no authored cadence.",
+        "Each tile has its own stale_days in tiles.json; STALE_DAYS=3 is only the default.",
+        "A date that is missing, invalid or in the future is No data, never Fresh.",
+        "The TUI renders all watch_next text with markup off and writes nothing.",
+        "Every renderer reads the watch_next `tile` object only through market_tiles.tile_data, so a malformed field never stops publishing; the fill script warns on stderr, and also when a tile is dated from updated/session instead of as_of."
+      ],
+      "last_validated": "2026-11-26T05:30:31.522094+00:00",
+      "module": "scripts/fill_market_tiles.py",
+      "name": "fill-market-tiles",
+      "related": []
+    },
+    "fno-positioning-signal": {
+      "confidence": 0.8,
+      "contracts": [
+        "fetch_fno_oi uses http_get then _fetch_bytes_via_curl (binary-safe curl, NOT text-mode _fetch_via_curl -- the payload is a zip). Raises ValueError when the symbol has no STF row (not F&O-listed, or file not published yet).",
+        "'near-month' = min(XpryDt) among the symbol's STF rows. price_chg_pct is the near-month future's own ClsPric vs PrvsClsgPric (self-contained in the one file, not spot from price_history). fut_oi_chg_pct = ChngInOpnIntrst / (OpnIntrst - ChngInOpnIntrst). PCR = sum(PE OpnIntrst)/sum(CE OpnIntrst) over near-month strikes.",
+        "buildup_label (_classify_buildup): price+/OI+ = long_buildup, price-/OI+ = short_buildup, price+/OI- = short_covering, price-/OI- = long_unwinding; |move| < _FNO_BUILDUP_DEADBAND_PCT (0.1) on either axis => 'flat'. schema CHECK constraint enforces this set.",
+        "update_fno is STANDALONE -- update_run() never calls it (unlike update_delivery, which IS folded into update_run). The skill invokes the update_fno tool directly at Step 2c and only when cfg['fno'] is true; the tool returns status 'error' for a non-fno config.",
+        "fno_data is written every run (one new daily point, like delivery_data), stores derived pcr_oi + pcr_prev only (not raw CE/PE OI totals). read_prior_state exposes it as prior_fno."
+      ],
+      "created_at": "2026-09-09T07:59:45.234525+00:00",
+      "description": "Skill Step 2c: near-month F&O positioning for F&O-eligible configs (cfg['fno'] == true). fetch_fno_oi(symbol, target_date) downloads NSE's daily UDiFF F&O bhavcopy (zipped CSV, https://nsearchives.nseindia.in/content/fo/BhavCopy_NSE_FO_0_0_0_<YYYYMMDD>_F_0000.csv.zip), takes the earliest-expiry STF row as near-month, and returns fut OI + OI-change %, the future's own close-vs-prevclose %, a 4-way buildup_label, and near-month PCR(OI). update_fno(db, symbol, prior_fno_rows) writes one fno_data row per run. The update_fno MCP tool wraps it, parsing the NSE symbol from cfg['nse_url'] via nse_fno_symbol(cfg). Contradiction-detector only: feeds the drag-only fno_positioning weighted input and a manual Step 6 ALERT row; never lifts the Step 6b score.",
+      "evidence": [
+        "stock_tracker/utils/update_run.py:fetch_fno_oi",
+        "stock_tracker/utils/update_run.py:update_fno",
+        "stock_tracker/utils/update_run.py:nse_fno_symbol",
+        "stock_tracker/utils/update_run.py:_classify_buildup",
+        "stock_tracker/utils/update_run.py:_fetch_bytes_via_curl",
+        "stock_tracker/mcp_server.py:update_fno",
+        "schema/schema.sql:fno_data",
+        "stock_tracker/utils/bhavcopy_backfill.py:backfill"
+      ],
+      "invariants": [
+        "Only the post-Jul-2024 UDiFF bhavcopy format is handled -- the tracker only ever fetches the effective trading day's file, never a historical one, so the legacy fo<DDMMYYYY>bhav.csv layout is unreachable and there is no backfill path (unlike delivery %).",
+        "'aggressive counter-thesis buildup' is a skill-judgment threshold in docs/methodology/20-signals.md Step 2c prose (~|price_chg_pct|>=1% and |fut_oi_chg_pct|>=3-5%), NOT a constant in the tool -- the tool emits raw numbers + the naive 4-way label only.",
+        "The 9 F&O-eligible configs (tcs, infy, coforge, hdfcbank, itc, bajaj_finance, polycab, godrej_consumer, boschltd) carry \"fno\": true; every other config omits it and Step 2c is skipped silently, same discipline as the sector block.",
+        "Only the post-Jul-2024 UDiFF bhavcopy format is handled. fetch_fno_oi CAN fetch a historical session -- target_date: date = None merely DEFAULTS to effective_trading_date() -- so this is a caller convention (the tracker only ever asks for the effective trading day), not a capability limit. The archive itself is deep: a plain cookieless GET of the 2025-01-02 file returns HTTP 200. A backfill path does therefore exist and is implemented, but NOT through this function: stock_tracker/utils/bhavcopy_backfill.py reuses only the URL template and hands raw bytes to graph_metrics.load_bhavcopy, because fetch_fno_oi returns a parsed per-symbol dict and still picks its expiry with min(XpryDt) -- the settling-contract bug ef89274 fixed in load_bhavcopy and never fixed here. The pre-Jul-2024 legacy fo<DDMMYYYY>bhav.csv layout stays unreachable for a second reason: trading_calendar.should_skip raises on any 2024 date, so the backfill's range floor is 2025-01-01.",
+        "fetch_fno_oi's min(XpryDt) near-month rule is a KNOWN divergence from graph_metrics.load_bhavcopy, which takes the nearest expiry STRICTLY AFTER TradDt. On an expiry day min(XpryDt) is a contract converging to settlement, so fetch_fno_oi's reading is mechanical rather than positional that day. Not fixed here because Step 2c is drag-only and judgment-gated; the graph store, which calibrates thresholds against a cross-session series, could not tolerate it."
+      ],
+      "last_validated": "2026-10-01T02:18:48.582060+00:00",
+      "module": "stock_tracker/utils/update_run.py",
+      "name": "fno-positioning-signal",
+      "related": [
+        "update-run-confidence-signals",
+        "mcp-server-wraps-mechanical-steps-error-safe",
+        "trading-calendar-expiry-day-check"
+      ]
+    },
+    "graph-explore-networkx": {
+      "confidence": 0.8,
+      "contracts": [
+        "default file set is every graph under ontology/ + stock_knowledge_graphs/; --files narrows it and is accepted before OR after the sub-command (shared parent parser)",
+        "merge is load-order independent: each (u, v) pair keeps every distinct (relation, sign, source) under g[u][v]['edges'] (none dropped; neighbors/paths print each); g[u][v]['interval'] is the hull of every source's edge_interval, g[u][v]['sign'] is derived from it, and g[u][v]['conflict'] lists (source, sign) when sources disagree, so a conflicting pair reads ± and paths/loops name it",
+        "edge interval convention (CONFIDENCE_BANDS, one constant): + -> [a,b], - -> [-b,-a], ± -> [-b,b] with (a,b) = high (0.7,1.0) / medium (0.4,0.7) / low or missing (0.1,0.4); a path/loop interval is the interval product of its edges, net sign + if lo>0, - if hi<0, else ± (equals the product-of-signs rule for single-source definite signs). Magnitudes are a ranking convention only, computed at load, never written to graph JSON",
+        "node label/category/definition come from the owner graph: a native (non-external_plug) definition beats a stub; among natives the file a loaded stub names in external_plug wins, else ontology/ > accounting-fundamentals > *-sector-signal > company graph, then file name; an id only referenced by edges stays dangling=True",
+        "node ids referenced only by an edge are added as dangling nodes rather than dropping the edge",
+        "default file set is DEFAULT_GLOBS = ontology/*-domain.json + stock_knowledge_graphs/*-domain.json (narrowed from *.json on 2026-09-14 so ontology/taxonomy.json is never loaded as a graph); --files narrows it and is accepted before OR after the sub-command (shared parent parser)"
+      ],
+      "created_at": "2026-09-08T06:15:01.023067+00:00",
+      "description": "Analytical counterpart to merge_graphs.py: loads the graph JSON into a networkx.DiGraph and answers signed-path / reachability / cycle questions across graphs that share external_plug node ids (the BoJ-hike -> FII-flows -> India-equity transmission chain is the motivating case). Sub-commands: paths (every signed simple path, not just shortest), blast (up/downstream reachable set), neighbors (sign-aware --trace), loops (bounded simple cycles). Adds networkx>=3.6 to pyproject deps.",
+      "evidence": [
+        "scripts/graph_explore.py:cmd_paths",
+        "scripts/graph_explore.py:cmd_loops",
+        "scripts/graph_explore.py:path_sign",
+        "scripts/graph_explore.py:load_into_graph",
+        "scripts/graph_explore.py:_owner_definition"
+      ],
+      "invariants": [
+        "cmd_loops MUST pass length_bound to nx.simple_cycles — unbounded enumeration is exponential and does not terminate on the ~1069-node / ~2550-edge full merged graph",
+        "--through restricts the cycle search to descendants(n) & ancestors(n) before enumerating, otherwise even bounded search is slow"
+      ],
+      "last_validated": "2026-09-13T20:53:11.896870+00:00",
+      "module": "scripts/graph_explore.py",
+      "name": "graph-explore-networkx",
+      "related": [
+        "ontology-graph-tooling"
+      ]
+    },
+    "graph-metrics-store": {
+      "confidence": 0.8,
+      "contracts": [
+        "load_market resumes each metric from the day after its newest stored as_of (60 days back when cold); a metric already current makes no fetch, where \"current\" is bounded by the ticker's last SETTLED session (_settled_through), not by today -- a ticker stored through yesterday's close resumes at today, and during today's open session there is nothing storable left, so yfinance must not be called at all. It answers an inverted window with \"possibly delisted; no price data found\", which reads like a broken feed. The same bound applies to the FRED -> yfinance fallback leg, which still hands off to Safari even when it skips the fetch. A failed leg or a ticker with no data is returned in report['failed'], never dropped. fetch_yf / fetch_fred / now are injectable, and `now` is the loader's ONLY clock: the wall date (_wall_date -- the cold-store anchor and the cap on a ticker _settled_through cannot bound) and the settled-session bound both derive from it, so a pinned `now` fully determines the fetch window instead of mixing a pinned session clock with date.today(). load_us_macro's ACM resume and load_etf_premium read the same clock.",
+        "--json (global flag, before the subcommand): the subcommand prints exactly one line, one JSON object, last on stdout -- `mac graph_metrics` parses that line. Every object has `cmd`; writes carry `rows` (count written); series returns `points` + `stored_elsewhere`, freshness `expected` + `stale_count` + `entries` (never `rows`, which always means a count); latest always has `as_of` (null on an empty graph) and `nodes`; loader `latest` is {key: {as_of?, value}}; `safari` is null or {series, navigate, js, poll}, after which the caller saves the polled JSON and runs ingest-fred. A command that raises prints {\"cmd\", \"error\"} and exits 1 instead of a traceback. Without --json the text output is unchanged.",
+        "Ownership: a node has exactly one owner, resolved registered owner (node_owner) > PLUG_NODES -> us-macro > first graph that wrote it. Graph membership cannot name an owner (most nodes sit in 2-20 ontology graphs), and a later --graph-file hint never moves a registered node. set/record take no graph for a known node, and reject a metric the node has never stored unless --new-metric is passed.",
+        "Metric aliases map to one canonical name on write and read (usdjpy_close and close -> usdjpy, us_10y_par -> par_10y, us10y_live -> y10; oldest name wins).",
+        "get node_id [metric] [--as-of] and series read a node's history without a graph. latest/freshness for a graph also include nodes its JSON defines but another graph owns (fed-hike still sees hy_oas).",
+        "Legacy graph_file-keyed DBs migrate on open into the node-keyed shape, keeping every row and writing a backup (graph_metrics.db.bak-pre-node-keyed) first; node_owner is seeded from existing rows (single graph, else us-macro).",
+        "freshness omits per-contract futures metrics (CONTRACT_METRIC) whose expiry is before the expected session, from rows and stale_count; include_expired=True / --include-expired restores them, series is unaffected, and an expiry-day contract stays listed",
+        "every CLI --graph-file goes through graph_path: bare filename, repo-relative or absolute resolve to the stored name; an unknown graph is an error, never an empty result",
+        "cadence_for(con, node_id, metric) resolves cadence by precedence: a metric_cadence row (written by `set`/`record --cadence`) > the first CADENCE_RULES (node regex, metric regex) fullmatch > inference from the median gap between stored as_of dates (needs >= 3 dates). Nothing matching yields (None, 'none'), which is reported, never silently treated as declared daily.",
+        "freshness(con, graph_file=None, today=None) returns one row per (graph_file, node_id, metric) at its newest as_of with row count, source, confidence, `cadence` (daily|weekly|monthly|quarterly|event|None), `cadence_source` (declared|inferred|none) and `stale` = overdue for that cadence: daily (and undeclared None) when as_of < the last NSE session before `today`; weekly/monthly/quarterly when today - _period_end(as_of) exceeds the series' LAG_RULES days or OVERDUE_DAYS (10/45/135); event never. `today` is injectable.",
+        "set-cadence (CLI, `mac graph_metrics set_cadence`) declares a stored series' cadence without writing a value and rejects an unknown series; freshness --cadence-report lists declared cadences that disagree with inference.",
+        "Loader HTTP goes through stock_tracker/utils/fetch.py:http_get (httpx2, redirects followed, non-2xx raises, timeout required, headers per site). It adds no User-Agent: FRED stalls a browser one. load_etf_premium fetches the mfapi NAV histories in threads; fetch_nav must be thread-safe and must not touch the sqlite connection."
+      ],
+      "created_at": "2026-10-02T13:24:32.394797+00:00",
+      "description": "Node-keyed metric store (node_metrics in graph_metrics.db, keyed node_id/metric/as_of/source) behind the ontology graphs' loaders, freshness and series reads.",
+      "evidence": [
+        "stock_tracker/utils/graph_metrics.py:load_market",
+        "stock_tracker/utils/graph_metrics.py:resolve_graph_file",
+        "stock_tracker/utils/graph_metrics.py:migrate_plugs",
+        "stock_tracker/utils/graph_metrics.py:PLUG_NODES",
+        "stock_tracker/utils/graph_metrics.py:US_OPEN_LIVE",
+        "stock_tracker/utils/graph_metrics.py:load_fii_flows",
+        "tests/test_graph_metrics_loaders.py",
+        "tests/test_graph_metrics_ai_capex.py",
+        "stock_tracker/utils/graph_metrics.py:freshness",
+        "tests/test_graph_metrics_freshness.py",
+        "stock_tracker/utils/graph_metrics.py:run_command",
+        "stock_tracker/utils/graph_metrics.py:_print_text",
+        "tests/test_graph_metrics_cli.py",
+        "stock_tracker/utils/graph_metrics.py:node_owner",
+        "stock_tracker/utils/graph_metrics.py:cadence_for",
+        "stock_tracker/utils/graph_metrics.py:CADENCE_RULES",
+        "stock_tracker/utils/graph_metrics.py:set_cadence"
+      ],
+      "invariants": [
+        "Tickers in `live` (Europe, CME futures at the US premarket) never store today's bar, where \"today\" is the injected clock's date, not the machine's: an in-progress bar is not a close. A premarket level is stored through record() with a timestamped source so pre- and post-print levels are separate rows.",
+        "source is part of the primary key: two feeds for the same node/day are both kept. FRED rows are source fred:<id> (primary); the yfinance 10y/30y fallback is yfinance:^TNX/^TYX (secondary) and only exists for those two. Every other FRED series has no fallback, so a FRED outage leaves it empty.",
+        "The fii-flows graph's rows are the same fii_dii.db capture remapped onto its own node ids; the capture itself (fii_dii.py refresh/oi) stays the only irreversible step and the store adds no capture.",
+        "main() = run_command(con, args) -> report dict, rendered by either _print_text or json.dumps. Both modes read the one report, so the text and JSON forms cannot drift; add a subcommand by extending run_command and _print_text, never by printing inside run_command.",
+        "Loaders must not print to stdout: under --json the wrapper takes the LAST stdout line as the result, so stray prints are tolerated only before it, and a print after the report would break `mac graph_metrics`.",
+        "PLUG_NODES (funds rate, yields, real 10y, ACM term premium, dollar, crude, gold) are owned by US_MACRO in node_owner; migrate_plugs(con, src) reassigns ownership. Since storage is node-keyed there is no per-graph copy to split, so the old silent-empty series failure (rows stored under another graph_file) can no longer occur.",
+        "Cadence is per (node_id, metric), never per ontology node. The `_close`/`_volume` -> daily rule is first in CADENCE_RULES so a node-wide '.*' rule cannot silence a price series.",
+        "_period_end treats an as_of on day 1 of a monthly/quarterly series as period-start dating (FRED) and moves it to period end; other dates are taken as the period end. Series published later than the default need a LAG_RULES entry."
+      ],
+      "last_validated": "2026-12-03T00:45:01.180217+00:00",
+      "module": "stock_tracker/utils/graph_metrics.py",
+      "name": "graph-metrics-store",
+      "related": [
+        "bhavcopy-backfill-loop"
+      ]
+    },
+    "graph-run-preflight-injection": {
+      "confidence": 0.8,
+      "contracts": [
+        "Usage: graph_preflight.sh <graph-stem> <vault-note-pattern>; the stem maps to ontology/<stem>-domain.json",
+        "A third arg --plug-heads cuts the plug-status section to its date lines (used by weekly-india-signal)",
+        "scripts/stock_preflight.sh \"<slug> [extra]\" injects stock-tracker steps 0-1, next_step, live block, watch_next, vault notes, calendar, reminders; a bad slug lists configs and exits 0",
+        "Shared step/day/events helpers live in scripts/preflight_lib.sh"
+      ],
+      "created_at": "2026-12-04T21:41:54.790905+00:00",
+      "description": "Pre-flight output for a run skill (living graphs and /stock-tracker), injected into its SKILL.md at load time.",
+      "evidence": [
+        "scripts/graph_preflight.sh",
+        "skills/gold-price-action/SKILL.md",
+        "skills/fed-rate-hike-odds/SKILL.md",
+        "skills/dxy-rise-odds-signals/SKILL.md",
+        "skills/weekly-india-signal/SKILL.md",
+        "scripts/stock_preflight.sh",
+        "scripts/preflight_lib.sh"
+      ],
+      "invariants": [
+        "Always exits 0; a failed step prints FAILED so the skill still loads",
+        "Only `mac vault_log scan` writes (index refresh); every other step reads",
+        "SKILL.md calls it as ${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh: a ! command runs in the shell cwd, and a failed one aborts the whole skill",
+        "Output omits memory snippets (names, type, updated only; top 20 of all matches; bodies via mac memory get) and non-stale freshness rows (--stale-only)",
+        "Calendar is one line per event (start to the minute, title), every event kept",
+        "stock_preflight.sh never runs update_run; it only creates a missing DB and refreshes the vault_log index"
+      ],
+      "last_validated": "2026-12-04T22:11:30.328827+00:00",
+      "module": "scripts/graph_preflight.sh",
+      "name": "graph-run-preflight-injection",
+      "related": []
+    },
+    "mcp-server-wraps-mechanical-steps-error-safe": {
+      "confidence": 0.75,
+      "contracts": [
+        "Every @mcp.tool() catches its own exceptions and returns {\"status\": \"error\", ...} rather than letting the MCP call raise -- callers never need a try/except around a tool invocation.",
+        "update_run/update_delivery/sector_relative_strength/db_init_state all take a bare `slug` and internally resolve it via load_config()+CONFIG_DIR -- no config object is ever passed across the MCP boundary.",
+        "signal_weight_table() is the only tool that takes no args and touches no DB/network -- it returns the static Step 6b reference table so SKILL.md can point at a tool instead of re-transcribing weights as prose.",
+        "Every @mcp.tool() catches its own exceptions and returns {'status': 'error', ...} rather than letting the MCP call raise.",
+        "update_run/update_delivery/update_fno/sector_relative_strength/db_init_state all take a bare slug and resolve it via load_config()+CONFIG_DIR -- no config object crosses the MCP boundary.",
+        "update_fno(slug) (task:9f87a362) is standalone like update_delivery but, unlike it, is NOT also folded into update_run -- the skill calls it only at Step 2c and only for cfg['fno'] configs; it returns status 'error' for a non-fno config, a non-NSE config, or a symbol with no futures row. Its NSE symbol comes from nse_fno_symbol(cfg) parsing cfg['nse_url'], not from yf_ticker.",
+        "signal_weight_table() is the only tool that takes no args and touches no DB/network.",
+        "update_short_volume(slug, backfill_sessions=0) is the US-listed analogue of update_delivery: also folded into update_run for NYSE/NASDAQ configs, standalone for a re-fetch (backfill_sessions=0) or a backfill of N completed sessions (one FINRA Query API range request). Returns status 'error' for a config whose exchange is not in US_EXCHANGES."
+      ],
+      "created_at": "2026-08-11T00:00:00.000000+00:00",
+      "description": "mcp_server.py is a thin MCP-tool wrapper around stock_tracker.utils functions (db_init, update_run) plus the standalone Wyckoff analyzer. It covers the mechanical, deterministic portion of a /stock-tracker run -- news, sector context, shareholding, and thesis-checkpoint writes stay manual skill steps outside these tools (see each tool's docstring for its manual-fallback list).",
+      "evidence": [
+        "stock_tracker/mcp_server.py:db_init_state",
+        "stock_tracker/mcp_server.py:update_run",
+        "stock_tracker/mcp_server.py:update_delivery",
+        "stock_tracker/mcp_server.py:sector_relative_strength",
+        "stock_tracker/mcp_server.py:signal_weight_table",
+        "stock_tracker/mcp_server.py:update_fno",
+        "stock_tracker/mcp_server.py:update_short_volume"
+      ],
+      "invariants": [
+        "Tool docstrings are the canonical description of what's mechanical vs manual for each step -- SKILL.md should point at these rather than duplicating the boundary in prose."
+      ],
+      "last_validated": "2026-09-15T03:50:52.264664+00:00",
+      "module": "stock_tracker/mcp_server.py",
+      "name": "mcp-server-wraps-mechanical-steps-error-safe",
+      "related": []
+    },
+    "news-event-keyword-dedup": {
+      "confidence": 0.75,
+      "contracts": [
+        "insert_news_event(db, display_name, item) skips insert and returns inserted=False if url or headline exact-matches an existing row, or if >50% of its extracted keywords overlap another same-day row's keywords.",
+        "extract_keywords() lowercases, keeps only 4+ letter alpha tokens, strips a stopword list plus the display_name's own words, and returns them sorted+deduped -- so keyword-overlap comparison is order-independent and immune to the stock's own name dominating every match."
+      ],
+      "created_at": "2026-08-11T00:00:00.000000+00:00",
+      "description": "news_tools.py owns the deterministic dedup-and-insert half of skill Step 3 (news gathering): classifying a headline's category/sentiment and deciding which search results are worth fetching stay judgment calls for the web-search subagent; this module only decides whether an already-classified item is a duplicate of something already in news_events before inserting.",
+      "evidence": [
+        "stock_tracker/utils/news_tools.py:extract_keywords",
+        "stock_tracker/utils/news_tools.py:is_duplicate",
+        "stock_tracker/utils/news_tools.py:insert_news_event"
+      ],
+      "invariants": [
+        "Same-day keyword-overlap dedup only compares against rows with the same `date` -- a >50% keyword overlap on a different date does not count as a duplicate"
+      ],
+      "last_validated": "2026-08-11T00:00:00.000000+00:00",
+      "module": "stock_tracker/utils/news_tools.py",
+      "name": "news-event-keyword-dedup"
+    },
+    "ontology-factor-graph-inference": {
+      "confidence": 0.7,
+      "contracts": [
+        "build(g, ids) makes one variable per node (1 = HIGH/elevated in the node's own defined direction) and one factor per node with incoming edges over (child, *parents): P(child=1|parents)=sigmoid(sum w_i*sign_i*s_i/sqrt(k)), with w from edge confidence (high 2.0, medium 1.2, low 0.6). Root nodes get a flat 0.5 unary prior.",
+        "Evidence clamps a variable to 0/1 via a unary factor. `infer` and `check` take it from --evidence node=0|1 and/or --evidence-file (JSON {evidence: {node: {state, why}}}); the CLI flag overrides the file.",
+        "`check` compares BP marginals with Gibbs sampling on the same factors; on the Paytm graph mean |diff| is ~0.01-0.03, max ~0.06.",
+        "`backfill` fills base_price / ret_1d / ret_5d / ret_20d from yfinance closes (ticker from configs/<slug>.json yf_ticker); returns are measured from the last close on or before as_of, and a horizon stays NULL until enough later bars exist. Only rows with ret_20d NULL are revisited, so short horizons refresh on each backfill until the 20d bar lands.",
+        "backfill_outcomes catches an exception from ticker_for(slug) (e.g. FileNotFoundError -- a thematic-graph snapshot's slug has no stock_tracker/configs/<slug>.json, so no yf_ticker) and skips that slug's rows rather than aborting the whole backfill run; those rows stay NULL until a ticker exists for that slug.",
+        "`snapshot` stores (slug, as_of, evidence, target belief, all marginals, WEIGHT table) via stock_tracker/utils/factor_snapshots.py:record_snapshot; UNIQUE(slug, as_of, evidence_json, weights_json) (migrated 2026-09-22, task:cf27b6fa) makes re-running identical evidence under the same weights a no-op, but a re-run under different weights (e.g. a calibration fit's candidate table) inserts a new, comparable row instead of being silently ignored. as_of comes from --as-of, else the evidence file's as_of, else today."
+      ],
+      "created_at": "2026-09-21T12:24:41.223514+00:00",
+      "description": "Also runs against non-stock thematic/macro graphs under ontology/ (e.g. ai-capex-cycle-domain.json), not just per-company graphs in stock_knowledge_graphs/ -- pass --file to override the paytm default and --slug to override the auto-derived slug (first word of the filename, split on '-').",
+      "evidence": [
+        "scripts/factor_graph.py:build",
+        "scripts/factor_graph.py:bp",
+        "scripts/factor_graph.py:gibbs",
+        "stock_knowledge_graphs/paytm-net-read-evidence.json",
+        "stock_tracker/utils/factor_snapshots.py:record_snapshot",
+        "stock_tracker/utils/factor_snapshots.py:backfill_outcomes",
+        "schema/factor_snapshots_schema.sql",
+        "ontology/ai-capex-net-read-evidence.json",
+        "tests/test_factor_snapshots.py:test_backfill_skips_slug_with_no_ticker_instead_of_aborting",
+        "tests/test_factor_snapshots.py:test_record_is_not_deduped_across_different_weights",
+        "docs/factor_graph_calibration_design.md"
+      ],
+      "invariants": [
+        "Edges with sign ± are inert: weight 0, kept in the export, never used in inference. A node whose only parents are ± gets a flat prior.",
+        "Evidence flows backwards as well as forwards through factors, so unset upstream nodes (e.g. regulatory_standing, merchant_base) move; read those as inferred, not observed.",
+        "stock_knowledge_graphs/paytm-net-read-evidence.json is a dated hand-judged snapshot of watch_next.net_read, which is overwritten each run, so it goes stale and must be regenerated; its `skipped` map records nodes deliberately left unset (e.g. pat, to avoid double-counting earnings_power).",
+        "The graph has reflexive cycles, so the product of per-node conditionals is an unnormalised measure, not a proper Bayesian network; BP is approximate and outputs are for ranking direction and size of effects, not calibrated probabilities. The confidence-to-weight mapping is a guess, not fitted (task:cf27b6fa is designing a calibration fit against factor_snapshots' backfilled ret_5d).",
+        "weights_json on each snapshot row is the only record of which edge weights produced it; the UNIQUE key includes weights_json (as of 2026-09-22), so re-running the same (slug, as_of, evidence) under different weights lands a new row rather than colliding -- compare p_target across rows by filtering on weights_json, not by assuming one row per (slug, as_of, evidence)."
+      ],
+      "last_validated": "2026-11-10T23:52:17.907053+00:00",
+      "module": "scripts/factor_graph.py",
+      "name": "ontology-factor-graph-inference",
+      "related": [
+        "graph-explore-networkx",
+        "ontology-graph-tooling",
+        "fed-turing-reader"
+      ]
+    },
+    "ontology-graph-tooling": {
+      "confidence": 0.8,
+      "contracts": [
+        "merge_graphs(paths) -> dict: nodes deduped by id (variants[] keeps each source's wording), edges unioned and tagged by source file",
+        "all three scripts are read-only — none write back to the source JSON",
+        "--validate checks every edge endpoint resolves to a node id and every relation is defined, across the whole file set at once",
+        "--validate also runs validate_taxonomy(paths, --taxonomy [default ontology/taxonomy.json]) on input files in the taxonomy's directory (the taxonomy file itself excluded): relation wording == canonical and every declared relation used by an edge; category in node_categories; sign in +/-/±; a natively-defined shared id has one category across files; every external_plug definition cites a *-domain.json, and if that file is an input it must natively define the id",
+        "--validate also runs validate_taxonomy(paths, --taxonomy [default ontology/taxonomy.json]) on every input graph file (the taxonomy file itself excluded): relation wording == canonical and every declared relation used by an edge; category in node_categories; sign in +/-/±; a natively-defined shared id has one category across files; every external_plug definition cites a *-domain.json, and if that file is an input it must natively define the id",
+        "graph_explore.py backbone <node id | graph-name fragment | label fragment> [--depth N] [--why] reads ontology/cross-graph-backbone-domain.json only and lists the graphs to open, keeping causal (derived/curated) links apart from overlap-only ones",
+        "graph_explore.py default_files() excludes the backbone file, so paths / blast / neighbors / loops never see its edges"
+      ],
+      "created_at": "2026-09-08T06:14:52.110110+00:00",
+      "description": "The ontology/knowledge-graph JSON files (ontology/*-domain.json + stock_knowledge_graphs/*-domain.json) are read by standalone scripts in scripts/: merge_graphs.py, find_similar_terms.py, graph_explore.py, and build_backbone.py (the only one that writes: it regenerates ontology/cross-graph-backbone-domain.json).",
+      "evidence": [
+        "scripts/merge_graphs.py:merge_graphs",
+        "scripts/find_similar_terms.py:find_similar",
+        "scripts/graph_explore.py:load_into_graph",
+        "scripts/merge_graphs.py:validate_taxonomy",
+        "ontology/taxonomy.json",
+        "scripts/graph_explore.py:cmd_backbone",
+        "scripts/graph_explore.py:default_files",
+        "scripts/build_backbone.py:Backbone",
+        "tests/test_graph_explore_backbone.py"
+      ],
+      "invariants": [
+        "find_similar_terms.py does `from merge_graphs import merge_graphs` — a sibling import that only resolves because scripts/ is sys.path[0] when run directly; the two files must stay co-located",
+        "signed-edge convention: edge `sign` is one of \"+\" / \"-\" / \"±\"; graph_explore.py computes a path's net sign as the product and any \"±\" (or missing) makes it ambiguous",
+        "doc path references live in CLAUDE.md, ontology/README.md, stock_knowledge_graphs/README.md — update them if these scripts move again",
+        "ontology/taxonomy.json is not a graph (no nodes/edges): graph globs must be *-domain.json, and validate_taxonomy skips the taxonomy path itself so an ontology/*.json glob stays clean",
+        "a shared id's category is the defining graph's (ontology/ first, then accounting-fundamentals, then a sector graph); company graphs reusing an id by name adopt it rather than keeping a per-file category",
+        "validating a subset of files only checks shared-id category consistency within that subset — run the full ontology/*.json + stock_knowledge_graphs/*.json set to catch cross-folder conflicts",
+        "the backbone stays out of graph_explore's merged graph: its derived edges are compressed paths (shortcuts) and its overlap edges shares_drivers_with make no causal claim, so loading it corrupts path, blast-radius and neighbour results",
+        "backbone --depth counts causal hops only; overlap edges are listed at hop 1 but never followed"
+      ],
+      "last_validated": "2026-09-30T16:52:06.813436+00:00",
+      "module": "scripts/merge_graphs.py",
+      "name": "ontology-graph-tooling",
+      "related": []
+    },
+    "ontology-taxonomy": {
+      "confidence": 0.8,
+      "contracts": [
+        "each *-domain.json graph's relation_types block is the verbatim subset of taxonomy.relation_types that its edges use — same wording, and no declared-but-unused relation",
+        "every node category is a key of taxonomy.node_categories; external_plug marks an import whose definition starts `External plug (<source>-domain.json).`",
+        "edge sign is one of the keys of taxonomy.signs: +, -, ±"
+      ],
+      "created_at": "2026-09-13T21:12:35.977061+00:00",
+      "description": "The canonical vocabulary shared by every graph in ontology/ and stock_knowledge_graphs/: edge signs, relation_types (one wording per relation) and node_categories (one definition per category). It is data, not a graph (no nodes/edges), and scripts/merge_graphs.py --validate enforces it (see ontology-graph-tooling).",
+      "evidence": [
+        "ontology/taxonomy.json",
+        "scripts/merge_graphs.py:validate_taxonomy",
+        "ontology/README.md",
+        "stock_knowledge_graphs/README.md"
+      ],
+      "invariants": [
+        "one meaning per relation: gates = enabling precondition or veto, constrains = cost / ceiling / floor, redirects = demand or share shifting between channels or competitors, diverts = reallocating a fixed capital pool",
+        "an id defined natively in several graphs carries one category, taken from the defining graph in order ontology/ graph > stock_knowledge_graphs/accounting-fundamentals > a sector-signal graph > company-graph majority",
+        "a new edge meaning that fits no existing relation gets a new taxonomy entry rather than stretching an existing relation's wording; a new category gets a definition rather than a synonym of an existing one"
+      ],
+      "last_validated": "2026-09-13T21:12:35.977080+00:00",
+      "module": "ontology/taxonomy.json",
+      "name": "ontology-taxonomy",
+      "related": []
+    },
+    "price-tools-fetch-write-split": {
+      "confidence": 0.75,
+      "contracts": [
+        "fetch (no DB) and write (no yfinance) are independent CLI subcommands -- a bad/empty quote can be inspected between the two steps before it's committed.",
+        "write_price() always stamps the row with effective_trading_date().isoformat(), never the quote dict's own `date` key, which can be stale in the pre-open window.",
+        "INSERT OR REPLACE semantics mean re-running write for the same date overwrites rather than duplicating the price_history row."
+      ],
+      "created_at": "2026-08-11T00:00:00.000000+00:00",
+      "description": "price_tools.py is Step 2's manual fallback path for when mcp__wyckoff-analyzer__update_run(slug) itself errors or is unavailable -- `fetch` gets a live quote via yfinance, `write` inserts an already-fetched quote dict into price_history, kept as two separate CLI commands rather than one combined step.",
+      "evidence": [
+        "stock_tracker/utils/price_tools.py:write_price"
+      ],
+      "invariants": [
+        "write_price must use trading_date-canonicalized dates, never the raw quote date, or price_history rows can be mislabeled in the pre-open window (see trading-date-close-carries-forward)"
+      ],
+      "last_validated": "2026-08-11T00:00:00.000000+00:00",
+      "module": "stock_tracker/utils/price_tools.py",
+      "name": "price-tools-fetch-write-split"
+    },
+    "quarter-format-canonicalization": {
+      "confidence": 0.8,
+      "contracts": [
+        "normalize(quarter) -> canonical str, converts legacy Q<n>FY<yy> form, raises ValueError on anything else",
+        "validate(quarter) -> None, raises ValueError if not canonical"
+      ],
+      "created_at": "2026-08-11T03:07:57.325400+00:00",
+      "description": "Canonical FY<yy>-Q<n> quarter-string format enforcement for quarterly_results/sector_forecasts rows. Legacy Q<n>FY<yy> form sorts wrong under plain ORDER BY quarter DESC because it compares the quarter digit before the year digits.",
+      "evidence": [
+        "stock_tracker/utils/quarter_format.py:normalize",
+        "stock_tracker/utils/quarter_format.py:validate"
+      ],
+      "invariants": [
+        "Every write to quarterly_results.quarter / sector_forecasts.quarter must pass through normalize() first"
+      ],
+      "last_validated": "2026-08-11T03:07:57.325413+00:00",
+      "module": "stock_tracker/utils/quarter_format.py",
+      "name": "quarter-format-canonicalization"
+    },
+    "run-walker": {
+      "confidence": 0.8,
+      "contracts": [
+        "next_step(slug, done=None, now=None) returns {status, slug, trading_date, note?, next, finished, plan}; next is the first step in state pending or unresolved, or None when finished",
+        "trading_date is effective_trading_datetime(now, exchange).date(): a weekend, holiday or pre-open run resolves to the last real session and is planned normally; `note` is present only when that differs from the wall-clock day",
+        "plan rows have state done|skipped|pending|unresolved, with a reason for skipped",
+        "Steps linked by same_call_as (update_run: 2/2b_us/4/4a/4c/4d) count as done together once any member is in done",
+        "A blocking gate that holds (gate_already_covered) skips its target step and every later step; step_0/step_1 stay runnable",
+        "US listings (NYSE/NASDAQ): step_2b_us (FINRA short volume) is planned, step_2b and step_5 are skipped; NSE listings the reverse",
+        "next_step has no date parameter and the update_* tools always write the current effective session",
+        "next_step attaches `terms` (definition + subject/predicate/object/note relations) to the returned `next` step for each id in the step's refers_to_term, read from skills/stock-tracker/stock-tracker-domain.json",
+        "A missing or malformed domain graph, or a refers_to_term naming an undefined term, omits the terms and never breaks the walk or the plan"
+      ],
+      "created_at": "2026-09-20T03:08:03.360145+00:00",
+      "description": "Walks skills/stock-tracker/stock-tracker-process-domain.json for one /stock-tracker run: toposorts steps from precedes edges, evaluates each gate against the stock's config + prior DB state, and returns the next pending step with its MCP tool, doc_ref and the domain-graph terms it refers to. Exposed as the next_step MCP tool. Stateless: nothing about a run is persisted, the caller passes completed step ids. A run is keyed to the trading date it analyses, not the day it is run.",
+      "evidence": [
+        "stock_tracker/utils/run_walker.py:next_step",
+        "stock_tracker/utils/run_walker.py:plan_run",
+        "stock_tracker/utils/run_walker.py:evaluate_gates",
+        "stock_tracker/mcp_server.py:next_step",
+        "tests/test_run_walker.py:test_quarter_gates_are_unresolved_not_guessed",
+        "stock_tracker/utils/run_walker.py:gate_polarities",
+        "stock_tracker/utils/run_walker.py:resolve_trading_date",
+        "tests/test_run_walker.py:test_gate_missing_its_polarity_raises_instead_of_defaulting",
+        "tests/test_run_walker.py:test_weekend_run_is_not_skipped",
+        "stock_tracker/utils/run_walker.py:term_context",
+        "stock_tracker/utils/run_walker.py:load_domain",
+        "tests/test_run_walker.py:test_domain_evidence_pointers_resolve"
+      ],
+      "invariants": [
+        "Gates that cannot be decided mechanically (sector-forecast, shareholding, quarterly staleness) resolve to holds=None and surface as unresolved, never guessed",
+        "Judgment steps (news, 3d, 5, 5b, 7) are only ordered and gated, never executed",
+        "Gate polarity (enabling / blocking / annotation) and a step's gate_mode (all by default, any for step_5b) are read from the graph, not hardcoded; a gate node without a valid polarity, or a graph gate with no evaluation in evaluate_gates, raises ValueError rather than defaulting",
+        "gate_weekend_holiday and gate_market_closed are annotations: they never skip a step. gate_already_covered is what prevents a duplicate run",
+        "Step 5 is gated on the exchange (gate_has_disclosed_shareholding), never on bse_scrip_code being null",
+        "tests/test_run_walker.py pins that every domain relation resolves to defined terms and predicates, every process-graph refers_to_term is a defined domain term, and every domain term's evidence pointer names an existing file containing the symbol (case-insensitive substring, not an AST resolve)"
+      ],
+      "last_validated": "2026-10-01T15:22:49.002288+00:00",
+      "module": "stock_tracker/utils/run_walker.py",
+      "name": "run-walker",
+      "related": [
+        "update-run-confidence-signals"
+      ]
+    },
+    "sector-relative-strength-benchmark": {
+      "confidence": 0.8,
+      "contracts": [
+        "sector_relative_strength(cfg) returns {skipped: True} with no sector block; otherwise {skipped: False, tickers, unavailable, pct_6mo, pct_3mo}, where tickers lists only those that returned usable history and unavailable is {ticker: weekly_bars} for those dropped",
+        "A non-primary ticker (peer, sector benchmark, cap-tier benchmark) with fewer than MIN_WEEKLY_BARS (13) weekly bars is dropped into unavailable and never raises; callers must check unavailable rather than assume the benchmark leg exists",
+        "The tracked stock (tickers[0]) with fewer than 13 bars raises ValueError",
+        "pct_3mo is None when fewer than 14 aligned weekly rows remain"
+      ],
+      "created_at": "2026-09-20T03:34:25.623876+00:00",
+      "description": "Skill Step 3b: 6-month and 3-month % change for the tracked stock, its sector peers, the sector benchmark and (if set) the cap-tier benchmark, from one weekly yf.download. Read-only context with no DB table or ALERT rule; it calibrates how much to weight the Wyckoff/fib/delivery signals. Exposed as the sector_relative_strength MCP tool. _align_weekly_closes puts every ticker on a Friday-ending grid and drops sparse tickers before the returns are taken.",
+      "evidence": [
+        "stock_tracker/utils/update_run.py:sector_relative_strength",
+        "stock_tracker/utils/update_run.py:_align_weekly_closes",
+        "stock_tracker/mcp_server.py:sector_relative_strength",
+        "tests/test_sector_relative_strength.py:test_index_with_a_single_bar_is_dropped_not_zeroing_returns"
+      ],
+      "invariants": [
+        "Weekly bars are resampled to W-FRI (last valid close) before dropna, because yfinance dates NSE stock weekly bars on the Monday and index bars on the Friday",
+        "13 is the same window the 3mo return reads (iloc[-13]); a sparse or gappy ticker must not stay in the joint frame because dropna drops that row for every ticker and silently shortens all windows",
+        "Legacy ^CNX* index tickers and NIFTY_FIN_SERVICE.NS return one bar on Yahoo; a benchmark_ticker must be checked for >= 13 gap-free weekly bars, and an ETF tracking the index is the working substitute (AUTOBEES.NS, CONSUMBEES.NS, ENERGY.NS, FMCGIETF.NS, INFRAIETF.NS, METALIETF.NS, FINIETF.NS)",
+        "The function is read-only; it writes nothing to the DB"
+      ],
+      "last_validated": "2026-09-20T03:34:25.623894+00:00",
+      "module": "stock_tracker/utils/update_run.py",
+      "name": "sector-relative-strength-benchmark",
+      "related": [
+        "update-run-confidence-signals"
+      ]
+    },
+    "shared-http-get": {
+      "confidence": 0.8,
+      "contracts": [
+        "http_get returns the response body, follows redirects and raises httpx2.HTTPStatusError on a non-2xx final status",
+        "http_post sends an already-encoded body with the caller's Content-Type and follows the same status rule. ddg_news.py stays on urllib: DuckDuckGo served httpx2 its block page (2026-12-03)"
+      ],
+      "created_at": "2026-12-03T01:18:39.368946+00:00",
+      "description": "Synchronous HTTP GET (http_get) and POST (http_post) used by the fetchers, over a module-level httpx2.Client so repeat calls to a host reuse the connection.",
+      "evidence": [
+        "stock_tracker/utils/fetch.py:http_get",
+        "tests/test_fetch.py:test_cookies_do_not_carry_between_calls"
+      ],
+      "invariants": [
+        "No cookie is stored or sent between requests, including across redirect hops"
+      ],
+      "last_validated": "2026-12-03T01:18:39.369522+00:00",
+      "module": "stock_tracker/utils/fetch.py",
+      "name": "shared-http-get",
+      "related": []
+    },
+    "skill-read-cost-scan": {
+      "confidence": 0.8,
+      "contracts": [
+        "Counts tool-result bytes as recorded in the transcript. Bash output that was truncated undercounts the real source size, so cross-check large reads such as watch_next show against the source."
+      ],
+      "created_at": "2026-11-06T07:06:23.898088+00:00",
+      "description": "Measures the fixed read cost of skill runs by scanning Claude Code transcripts (~/.claude/projects/*.jsonl, --since DATE): for each skill invocation, the bytes of docs, protocol and watch_next reads made through Read, cat and sed. It is the baseline and post-change method for token-cost work, so before and after are measured the same way.",
+      "evidence": [
+        "scripts/skill_read_cost.py"
+      ],
+      "invariants": [],
+      "last_validated": "2026-11-06T07:06:23.898107+00:00",
+      "module": "scripts/skill_read_cost.py",
+      "name": "skill-read-cost-scan",
+      "related": []
+    },
+    "trading-calendar-expiry-day-check": {
+      "confidence": 0.75,
+      "contracts": [
+        "is_expiry_day(d=None) -> {'is_expiry': bool, 'index': str|None, 'is_monthly': bool}",
+        "EXPIRY_WEEKDAYS maps weekday int -> index label: {1: 'Nifty (NSE)', 3: 'Sensex (BSE)'} (Mon=0)",
+        "is_monthly is True iff d.day + 7 > days_in_month -- i.e. no later same-weekday date exists in the month",
+        "No DB/network access -- pure calendar.monthrange() + date arithmetic, same style as should_skip()"
+      ],
+      "created_at": "2026-08-25T12:54:38.371165+00:00",
+      "description": "Pure date-arithmetic check for whether a given day is an NSE/BSE F&O weekly index-expiry session (Tuesday=Nifty/NSE, Thursday=Sensex/BSE, per SEBI's 2025 single-weekly-expiry consolidation), and whether it's specifically the monthly expiry (the last such weekday in the month, the larger-effect case) vs just a weekly one. Sibling to should_skip() -- same module, same 'date-based gating' shape -- but a distinct concern: should_skip() gates whether a run proceeds at all, while is_expiry_day() gates how that day's volume/delivery % should be *interpreted* once fetched. Added because the stock-tracker skill's Step 2b was scoring expiry-day volume spikes / delivery-% dips as clean corroboration or clean unconfirmed-rally signals, when they're routinely just derivatives unwind/rollover mechanics independent of real demand (caught live on a Paytm run, 2026-08-25, task:04df36f4).",
+      "evidence": [
+        "stock_tracker/utils/trading_calendar.py:is_expiry_day",
+        "stock_tracker/utils/trading_calendar.py:EXPIRY_WEEKDAYS"
+      ],
+      "invariants": [
+        "Expiry-weekday assignment (Tue=Nifty, Thu=Sensex) is a 2025 SEBI-circular fact, not a law of nature -- it has moved before (pre-2025: Thursday for both) and can move again; re-verify against current NSE/BSE circulars if this stops matching observed expiry-day volume patterns.",
+        "The stock-tracker skill's Step 2b must call this before scoring that day's delivery_vs_confluence signal as a drag or a boost -- an expiry-day print should be discounted toward omitted instead."
+      ],
+      "last_validated": "2026-08-25T12:54:38.372854+00:00",
+      "module": "stock_tracker/utils/trading_calendar.py",
+      "name": "trading-calendar-expiry-day-check",
+      "related": [
+        "trading-calendar-skip-check"
+      ]
+    },
+    "trading-calendar-skip-check": {
+      "confidence": 0.8,
+      "contracts": [
+        "should_skip(d=None) -> (bool, str): reason is '' iff skip is False",
+        "raises ValueError if d.year != YEAR (stale holiday list must not silently pass as 'no holidays this year')",
+        "should_skip(d=None, exchange='NSE') -> (bool, str): reason is '' iff skip is False. exchange selects which calendar in EXCHANGE_HOLIDAYS to check; defaults to 'NSE' so pre-existing NSE-only callers are unchanged.",
+        "raises ValueError if d.year != YEAR (stale holiday list must not silently pass as 'no holidays this year'), or if exchange is not a key in EXCHANGE_HOLIDAYS",
+        "EXCHANGE_HOLIDAYS maps exchange -> that exchange's own {date: name} dict; NASDAQ aliases to NYSE's calendar (same session clock)"
+      ],
+      "created_at": "2026-08-11T03:07:54.701819+00:00",
+      "description": "Single-call weekend/exchange-holiday check for whether a stock-tracker run should proceed. Replaced prose in SKILL.md that told the LLM to manually compare today's date against a hardcoded holiday list every run. Exchange-aware as of task:aefb439b -- was NSE-only until then.",
+      "evidence": [
+        "stock_tracker/utils/trading_calendar.py:should_skip",
+        "stock_tracker/utils/trading_calendar.py:EXCHANGE_HOLIDAYS"
+      ],
+      "invariants": [
+        "NSE_HOLIDAYS_2026 must be refreshed at the start of each calendar year before further use",
+        "NSE_HOLIDAYS_2026 and NYSE_HOLIDAYS_2026 must both be refreshed at the start of each calendar year before further use",
+        "should_skip's default exchange='NSE' exists as a non-breaking safety net for existing callers, not something a new NYSE/NASDAQ-aware caller should rely on implicitly -- real call sites pass exchange explicitly"
+      ],
+      "last_validated": "2026-08-26T13:27:47.418200+00:00",
+      "module": "stock_tracker/utils/trading_calendar.py",
+      "name": "trading-calendar-skip-check",
+      "related": []
+    },
+    "trading-date-close-carries-forward": {
+      "confidence": 0.8,
+      "contracts": [
+        "effective_trading_date(now=None) -> date: for now.time() < 9:15 IST, returns today-1; otherwise returns today.",
+        "Accepts naive (assumed-IST) or aware datetimes (converted to IST) so callers don't need to pre-convert timezones."
+      ],
+      "created_at": "2026-08-11T00:00:00.000000+00:00",
+      "description": "trading_date.py resolves which trading day's closing data a fetch made 'now' actually sees, since NSE data fetched between 3:30 PM IST close and next-day 9:15 AM open still reflects the prior session, not the calendar day. It deliberately does NOT account for weekends/NSE holidays -- that skip-and-report check is a separate concern (see trading-calendar-skip-check), which runs before any fetch happens at all, whereas this only handles same-trading-day pre-open mislabeling.",
+      "evidence": [
+        "stock_tracker/utils/trading_date.py:effective_trading_date"
+      ],
+      "invariants": [
+        "MARKET_OPEN (9:15 IST) is the sole cutoff -- there is no MARKET_CLOSE-based branch despite the constant being defined, since the day boundary itself (midnight) already separates the post-close same-day case from the next-day pre-open case"
+      ],
+      "last_validated": "2026-08-11T00:00:00.000000+00:00",
+      "module": "stock_tracker/utils/trading_date.py",
+      "name": "trading-date-close-carries-forward"
+    },
+    "update-run-confidence-signals": {
+      "confidence": 0.8,
+      "contracts": [
+        "confidence_signals(price, wyckoff, fib, dma, vpoc) returns {'signals': {...}} with each signal carrying weight/lean/note; unclear reads get weight='zero', lean=None (excluded from scoring, never treated as neutral).",
+        "Volume-based signals (currently VPOC) take the already-fetched shared OHLCV df as a parameter rather than issuing their own yf.download() -- the shared cache already includes Volume.",
+        "signal_weight_table() takes no args, hits no network/DB, and returns {'signals': {name: {'weight': str, 'bullish_lean': str}}} for all 13 Step 6b signals -- a static reference table, not per-run computed values; its keys overlap confidence_signals()'s 4 mechanical names but the other 9 (delivery, shareholding, quarterly, sector RS, sector forecast, management, price extension, news, fno_positioning) have no confidence_signals() counterpart.",
+        "fno_positioning is the 13th SIGNAL_WEIGHT_TABLE entry (task:9f87a362), a manual-step signal fed by the STANDALONE update_fno() tool -- never by confidence_signals() and never by update_run(). Asymmetric like price_extension: 'zero unless a fresh counter-thesis near-month futures buildup exists this run; then a drag, never a boost'."
+      ],
+      "created_at": "2026-08-10T03:02:03.036469+00:00",
+      "description": "update_run(slug) computes and writes the mechanical half of the Step 6b confidence signal table each run: Wyckoff phase, fib/Wyckoff confluence, DMA stacking/crossover, and VPOC price relationship. Each signal's write_*() only inserts a new row on meaningful change (except delivery_data, one new point per run). A separate non-run-dependent SIGNAL_WEIGHT_TABLE constant holds the full 13-signal Step 6b reference table (weight + bullish-lean text, including the 9 manual-step signals confidence_signals() cannot compute), exposed read-only via signal_weight_table() / the MCP tool -- SKILL.md points at the tool instead of duplicating the table so the two can't drift.",
+      "evidence": [
+        "stock_tracker/utils/update_run.py:compute_vpoc",
+        "stock_tracker/utils/update_run.py:fetch_vpoc",
+        "stock_tracker/utils/update_run.py:write_vpoc",
+        "stock_tracker/utils/update_run.py:confidence_signals",
+        "stock_tracker/utils/update_run.py:signal_weight_table",
+        "stock_tracker/mcp_server.py:signal_weight_table",
+        "schema/schema.sql:vpoc_state",
+        "stock_tracker/utils/update_run.py:SIGNAL_WEIGHT_TABLE"
+      ],
+      "invariants": [
+        "No sector/cap-tier divergence check exists for VPOC (unlike the Elliott Wave signal it replaced, which compared largest zigzag leg % against a benchmark) -- VPOC has no natural analogue to leg size, so that check was dropped rather than reimplemented.",
+        "vpoc_state occupies the exact schema.sql slot elliott_wave_state used to; old elliott_wave_state rows on existing DBs are left in place, unread and unwritten, rather than migrated or dropped.",
+        "SIGNAL_WEIGHT_TABLE is the single source of truth for Step 6b's weight/lean text -- SKILL.md (both ~/.claude/skills and the repo-mirrored copy) must reference the tool rather than re-transcribing the table, or the two will drift the next time a weight changes.",
+        "SIGNAL_WEIGHT_TABLE's signal count is mirrored in docs/methodology/30-confidence.md ('N signals: ...') and in the SignalWeightTable / DMAStacking / PriceExtension term definitions in skills/stock-tracker/stock-tracker-domain.json -- bump all of them together (currently 13).",
+        "confidence_signals() stays the 4 mechanical rows only; every other weighted signal including fno_positioning is folded in by the skill's qualitative Step 6b synthesis, not computed in code."
+      ],
+      "last_validated": "2026-09-09T07:59:21.947134+00:00",
+      "module": "stock_tracker/utils/update_run.py",
+      "name": "update-run-confidence-signals",
+      "related": []
+    },
+    "us-short-volume-signal": {
+      "confidence": 0.8,
+      "contracts": [
+        "fetch_finra_short_volume(ticker, target_date): Query API first; on API error or no row for the date, ONE fallback to the CDN daily file via _fetch_finra_cdn_text + parse_finra_short_volume; raises ValueError when neither has data (weekend/holiday/not yet published ~6 PM ET) -- never guesses a value.",
+        "update_run() calls update_short_volume only when cfg['exchange'] in US_EXCHANGES (NYSE, NASDAQ); target date = effective_trading_date(exchange), consolidated_volume from that date's price_history row (None if update_price did not write it, leaving finra_share_pct NULL). Result returned under the 'short_volume' key.",
+        "write_short_volume baseline: avg_10d_short_pct is the mean of up to SHORT_VOLUME_BASELINE_ROWS (10) rows with date STRICTLY OLDER than the row being written, and stays NULL until 10 such rows exist -- so an oldest-first backfill is point-in-time correct and a re-written older row never sees newer data.",
+        "backfill_short_volume takes session dates + consolidated volume from yf.Ticker(...).history (excluding a session still in progress) and does NOT touch price_history; one API range call covers every date, sessions with no row come back in errors[], not raised.",
+        "finra_symbol maps yfinance class-share tickers to FINRA symbols (BRK-B -> BRK.B)."
+      ],
+      "created_at": "2026-09-15T03:50:48.553115+00:00",
+      "description": "US-listed (NYSE/NASDAQ) stand-in for the slot NSE delivery % fills: FINRA Reg SHO daily short-sale volume, written to the short_volume table. fetch_finra_short_volume_range(ticker, start, end) makes ONE paged POST to FINRA's public Query API (api.finra.org/data/group/otcMarket/name/regShoDaily, dateRangeFilters) and aggregate_finra_api_rows sums the per-facility rows (B/Q/N TRFs) into one consolidated row per date -- identical totals to the cdn.finra.org CNMSshvol<YYYYMMDD>.txt file. write_short_volume computes short_pct, finra_share_pct (FINRA-reported / consolidated volume) and a trailing 10-row baseline. update_short_volume is the daily path (folded into update_run for US exchanges, like update_delivery for .NS); backfill_short_volume(db, ticker, exchange, sessions) backfills oldest-first. Context-only: not a Step 6b signal.",
+      "evidence": [
+        "stock_tracker/utils/update_run.py:fetch_finra_short_volume_range",
+        "stock_tracker/utils/update_run.py:aggregate_finra_api_rows",
+        "stock_tracker/utils/update_run.py:fetch_finra_short_volume",
+        "stock_tracker/utils/update_run.py:write_short_volume",
+        "stock_tracker/utils/update_run.py:update_short_volume",
+        "stock_tracker/utils/update_run.py:backfill_short_volume",
+        "stock_tracker/mcp_server.py:update_short_volume",
+        "schema/schema.sql:short_volume",
+        "tests/test_short_volume.py"
+      ],
+      "invariants": [
+        "Never loop the CDN per date: cdn.finra.org is behind Cloudflare bot management and, after a ~40-request per-date burst (2026-09-15), returned 403 AccessDenied for EVERY key (including files it had served an hour earlier and nonexistent keys) for all user-agents, while the Query API kept serving. Backfills must stay a single API range request.",
+        "short_pct is NOT short interest and has no universal norm -- market-maker liquidity provision is marked short. Observed Aug-Sep 2026 ranges: ORCL 24-42%, NVDA 33-45%, LULU 39-68%, DKS 52-68%. Only the delta vs the stock's own trailing window is meaningful, and an earnings week or regime shift inside that window distorts it.",
+        "Kept in its own short_volume table, never delivery_data, so NSE delivery % and US short-volume % never share a column's meaning."
+      ],
+      "last_validated": "2026-09-15T03:50:48.556181+00:00",
+      "module": "stock_tracker/utils/update_run.py",
+      "name": "us-short-volume-signal",
+      "related": [
+        "fno-positioning-signal",
+        "mcp-server-wraps-mechanical-steps-error-safe",
+        "db-bootstrap-and-prior-state-baseline"
+      ]
+    },
+    "watch-next-store": {
+      "confidence": 0.8,
+      "contracts": [
+        "read(graph) returns the latest body and raises WatchNextError on a missing DB, a graph with no row, or a JSON file still carrying a newer watch_next than the DB; it never returns an unexplained {}",
+        "a graph with no watch_next has an explicit {} row (written by import); a new graph needs a first put before readers accept it",
+        "put always INSERTs and then copies the DB to iCloud Databases/watch_next_backup.sqlite via the sqlite backup API; restore rebuilds a missing DB from it",
+        "watch_next_status.py and merge_graphs.py --plug-status read through read(); graph JSON files carry no watch_next key",
+        "show --brief (brief()) is derived on read, never stored: it keeps top-level run-state keys, the newest 2 date-keyed entries per dict (a key carrying a full date anywhere, dashed or underscored: 2026-10-21, event_2026-10-21, run_2026_10_10; sorted by that date) and clipped node reads; in a list it keeps every undated item (open tests), clipped, and only the newest 2 dates of '[MM-DD ...]'-stamped day-log items; anything left out is named under `_omitted`. It does not mutate the body. The graph-run pre-flight in docs/graph_run_card.md uses it."
+      ],
+      "created_at": "2026-10-12T13:57:49.732652+00:00",
+      "description": "Append-only SQLite store (~/project-companion/data/watch_next.db, override WATCH_NEXT_DB) for every graph's watch_next. The graph JSON in ontology/ and stock_knowledge_graphs/ holds nodes, edges and meta only; a refresh is `put`, so a watch_next-only run needs no git commit. Keyed by graph file basename, body is the full JSON. CLI: put / show [--brief] / history [--diff] / status / import / strip / backup / restore / prune.",
+      "evidence": [
+        "stock_tracker/utils/watch_next_store.py:read",
+        "stock_tracker/utils/watch_next_store.py:put",
+        "stock_tracker/utils/watch_next_store.py:strip_all",
+        "stock_tracker/utils/watch_next_store.py:_splice_out_key",
+        "scripts/watch_next_status.py:load_graph",
+        "scripts/merge_graphs.py:load_watch_next",
+        "tests/test_watch_next_store.py",
+        "stock_tracker/utils/watch_next_store.py:brief",
+        "tests/test_watch_next_store.py:test_brief_never_drops_silently"
+      ],
+      "invariants": [
+        "strip_all removes the key only when the DB holds an identical body, and only if the text-spliced file parses to the original minus watch_next; layouts vary (1- or 2-space indent, key may be last)",
+        "put only INSERTs; the sole DELETE path is `prune` (dry run by default, backs up first, always spares each graph's newest 2 rows), so a refresh cannot lose history"
+      ],
+      "last_validated": "2026-11-06T07:06:13.680126+00:00",
+      "module": "stock_tracker/utils/watch_next_store.py",
+      "name": "watch-next-store",
+      "related": [
+        "ontology-graph-tooling",
+        "graph-metrics-store"
+      ]
+    },
+    "weekly-sign-of-weakness-signal": {
+      "confidence": 0.8,
+      "contracts": [
+        "compute_weekly_signal(df) -> {weekly_close, weekly_volume, weekly_avg_volume_20w} or {} if <21 weeks of history",
+        "excludes the in-progress week: the last W-FRI bucket counts as completed only when trading_date.week_is_complete(label, now, exchange=) says the exchange has no session left in it (a Friday-holiday week completes at Thursday's close; an intraday-Friday partial bar does not count) -- exchange is required, task:dabdc9bc"
+      ],
+      "created_at": "2026-08-11T07:17:16.604196+00:00",
+      "description": "Computes the most recently completed week's close/volume and trailing 20-week avg volume from daily OHLCV, feeding diff_and_flag()'s distribution_watch weekly Sign-of-Weakness check. Previously diff_and_flag() accepted these params but update_run() never passed them, so the primary distribution_watch invalidation ALERT could never fire automatically -- found via a documentation audit (annotating SKILL.md's Step 6 flag table with code-vs-manual source), fixed by wiring compute_weekly_signal() into update_run()'s diff_and_flag() call.",
+      "evidence": [
+        "stock_tracker/utils/update_run.py:compute_weekly_signal",
+        "stock_tracker/utils/update_run.py:update_run"
+      ],
+      "invariants": [
+        "update_run()'s diff_and_flag() call must pass weekly_close/weekly_volume/weekly_avg_volume_20w from compute_weekly_signal(df) or the distribution_watch Sign-of-Weakness ALERT silently never fires"
+      ],
+      "last_validated": "2026-08-11T07:17:16.604839+00:00",
+      "module": "stock_tracker/utils/update_run.py",
+      "name": "weekly-sign-of-weakness-signal"
+    }
+  },
+  "meta": {
+    "updated_at": "2026-12-04T22:11:30.328998+00:00"
+  }
+}

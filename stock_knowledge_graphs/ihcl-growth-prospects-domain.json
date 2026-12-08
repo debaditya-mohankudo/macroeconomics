@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "Indian Hotels Company (IHCL / INDHOTEL) — growth prospects ontology graph",
+    "as_of": "2026-09-14",
+    "revision_note": "2026-09-14 initial version. Standalone per-company graph; no Indian luxury/diversified-hospitality sector graph exists yet to specialise from -- IHCL is instead cross-referenced against the fixed-portfolio EIH Associated Hotels graph as a structural contrast (asset-light expansion vs fixed estate). Terminal node: ihcl_stock_price.",
+    "frame": "Same meta / relation_types / nodes / edges schema as the other stock_knowledge_graphs/ company graphs. Standalone graph for The Indian Hotels Company Limited (INDHOTEL.NS), the Tata Group's hospitality flagship (Taj / SeleQtions / Vivanta luxury-to-upscale tier plus the Ginger/Ama/Tree of Life/Qmin 'growth businesses' vertical), net-cash and 38.12% Tata Sons-owned. Terminal node ihcl_stock_price = ihcl_earnings_growth x ihcl_pe_multiple. Central tension: a genuine, executing asset-light room-and-fee-growth story (17 consecutive record quarters, 645-hotel signed portfolio, Accelerate 2030 target of 700+ hotels / Rs 15,000 Cr revenue) priced at a rich, growth-story multiple (P/E ~48-49x, well above its own 3-year average of ~63.55x compressing but still premium, and more than double EIH Associated Hotels' ~20x) that leaves little room for execution slippage."
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly"
+  },
+  "nodes": [
+    {
+      "id": "ihcl_stock_price",
+      "label": "Indian Hotels Company (INDHOTEL.NS) share price / market cap",
+      "category": "outcome",
+      "signal": "context",
+      "definition": "The outcome node -- ihcl_earnings_growth (the fundamental side) multiplied by ihcl_pe_multiple (the growth-narrative / sentiment side).",
+      "metric": "~Rs 700-720 (Sep-2026); 52-week range Rs 565-792.55; P/E ~48-49x trailing; EV/EBITDA ~30.55x"
+    },
+    {
+      "id": "ihcl_earnings_growth",
+      "label": "IHCL earnings growth",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "Forward earnings growth -- RevPAR-driven standalone luxury earnings plus management_fee_income_growth plus ginger_growth_business_scaling, net of geopolitical_travel_disruption and fuel-cost headwinds. The fundamental half of ihcl_stock_price.",
+      "metric": "Q1 FY27 consolidated revenue Rs 2,419 Cr (+15% YoY), consolidated PAT +21% YoY to Rs 358 Cr; FY26 revenue Rs 9,971 Cr, highest-ever PAT"
+    },
+    {
+      "id": "ihcl_pe_multiple",
+      "label": "IHCL P/E multiple",
+      "category": "valuation",
+      "signal": "overheat_risk",
+      "definition": "The multiple the market pays for a rupee of IHCL earnings. Raised by accelerate_2030_growth_narrative, net_cash_balance_sheet and tata_group_brand_equity; a standing overheat risk given the multiple prices in several years of continued execution and sits well above hospitality peers like EIH Associated Hotels (~20x).",
+      "metric": "~48-49x trailing (3yr avg ~63.55x, so already de-rated somewhat); EV/EBITDA ~30.55x (3yr avg ~39.1x)"
+    },
+    {
+      "id": "domestic_business_travel_demand",
+      "label": "Domestic business/corporate travel demand",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "Corporate and MICE travel into IHCL's metro/business-city Taj/Vivanta/SeleQtions properties -- a steadier, less seasonal demand leg alongside leisure."
+    },
+    {
+      "id": "domestic_leisure_tourism_demand",
+      "label": "Domestic leisure tourism demand",
+      "category": "demand",
+      "signal": "growth_driver",
+      "definition": "Rising Indian discretionary spend on domestic leisure travel, feeding both the luxury Taj estate and the midscale Ginger/Tree of Life/Ama portfolio -- IHCL's core organic demand tailwind, cited as offsetting geopolitical and fuel-cost headwinds in Q1 FY27."
+    },
+    {
+      "id": "foreign_inbound_tourist_arrivals",
+      "label": "Foreign inbound tourist arrivals to India",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "Foreign-currency-spending leisure and business travellers into India's luxury and upscale hotel segment; exposed to geopolitical_travel_disruption."
+    },
+    {
+      "id": "international_portfolio_expansion",
+      "label": "International hotel portfolio expansion",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "IHCL's growing footprint outside India (e.g. Taj Frankfurt, a Kruger National Park, South Africa property opened in Q1 FY27) -- diversifies demand exposure away from India-only macro and geopolitical risk, though still a small share of the overall portfolio."
+    },
+    {
+      "id": "geopolitical_travel_disruption",
+      "label": "Geopolitical disruption / elevated fuel costs affecting travel demand",
+      "category": "risk",
+      "signal": "headwind",
+      "definition": "Regional conflict, visa friction, adverse travel advisories and elevated fuel costs that pressure foreign_inbound_tourist_arrivals and travel demand generally; explicitly cited in IHCL's own Q1 FY27 commentary as a macro headwind being offset by strong domestic demand."
+    },
+    {
+      "id": "revpar",
+      "label": "Revenue per available room (RevPAR)",
+      "category": "unit_economics",
+      "signal": "growth_driver",
+      "definition": "occupancy_rate x average_room_rate -- the standard hospitality revenue-productivity metric across IHCL's owned and managed luxury estate.",
+      "metric": "14% domestic like-for-like RevPAR growth, standalone, Q1 FY27"
+    },
+    {
+      "id": "asset_light_pipeline_expansion",
+      "label": "Asset-light hotel signings and pipeline growth",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "New hotel signings under management contracts and other capital-light formats rather than owned real estate -- the core mechanism of the Accelerate 2030 strategy. 645 signed hotels with a 263-hotel pipeline as of Q1 FY27 (up from 373 operating hotels at FY26-end); 93% of the pipeline is asset-light.",
+      "metric": "20 new signings in Q1 FY27 alone; 130+ hotels opened/onboarded in FY26; managed-hotel rooms +55% YoY to 17,677 (FY26)"
+    },
+    {
+      "id": "management_fee_income_growth",
+      "label": "Management fee income growth",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "Fee income earned from managing third-party-owned hotels under IHCL brands, growing faster than owned-hotel revenue as asset_light_pipeline_expansion scales -- a high-margin, low-capital-intensity earnings stream that gradually improves IHCL's overall earnings quality.",
+      "metric": "+15% YoY to Rs 203 Cr (FY26); +26% YoY (Q1 FY27)"
+    },
+    {
+      "id": "ginger_growth_business_scaling",
+      "label": "Ginger / Select Service Business vertical scaling (Ginger, Tree of Life, Ama Stays & Trails, Qmin)",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "IHCL's midscale and select-service growth engine, newly unified under one Select Service Business organisation to accelerate growth. Targets India's under-penetrated branded midscale segment with a fee/franchise-heavy model distinct from the capital-heavy luxury estate.",
+      "metric": "+25% YoY revenue to Rs 753 Cr (FY26); 260 Ginger hotels, 40+ Tree of Life resorts, 360+ Ama Stays & Trails bungalows, 100+ Qmin outlets"
+    },
+    {
+      "id": "operating_leverage_hotels",
+      "label": "Operating leverage in the hotel business",
+      "category": "earnings",
+      "signal": "context",
+      "definition": "Hotels carry a largely fixed cost base (staffing, maintenance, utilities); revpar-driven revenue growth passes through disproportionately to margin, especially on the owned luxury estate."
+    },
+    {
+      "id": "standalone_ebitda_margin",
+      "label": "IHCL standalone (Taj-led luxury) EBITDA margin",
+      "category": "earnings",
+      "signal": "growth_driver",
+      "definition": "revpar-driven revenue net of operating_leverage_hotels cost pass-through -- the core owned/luxury-estate profitability metric, expanding faster than revenue as RevPAR growth outpaces the largely fixed cost base.",
+      "metric": "41.8% (Q1 FY27, +380bp YoY)"
+    },
+    {
+      "id": "consolidated_ebitda_margin",
+      "label": "IHCL consolidated EBITDA margin",
+      "category": "earnings",
+      "signal": "growth_driver",
+      "definition": "Blended margin across standalone_ebitda_margin, management_fee_income_growth (near-100% margin flow-through) and ginger_growth_business_scaling (a different, typically lower-margin-per-room but higher-volume, midscale economics).",
+      "metric": "31.1% (Q1 FY27, +80bp YoY)"
+    },
+    {
+      "id": "net_cash_balance_sheet",
+      "label": "Net-cash balance sheet",
+      "category": "balance_sheet",
+      "signal": "growth_driver",
+      "definition": "IHCL holds more cash than debt, giving it full flexibility to keep signing hotels, fund growth-business scaling and pursue opportunistic acquisitions without leverage stress -- unlike a capital-constrained peer trying to execute a similar expansion.",
+      "metric": "Net debt -Rs 3,604.77 Cr (net cash) as of Mar-26; gross cash Rs 4,345 Cr"
+    },
+    {
+      "id": "promoter_holding",
+      "label": "Promoter holding (Tata Sons)",
+      "category": "positioning",
+      "signal": "growth_driver",
+      "definition": "Reused id, consistent with the promoter_holding convention across stock_knowledge_graphs/ company graphs. Tata Sons Private Limited holds 38.12% of IHCL -- unlike EIH Associated Hotels' management-fee-extraction structure, the Tata Group relationship here backs and funds the growth story (brand trust, capital access, cross-group demand) rather than extracting value from it.",
+      "metric": "38.12% (as of Jun-2025 quarter, latest confirmed)"
+    },
+    {
+      "id": "tata_group_brand_equity",
+      "label": "Tata Group brand equity and trust",
+      "category": "moat",
+      "signal": "growth_driver",
+      "definition": "IHCL's association with the Tata Group lends brand trust that supports both consumer demand (Taj as India's most recognised luxury hospitality brand) and access to capital / partnership opportunities for asset_light_pipeline_expansion."
+    },
+    {
+      "id": "tata_group_capital_allocation_priorities",
+      "label": "Tata Group-wide capital allocation priorities",
+      "category": "governance",
+      "signal": "context",
+      "definition": "Broader Tata Sons and Tata Group capital needs across its portfolio companies (Tata Sons has historically diluted stakes for group-level capital raises) -- a standing governance consideration on the direction promoter_holding could move, though not currently a headwind to IHCL's own growth funding given its net_cash_balance_sheet."
+    },
+    {
+      "id": "brokerage_valuation_debate",
+      "label": "Sell-side valuation debate on IHCL's growth multiple",
+      "category": "sentiment",
+      "signal": "consensus_risk",
+      "definition": "Active disagreement among brokerages on whether ihcl_pe_multiple has run ahead of near-term fundamentals despite already de-rating from its 3-year average; at least one downgrade flagged in Jan-2026 even as fundamentals kept printing record quarters through Q1 FY27."
+    },
+    {
+      "id": "execution_credibility",
+      "label": "Execution credibility on Accelerate 2030 targets",
+      "category": "sentiment",
+      "signal": "context",
+      "definition": "Reused id convention from other stock_knowledge_graphs/ company graphs. The market's confidence that IHCL will hit its 700+ hotel / Rs 15,000 Cr revenue 2030 targets, built quarter-by-quarter on delivered signings, RevPAR and margin prints (17 consecutive record quarters as of Q1 FY27)."
+    },
+    {
+      "id": "brand_consistency_risk",
+      "label": "Brand consistency / execution risk from rapid multi-brand scaling",
+      "category": "risk",
+      "signal": "headwind",
+      "definition": "Scaling seven-plus brands (Taj, SeleQtions, Vivanta, Ginger, Tree of Life, Ama Stays & Trails, Qmin) across 130+ new hotels in a single year (FY26) raises the risk of quality or brand-standard inconsistency versus a slower, more concentrated growth pace."
+    },
+    {
+      "id": "indian_gdp_growth",
+      "label": "Indian GDP growth",
+      "category": "macro",
+      "signal": "context",
+      "definition": "External plug, reused from ontology/india-macro-domain.json. Drives discretionary spend on domestic_leisure_tourism_demand and domestic_business_travel_demand."
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price / fuel cost",
+      "category": "price",
+      "signal": "headwind",
+      "definition": "External plug, reused from ontology/us-macro-domain.json. Elevated fuel costs raise airfare and travel costs, explicitly cited as a Q1 FY27 headwind, and raise IHCL's own energy costs."
+    },
+    {
+      "id": "price_momentum",
+      "label": "IHCL share price momentum",
+      "category": "positioning",
+      "signal": "context",
+      "definition": "Recent price trend -- 52-week range Rs 565-792.55 as of Sep-2026 shows meaningful volatility around the growth-vs-valuation debate."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "General market sentiment toward IHCL",
+      "category": "sentiment",
+      "signal": "context",
+      "definition": "Shared sentiment id convention across stock_knowledge_graphs/ company graphs."
+    }
+  ],
+  "edges": [
+    { "relation": "raises", "sign": "+", "from": "domestic_business_travel_demand", "to": "revpar" },
+    { "relation": "raises", "sign": "+", "from": "domestic_leisure_tourism_demand", "to": "revpar" },
+    { "relation": "raises", "sign": "+", "from": "foreign_inbound_tourist_arrivals", "to": "revpar" },
+    { "relation": "lowers", "sign": "-", "from": "geopolitical_travel_disruption", "to": "foreign_inbound_tourist_arrivals" },
+    { "relation": "pressures", "sign": "-", "from": "geopolitical_travel_disruption", "to": "revpar" },
+    { "relation": "raises", "sign": "+", "from": "crude_oil_price", "to": "geopolitical_travel_disruption" },
+    { "relation": "corroborates", "sign": "+", "from": "indian_gdp_growth", "to": "domestic_leisure_tourism_demand" },
+    { "relation": "corroborates", "sign": "+", "from": "indian_gdp_growth", "to": "domestic_business_travel_demand" },
+    { "relation": "raises", "sign": "+", "from": "tata_group_brand_equity", "to": "revpar" },
+    { "relation": "determines", "sign": "+", "from": "revpar", "to": "operating_leverage_hotels" },
+    { "relation": "determines", "sign": "+", "from": "operating_leverage_hotels", "to": "standalone_ebitda_margin" },
+    { "relation": "raises", "sign": "+", "from": "tata_group_brand_equity", "to": "asset_light_pipeline_expansion" },
+    { "relation": "cushions", "sign": "+", "from": "net_cash_balance_sheet", "to": "asset_light_pipeline_expansion" },
+    { "relation": "determines", "sign": "+", "from": "promoter_holding", "to": "tata_group_brand_equity" },
+    { "relation": "gates", "sign": "±", "from": "tata_group_capital_allocation_priorities", "to": "promoter_holding" },
+    { "relation": "raises", "sign": "+", "from": "asset_light_pipeline_expansion", "to": "management_fee_income_growth" },
+    { "relation": "amplifies", "sign": "+", "from": "asset_light_pipeline_expansion", "to": "ginger_growth_business_scaling" },
+    { "relation": "raises", "sign": "+", "from": "domestic_leisure_tourism_demand", "to": "ginger_growth_business_scaling" },
+    { "relation": "pressures", "sign": "-", "from": "brand_consistency_risk", "to": "execution_credibility" },
+    { "relation": "gates", "sign": "±", "from": "asset_light_pipeline_expansion", "to": "brand_consistency_risk" },
+    { "relation": "determines", "sign": "+", "from": "management_fee_income_growth", "to": "consolidated_ebitda_margin" },
+    { "relation": "determines", "sign": "+", "from": "standalone_ebitda_margin", "to": "consolidated_ebitda_margin" },
+    { "relation": "determines", "sign": "+", "from": "ginger_growth_business_scaling", "to": "consolidated_ebitda_margin" },
+    { "relation": "determines", "sign": "+", "from": "consolidated_ebitda_margin", "to": "ihcl_earnings_growth" },
+    { "relation": "raises", "sign": "+", "from": "international_portfolio_expansion", "to": "ihcl_earnings_growth" },
+    { "relation": "signals", "sign": "+", "from": "execution_credibility", "to": "ihcl_pe_multiple" },
+    { "relation": "raises", "sign": "+", "from": "net_cash_balance_sheet", "to": "ihcl_pe_multiple" },
+    { "relation": "raises", "sign": "+", "from": "tata_group_brand_equity", "to": "ihcl_pe_multiple" },
+    { "relation": "overhangs", "sign": "-", "from": "brokerage_valuation_debate", "to": "ihcl_pe_multiple" },
+    { "relation": "signals", "sign": "-", "from": "brand_consistency_risk", "to": "brokerage_valuation_debate" },
+    { "relation": "determines", "sign": "+", "from": "ihcl_earnings_growth", "to": "ihcl_stock_price" },
+    { "relation": "determines", "sign": "+", "from": "ihcl_pe_multiple", "to": "ihcl_stock_price" },
+    { "relation": "raises", "sign": "+", "from": "ihcl_stock_price", "to": "price_momentum" },
+    { "relation": "corroborates", "sign": "+", "from": "price_momentum", "to": "market_sentiment" },
+    { "relation": "raises", "sign": "+", "from": "market_sentiment", "to": "ihcl_pe_multiple" },
+    { "relation": "corroborates", "sign": "+", "from": "execution_credibility", "to": "market_sentiment" }
+  ]
+}

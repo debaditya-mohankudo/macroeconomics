@@ -1,0 +1,38 @@
+<title>{{TITLE}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ef;--fg:#1c1a16;--mute:#6b665c;--card:#fffdf8;--line:#ddd7c8;--down:#b3261e;--up:#1b7a43;--warn:#a86400;--acc:{{ACC_L}};--font:'IBM Plex Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14130f;--fg:#ece8dc;--mute:#9a9484;--card:#1d1b15;--line:#34311f;--down:#ff8a80;--up:#6fd09a;--warn:#f0b04a;--acc:{{ACC_D}};color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14130f;--fg:#ece8dc;--mute:#9a9484;--card:#1d1b15;--line:#34311f;--down:#ff8a80;--up:#6fd09a;--warn:#f0b04a;--acc:{{ACC_D}};color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-size:1.4rem;margin:0}h2{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.sub{color:var(--mute);font-size:.8rem}
+.hl{font-size:1.5rem;line-height:1.25;text-wrap:balance;margin:0}
+p{margin:0;line-height:1.55;max-width:70ch}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.scale div{font-size:.72rem;text-align:center;padding:8px 2px;border:1px solid var(--line);color:var(--mute);min-width:0}
+.scale .on{background:var(--down);border-color:var(--down);color:#fff;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);padding:14px;min-width:0}
+.sig{display:grid;grid-template-columns:minmax(120px,170px) 130px 1fr;gap:6px 12px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}.sig:first-of-type{border-top:0}
+.sig b{font-weight:600}.sig span.why{color:var(--mute);font-size:.88rem}
+.tag{font-size:.75rem;padding:2px 8px;border:1px solid currentColor;justify-self:start}
+.t-down{color:var(--down)}.t-up{color:var(--up)}.t-none{color:var(--mute)}.t-warn{color:var(--warn)}
+@media (max-width:560px){.sig{grid-template-columns:1fr auto}.sig .why{grid-column:1/-1}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ont{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--mute)}ul.ont{list-style:none;padding:0}.ont b{color:var(--fg);font-weight:600}.ont .tag{margin-right:6px}
+svg{width:100%;height:auto;display:block}
+</style>
+<div class="w" {{DATA}}>
+<div><h1>{{TITLE}}</h1><div class="sub">{{AS_OF}}</div></div>
+<div><p class="hl">{{HEADLINE}}</p></div>
+<div class="scale">{{SCALE}}</div>
+<p>{{STORY}}</p>
+{{CHARTBOX}}
+<div class="box"><h2>{{SIGTITLE}}</h2>{{SIGNALS}}</div>
+<div class="two"><div class="box"><h2>{{LTITLE}}</h2><p>{{BETTER}}</p></div><div class="box"><h2>{{RTITLE}}</h2><p>{{WORSE}}</p></div></div>
+<div class="box"><h2>Watching next</h2><p>{{NEXT}}</p></div>
+{{CHECKBOX}}
+{{ONTOLOGY}}
+<div class="sub">Plain read of the latest run. The numbers are in the run row (watch_next row {{ROW}}).</div>
+<script type="application/json" id="refresh-intent">{{INTENT}}</script>
+</div>

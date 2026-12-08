@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project-specific
+*.db
+*.sqlite
+.wyckoff_cache.db
+wyckoff_*.html
+.env
+.env.local
+config.local.json
+
+# Logs
+*.log
+
+# MCP/Claude
+.claude/*
+!.claude/skills/
+claude_cache_data/
+
+# generated chart output
+*.html
+# hand-written artifact source (not generated output)
+!scripts/fii_decay_lab.html
+
+# Generated chart (gold-silver-correlation skill)
+gold_silver_analysis.png
+dashboards/market-signals/artifact_index.json
+mac_app/**/*.app/

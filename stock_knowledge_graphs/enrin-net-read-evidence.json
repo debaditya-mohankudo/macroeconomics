@@ -1,0 +1,121 @@
+{
+  "_note": "Snapshot mapping of siemens-energy-india-growth-prospects-domain.json watch_next.net_read/growth_prospect_now/risks_now to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "as_of": "2026-09-22",
+  "source": "watch_next (updated 2026-09-22) of siemens-energy-india-growth-prospects-domain.json, config.knowledge_graph for stock_tracker/configs/enrin.json",
+  "evidence": {
+    "enrin_earnings_growth": {
+      "state": 1,
+      "why": "Jun-2026 quarter revenue +39% YoY, EBITDA +72% (23.6% margin), standalone PAT +68%"
+    },
+    "order_book": {
+      "state": 1,
+      "why": "~Rs 19,331 Cr backlog, +16.4% YoY, covers ~2yr revenue run-rate"
+    },
+    "power_generation_margin": {
+      "state": 1,
+      "why": "up to 21.3% from 17.7% H1 FY26"
+    },
+    "power_transmission_margin": {
+      "state": 1,
+      "why": "holding ~20.3%, above the 20% pricing-power threshold in the trigger"
+    },
+    "operating_leverage": {
+      "state": 1,
+      "why": "margin expansion attributed to operating leverage + rising export mix"
+    },
+    "export_revenue_share": {
+      "state": 1,
+      "why": "+~500bps H1 FY26: transformers for US datacentres, switchgear Europe/Middle East"
+    },
+    "transformer_capacity_expansion": {
+      "state": 1,
+      "why": "Kalwa 15k->30k MVA + Sambhajinagar switchgear on track for ~mid-2027; Rs2,060cr greenfield in site selection"
+    },
+    "capex_execution_risk": {
+      "state": 0,
+      "why": "expansion tracking to the mid-2027 target, no slippage reported this run"
+    },
+    "sf6_free_blue_portfolio": {
+      "state": 1,
+      "why": "launched in India, press release 7 Sep 2026, Reg 30 clarification confirmed non-material"
+    },
+    "india_datacenter_power_buildout": {
+      "state": 1,
+      "why": "management sizes India datacentre load 7-18GW (from 1-2GW); industry pipeline ~40% CAGR, hyperscaler capex pledges (AWS/Microsoft/Google)"
+    },
+    "global_grid_equipment_shortage": {
+      "state": 1,
+      "why": "parent routes global-shortage work through India (export share rising)"
+    },
+    "return_on_capital_employed": {
+      "state": 1,
+      "why": "ROCE ~68%, near debt-free"
+    },
+    "debt_to_equity": {
+      "state": 0,
+      "why": "near debt-free"
+    },
+    "promoter_holding": {
+      "state": 1,
+      "why": "Siemens Energy AG 75%, stable Jun-2026"
+    },
+    "south_asia_sales_rights": {
+      "state": 1,
+      "why": "parent's sales rights for ENRIN stop at South Asia, ongoing structural constraint"
+    },
+    "related_party_transactions": {
+      "state": 1,
+      "why": "exports run through related-party routing to the parent"
+    },
+    "enrin_pe_multiple": {
+      "state": 1,
+      "why": "Symbol P/E ~72.5x / Adjusted ~70.7x, elevated"
+    },
+    "overvaluation_concern": {
+      "state": 1,
+      "why": "~70.6x P/E, ~22.9x P/B, Equirus Reduce target Rs2,695 below spot; NSE PE-surveillance flag (>50 for 4 trailing qtrs)"
+    },
+    "peer_relative_valuation": {
+      "state": 1,
+      "why": "still ~70x vs Hitachi Energy India ~119x / GE Vernova T&D ~86x -- peers anchor rather than cap it; 3mo sector RS flipped from lagging (-8.3pp) to matching/beating the Nifty Energy benchmark, cohort-wide stabilisation"
+    },
+    "chinese_bidder_entry": {
+      "state": 1,
+      "why": "TBEA, Nanjing Electric, New Northeast Electric, Taikai cleared for govt power tenders (MoF order 24-Jun-2026)"
+    },
+    "hitachi_ge_vernova_rivalry": {
+      "state": 1,
+      "why": "GE Vernova T&D won the Khavda Phase III VSC package (Rs8,000-10,000cr est.) many expected Siemens to win"
+    },
+    "hvdc_vsc_order_lumpiness": {
+      "state": 1,
+      "why": "lost the large Khavda HVDC/VSC package to a rival -- lumpy order flow cuts both ways"
+    },
+    "statcom_grid_stabilisation": {
+      "state": 0,
+      "why": "muted H1 FY26 ordering in this segment"
+    },
+    "analyst_consensus": {
+      "state": 0,
+      "why": "Equirus 'Reduce' target Rs2,695 sits below spot"
+    },
+    "market_sentiment": {
+      "state": 0,
+      "why": "22-Sep intraday spike to Rs3,348 through the fib/Wyckoff resistance confluence (3,258.85/3,288.69) closed back below it at Rs3,235 -- an upthrust-and-reject, not a breakout; stock-tracker's own Wyckoff phase unchanged at Distribution-E (score 95, confidence 90) across four sessions"
+    },
+    "price_momentum": {
+      "state": 0,
+      "why": "failed breakout at resistance 22-Sep; above 20/200DMA but still below 50DMA; no clean daily close through resistance on delivery-backed volume away from an expiry session"
+    }
+  },
+  "skipped": {
+    "order_inflow": "Jun-2026-quarter order inflow/segment split not settled this pull, per the graph's own FLAG",
+    "omterra_rebrand_transition": "effect on ENRIN's name/licence still undisclosed",
+    "mnc_parent_premium": "no fresh signal this run beyond the standing rebrand overhang",
+    "delivery_percentage": "NSE archive not yet published as of the 22-Sep run",
+    "fii_dii_flows": "not refreshed this run",
+    "parent_licence_and_royalty_fees": "size of the fee not settled, per the graph's own FLAG",
+    "india_transmission_capex_plan / renewable_evacuation_buildout / government_capex / private_capex_cycle / capex_guidance_cut": "external-plug/demand nodes not directly re-pulled this run beyond what order_book/india_datacenter_power_buildout already cover",
+    "industrial_steam_turbine_demand / siemens_ltd_demerger / customer_advances_working_capital / operating_cash_flow / installed_turbine_base_service / technology_access_parent / short_trading_history": "not covered in this run's watch_next"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "bajaj_finance",
+  "display_name": "Bajaj Finance",
+  "yf_ticker": "BAJFINANCE.NS",
+"exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=BAJFINANCE",
+  "bse_scrip_code": "500034",
+  "db_path": "~/project-companion/data/bajaj_finance.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "fno": true,
+  "sector": {
+    "name": "NBFC / Diversified Financial Services",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "BAJAJFINSV.NS",
+      "CHOLAFIN.NS",
+      "SHRIRAMFIN.NS",
+      "SBICARD.NS"
+    ],
+    "benchmark_ticker": "FINIETF.NS",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Bajaj Group (Bajaj Finserv Ltd, Rahul Bajaj family)",
+    "track_record": "Long-tenured, professionally run Bajaj Group NBFC; no SEBI action or major governance controversy found on record specific to Bajaj Finance's own board/management.",
+    "governance_flags": [],
+    "last_reviewed": "2026-08-07"
+  },
+  "news_queries": [
+    "Bajaj Finance news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Bajaj Finance block deal OR bulk deal",
+    "Bajaj Finance promoter Bajaj Finserv stake",
+    "Bajaj Finance AUM growth OR NPA OR asset quality 2026",
+    "NBFC sector outlook India RBI 2026",
+    "Bajaj Finance RBI action OR governance OR SEBI 2026"
+  ],
+  "watch_level": 1039.61,
+  "watch_level_label": "Prior AR high / SOS breakout base (Feb 2026 AR high, reclaimed on the Jul 31 2026 SOS) -- a close back below this on rising volume would mean the Jul markup is failing back into range, consistent with the analyzer's live Phase B early-distribution read",
+  "invalidation_trigger": "Weekly close below Rs.1039.61 (AR high / SOS base) on volume > 2x 20-week avg would confirm Sign-of-Weakness and validate the distribution-buildup read [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "accumulation_trigger": null,
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "Large-cap precision: alert when close is within 1% of fib level AND that level is within 1% of Wyckoff support/resistance"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": true,
+    "notes": "Require >=10pp above 10d avg AND at a fib/Wyckoff confluence AND divergent from peer trends (BAJAJFINSV, CHOLAFIN, SHRIRAMFIN, SBICARD) to flag as stock-specific"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-08-07",
+  "baseline_notes": "Analyzer's live verdict is DISTRIBUTION Phase B -- Distribution Buildup (Early), score 40/100 (moderate risk), meaning a new top-forming structure may be starting after a completed accumulation/markup cycle. That completed cycle: SC 2026-02-04 low=938.38 (2.3x vol) after a prior 19.5% decline, PS 2025-11-26 low=975.30, AR 2026-02-23 high=1039.61 (+8.6%), Spring 2026-06-09 low=866.77 (low-vol/ideal type), SOS 2026-07-31 close=1141.20 (+9.8% above AR on 4.9x vol) -- resolved to Phase D / Sign-of-Strength (71/100, 70% confidence), i.e. accumulation-to-markup already happened, this is now history not live risk. Current price 1078.00 (2026-08-07), pulled back from the Aug 3 swing high of 1176.40. Price sits 0.52% below the 23.6% fib retracement level (1083.58) of the 783.09 (2026-03-23) -> 1176.40 (2026-08-03) uptrend leg -- no strict Wyckoff confluence at this exact level (nearest hard levels are the 1039.61 AR/SOS base below and 1176.40 swing high above). Price is above all DMAs (10/20/50/100/200) with a positive 20/50 gap (+7.18%), i.e. trend structure is still technically intact despite the analyzer's distribution flag -- watch_level is set at the 1039.61 AR/SOS base rather than the fib level since that's the level whose breakdown would actually invalidate the recent markup. Sector check: BAJFINANCE +5.8%/+15.8% (6mo/3mo) vs peers CHOLAFIN +9.2%/+19.5%, SHRIRAMFIN +5.2%/+19.6%, BAJAJFINSV -0.6%/+15.1%, SBICARD -13.1%/+2.3%, and NIFTY_FIN_SERVICE index -5.9%/+3.2% -- BAJFINANCE and most NBFC peers are meaningfully outperforming the sector index over both windows, i.e. the rally looks sector-wide (NBFC re-rating), not BAJFINANCE-specific, which tempers how much weight to put on the stock's own strength read. No accumulation_trigger set -- thesis_mode is distribution_watch tracking a fresh potential top, not a broken-down structure looking to re-accumulate, so that field doesn't apply here the way it does for thangamayl."
+}

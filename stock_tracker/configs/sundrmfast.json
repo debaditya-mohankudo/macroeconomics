@@ -1,0 +1,42 @@
+{
+  "slug": "sundrmfast",
+  "display_name": "Sundram Fasteners",
+  "yf_ticker": "SUNDRMFAST.NS",
+"exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=SUNDRMFAST",
+  "bse_scrip_code": "500403",
+  "db_path": "~/project-companion/data/sundrmfast.db",
+  "wyckoff_period": "2y",
+  "thesis_mode": "distribution_watch",
+  "sector": {
+    "name": "Auto Ancillary / Auto Parts",
+    "cyclicality": "cyclical",
+    "peer_tickers": ["MOTHERSON.NS", "BOSCHLTD.NS", "ENDURANCE.NS"],
+    "benchmark_ticker": "AUTOBEES.NS",
+    "cap_tier": "mid",
+    "cap_tier_benchmark_ticker": "NIFTYMIDCAP150.NS"
+  },
+  "management": {
+    "promoter_group": "TVS Group (via TVS Sundram Fasteners Private Limited)",
+    "track_record": "Long-tenured, professionally run auto ancillary group. Promoter confirmed no encumbrance/pledge on shares for FY26 (SEBI-compliant declaration). No SFL-specific SEBI action or related-party dispute found.",
+    "governance_flags": [
+      "2026: broader TVS Group has faced public reporting on a family succession/governance dispute (Moneylife, 'Succession Undone: The TVS Group's Governance Crisis') -- this is group-level, not confirmed to be specific to Sundram Fasteners' own board/promoter conduct; worth monitoring for spillover but not yet a company-specific flag.",
+      "2026: routine promoter-entity reclassification following intra-group mergers (LNL/UPP/UPL dissolving into UFL Properties / TVS Sundram Fasteners Pvt Ltd) -- administrative restructuring, not a governance concern on its own."
+    ],
+    "last_reviewed": "2026-08-07"
+  },
+  "news_queries": [
+    "Sundram Fasteners news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Sundram Fasteners block deal OR bulk deal",
+    "Sundram Fasteners promoter TVS stake OR pledge",
+    "Sundram Fasteners EV auto components order win 2026",
+    "auto ancillary sector outlook India 2026",
+    "Sundram Fasteners TVS Group promoter governance OR SEBI OR related party OR succession"
+  ],
+  "watch_level": 1116.82,
+  "watch_level_label": "2024-12-09 Selling Climax (SC) low",
+  "invalidation_trigger": "Weekly close below 1116.82 on volume > 2x 20-week avg (Sign of Weakness confirming distribution/breakdown) [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "baseline_date": "2026-08-07",
+  "baseline_notes": "Analyzer reads 'Structure-Violated' over a 2y window -- close (1085.25) is already 2.8% below the last identified SC low (1116.82, 2024-12-09), i.e. the prior support has already broken on a closing basis as of this baseline. 52-week high/low: 1094.60 / 726.53 -- so despite the SC-level breach, price is still within its own 1y range, not at a multi-year low; this looks more like a stock chopping in a wide range that just dipped through an old reference level than a confirmed markdown. No accumulation events (ST/Spring/SOS/LPS) present. Needs a live look at recent weekly volume around this breach before treating it as a confirmed Sign of Weakness vs. noise -- first run, no prior DB state to diff against yet."
+}

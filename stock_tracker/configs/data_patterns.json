@@ -1,0 +1,27 @@
+{
+  "slug": "data_patterns",
+  "display_name": "Data Patterns (India)",
+  "yf_ticker": "DATAPATTNS.NS",
+"exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=DATAPATTNS",
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/data_patterns.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "knowledge_graph": "stock_knowledge_graphs/data-patterns-growth-prospects-domain.json",
+  "news_queries": [
+    "Data Patterns India news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Data Patterns block deal OR bulk deal",
+    "Data Patterns promoter stake OR pledge OR SEBI OR governance OR related party",
+    "Data Patterns order win OR defense contract 2026",
+    "India defense electronics sector outlook 2026"
+  ],
+  "watch_level": 3820.0,
+  "watch_level_label": "2026-04-22 SOS confirmation close -- the operative support after a 4x markup, with the 200DMA just beneath. Set 2026-10-05: previously carried in invalidation_trigger prose only, with watch_level null.",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below ~3820 on volume > 2x avg' could not fire -- 2x-average weeks ran 21/138 = 15% -- the loosest gate in the book and still a veto -- while the max since the 2026-08-17 baseline was 1.08x; the level was also carried only in prose, with watch_level null. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 3186.00, the 2026-04-13 swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 3820.00, the 2026-04-22 SOS confirmation close (the 200DMA ~3774 sits just under it, and 3899.00, the 2026-07-21 low, just above). NOT MET -- spot 4227.20, but below the 50DMA (4524.61). The analyzer's stored wyckoff_state.support_level (2292.6) is the original SC low and is far below live price action; do not use it as this level. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-08-17",
+  "baseline_notes": "First run 2026-08-17. Analyzer reads Accumulation-D, score 70/100, confidence 90 -- SC/AR/ST/Spring sequence already resolved, SOS confirmed 2026-04-22 (close 3819.97), 2 LPS detected, BUEC 2026-05-18. This is a late-stage/markup read, not an early setup: price has already run from the swing low 2126.36 (fib base) to a 2y high 4945.12 (2026-06-19), now pulled back ~10% to 4455.80 and consolidating just above/below its 10/20/50DMA cluster (4452-4464) and well above its 200DMA (3469.24). PE ratio 93.75 -- priced for continued strong growth, not a value setup. VPOC 4042.58 (poc share only 7%, low conviction -- volume spread thin across the range, not a strong magnet). Delivery % archive 404'd on first run (expected -- needs Step 2b Safari fallback or a later run once the day's MTO file is published); no prior-day baseline yet either way. No sector block: this is a defense electronics small/mid-cap and there is no dedicated NSE defense sector index available on yfinance (^CNXDEFENCE and NIFTYDEFENCE.NS variants both 404) -- would need a single bellwether stock (e.g. BEL, HAL) instead of a real index, which the skill says not to force. Given the deep run-up already behind this stock and it trading close to a multi-year high, weight any near-term bullish reading with the same caution the cyclical-peak-caution memory calls for even though defense demand here is more order-book-driven than classically cyclical -- a 10% pullback from ATH is not yet evidence of anything structurally wrong, but it also isn't fresh accumulation-from-a-low the way the analyzer's phase label might suggest in isolation."
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "eihahotels",
+  "display_name": "EIH Associated Hotels Ltd",
+  "yf_ticker": "EIHAHOTELS.NS",
+  "exchange": "NSE",
+  "fno": false,
+  "bse_scrip_code": "523127",
+  "db_path": "~/project-companion/data/eihahotels.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "knowledge_graph": "stock_knowledge_graphs/eih-associated-hotels-growth-prospects-domain.json",
+  "sector": null,
+  "management": {
+    "promoter_group": "EIH Limited (Oberoi Group) -- also the hotel operator under a management contract",
+    "track_record": "Debt-free owner of eight Oberoi/Trident-branded hotels; ~21% ROCE, consistent 23-24% dividend payout, but structurally minority-disadvantaged via management-fee outflow to its own controlling shareholder",
+    "governance_flags": ["Related-party management fee paid to promoter EIH Ltd for operating EIHAHOTELS' own hotels -- structural, not a one-off event"],
+    "last_reviewed": "2026-09-13"
+  },
+  "news_queries": [
+    "\"EIH Associated Hotels\" news site:economictimes.com OR site:moneycontrol.com",
+    "\"EIH Associated Hotels\" block deal OR bulk deal",
+    "\"EIH Associated Hotels\" earnings OR results",
+    "\"EIH Associated Hotels\" OR \"Oberoi\" OR \"Trident\" renovation OR closure",
+    "\"EIH Associated Hotels\" promoter OR EIH Limited management fee"
+  ],
+  "watch_level": 278.1,
+  "watch_level_label": "2026-09-16 swing low. Set 2026-10-05: this config previously carried no watch_level at all, only a dynamic re-derive instruction.",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below the current Wyckoff SC/support level on volume > 2x avg' could not fire -- 2x-average weeks ran 12/138 = 9% and the max since the 2026-09-13 baseline was 1.30x; the level was carried only as dynamic prose with no number in watch_level. This is a thin-float name, so a 2x-average volume week is a liquidity event, not a thesis event. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 266.65, the 2026-03-30 low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 278.10, the 2026-09-16 swing low. NOT MET -- spot 293.60, below the 50DMA (298.83) and the 200DMA (318.01). VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "Alert when close is within 1% of fib level AND that level is within 1% of Wyckoff support/resistance"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": false,
+    "notes": "No listed peer set (thin-float small-cap, standalone graph) -- require >=10pp above 10d avg AND at a fib/Wyckoff confluence; skip sector-peer divergence check"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-09-13",
+  "baseline_notes": "Initial setup, first run 2026-09-13 (Saturday) using Friday 2026-09-12 settled data. Asset-rich (luxury real estate, ~21% ROCE) but structurally minority-disadvantaged small-cap: EIH Ltd (promoter, ~75%+ holding) extracts a management fee for operating EIHAHOTELS' own hotels, thin free float (~11% public) suppresses the multiple. See knowledge_graph watch_next for the fundamentals read and thesis_checkpoints history in DB for the running narrative.",
+  "results_history": [],
+  "sector_context": null
+}

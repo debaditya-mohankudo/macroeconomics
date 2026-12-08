@@ -1,0 +1,18 @@
+{
+  "slug": "nse_india",
+  "display_name": "National Stock Exchange of India Ltd",
+  "yf_ticker": "NSE.BO",
+  "exchange": "NSE",
+  "fno": false,
+  "bse_scrip_code": "544937",
+  "isin": "INE721I01024",
+  "db_path": "~/project-companion/data/nse_india.db",
+  "wyckoff_period": "1y",
+  "news_queries": [
+    "National Stock Exchange of India share price OR shares",
+    "NSE Ltd results OR quarterly OR earnings",
+    "NSE Ltd lock-in expiry OR anchor investor OR block deal",
+    "NSE Ltd SEBI OR co-location OR regulation",
+    "NSE Ltd transaction charges OR F&O volumes OR revenue"
+  ]
+}

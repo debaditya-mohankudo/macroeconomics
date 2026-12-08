@@ -1,0 +1,1 @@
+../../../skills/us-market-open-signal/SKILL.md

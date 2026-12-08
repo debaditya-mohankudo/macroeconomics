@@ -1,0 +1,61 @@
+{
+  "slug": "tcs",
+  "display_name": "Tata Consultancy Services",
+  "yf_ticker": "TCS.NS",
+"exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=TCS",
+  "bse_scrip_code": "532540",
+  "db_path": "~/project-companion/data/tcs.db",
+  "knowledge_graph": "stock_knowledge_graphs/tcs-growth-prospects-domain.json",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "fno": true,
+  "sector": {
+    "name": "IT Services",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "INFY.NS",
+      "HCLTECH.NS",
+      "WIPRO.NS",
+      "TECHM.NS"
+    ],
+    "benchmark_ticker": "^CNXIT",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Tata Sons (majority-owned by Tata Trusts, philanthropic trusts, not public shareholders)",
+    "track_record": "Long-tenured, professionally run under Tata Group governance norms, with TCS's own board/management (CEO K Krithivasan) not directly implicated in the Tata Sons-level disputes below. The structural governance question sits one level up: Tata Sons is an unlisted holding company exempt from SEBI's LODR disclosure requirements despite controlling 26 listed companies (~$328B combined market value) including TCS -- meaning governance disputes at the Tata Sons level (Cyrus Mistry ouster/allegations 2016-17, SEBI review of the Tata-Mistry saga, ongoing Tata Sons listing/RBI NBFC-classification debate) don't trigger LODR disclosures the way a direct controversy at TCS itself would. No SEBI action or scandal found specific to TCS's own board/management.",
+    "governance_flags": [
+      "Structural: Tata Sons (promoter) is unlisted and exempt from SEBI LODR disclosure despite controlling TCS -- governance disputes at the Tata Sons level don't automatically surface as TCS-level disclosures. Historical precedent: 2016-17 Cyrus Mistry ouster and allegations led SEBI to examine the Tata-Mistry saga."
+    ],
+    "last_reviewed": "2026-08-07"
+  },
+  "news_queries": [
+    "TCS Tata Consultancy Services news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "TCS block deal OR bulk deal",
+    "TCS promoter Tata Sons stake OR buyback",
+    "TCS layoffs OR hiring OR margin guidance 2026",
+    "IT services sector outlook India US demand 2026",
+    "Tata Sons governance OR SEBI OR listing OR NBFC classification 2026"
+  ],
+  "watch_level": null,
+  "watch_level_label": null,
+  "invalidation_trigger": "Weekly close below the current Wyckoff SC/support level (dynamic -- re-derived each run from wyckoff_state.support_level) on volume > 2x avg would signal the decline is resuming rather than bottoming [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "Large-cap precision: alert when close is within 1% of fib level AND that level is within 1% of Wyckoff support/resistance"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": true,
+    "notes": "Require \u226510pp above 10d avg AND at a fib/Wyckoff confluence AND divergent from peer trends (INFY, HCLTECH, WIPRO, TECHM) to flag as stock-specific accumulation"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-08-03",
+  "baseline_notes": "Severe 2-year decline: ATH 4266 (2024-08-26) -> low 1966 (2026-06-29), a 54% drawdown -- unusually deep for a large-cap IT bellwether, worth understanding the fundamental driver (IT sector demand/margin pressure) before treating this as a pure technical setup. Analyzer flags SC 2026-06-19 low=2048.67 on 2.5x volume, AR 2026-07-27/30 high=2495 (+18% rally off SC). Current price 2365.60, pulled back from the AR high. Phase A only (score 32/100, weak) -- no Secondary Test, Spring, SOS, or LPS yet. This is the earliest possible stage of a potential accumulation structure, not a confirmed one. Needs: ST holding near the 2048 SC low on lower volume, ideally a Spring (false break below 2048 that quickly reclaims), then an SOS breaking back above ~2495 (the AR high) on expanding volume, then an LPS pullback as the real entry trigger -- same sequence as thangamayl.json's accumulation_trigger, just already the primary thesis_mode here instead of a secondary watch field."
+}

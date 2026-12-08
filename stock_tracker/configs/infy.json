@@ -1,0 +1,60 @@
+{
+  "slug": "infy",
+  "display_name": "Infosys",
+  "yf_ticker": "INFY.NS",
+"exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=INFY",
+  "bse_scrip_code": "500209",
+  "db_path": "~/project-companion/data/infy.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "fno": true,
+  "sector": {
+    "name": "IT Services",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "TCS.NS",
+      "HCLTECH.NS",
+      "WIPRO.NS",
+      "TECHM.NS"
+    ],
+    "benchmark_ticker": "^CNXIT",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Founder group (Narayana Murthy, Nandan Nilekani and other co-founders) -- minority holding, professional management runs the company (CEO Salil Parekh)",
+    "track_record": "Two historical whistleblower episodes: 2018 Panaya acquisition kickback allegations referred to SEBI, and a larger Oct 2019 whistleblower complaint accusing then-CEO Salil Parekh and CFO Nilanjan Roy of unethical practices around revenue recognition, which triggered a SEBI probe/forensic-audit reporting and a ~16% single-day stock drop. No adverse SEBI finding or enforcement action against the company has since been confirmed in this review. Founders (Murthy, Nilekani) publicly defended the company/management through the episode.",
+    "governance_flags": [
+      "2019-10: Whistleblower complaint against CEO/CFO triggered SEBI scrutiny and forensic-audit reporting -- resolved without confirmed adverse finding as of last review, but worth re-checking if it resurfaces."
+    ],
+    "last_reviewed": "2026-08-07"
+  },
+  "news_queries": [
+    "Infosys news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Infosys block deal OR bulk deal",
+    "Infosys promoter stake OR buyback",
+    "Infosys layoffs OR hiring OR margin guidance 2026",
+    "IT services sector outlook India US demand 2026",
+    "Infosys governance OR SEBI OR whistleblower OR related party"
+  ],
+  "watch_level": null,
+  "watch_level_label": null,
+  "invalidation_trigger": "Weekly close below the current Wyckoff SC/support level (dynamic -- re-derived each run from wyckoff_state.support_level) on volume > 2x avg would signal the Spring failed and the decline is resuming rather than confirming [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "fib_confluence": {
+    "fib_distance_pct": 1.0,
+    "wyckoff_alignment_pct": 1.0,
+    "require_both_methods": true,
+    "notes": "Large-cap precision: alert when close is within 1% of fib level AND that level is within 1% of Wyckoff support/resistance"
+  },
+  "delivery_pct": {
+    "elevated_threshold_pp": 10.0,
+    "require_confluence": true,
+    "sector_peer_check": true,
+    "notes": "Require >=10pp above 10d avg AND at a fib/Wyckoff confluence AND divergent from peer trends (TCS, HCLTECH, WIPRO, TECHM) to flag as stock-specific accumulation"
+  },
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-08-05",
+  "baseline_notes": "52wk range: high 1691.40 -> low 982.40. Current price 1167.50, PE 15.06, mkt cap ~4.73T. Analyzer flags SC 2026-05-29 low=1129.17 on elevated volume, AR 2026-06-02 high=1251.81. Phase C -- Spring detected 2026-07-22 (false break below the 1129.17 SC low that quickly reclaimed), score 60/100, confidence 75 -- meaningfully further along the accumulation sequence than TCS (Phase A only, same date). No SOS or LPS confirmed yet. Needs: SOS breaking back above ~1251.81 (the AR high) on expanding volume, then an LPS pullback as the real entry trigger. Same IT-sector macro backdrop as TCS (demand/margin pressure) -- sector-peer relative-strength and delivery-% checks in Step 2b/3b should be run alongside TCS's for cross-confirmation given they trade in the same sector block."
+}

@@ -1,0 +1,863 @@
+{
+ "meta": {
+  "title": "Chipotle Mexican Grill (CMG, NYSE) business growth + future-prospects ontology graph",
+  "as_of": "2026-10-09",
+  "frame": "Terminal node cmg_stock_value = earnings_power x valuation_multiple. Unit growth (350-370 openings a year, ~80% with a Chipotlane) is the durable engine; the contested variables are comparable_sales (+2.2% Q2, guided ~+1% Q3) and a restaurant_level_margin that has compressed to 25.2% on beef, labor and deliberate hospitality reinvestment. The multiple has de-rated to ~29x, so the stock now asks whether comps stabilise and margin finds a floor, with the unverified Starbucks takeover chatter as a headline overlay. Note: CMG trades on the NYSE, not Nasdaq.",
+  "seed_terms": [
+   "cmg_stock_value",
+   "earnings_power",
+   "valuation_multiple",
+   "cost_of_capital",
+   "growth_quality",
+   "market_sentiment",
+   "consumer_discretionary_spending",
+   "fundamental_accounting_value",
+   "revenue",
+   "comparable_sales",
+   "transactions_growth",
+   "average_check_growth",
+   "menu_pricing",
+   "new_store_openings",
+   "chipotlane_mix",
+   "new_unit_returns",
+   "unit_runway",
+   "average_restaurant_sales",
+   "digital_revenue",
+   "international_expansion",
+   "restaurant_level_margin",
+   "food_beverage_packaging_cost",
+   "beef_cost_inflation",
+   "tariff_cost",
+   "labor_cost",
+   "hospitality_investment",
+   "pricing_vs_inflation_gap",
+   "operating_margin",
+   "diluted_eps",
+   "cyclospora_industry_scare",
+   "food_safety_perception",
+   "value_perception",
+   "competitive_intensity",
+   "tough_prior_year_comparison",
+   "buyback_activity",
+   "free_cash_flow",
+   "net_cash_position",
+   "takeover_speculation",
+   "guidance_credibility",
+   "analyst_consensus",
+   "earnings_surprise",
+   "price_momentum"
+  ],
+  "how_to_read": {
+   "value_up": [
+    "comparable_sales",
+    "transactions_growth",
+    "new_unit_returns",
+    "pricing_vs_inflation_gap",
+    "restaurant_level_margin",
+    "guidance_credibility",
+    "food_safety_perception"
+   ],
+   "value_down": [
+    "beef_cost_inflation",
+    "labor_cost",
+    "cyclospora_industry_scare",
+    "value_perception",
+    "competitive_intensity",
+    "cost_of_capital",
+    "tough_prior_year_comparison"
+   ],
+   "loops": [
+    "cmg_stock_value -> analyst_consensus -> market_sentiment -> valuation_multiple -> cmg_stock_value (positive, self-reinforcing both ways)",
+    "menu_pricing -> value_perception -> transactions_growth -> comparable_sales -> menu_pricing (negative: price taken to protect margin erodes the traffic that supports comps)",
+    "comparable_sales -> restaurant_level_margin (fixed-cost leverage) -> valuation_multiple -> cmg_stock_value (positive)"
+   ]
+  }
+ },
+ "relation_types": {
+  "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+  "constrains": "source sets a cost, ceiling or floor on the target",
+  "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+  "dampens": "an increase in the source causally pushes the target down (inverse)",
+  "determines": "source is a formal, arithmetic or definitional input to the target's value",
+  "dilutes": "growth in the source shifts the mix and pulls the target (a blended margin or return) down without the source itself falling",
+  "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+  "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+  "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+  "justifies": "source is the revenue / return stream that must materialise for the target level of spend to be rational; a persistent shortfall is the bubble signal",
+  "lowers": "an increase in the source pushes the target down (inverse)",
+  "pressures": "directional but lagged or conditional push; see sign + mechanism",
+  "raises": "an increase in the source pushes the target up",
+  "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+  "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+ },
+ "nodes": [
+  {
+   "id": "cmg_stock_value",
+   "label": "Chipotle share price / market cap",
+   "category": "outcome",
+   "definition": "The outcome node. Fundamental value = earnings_power x valuation_multiple; market_sentiment, price_momentum and takeover_speculation move the traded price around that anchor near-term. Raised by comparable_sales, new_store_openings at high new_unit_returns, and restaurant_level_margin recovery; lowered by beef_cost_inflation, food_safety_perception damage and a lower valuation_multiple.",
+   "metric": "CMG 32.68 close 2026-10-08 (+6.21%); 30.77 on 10-07; 52w range 28.04-42.82; ~17% below the 2026-09-14 high; mkt cap ~$39.7B, P/E ~29x TTM",
+   "proxy": "CMG share price (NYSE, post 50:1 split)"
+  },
+  {
+   "id": "earnings_power",
+   "label": "Sustainable earnings power",
+   "category": "valuation",
+   "definition": "Through-cycle recurring profit the market capitalises: revenue (units x average_restaurant_sales) x operating_margin, after tax and net of food-cost and labor-cost drag. For CMG the unit count is the compounding lever and the margin is the contested one.",
+   "metric": "Q2 FY26 diluted EPS $0.32 flat YoY; adjusted $0.33; Q3 consensus ~$0.29",
+   "proxy": "EPS / operating income"
+  },
+  {
+   "id": "valuation_multiple",
+   "label": "P/E multiple",
+   "category": "valuation",
+   "definition": "The multiple applied to earnings_power. For CMG it is a unit-growth-duration multiple: it holds only while comparable_sales stay positive AND new_unit_returns stay high, re-rated by guidance_credibility and food_safety_perception, compressed by cost_of_capital and a restaurant_level_margin that keeps falling.",
+   "metric": "~29x TTM P/E at 32.68; far below the multiple the stock carried at its 2024-25 peak (multi-year de-rating)",
+   "proxy": "P/E vs own history and vs CAVA/SG/MCD/QSR"
+  },
+  {
+   "id": "cost_of_capital",
+   "label": "Cost of capital",
+   "category": "valuation",
+   "definition": "Discount rate the market applies to long-duration unit-growth earnings. Rises with us_treasury_yields-style rate moves; CMG is net-cash so the channel is multiple, not interest cost."
+  },
+  {
+   "id": "growth_quality",
+   "label": "Growth quality",
+   "category": "valuation",
+   "definition": "Whether growth is high-return and self-funded (new units at strong new_unit_returns, positive transactions) or bought (price-only comps, margin given up). Currently mixed: unit growth is strong, but comps are check-led-ish and margin is falling."
+  },
+  {
+   "id": "market_sentiment",
+   "label": "Market sentiment",
+   "category": "sentiment",
+   "definition": "Risk appetite toward restaurant / consumer-discretionary growth names; moves price around fundamental value near-term and re-rates the multiple over the medium term."
+  },
+  {
+   "id": "consumer_discretionary_spending",
+   "label": "Consumer discretionary spending",
+   "category": "exogenous",
+   "definition": "Macro plug: US consumer willingness to spend on away-from-home meals; same id as the Lululemon / Victoria's Secret graphs. Feeds transactions_growth and the value-vs-fast-casual trade-down question."
+  },
+  {
+   "id": "fundamental_accounting_value",
+   "label": "Fundamental accounting value",
+   "category": "external_plug",
+   "definition": "Terminal node of accounting-fundamentals-domain.json (same id): earnings quality and cash conversion. For CMG earnings are clean and cash-converting; the quality question is margin sustainability, not accruals.",
+   "external_plug": "accounting-fundamentals-domain.json"
+  },
+  {
+   "id": "revenue",
+   "label": "Revenue",
+   "category": "earnings",
+   "definition": "Consolidated top line = restaurants x average_restaurant_sales. Growth is mostly unit-driven.",
+   "metric": "Q2 FY26 $3.35B, +9.3% YoY (new restaurants the main driver); Q3 consensus ~$3.28B"
+  },
+  {
+   "id": "comparable_sales",
+   "label": "Comparable restaurant sales",
+   "category": "growth",
+   "definition": "Same-restaurant sales growth = transactions_growth + average_check_growth. The headline health metric; full-year FY26 guide is low-single-digit after an earlier ~flat outlook.",
+   "metric": "Q2 FY26 +2.2% (check +1.2%, transactions +1.0%); Q3 guided ~+1% incl. ~200bp cyclospora hit (underlying ~+3%)"
+  },
+  {
+   "id": "transactions_growth",
+   "label": "Transaction growth",
+   "category": "growth",
+   "definition": "Change in guest traffic at comparable restaurants; the quality half of comps because it is volume, not price. Turned positive only modestly (+1.0%) after negative traffic in the prior period.",
+   "metric": "+1.0% Q2 FY26"
+  },
+  {
+   "id": "average_check_growth",
+   "label": "Average check growth",
+   "category": "growth",
+   "definition": "Change in spend per order: menu_pricing plus mix and add-ons. Cheaper to deliver than traffic but exposes value perception.",
+   "metric": "+1.2% Q2 FY26"
+  },
+  {
+   "id": "menu_pricing",
+   "label": "Menu pricing",
+   "category": "growth",
+   "definition": "List-price increases taken to offset food and labor inflation. Running ~1.6% in Q2, guided to the mid-2% range in Q3 versus ~3% inflation.",
+   "metric": "~1.6% Q2; mid-2% Q3 guide"
+  },
+  {
+   "id": "new_store_openings",
+   "label": "New restaurant openings",
+   "category": "growth",
+   "definition": "Company-owned unit additions per year; the primary revenue engine. FY26 plan 350-370 including 10-15 partner-operated international; ~80% of company-owned with a Chipotlane.",
+   "metric": "100 company-owned opened Q2 (80 with Chipotlane); 4,186 company-owned + 15 partner-operated at 06-30"
+  },
+  {
+   "id": "chipotlane_mix",
+   "label": "Chipotlane mix",
+   "category": "growth",
+   "definition": "Share of new restaurants with a drive-thru pickup lane for digital orders; lifts new-unit sales, margin and returns per management.",
+   "metric": "~80% of FY26 company-owned openings"
+  },
+  {
+   "id": "new_unit_returns",
+   "label": "New-unit returns",
+   "category": "returns",
+   "definition": "Cash-on-cash return of a new restaurant. The thing that makes unit growth worth a premium multiple; erodes if new-unit volumes cannibalise or build costs inflate."
+  },
+  {
+   "id": "unit_runway",
+   "label": "Long-run unit runway",
+   "category": "growth",
+   "definition": "Total addressable restaurant count versus today's base; management's North America target is a multiple of the current fleet (long-term figure from prior investor communications, not re-verified this pass). Sets how many years of 8-10% unit growth remain."
+  },
+  {
+   "id": "average_restaurant_sales",
+   "label": "Average restaurant sales (AUV)",
+   "category": "growth",
+   "definition": "Trailing-12-month sales per restaurant; flat-to-slightly-up AUV while units grow means new units are not diluting volumes.",
+   "metric": "$3.102M TTM at 06-30-2026"
+  },
+  {
+   "id": "digital_revenue",
+   "label": "Digital sales",
+   "category": "growth",
+   "definition": "App / web / delivery orders share of food and beverage revenue; a margin-friendly channel feeding Chipotlane throughput.",
+   "metric": "38.3% of F&B revenue Q2 FY26 vs 35.5%"
+  },
+  {
+   "id": "international_expansion",
+   "label": "International partner-operated expansion",
+   "category": "growth",
+   "definition": "Capital-light licensed growth in Middle East / Europe / Asia; small today, optionality on the runway.",
+   "metric": "15 partner-operated restaurants at 06-30"
+  },
+  {
+   "id": "restaurant_level_margin",
+   "label": "Restaurant-level operating margin",
+   "category": "earnings",
+   "definition": "Restaurant sales less food, labor, occupancy and other operating costs, over sales. The contested variable: it has compressed for several quarters and decides whether unit growth converts to EPS growth.",
+   "metric": "25.2% Q2 FY26 vs 27.4%; FY25 25.4% vs 26.7%; Q4 FY25 23.4%"
+  },
+  {
+   "id": "food_beverage_packaging_cost",
+   "label": "Food, beverage and packaging cost",
+   "category": "cost",
+   "definition": "Cost of goods as share of sales; Q2 rose on beef and freight, partly offset by lower avocado and dairy.",
+   "metric": "29.7% of revenue Q2 FY26 vs 28.9%"
+  },
+  {
+   "id": "beef_cost_inflation",
+   "label": "Beef and protein cost inflation",
+   "category": "cost",
+   "definition": "US cattle-cycle driven beef price increases (steak and barbacoa); a commodity input Chipotle cannot hedge far out and can only pass on through menu_pricing."
+  },
+  {
+   "id": "tariff_cost",
+   "label": "Tariff and freight cost",
+   "category": "cost",
+   "definition": "Tariff exposure on imported inputs and freight inflation; cited as a risk factor in filings, not quantified by the company."
+  },
+  {
+   "id": "labor_cost",
+   "label": "Labor cost",
+   "category": "cost",
+   "definition": "Wages, performance bonuses and added staffing for hospitality initiatives, as share of sales.",
+   "metric": "25.0% of revenue Q2 FY26 vs 24.7%"
+  },
+  {
+   "id": "hospitality_investment",
+   "label": "Throughput and hospitality investment",
+   "category": "cost",
+   "definition": "Deliberate management choice to spend margin on staffing, throughput tools and digital to defend traffic; framed as reinvestment rather than cost slippage."
+  },
+  {
+   "id": "pricing_vs_inflation_gap",
+   "label": "Pricing minus inflation gap",
+   "category": "cost",
+   "definition": "Menu_pricing less combined cost inflation; negative means margin compresses mechanically. Q3 guide implies pricing mid-2% versus ~3% inflation."
+  },
+  {
+   "id": "operating_margin",
+   "label": "Operating margin",
+   "category": "earnings",
+   "definition": "Restaurant-level margin less G&A and pre-opening costs.",
+   "metric": "15.7% Q2 FY26 vs 18.2%"
+  },
+  {
+   "id": "diluted_eps",
+   "label": "Diluted EPS",
+   "category": "earnings",
+   "definition": "Per-share earnings after tax (24-26% underlying rate) and the shrinking share count from buyback_activity.",
+   "metric": "$0.32 Q2 FY26"
+  },
+  {
+   "id": "cyclospora_industry_scare",
+   "label": "Cyclospora industry food-safety scare",
+   "category": "risk",
+   "definition": "Industry-wide lettuce-linked cyclospora outbreak in summer 2026; Chipotle not directly implicated but took ~200bp off late-July comps. FDA closed its investigation 2026-10-01.",
+   "metric": "~200bp comps headwind assumed through Q3"
+  },
+  {
+   "id": "food_safety_perception",
+   "label": "Food-safety perception",
+   "category": "sentiment",
+   "definition": "Guest and investor memory of the 2015-16 outbreaks makes CMG unusually sensitive to any industry food-safety headline. Recovers with time without incidents; damaged instantly by one."
+  },
+  {
+   "id": "value_perception",
+   "label": "Value perception",
+   "category": "demand",
+   "definition": "Whether a ~$10+ bowl feels worth it versus QSR value menus; check growth that outruns traffic erodes it."
+  },
+  {
+   "id": "competitive_intensity",
+   "label": "Competitive intensity",
+   "category": "competition",
+   "definition": "Fast-casual and QSR rivals (Cava, Sweetgreen, Taco Bell/McDonald's value pushes) competing for the same lunch occasion and promotional dollars."
+  },
+  {
+   "id": "tough_prior_year_comparison",
+   "label": "Tough prior-year comparison",
+   "category": "demand",
+   "definition": "Q3 laps heavier prior-year promotional activity, mechanically capping reported comps."
+  },
+  {
+   "id": "buyback_activity",
+   "label": "Share repurchases",
+   "category": "cash_flow",
+   "definition": "Cash returned via repurchases; CMG pays no dividend, so buybacks are the capital return. Aggressive buying at lower prices shrinks the share count.",
+   "metric": "$630.7M repurchased Q2 at avg $32.55; $1.7B authorization left at 06-30 incl. $1.3B added 2026-06-11"
+  },
+  {
+   "id": "free_cash_flow",
+   "label": "Free cash flow",
+   "category": "cash_flow",
+   "definition": "Operating cash flow less capex; funds the 350-370 unit build and the buyback without debt."
+  },
+  {
+   "id": "net_cash_position",
+   "label": "Net cash position",
+   "category": "balance_sheet",
+   "definition": "Cash and investments with no funded debt; a cushion that makes the balance sheet a non-issue.",
+   "metric": "$228.2M cash + $449.7M current + $97.1M LT investments at 06-30"
+  },
+  {
+   "id": "takeover_speculation",
+   "label": "Takeover speculation",
+   "category": "corporate_action",
+   "definition": "Unconfirmed press talk that Chipotle hired bankers to guard against interest and that Starbucks explored a bid. Semafor (10-06) says no bid received; the 10-08 FT/Bloomberg Starbucks report was not retrievable this pass. Adds a headline bid to price, not to earnings.",
+   "metric": "UNVERIFIED -- drove +6.2% on 2026-10-08"
+  },
+  {
+   "id": "guidance_credibility",
+   "label": "Guidance credibility",
+   "category": "sentiment",
+   "definition": "Whether management's comp and opening guides get met. Q3 guide counts the cyclospora hit; the July raise to low-single-digit FY comps is the benchmark to beat."
+  },
+  {
+   "id": "analyst_consensus",
+   "label": "Analyst consensus",
+   "category": "sentiment",
+   "definition": "Sell-side ratings and targets; mostly Buy, a few Holds (Baird cut to Hold $40 on 08-24; Morgan Stanley Hold), average target ~$43.8 vs 32.68."
+  },
+  {
+   "id": "earnings_surprise",
+   "label": "Earnings surprise",
+   "category": "sentiment",
+   "definition": "Beat or miss versus consensus; Q3 FY26 print 2026-10-28 after close is the next hard test of the ~+1% comp guide."
+  },
+  {
+   "id": "price_momentum",
+   "label": "Price momentum",
+   "category": "positioning",
+   "definition": "Trend and relative strength: 10-08 close 32.68 sits below the 20/50/200-day EMAs (~32.74 / 33.72 / 35.39), still a downtrend after the 17% slide from 09-14."
+  }
+ ],
+ "edges": [
+  {
+   "from": "earnings_power",
+   "to": "cmg_stock_value",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Cash-flow half of value."
+  },
+  {
+   "from": "valuation_multiple",
+   "to": "cmg_stock_value",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Re-rating half; dominant for a unit-growth-duration name that has de-rated hard."
+  },
+  {
+   "from": "market_sentiment",
+   "to": "cmg_stock_value",
+   "relation": "pressures",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Moves traded price around fundamental value near-term."
+  },
+  {
+   "from": "price_momentum",
+   "to": "cmg_stock_value",
+   "relation": "pressures",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Trend-following flows; currently below all three daily EMAs."
+  },
+  {
+   "from": "takeover_speculation",
+   "to": "cmg_stock_value",
+   "relation": "pressures",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Headline bid premium on unconfirmed reports; fades if no bid emerges (Semafor: none received)."
+  },
+  {
+   "from": "revenue",
+   "to": "earnings_power",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Top line times margin."
+  },
+  {
+   "from": "operating_margin",
+   "to": "earnings_power",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Margin half of profit."
+  },
+  {
+   "from": "buyback_activity",
+   "to": "diluted_eps",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Lower share count lifts per-share earnings."
+  },
+  {
+   "from": "diluted_eps",
+   "to": "earnings_power",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Per-share expression of earnings_power."
+  },
+  {
+   "from": "fundamental_accounting_value",
+   "to": "earnings_power",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Clean, cash-converting earnings; no accrual question."
+  },
+  {
+   "from": "comparable_sales",
+   "to": "revenue",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Same-store growth on the existing base."
+  },
+  {
+   "from": "new_store_openings",
+   "to": "revenue",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Dominant revenue driver: units compound the base."
+  },
+  {
+   "from": "average_restaurant_sales",
+   "to": "revenue",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Revenue = restaurants x AUV."
+  },
+  {
+   "from": "transactions_growth",
+   "to": "comparable_sales",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Volume half of comps."
+  },
+  {
+   "from": "average_check_growth",
+   "to": "comparable_sales",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Price/mix half of comps."
+  },
+  {
+   "from": "menu_pricing",
+   "to": "average_check_growth",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "List price flows straight into check."
+  },
+  {
+   "from": "menu_pricing",
+   "to": "transactions_growth",
+   "relation": "dampens",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Price above value perception costs traffic."
+  },
+  {
+   "from": "value_perception",
+   "to": "transactions_growth",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Perceived value sustains traffic."
+  },
+  {
+   "from": "menu_pricing",
+   "to": "value_perception",
+   "relation": "erodes",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Repeated increases push the bowl toward 'not worth it'."
+  },
+  {
+   "from": "consumer_discretionary_spending",
+   "to": "transactions_growth",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Away-from-home spend follows consumer health."
+  },
+  {
+   "from": "competitive_intensity",
+   "to": "transactions_growth",
+   "relation": "dampens",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Rivals' value pushes divert lunch occasions."
+  },
+  {
+   "from": "tough_prior_year_comparison",
+   "to": "comparable_sales",
+   "relation": "pressures",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Laps heavier prior-year promotions, capping Q3 reported comps."
+  },
+  {
+   "from": "cyclospora_industry_scare",
+   "to": "comparable_sales",
+   "relation": "pressures",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "~200bp off late-July onward comps; underlying ~+3% vs guided ~+1%."
+  },
+  {
+   "from": "cyclospora_industry_scare",
+   "to": "food_safety_perception",
+   "relation": "erodes",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Revives food-safety worries despite no direct implication."
+  },
+  {
+   "from": "food_safety_perception",
+   "to": "transactions_growth",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Trust is a traffic precondition."
+  },
+  {
+   "from": "food_safety_perception",
+   "to": "valuation_multiple",
+   "relation": "re_rates",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Perceived tail risk of a new outbreak is priced into the multiple."
+  },
+  {
+   "from": "digital_revenue",
+   "to": "transactions_growth",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Digital ordering adds convenience-led incremental traffic."
+  },
+  {
+   "from": "chipotlane_mix",
+   "to": "digital_revenue",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Chipotlane serves digital pickup orders."
+  },
+  {
+   "from": "chipotlane_mix",
+   "to": "new_unit_returns",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Management says Chipotlanes lift new-restaurant sales, margins and returns."
+  },
+  {
+   "from": "new_unit_returns",
+   "to": "growth_quality",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "High-return units make unit growth worth paying for."
+  },
+  {
+   "from": "new_unit_returns",
+   "to": "new_store_openings",
+   "relation": "justifies",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Strong returns justify the 350-370 per year build pace."
+  },
+  {
+   "from": "unit_runway",
+   "to": "new_store_openings",
+   "relation": "gates",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "The size of the remaining runway caps how long unit growth can run."
+  },
+  {
+   "from": "unit_runway",
+   "to": "valuation_multiple",
+   "relation": "re_rates",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A long runway is what supports a growth-duration multiple on ~flat comps."
+  },
+  {
+   "from": "international_expansion",
+   "to": "unit_runway",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Capital-light partner units extend the runway."
+  },
+  {
+   "from": "new_store_openings",
+   "to": "average_restaurant_sales",
+   "relation": "dilutes",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "New units can open below fleet AUV or cannibalise neighbours; AUV watch."
+  },
+  {
+   "from": "growth_quality",
+   "to": "valuation_multiple",
+   "relation": "re_rates",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "High-quality growth earns a higher multiple."
+  },
+  {
+   "from": "beef_cost_inflation",
+   "to": "food_beverage_packaging_cost",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Beef and freight were the named Q2 drivers."
+  },
+  {
+   "from": "tariff_cost",
+   "to": "food_beverage_packaging_cost",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Import and freight exposure; unquantified by the company."
+  },
+  {
+   "from": "food_beverage_packaging_cost",
+   "to": "restaurant_level_margin",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Cost of goods is the largest margin line."
+  },
+  {
+   "from": "labor_cost",
+   "to": "restaurant_level_margin",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Wages, bonuses and staffing."
+  },
+  {
+   "from": "hospitality_investment",
+   "to": "labor_cost",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Added staffing for hospitality initiatives."
+  },
+  {
+   "from": "hospitality_investment",
+   "to": "transactions_growth",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Intended to defend traffic; payoff unproven."
+  },
+  {
+   "from": "menu_pricing",
+   "to": "pricing_vs_inflation_gap",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Pricing is the offset."
+  },
+  {
+   "from": "food_beverage_packaging_cost",
+   "to": "pricing_vs_inflation_gap",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Inflation is the other side of the gap."
+  },
+  {
+   "from": "pricing_vs_inflation_gap",
+   "to": "restaurant_level_margin",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Negative gap compresses margin mechanically."
+  },
+  {
+   "from": "comparable_sales",
+   "to": "restaurant_level_margin",
+   "relation": "amplifies",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Fixed occupancy and labor leverage: positive comps spread fixed costs, negative comps deleverage."
+  },
+  {
+   "from": "restaurant_level_margin",
+   "to": "operating_margin",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Operating margin = restaurant margin less G&A and pre-opening."
+  },
+  {
+   "from": "restaurant_level_margin",
+   "to": "valuation_multiple",
+   "relation": "re_rates",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Several quarters of compression is why the multiple has de-rated; a floor would re-rate it."
+  },
+  {
+   "from": "competitive_intensity",
+   "to": "menu_pricing",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Rivals' value menus cap pricing room."
+  },
+  {
+   "from": "free_cash_flow",
+   "to": "buyback_activity",
+   "relation": "funds",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Buybacks are funded from internal cash flow."
+  },
+  {
+   "from": "free_cash_flow",
+   "to": "new_store_openings",
+   "relation": "funds",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Unit build is self-funded."
+  },
+  {
+   "from": "net_cash_position",
+   "to": "cost_of_capital",
+   "relation": "cushions",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "No funded debt: rate moves hit the multiple, not interest cost."
+  },
+  {
+   "from": "cost_of_capital",
+   "to": "valuation_multiple",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Higher discount rate compresses a long-duration multiple."
+  },
+  {
+   "from": "buyback_activity",
+   "to": "cmg_stock_value",
+   "relation": "pressures",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Persistent bid at lower prices; Q2 bought at avg 32.55, about today's price."
+  },
+  {
+   "from": "guidance_credibility",
+   "to": "market_sentiment",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Meeting guides restores confidence."
+  },
+  {
+   "from": "market_sentiment",
+   "to": "valuation_multiple",
+   "relation": "re_rates",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sentiment drives the multiple in the medium term."
+  },
+  {
+   "from": "earnings_surprise",
+   "to": "guidance_credibility",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Q3 print tests the ~+1% comp guide."
+  },
+  {
+   "from": "analyst_consensus",
+   "to": "market_sentiment",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Targets well above price anchor sentiment; downgrades (Baird 08-24) weigh."
+  },
+  {
+   "from": "cmg_stock_value",
+   "to": "analyst_consensus",
+   "relation": "pressures",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Price moves feed back into ratings and targets."
+  },
+  {
+   "from": "cmg_stock_value",
+   "to": "buyback_activity",
+   "relation": "amplifies",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Lower price makes each buyback dollar retire more shares (negative loop on price)."
+  },
+  {
+   "from": "takeover_speculation",
+   "to": "market_sentiment",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Bid chatter lifts sentiment briefly."
+  }
+ ]
+}

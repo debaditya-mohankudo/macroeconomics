@@ -1,0 +1,734 @@
+{
+  "meta": {
+    "title": "Fair Isaac (FICO, NYSE) financial health + growth-prospects ontology graph",
+    "as_of": "2026-09-29",
+    "frame": "Terminal node fico_stock_value = earnings_power x valuation_multiple. The graph asks whether FICO's Scores earnings (mortgage unit-price-led growth on an embedded GSE standard) survive the FHFA move to a unified LLPA grid where VantageScore is interchangeable with FICO Classic, against a debt-funded-buyback balance sheet (~$5.6B debt) and a small but fast-growing Platform software arm. Financial health is strong on cash flow and thin on balance-sheet flexibility; growth prospects hinge on price durability, not volume.",
+    "seed_terms": [
+      "fico_stock_value",
+      "earnings_power",
+      "valuation_multiple",
+      "cost_of_capital",
+      "fundamental_accounting_value",
+      "fed_funds_rate",
+      "us_treasury_yields",
+      "scores_franchise",
+      "fhfa_scoring_policy",
+      "vantagescore_share",
+      "credit_bureau_pushback",
+      "regulatory_pricing_backlash",
+      "gse_certification_direct_license",
+      "direct_license_program",
+      "mortgage_score_unit_price",
+      "mortgage_origination_volume",
+      "scores_b2b_revenue",
+      "scores_b2c_revenue",
+      "fico_score_10t",
+      "software_platform_arr",
+      "software_non_platform_arr",
+      "revenue",
+      "operating_margin",
+      "operating_cash_flow",
+      "free_cash_flow",
+      "buyback_activity",
+      "total_debt",
+      "interest_expense",
+      "buyback_capital_destruction",
+      "guidance_credibility",
+      "analyst_consensus",
+      "market_sentiment",
+      "price_momentum"
+    ],
+    "how_to_read": {
+      "value_up": [
+        "mortgage_score_unit_price",
+        "software_platform_arr",
+        "free_cash_flow",
+        "direct_license_program",
+        "guidance_credibility"
+      ],
+      "value_down": [
+        "fhfa_scoring_policy",
+        "vantagescore_share",
+        "credit_bureau_pushback",
+        "regulatory_pricing_backlash",
+        "total_debt",
+        "cost_of_capital",
+        "buyback_capital_destruction"
+      ],
+      "loops": [
+        "vantagescore_share -> mortgage_score_unit_price cut -> operating_margin -> earnings_power -> (lower price, more leverage per dollar of cash flow) (negative)"
+      ]
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "dampens": "an increase in the source causally pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "dilutes": "growth in the source shifts the mix and pulls the target (a blended margin or return) down without the source itself falling",
+    "drives": "an increase in the source causally pushes the target",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "funds": "source is a cash inflow that pays for the target use of cash -- a financing / coverage link, not a causal driver of the target's level",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "fico_stock_value",
+      "label": "FICO share price / market cap",
+      "category": "outcome",
+      "definition": "The outcome node. Fundamental value = earnings_power x valuation_multiple; market_sentiment and price_momentum move the traded price around that anchor near-term. Raised by mortgage_score_unit_price, platform_arr_growth and free_cash_flow; lowered by fhfa_scoring_policy, vantagescore_share and a higher cost_of_capital.",
+      "metric": "840.89 close 2026-09-28; 655.23 pre-market 2026-09-29 (-22.08%) on the FHFA unified-grid announcement",
+      "proxy": "FICO share price and market capitalisation"
+    },
+    {
+      "id": "earnings_power",
+      "label": "Sustainable earnings power",
+      "category": "valuation",
+      "definition": "Through-cycle recurring profit the market capitalises. Built from revenue x operating_margin, less interest_expense on the leveraged balance sheet; ~80% of it is the near-monopoly scores_franchise. Much of the recent growth is price, not volume, so its durability is the whole debate.",
+      "proxy": "non-GAAP net income / FCF (FY26 guide: non-GAAP NI $979M, EPS $42.43)"
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "P/E and EV/FCF multiple",
+      "category": "valuation",
+      "definition": "The multiple applied to earnings_power. Set by how long the pricing power lasts: a regulated-standard toll-road multiple while scores_franchise looks unassailable, a much lower one if fhfa_scoring_policy turns it into a contested, price-taking market.",
+      "proxy": "price / FY26 non-GAAP EPS: ~19.8x at 840.89, ~15.4x at 655.23 (derived, guidance-based)"
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital / discount rate",
+      "category": "valuation",
+      "definition": "Required return on long-duration earnings. For FICO it works twice: an equity-duration channel (us_treasury_yields, fed_funds_rate) and a funding-cost channel because total_debt is refinanced at 5.9-6.3%.",
+      "proxy": "implied equity discount rate; 6.250% 2034 notes coupon"
+    },
+    {
+      "id": "fundamental_accounting_value",
+      "label": "Fundamental accounting value",
+      "category": "external_plug",
+      "definition": "Terminal node of accounting-fundamentals-domain.json (same id): earnings quality and cash conversion. Here it signals earnings_power -- FICO converts profit to cash strongly, but the debt-funded buyback flatters per-share figures.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed funds rate",
+      "category": "external_plug",
+      "definition": "Policy rate from us-macro-domain.json (same id); raises cost_of_capital and the floating term-loan cost, and weighs on mortgage_origination_volume.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "definition": "Long-end yields from us-macro-domain.json (same id); set mortgage rates, hence refinancing and purchase volumes, and the discount rate for the multiple.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "scores_franchise",
+      "label": "FICO Score standard-setter franchise",
+      "category": "business_model",
+      "definition": "FICO Classic is the score embedded in GSE underwriting, LLPA grids and most secondary-market rules, so lenders buy it whether or not they prefer it. Scores is ~68% of Q3 revenue and the high-margin core. Its moat is regulatory and institutional (embeddedness), not technological.",
+      "metric": "Scores $458.9M of $674.2M Q3 FY26 revenue (+41%)"
+    },
+    {
+      "id": "fhfa_scoring_policy",
+      "label": "FHFA scoring policy (VantageScore + unified grid)",
+      "category": "policy",
+      "definition": "FHFA Director Pulte: VantageScore 4.0 opened to all GSE lenders (prior approval dropped ~2026-09-09; pilot from 2026-05-01), then on 2026-09-28 Fannie/Freddie to merge their pricing matrices into one grid using FICO Classic or VantageScore interchangeably. Implementation details and dates are not yet published.",
+      "metric": "2026-09-28 after close; FICO -8% after-hours, -22% pre-market 09-29; FNMA -5.8%, FMCC -3.9% after-hours"
+    },
+    {
+      "id": "vantagescore_share",
+      "label": "VantageScore share of GSE mortgage volume",
+      "category": "competition",
+      "definition": "Share of GSE securitisations scored with VantageScore 4.0. Was over 9% by late August under the limited pilot; management said on the July call it saw no volume loss. The unified grid removes the LLPA reason to stay on FICO, so this is the leading indicator.",
+      "metric": ">9% of GSE securitisations by late Aug 2026; no later print found"
+    },
+    {
+      "id": "credit_bureau_pushback",
+      "label": "Credit bureau / reseller pushback",
+      "category": "competition",
+      "definition": "Equifax, TransUnion and Experian, plus tri-merge resellers, resent FICO's mortgage pricing. Equifax called the 2026 unit-price move a 2x increase costing ~$100M industry-wide; they back VantageScore (bureau-owned) as the alternative and lobby the regulator."
+    },
+    {
+      "id": "regulatory_pricing_backlash",
+      "label": "Regulatory / political pricing backlash",
+      "category": "risk",
+      "definition": "Repeated FICO price rises made it a political target. Pulte's actions read as directed at the monopoly price, not at score quality, so a further pricing or antitrust step can follow independent of volumes."
+    },
+    {
+      "id": "gse_certification_direct_license",
+      "label": "GSE certification of Direct License Program",
+      "category": "policy",
+      "definition": "A GSE must certify FICO's Mortgage Direct License Program (performance model: $4.95/score + $33 per closed borrower, vs legacy $10/score) before it goes live. Operationally ready, agreements cover ~60% of reseller volume, but there is no firm timeline. A gate: a hostile FHFA can delay it.",
+      "metric": "'literally waiting'; no firm timeline (Q3 FY26 call)"
+    },
+    {
+      "id": "direct_license_program",
+      "label": "Mortgage Direct License Program",
+      "category": "growth",
+      "definition": "FICO's bypass of bureau distribution: lower headline per-score price to the reseller, but FICO captures the markup the bureaus kept and adds a per-closing fee. Positioned as a concession that keeps FICO Classic competitive with VantageScore on price."
+    },
+    {
+      "id": "mortgage_score_unit_price",
+      "label": "Mortgage origination score unit price",
+      "category": "unit_economics",
+      "definition": "Per-score royalty on mortgage originations, raised sharply for 2026 (legacy per-score model $10). It, not volume, drove Q3 B2B Scores +49%; mortgage volume growth was single-digit. This is the exposed lever: a competitive alternative makes it the first thing to give.",
+      "metric": "B2B Scores +49% in Q3 FY26, 'higher mortgage origination scores unit price'"
+    },
+    {
+      "id": "mortgage_origination_volume",
+      "label": "US mortgage origination volume",
+      "category": "demand",
+      "definition": "Count of US mortgage originations and pull-throughs, each triggering multiple score pulls. Rate-sensitive; growing only in single digits, so it is a secondary driver next to price.",
+      "metric": "single-digit growth, Q3 FY26"
+    },
+    {
+      "id": "scores_b2b_revenue",
+      "label": "Scores B2B revenue",
+      "category": "growth",
+      "definition": "Royalties from lenders and bureaus (mortgage, auto, card, personal loan). The segment that carries the price story and the VantageScore exposure.",
+      "metric": "+49% Q3 FY26"
+    },
+    {
+      "id": "scores_b2c_revenue",
+      "label": "Scores B2C revenue",
+      "category": "growth",
+      "definition": "Consumer-facing scores sold via myFICO and credit reporting agencies. Small and slower; not the debate.",
+      "metric": "+5% Q3 FY26"
+    },
+    {
+      "id": "fico_score_10t",
+      "label": "FICO Score 10T adoption",
+      "category": "growth",
+      "definition": "The newer FICO model (trended data), approved for FHA underwriting, available 2027-01-01. Shows regulators still certify FICO products, but it is not a defence against the VantageScore price competition on Classic.",
+      "metric": "FHA approval; availability 2027-01-01"
+    },
+    {
+      "id": "software_platform_arr",
+      "label": "Software platform ARR",
+      "category": "growth",
+      "definition": "The FICO Platform (decisioning, orchestration) ARR: the real diversification story. Growing quickly from a small base.",
+      "metric": "+62% YoY at 2026-06-30; platform NRR 148%"
+    },
+    {
+      "id": "software_non_platform_arr",
+      "label": "Software non-platform ARR",
+      "category": "growth",
+      "definition": "Legacy on-prem/analytic software being migrated or run off; shrinking, which drags total Software growth to ~2%.",
+      "metric": "-17% YoY at 2026-06-30; NRR 82%"
+    },
+    {
+      "id": "revenue",
+      "label": "Total revenue",
+      "category": "earnings",
+      "definition": "Scores + Software. The FY26 guide is $2.53B, +20% YoY, but the growth is Scores-price-led.",
+      "metric": "Q3 FY26 $674.2M (+26%); FY26 guide $2.53B (raised from $2.45B)"
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating margin",
+      "category": "earnings",
+      "definition": "High and rising because incremental unit-price revenue carries almost no cost. It falls hard if a price cut flows straight through.",
+      "metric": "Q3 FY26 GAAP operating income $362.6M (~54% of revenue)"
+    },
+    {
+      "id": "operating_cash_flow",
+      "label": "Operating cash flow",
+      "category": "cash_flow",
+      "definition": "Cash generated by operations; strong conversion of GAAP profit.",
+      "metric": "$777.9M nine months FY26 vs $555.1M"
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow",
+      "category": "cash_flow",
+      "definition": "Capex-light, so FCF tracks operating cash flow. It services the debt and funds buybacks.",
+      "metric": "Q3 FY26 $370.3M; TTM ~$961M (+28%)"
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Share repurchases",
+      "category": "cash_flow",
+      "definition": "Aggressive and debt-funded. $3.05B repurchased in the nine months of FY26; Q3 alone $1.96B at an average ~$1,149/share (1.75M shares), incl. a $1.5B accelerated repurchase; $2B further authorisation. At 655 those Q3 buybacks are ~43% under water.",
+      "metric": "$1.96B Q3 FY26 at ~$1,149 avg; $3.05B 9M"
+    },
+    {
+      "id": "total_debt",
+      "label": "Total debt",
+      "category": "balance_sheet",
+      "definition": "Debt rose fast to fund buybacks: $3.1B at FY25 end, $5.58B at 2026-06-30 (8-K; $300M current). Cash only $248M. FCF run-rate of ~$1B supports it, but leverage is high against a revenue base now under regulatory attack. (Interim figure of $3.6B at 2026-03-31 was before the $1.5B term loan and further borrowing.)",
+      "metric": "$5.58B debt vs $248M cash at 2026-06-30"
+    },
+    {
+      "id": "interest_expense",
+      "label": "Interest expense",
+      "category": "external_plug",
+      "definition": "Cost of the debt stack: term loan at 5.863% floating, 6.250% senior notes due 2034 ($1B). It rises with borrowing and with the fed_funds_rate.",
+      "metric": "$1.5B term loan at 5.863%; $1B 6.250% 2034 notes",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "buyback_capital_destruction",
+      "label": "Buyback at peak-price risk",
+      "category": "risk",
+      "definition": "Capital deployed at $1,100+ is now worth far less; debt remains while the equity bought back has lost value. It also reduces the flexibility to keep buying at lower prices without adding leverage."
+    },
+    {
+      "id": "guidance_credibility",
+      "label": "Guidance credibility",
+      "category": "sentiment",
+      "definition": "FY26 guide was raised in July and management said it saw no volume loss to VantageScore. The market is now not trading on guidance but on the possibility that FY27 pricing resets, and management has not yet given FY27 guidance."
+    },
+    {
+      "id": "analyst_consensus",
+      "label": "Analyst consensus",
+      "category": "sentiment",
+      "definition": "Targets ($1,435-$1,546 consensus; range low ~$696-1,130, high $1,750) pre-date the unified-grid news; Wells Fargo cut to $1,350 (Overweight) and Wolfe downgraded to Peer Perform ($1,100-1,350). Expect large downward revisions."
+    },
+    {
+      "id": "market_sentiment",
+      "label": "Market sentiment",
+      "category": "sentiment",
+      "definition": "Risk appetite for high-multiple software / data toll-road names and reaction to regulatory-headline risk."
+    },
+    {
+      "id": "price_momentum",
+      "label": "Price momentum / Wyckoff phase",
+      "category": "positioning",
+      "definition": "Trend and structure. 58% below the 1998 swing high before the gap; below every DMA; the pre-market print of ~655 is far under the 832 watch level. A base needs SC -> AR -> ST first.",
+      "metric": "close 840.89; pre-market 655.23; analyzer Accumulation-C-Unconfirmed (stale)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "earnings_power",
+      "to": "fico_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash-flow half of value."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "fico_stock_value",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Re-rating half; the dominant driver of the current gap."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "fico_stock_value",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Moves traded price around fundamental value near-term."
+    },
+    {
+      "from": "price_momentum",
+      "to": "fico_stock_value",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Trend and forced/de-risking flows extend the move near-term."
+    },
+    {
+      "from": "fundamental_accounting_value",
+      "to": "earnings_power",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Strong cash conversion supports earnings quality; debt-funded buybacks flatter per-share numbers."
+    },
+    {
+      "from": "revenue",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Revenue base of profit."
+    },
+    {
+      "from": "operating_margin",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Margin on the revenue base; high because price is nearly all incremental."
+    },
+    {
+      "from": "interest_expense",
+      "to": "earnings_power",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Interest is a growing claim on operating profit."
+    },
+    {
+      "from": "scores_b2b_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Largest and fastest segment."
+    },
+    {
+      "from": "scores_b2c_revenue",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Small consumer royalty stream."
+    },
+    {
+      "from": "software_platform_arr",
+      "to": "revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Growing platform ARR is the diversification revenue."
+    },
+    {
+      "from": "software_non_platform_arr",
+      "to": "revenue",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Legacy software run-off offsets platform growth (Software +2%)."
+    },
+    {
+      "from": "mortgage_score_unit_price",
+      "to": "scores_b2b_revenue",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Price, not volume, drove +49% in Q3."
+    },
+    {
+      "from": "mortgage_origination_volume",
+      "to": "scores_b2b_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Score pulls scale with originations, but growth is only single-digit."
+    },
+    {
+      "from": "mortgage_origination_volume",
+      "to": "mortgage_score_unit_price",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Weak volume raises the pressure to concede price to keep the score embedded."
+    },
+    {
+      "from": "scores_franchise",
+      "to": "mortgage_score_unit_price",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The embedded standard is what lets the price be set unilaterally."
+    },
+    {
+      "from": "mortgage_score_unit_price",
+      "to": "operating_margin",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Price drops through at ~100% incremental margin; the same leverage works in reverse on a cut."
+    },
+    {
+      "from": "scores_b2b_revenue",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Scores mix is the highest-margin part."
+    },
+    {
+      "from": "software_non_platform_arr",
+      "to": "operating_margin",
+      "relation": "dilutes",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Migration cost and run-off weigh on Software margin."
+    },
+    {
+      "from": "fhfa_scoring_policy",
+      "to": "vantagescore_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Removing prior approval and adding the unified grid removes the reason to stay on FICO Classic."
+    },
+    {
+      "from": "vantagescore_share",
+      "to": "mortgage_score_unit_price",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A credible alternative caps and then cuts the per-score price."
+    },
+    {
+      "from": "vantagescore_share",
+      "to": "scores_b2b_revenue",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Volume moves to VantageScore, but the size is not yet observable."
+    },
+    {
+      "from": "vantagescore_share",
+      "to": "scores_franchise",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Each GSE lender using the other score weakens FICO's role as the default."
+    },
+    {
+      "from": "fhfa_scoring_policy",
+      "to": "scores_franchise",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The regulator is dismantling the regulatory embeddedness that made it a standard."
+    },
+    {
+      "from": "fhfa_scoring_policy",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Turns a toll-road multiple into one for a contested price-taker; drove the 22% pre-market gap."
+    },
+    {
+      "from": "fhfa_scoring_policy",
+      "to": "gse_certification_direct_license",
+      "relation": "gates",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "The same regulator decides certification; a hostile stance can delay it."
+    },
+    {
+      "from": "credit_bureau_pushback",
+      "to": "fhfa_scoring_policy",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Bureau lobbying and VantageScore ownership feed the push for choice."
+    },
+    {
+      "from": "credit_bureau_pushback",
+      "to": "vantagescore_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Bureaus distribute VantageScore and have incentive to steer volume to it."
+    },
+    {
+      "from": "regulatory_pricing_backlash",
+      "to": "fhfa_scoring_policy",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Price rises made FICO the political target for policy change."
+    },
+    {
+      "from": "mortgage_score_unit_price",
+      "to": "regulatory_pricing_backlash",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Sharp price increases are the trigger for the backlash."
+    },
+    {
+      "from": "regulatory_pricing_backlash",
+      "to": "valuation_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "An antitrust or pricing step remains possible until resolved."
+    },
+    {
+      "from": "gse_certification_direct_license",
+      "to": "direct_license_program",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Nothing goes live until a GSE certifies it."
+    },
+    {
+      "from": "direct_license_program",
+      "to": "mortgage_score_unit_price",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Lower headline price per score, offset by a closing fee and captured bureau markup."
+    },
+    {
+      "from": "direct_license_program",
+      "to": "vantagescore_share",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A lower price point is FICO's main counter to VantageScore share gain."
+    },
+    {
+      "from": "fico_score_10t",
+      "to": "scores_franchise",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Continued regulator approval of new FICO models, though not a shield for Classic pricing."
+    },
+    {
+      "from": "operating_margin",
+      "to": "operating_cash_flow",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "High-margin profit converts to cash."
+    },
+    {
+      "from": "operating_cash_flow",
+      "to": "free_cash_flow",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Capex-light, FCF is close to operating cash flow."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "buyback_activity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "FCF pays part of the buyback; the rest is borrowed."
+    },
+    {
+      "from": "total_debt",
+      "to": "buyback_activity",
+      "relation": "funds",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Borrowing paid for the accelerated repurchase and much of the $3.05B."
+    },
+    {
+      "from": "total_debt",
+      "to": "interest_expense",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More debt at 5.9-6.3% raises the interest bill."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "interest_expense",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Floating term loan resets with rates."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "buyback_capital_destruction",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The more spent at high prices, the larger the loss."
+    },
+    {
+      "from": "buyback_capital_destruction",
+      "to": "earnings_power",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Debt remains with less equity value retired for it."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "earnings_power",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Cash earnings are the capitalised base."
+    },
+    {
+      "from": "total_debt",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Leverage raises the funding-side cost if the revenue base weakens."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Policy rate feeds the discount rate."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Discount-rate input."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "mortgage_origination_volume",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher yields mean higher mortgage rates and fewer originations."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "valuation_multiple",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher discount rate compresses the multiple."
+    },
+    {
+      "from": "guidance_credibility",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Trust in the FY27 pricing outlook supports the multiple."
+    },
+    {
+      "from": "analyst_consensus",
+      "to": "market_sentiment",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Revisions lead the narrative."
+    },
+    {
+      "from": "market_sentiment",
+      "to": "valuation_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Appetite for regulated-toll-road/data names lifts or compresses the multiple."
+    },
+    {
+      "from": "fhfa_scoring_policy",
+      "to": "market_sentiment",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The headline drove the after-hours and pre-market gap."
+    }
+  ]
+}

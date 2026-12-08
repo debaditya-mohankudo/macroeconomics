@@ -1,0 +1,40 @@
+{
+  "slug": "amd",
+  "display_name": "Advanced Micro Devices, Inc.",
+  "yf_ticker": "AMD",
+  "exchange": "NASDAQ",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/amd.db",
+  "knowledge_graph": "stock_knowledge_graphs/amd-growth-prospects-domain.json",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "sector": {
+    "name": "Semiconductors",
+    "cyclicality": "cyclical",
+    "peer_tickers": ["NVDA", "AVGO", "TSM"],
+    "benchmark_ticker": "^SOX",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Lisa Su (Chair & CEO) -- no single promoter/family bloc; widely held, index-heavy institutional ownership",
+    "track_record": "Lisa Su has run AMD since 2014 (CEO), credited with the post-2017 Zen/Ryzen/EPYC turnaround; no SEBI-equivalent governance controversy on record. Note: US-listed, so SEBI/BSE-style disclosure regimes (governance flags, promoter pledge, RPT filings) don't apply -- this field is qualitative-only for AMD.",
+    "governance_flags": [],
+    "last_reviewed": "2026-09-23"
+  },
+  "news_queries": [
+    "AMD news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "AMD earnings OR guidance",
+    "AMD data center OR AI GPU MI300 OR MI350",
+    "AMD export controls OR China restrictions",
+    "AMD Lisa Su insider selling OR stake sale"
+  ],
+  "watch_level": 596.07,
+  "watch_level_label": "2026-09-28 swing low -- the first actual swing structure since the 2026-09-22 baseline. Replaced the frozen 10DMA snapshot (539.51) on 2026-10-05: a moving-average value fixed at a past date is not a level.",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below the current 10DMA on volume > 2x avg' could not fire -- the level was a FROZEN 10DMA snapshot (539.51 as of the 2026-09-22 baseline), which is not a structural level at all, and 2x-average weeks ran 1/138 = under 1%. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 424.03, the 2026-07-29 swing low and the base of the current markup leg, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 596.07, the 2026-09-28 swing low -- the first real structure this thesis has, replacing the frozen-10DMA proxy. NOT MET (spot 633.91). VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-09-22",
+  "baseline_notes": "Baseline run landed the day after AMD's +9.95% single-session rally (2026-09-21) that took it above $1T market cap for the first time -- driven by broad chip-sector optimism (Meta's Muse AI-agent launch), AMD-specific news of a ~10% Q4 chip price hike (foundry wafer costs), and continued digestion of the Advancing AI 2026 MI400/MI450 launch with multi-year hyperscaler commitments (OpenAI 6GW multi-gen build, Meta $60B/5yr supply deal with a custom MI450 variant, Oracle 50,000 MI450 GPUs from Q3 2026). As of 2026-09-22 close: price $623.77 (fresh 52w/all-time high $624.52 intraday), PE ~158x, above 20/50/200DMA with no crossover stress, but 22% above the 20DMA and RSI ~72.6 -- extremely extended. Wyckoff analyzer's first read: Distribution-A (score 21, confidence 55, 'No Spring/SOS/BUEC yet' -- no support/resistance level established), which is why thesis_mode was set to distribution_watch rather than an accumulation read -- same baseline framing as NVDA. Fib retracement is unusable this run: price sits 17.65% beyond even the shallowest 0.236 level, i.e. outside the whole recent retracement range. VPOC $209.71, price 197% above it, poc_volume_share only 12.6% (<0.15, low weight) -- a weak, stale magnet from before this year's runup, not a meaningful nearby level. Sector RS (2026-09-22): AMD +208.8% 6mo / +20.5% 3mo vs ^SOX +70.2%/+0.5% -- AMD's rally is heavily stock-specific, not sector-wide beta, even though the sector itself (semis) is genuinely strong (global semis market forecast +52.8% to $1.29T in 2026, AI-demand supply-constrained through 2027). Analyst consensus has been outrun: price ($623.77) is now above BOTH cited consensus targets (S&P Global $616.51 avg/Strong Buy/55 analysts; MarketBeat $565.13/Moderate Buy/47 analysts) as of 2026-09-19/22 -- near-term upside per the Street is essentially exhausted, next leg depends on estimate revisions not momentum. Q2 CY2026 (FY26-Q2) results: revenue $11.54B +50% YoY (beat), Data Center ~58% of revenue, Q3 guidance ~$13B +/-$300M -- fundamentals are genuinely strong and the backlog gives revenue visibility through 2027, but the confidence score (50/100) was held down by the extension + evaporated analyst upside + early (unconfirmed) Wyckoff distribution read, per the hard rule against scoring price/technicals alone. No delivery %, shareholding pattern, or F&O signals apply (US-listed, NASDAQ, no fno flag) -- structurally skipped every run, not just unfetched.",
+  "results_history": [],
+  "sector_context": null
+}

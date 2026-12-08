@@ -1,0 +1,1138 @@
+{
+ "meta": {
+  "title": "AI energy supply -- ontology graph",
+  "as_of": "2026-09-29",
+  "frame": "Standalone thematic graph on the same schema as ai-capex-cycle-domain.json, whose single power lens (seven nodes) it expands. It maps whether firm, deliverable electricity arrives fast enough to energise the AI datacenter capacity being built. Terminal node is ai_power_supply_adequacy, with time_to_power_gap (finished shells waiting for power) as the measurable read. Five lenses: (1) load -- firm requirement, flexibility, forecast inflation, tariff rules; (2) firm generation -- gas turbines, behind-the-meter gas, bridge power, fuel cells, nuclear PPAs / uprates / SMRs; (3) renewables, storage and policy; (4) grid -- transmission, transformers, interconnection reform, permitting, reserve margin; (5) price, political and market read-through -- capacity and wholesale price, ratepayer backlash, IPP and OEM earnings, power equities' AI beta. Imports 14 ids from ai-capex-cycle-domain.json and 3 from us-macro-domain.json as external_plug. Reference material only -- nothing in the codebase consumes it; tracked in git, an update needs its own commit.",
+  "how_to_read": {
+   "convention": "An edge says how an INCREASE in the source moves the target, along the signed relation with the mechanism named. The terminal target is ai_power_supply_adequacy; time_to_power_gap is the near-term measurable that feeds ai_capex_digestion_risk in the cycle graph.",
+   "main_paths": [
+    "Demand path: hyperscaler_capex -> datacenter_power_demand -> ai_firm_load_requirement -> ai_power_supply_adequacy (-).",
+    "Fast-power path (shortens time_to_power_gap): btm_gas_generation, bridge_power_equipment, fuel_cell_onsite_power, datacenter_load_flexibility.",
+    "Slow-power path (lengthens it): gas_turbine_backlog -> electrical_equipment_lead_times; transformer_switchgear_supply -> transmission_buildout; permitting_timelines; grid_interconnection_queue.",
+    "Political brake: electricity_price_inflation (from capacity_market_price and wholesale_power_price) -> ratepayer_backlash_risk -> datacenter_power_demand (-)."
+   ],
+   "contradiction_to_watch": "Speed premiums and OEM backlogs (power_equipment_oem_orders, ipp_contracted_earnings) rise while power is scarce; the same scarcity that pays the power sector is what delays the capex. A digestion pause reverses the order flow and leaves stranded_power_asset_risk.",
+   "reflexive_loops": [
+    "scarcity_loop: gas_turbine_backlog -> gas_turbine_oem_pricing and speed_to_power_premium up -> more contracts -> more backlog; it holds while hyperscaler_capex stays high.",
+    "backlash_loop: datacenter_power_demand -> wholesale_power_price / capacity_market_price -> electricity_price_inflation -> ratepayer_backlash_risk -> constrains datacenter_power_demand (-), which damps itself."
+   ]
+  }
+ },
+ "relation_types": {
+  "constrains": "source sets a cost, ceiling or floor on the target",
+  "crowds_out": "source consumes a shared constrained resource (grid power, wafer starts, electrical equipment, capital), reducing what is available to the target",
+  "lowers": "an increase in the source pushes the target down (inverse)",
+  "raises": "an increase in the source pushes the target up"
+ },
+ "nodes": [
+  {
+   "id": "ai_power_supply_adequacy",
+   "label": "AI power supply adequacy",
+   "category": "outcome",
+   "definition": "Whether firm, deliverable electricity arrives fast enough and cheaply enough to energise the AI datacenter capacity being built -- the energy-side read on how much of hyperscaler_capex converts to live, earning compute. Terminal node of this graph."
+  },
+  {
+   "id": "time_to_power_gap",
+   "label": "Time-to-power gap",
+   "category": "risk",
+   "definition": "The lag between a datacenter shell being finished and its full load being energised; every month of gap is capex that earns nothing.",
+   "proxy": "finished-but-unenergised MW; average months from site control to first power"
+  },
+  {
+   "id": "ratepayer_backlash_risk",
+   "label": "Ratepayer backlash risk",
+   "category": "risk",
+   "definition": "The risk that household and industrial bill increases blamed on datacenter load trigger regulatory or political limits (moratoria, cost-allocation rules) on new large loads."
+  },
+  {
+   "id": "load_forecast_inflation",
+   "label": "Load forecast inflation",
+   "category": "risk",
+   "definition": "Speculative and duplicate large-load requests in utility queues overstate real demand, so planned generation and grid spend may be sized to load that never arrives."
+  },
+  {
+   "id": "stranded_power_asset_risk",
+   "label": "Stranded power asset risk",
+   "category": "risk",
+   "definition": "The risk that generation and grid built for AI load is under-used if the cycle plateaus, leaving utilities, IPPs and their ratepayers holding fixed costs."
+  },
+  {
+   "id": "ai_firm_load_requirement",
+   "label": "AI firm load requirement",
+   "category": "demand",
+   "definition": "Datacenter load that needs near-24/7 uptime (training clusters, inference), so it can be served only by firm supply or storage-backed supply, not intermittent output alone."
+  },
+  {
+   "id": "datacenter_load_flexibility",
+   "label": "Datacenter load flexibility",
+   "category": "demand",
+   "definition": "The share of AI load that can curtail or shift on grid stress (training checkpoints, deferrable batch inference), letting a site connect sooner on conditional service."
+  },
+  {
+   "id": "large_load_tariff_rules",
+   "label": "Large-load tariff rules",
+   "category": "policy",
+   "definition": "Utility and regulator tariffs for large loads: minimum-take contracts, exit fees and collateral that make datacenters bear the cost of the grid they trigger."
+  },
+  {
+   "id": "datacenter_siting_geography",
+   "label": "Datacenter siting geography",
+   "category": "structural",
+   "definition": "Where campuses locate -- driven by cheap power, land, fibre and interconnection availability (Texas, PJM footprint, Midwest, Southeast) rather than by latency to users alone."
+  },
+  {
+   "id": "gas_turbine_backlog",
+   "label": "Gas turbine order backlog",
+   "category": "supply_chain",
+   "definition": "Heavy-duty gas turbine orders and slot reservations at GE Vernova, Siemens Energy and Mitsubishi; as of mid-2026 GE Vernova held ~116 GW and Siemens Energy ~69 GW, with delivery slots running to ~2030-31.",
+   "proxy": "OEM backlog + slot-reservation GW; quoted delivery year"
+  },
+  {
+   "id": "gas_turbine_oem_pricing",
+   "label": "Gas turbine pricing power",
+   "category": "price",
+   "definition": "Pricing OEMs can set for new units when slots are scarce; a signal that datacenter buyers are outbidding utilities for capacity."
+  },
+  {
+   "id": "natural_gas_price",
+   "label": "Natural gas price",
+   "category": "price",
+   "definition": "US natural gas price, the fuel cost of the gas-fired generation now marginal for most datacenter-serving power."
+  },
+  {
+   "id": "gas_pipeline_capacity",
+   "label": "Gas pipeline capacity",
+   "category": "supply",
+   "definition": "Deliverable pipeline capacity to plant and datacenter sites; a co-binding constraint with turbines for new gas generation."
+  },
+  {
+   "id": "lng_export_demand",
+   "label": "LNG export demand",
+   "category": "demand",
+   "definition": "Feedgas demand from US LNG export terminals, which competes with power burn for the same gas supply."
+  },
+  {
+   "id": "btm_gas_generation",
+   "label": "Behind-the-meter gas generation",
+   "category": "supply",
+   "definition": "On-site gas generation (turbines, aeroderivatives, reciprocating engines) built at or beside the datacenter to skip the grid queue; gas is over 80% of the behind-the-meter pipeline."
+  },
+  {
+   "id": "bridge_power_equipment",
+   "label": "Bridge power equipment",
+   "category": "supply_chain",
+   "definition": "Aeroderivative turbines, reciprocating engines and mobile units that deliver in months instead of years, used to energise a site before grid or heavy-turbine capacity arrives."
+  },
+  {
+   "id": "fuel_cell_onsite_power",
+   "label": "Fuel cell on-site power",
+   "category": "supply",
+   "definition": "Solid-oxide fuel cell systems (Bloom Energy and others) sold to datacenters as fast-to-deploy, modular firm power independent of the grid queue."
+  },
+  {
+   "id": "nuclear_uprates_restarts",
+   "label": "Nuclear uprates and restarts",
+   "category": "supply",
+   "definition": "Added output from existing reactors -- uprates, life extensions and shuttered-plant restarts -- the fastest new firm carbon-free supply."
+  },
+  {
+   "id": "nuclear_ppas",
+   "label": "Nuclear power purchase agreements",
+   "category": "financing",
+   "definition": "Long-term contracts hyperscalers sign with nuclear owners (Microsoft-Constellation, Amazon-Talen 1,920 MW to 2042, Meta-Vistra 2.6 GW); they lock supply and price for the operator and convert plant output into a premium-priced contract."
+  },
+  {
+   "id": "smr_deployment",
+   "label": "SMR and advanced reactor deployment",
+   "category": "supply",
+   "definition": "Small modular and advanced reactors contracted for datacenters; large announced pipelines but little commercial output before the 2030s."
+  },
+  {
+   "id": "nuclear_fuel_supply",
+   "label": "Nuclear fuel supply",
+   "category": "supply_chain",
+   "definition": "Enrichment and HALEU availability for existing fleets and advanced reactors, dependent on non-Russian enrichment capacity."
+  },
+  {
+   "id": "renewables_storage_additions",
+   "label": "Renewables and storage additions",
+   "category": "supply",
+   "definition": "New solar, wind and battery-storage capacity; the fastest to build by MW and the bulk of interconnection-queue volume, but needing firming for AI load."
+  },
+  {
+   "id": "battery_storage_capacity",
+   "label": "Battery storage capacity",
+   "category": "supply",
+   "definition": "Grid and on-site battery capacity that firms intermittent supply and smooths datacenter load spikes."
+  },
+  {
+   "id": "clean_energy_policy_support",
+   "label": "Clean-energy policy support",
+   "category": "policy",
+   "definition": "Federal and state tax credits, procurement rules and tariffs that set the relative cost and pace of solar, storage and nuclear against gas."
+  },
+  {
+   "id": "coal_retirement_deferrals",
+   "label": "Coal retirement deferrals",
+   "category": "policy",
+   "definition": "Regulatory or utility decisions to keep coal and older gas units online past planned retirement to cover reserve-margin shortfalls."
+  },
+  {
+   "id": "firm_capacity_reserve_margin",
+   "label": "Grid reserve margin",
+   "category": "risk",
+   "definition": "Installed firm capacity above expected peak load; falling margins in load-heavy regions raise price and reliability risk for every user on the grid.",
+   "proxy": "PJM: cleared capacity vs reliability requirement (July 2026 auction ~6.8 GW short)"
+  },
+  {
+   "id": "transmission_buildout",
+   "label": "Transmission buildout",
+   "category": "supply",
+   "definition": "New high-voltage lines and substations that let generation reach load; multi-year permitting and construction."
+  },
+  {
+   "id": "transformer_switchgear_supply",
+   "label": "Transformer and switchgear supply",
+   "category": "supply_chain",
+   "definition": "Large power transformers, switchgear and HV breakers, made by a few OEMs with multi-year lead times; a bottleneck for both grid connection and on-site substations."
+  },
+  {
+   "id": "interconnection_reform",
+   "label": "Interconnection and co-location reform",
+   "category": "policy",
+   "definition": "FERC and RTO rules for large-load interconnection and generator co-location (cluster studies, fast-track for dispatchable projects, co-located load treatment)."
+  },
+  {
+   "id": "permitting_timelines",
+   "label": "Permitting timelines",
+   "category": "policy",
+   "definition": "Environmental and siting approvals for plants, gas pipelines and transmission; the schedule risk in every physical build."
+  },
+  {
+   "id": "capacity_market_price",
+   "label": "Capacity market price",
+   "category": "price",
+   "definition": "Auction price paid for firm capacity (PJM capacity price at its $333/MW-day cap for a third year); the market's scarcity signal to generators.",
+   "proxy": "PJM BRA clearing price vs cap"
+  },
+  {
+   "id": "wholesale_power_price",
+   "label": "Wholesale power price",
+   "category": "price",
+   "definition": "Energy price in regions absorbing datacenter load; feeds retail bills and IPP earnings."
+  },
+  {
+   "id": "ppa_price_premium",
+   "label": "PPA price premium",
+   "category": "price",
+   "definition": "Premium above market that hyperscalers pay in long-term contracts for firm, carbon-free or fast-delivered power."
+  },
+  {
+   "id": "utility_capex_plans",
+   "label": "Utility capex plans",
+   "category": "spender",
+   "definition": "Regulated-utility capital plans for generation, transmission and distribution, now above $200B a year across US investor-owned utilities, recovered through rates."
+  },
+  {
+   "id": "power_share_of_datacenter_tco",
+   "label": "Power share of datacenter cost",
+   "category": "cost",
+   "definition": "Electricity's share of datacenter operating cost; small next to GPU depreciation, which is why operators pay large premiums for speed of power over its price."
+  },
+  {
+   "id": "speed_to_power_premium",
+   "label": "Speed-to-power premium",
+   "category": "valuation",
+   "definition": "The premium a datacenter developer pays (in PPA price, on-site generation cost, site acquisition) to be energised earlier; the pricing of time_to_power_gap."
+  },
+  {
+   "id": "ipp_contracted_earnings",
+   "label": "IPP contracted earnings power",
+   "category": "earnings",
+   "definition": "Earnings of merchant generators (Constellation, Vistra, Talen) once plant output is sold under long-term datacenter contracts at a premium to spot."
+  },
+  {
+   "id": "power_equipment_oem_orders",
+   "label": "Power equipment OEM orders",
+   "category": "growth",
+   "definition": "Order intake and backlog at turbine, transformer, switchgear and fuel-cell makers, the demand readout of AI power buildout."
+  },
+  {
+   "id": "power_equity_ai_beta",
+   "label": "Power equities AI beta",
+   "category": "sentiment",
+   "definition": "How far power-sector equities trade as AI proxies rather than utilities, so an AI-sentiment drop hits IPPs and OEMs regardless of their contracted backlog."
+  },
+  {
+   "id": "extreme_weather_grid_stress",
+   "label": "Extreme weather grid stress",
+   "category": "exogenous",
+   "definition": "Heat waves and winter storms that push grids to reserve limits, prompting emergency curtailment orders and political attention to datacenter load."
+  },
+  {
+   "id": "hyperscaler_capex",
+   "label": "Hyperscaler capex",
+   "category": "external_plug",
+   "definition": "Combined capital expenditure of Microsoft, Alphabet, Amazon and Meta, the majority now directed at AI datacenters, accelerators and power.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "datacenter_power_demand",
+   "label": "Datacenter power demand",
+   "category": "external_plug",
+   "definition": "Electricity load created by AI datacenters -- the fastest-growing single source of new grid demand in the US and several other markets.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "grid_interconnection_queue",
+   "label": "Grid interconnection queue",
+   "category": "external_plug",
+   "definition": "The multi-year backlog to connect a new large load (or generator) to the transmission grid -- often the binding constraint on when a built datacenter can energise.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "power_generation_additions",
+   "label": "Power generation additions",
+   "category": "external_plug",
+   "definition": "New firm and intermittent generation coming online -- gas turbines, nuclear restarts and SMRs, solar-plus-storage -- to serve datacenter load without displacing other users.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "electricity_price_inflation",
+   "label": "Electricity price inflation",
+   "category": "external_plug",
+   "definition": "Upward pressure on wholesale and retail power prices in regions absorbing large datacenter load, which spills onto households and industry and creates political friction.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "power_purchase_agreements",
+   "label": "Power purchase agreements",
+   "category": "external_plug",
+   "definition": "Long-term contracts datacenter operators sign for dedicated supply -- nuclear restarts, behind-the-meter gas, renewables -- to secure power ahead of grid availability.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "electrical_equipment_lead_times",
+   "label": "Electrical equipment lead times",
+   "category": "external_plug",
+   "definition": "Delivery lead times for transformers, switchgear, turbines and backup generation, now measured in years and a hard limit on how fast capacity energises.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "energy_efficiency_pue",
+   "label": "Datacenter energy efficiency",
+   "category": "external_plug",
+   "definition": "Improvements in power usage effectiveness and compute-per-watt (liquid cooling, higher-density racks, better silicon) that stretch a given amount of power further.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "datacenter_utilization_rate",
+   "label": "Datacenter / GPU utilisation rate",
+   "category": "external_plug",
+   "definition": "The share of installed accelerator capacity actually running paid workloads -- the difference between a productive asset and stranded capital.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "datacenter_construction_capacity",
+   "label": "Datacenter construction capacity",
+   "category": "external_plug",
+   "definition": "Availability of EPC contractors, skilled labour, long-lead building materials and permitted sites to build the physical shells.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "ai_capex_digestion_risk",
+   "label": "AI capex digestion / air-pocket risk",
+   "category": "external_plug",
+   "definition": "The risk of a pause or step-down in ordering -- not a full bust -- as spenders wait for already-committed capacity to energise, fill, and start earning before adding more.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "ai_capex_cycle_trajectory",
+   "label": "AI capex cycle trajectory",
+   "category": "external_plug",
+   "definition": "The forward path of aggregate AI-infrastructure investment over the next 4-8 quarters -- continued expansion, plateau, or drawdown. Terminal node of this graph.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "ai_investor_sentiment",
+   "label": "AI investor sentiment",
+   "category": "external_plug",
+   "definition": "The prevailing narrative and risk appetite for AI-infrastructure equity and credit -- momentum that sets the cost and availability of external funding for the buildout.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "ai_infra_debt_issuance",
+   "label": "AI-infra debt issuance",
+   "category": "external_plug",
+   "definition": "Bonds and loans raised specifically to fund datacenter and accelerator buildout, by hyperscalers, neoclouds and project vehicles.",
+   "external_plug": "ai-capex-cycle-domain.json"
+  },
+  {
+   "id": "crude_oil_price",
+   "label": "Crude oil price",
+   "category": "external_plug",
+   "definition": "USD price of crude; denominated_in us_dollar_index; raised by geopolitical_risk and electricity_demand; passes into us_inflation and india_current_account_deficit; weighs on us_manufacturing_data.",
+   "external_plug": "us-macro-domain.json"
+  },
+  {
+   "id": "us_treasury_yields",
+   "label": "US Treasury yields",
+   "category": "external_plug",
+   "definition": "Risk-free USD term rate = expected fed_funds_rate path + term premium; term premium rises with us_fiscal_deficit supply and boj_policy_rate normalisation; the base rate for ai_borrowing.",
+   "external_plug": "us-macro-domain.json"
+  },
+  {
+   "id": "geopolitical_risk",
+   "label": "Geopolitical risk",
+   "category": "external_plug",
+   "definition": "Exogenous political shocks; raise crude_oil_price and gold_price directly, raise central_bank_gold_buying via sanctions/de-dollarisation fear, and lower global_risk_sentiment.",
+   "external_plug": "us-macro-domain.json"
+  }
+ ],
+ "edges": [
+  {
+   "from": "hyperscaler_capex",
+   "to": "datacenter_power_demand",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Capex on shells and accelerators becomes megawatts of connected load once built."
+  },
+  {
+   "from": "datacenter_power_demand",
+   "to": "ai_firm_load_requirement",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Most AI load is training and inference that must stay on, so higher total load raises the firm-supply requirement."
+  },
+  {
+   "from": "ai_firm_load_requirement",
+   "to": "ai_power_supply_adequacy",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "The bigger the always-on requirement relative to deliverable firm supply, the less adequate supply is."
+  },
+  {
+   "from": "load_forecast_inflation",
+   "to": "datacenter_power_demand",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Duplicate and speculative requests inflate the demand figure that utilities and investors plan around, overstating the real gap."
+  },
+  {
+   "from": "load_forecast_inflation",
+   "to": "stranded_power_asset_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Generation and grid sized to phantom load leaves fixed costs unrecovered if the load never connects."
+  },
+  {
+   "from": "datacenter_load_flexibility",
+   "to": "time_to_power_gap",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Conditional, curtailable service lets a site connect before full firm capacity exists."
+  },
+  {
+   "from": "datacenter_load_flexibility",
+   "to": "ai_power_supply_adequacy",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Flexible load needs less peak firm supply, stretching existing capacity."
+  },
+  {
+   "from": "energy_efficiency_pue",
+   "to": "ai_firm_load_requirement",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "More compute per watt lowers the firm supply a given compute footprint needs."
+  },
+  {
+   "from": "large_load_tariff_rules",
+   "to": "load_forecast_inflation",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Minimum-take contracts and collateral force serious applicants to commit money, weeding out speculative requests."
+  },
+  {
+   "from": "large_load_tariff_rules",
+   "to": "ratepayer_backlash_risk",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Cost-causation tariffs move grid upgrade costs onto datacenters instead of households."
+  },
+  {
+   "from": "datacenter_siting_geography",
+   "to": "grid_interconnection_queue",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Clustering in the same few cheap-power regions concentrates requests in the same congested queues."
+  },
+  {
+   "from": "gas_turbine_backlog",
+   "to": "electrical_equipment_lead_times",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "A backlog running to 2030-31 sets the lead time on every new heavy-duty turbine order."
+  },
+  {
+   "from": "gas_turbine_backlog",
+   "to": "gas_turbine_oem_pricing",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Scarce slots let OEMs raise price and demand reservation payments."
+  },
+  {
+   "from": "hyperscaler_capex",
+   "to": "gas_turbine_backlog",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Datacenter developers are outbidding utilities for turbine slots, adding orders faster than OEMs can build."
+  },
+  {
+   "from": "gas_turbine_backlog",
+   "to": "power_generation_additions",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Firm gas capacity cannot arrive before the OEM delivery slot, capping additions in the next four to five years."
+  },
+  {
+   "from": "bridge_power_equipment",
+   "to": "time_to_power_gap",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Months-to-deploy engines and aeroderivatives energise a site before permanent supply exists."
+  },
+  {
+   "from": "bridge_power_equipment",
+   "to": "speed_to_power_premium",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Bridge units cost more per MWh than grid power; the premium is the price of speed."
+  },
+  {
+   "from": "gas_pipeline_capacity",
+   "to": "btm_gas_generation",
+   "relation": "constrains",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "On-site gas output is bounded by deliverable pipeline gas at the site."
+  },
+  {
+   "from": "permitting_timelines",
+   "to": "gas_pipeline_capacity",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Longer approvals delay new pipelines and laterals."
+  },
+  {
+   "from": "btm_gas_generation",
+   "to": "time_to_power_gap",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "On-site generation bypasses the interconnection queue."
+  },
+  {
+   "from": "btm_gas_generation",
+   "to": "power_generation_additions",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Behind-the-meter builds are now a large share of announced firm additions (about 50 GW announced in 2025)."
+  },
+  {
+   "from": "btm_gas_generation",
+   "to": "natural_gas_price",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Datacenter gas burn adds a structural demand layer to US gas."
+  },
+  {
+   "from": "lng_export_demand",
+   "to": "natural_gas_price",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Terminal feedgas demand takes gas that would otherwise serve power burn."
+  },
+  {
+   "from": "natural_gas_price",
+   "to": "wholesale_power_price",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Gas is the marginal fuel in most regions, so its price sets the power price."
+  },
+  {
+   "from": "crude_oil_price",
+   "to": "natural_gas_price",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Oil and gas prices co-move through associated gas and fuel switching; the link is loose in the US."
+  },
+  {
+   "from": "geopolitical_risk",
+   "to": "natural_gas_price",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Middle East and Russia supply shocks lift global LNG prices, pulling US export demand and gas prices up."
+  },
+  {
+   "from": "fuel_cell_onsite_power",
+   "to": "time_to_power_gap",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Modular fuel cells can be delivered and installed faster than grid service."
+  },
+  {
+   "from": "fuel_cell_onsite_power",
+   "to": "power_generation_additions",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Fuel cell contracts (Brookfield $5B, Equinix 100 MW+) add firm on-site MW outside the grid queue."
+  },
+  {
+   "from": "natural_gas_price",
+   "to": "power_share_of_datacenter_tco",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "On-site gas and fuel-cell fuel costs pass straight into operating cost."
+  },
+  {
+   "from": "nuclear_uprates_restarts",
+   "to": "power_generation_additions",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Uprates and restarts add firm carbon-free MW quickly, though the total is bounded by the existing fleet."
+  },
+  {
+   "from": "nuclear_ppas",
+   "to": "power_purchase_agreements",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Nuclear offtakes are the largest hyperscaler PPAs by size and tenor."
+  },
+  {
+   "from": "nuclear_ppas",
+   "to": "ipp_contracted_earnings",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Contracts at a premium to spot lift and stabilise the plant owner's earnings."
+  },
+  {
+   "from": "nuclear_ppas",
+   "to": "ppa_price_premium",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Firm carbon-free supply clears above market, setting a premium benchmark."
+  },
+  {
+   "from": "nuclear_uprates_restarts",
+   "to": "nuclear_ppas",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Each restart or uprate gives an owner new MW to sell under a long-term contract."
+  },
+  {
+   "from": "smr_deployment",
+   "to": "ai_power_supply_adequacy",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Adds firm supply, but the material output falls beyond this cycle's 4-8 quarter horizon."
+  },
+  {
+   "from": "nuclear_fuel_supply",
+   "to": "smr_deployment",
+   "relation": "constrains",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Advanced reactors need HALEU that has no scaled non-Russian source yet."
+  },
+  {
+   "from": "nuclear_fuel_supply",
+   "to": "nuclear_uprates_restarts",
+   "relation": "constrains",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Existing fleets are covered in the near term, but tight enrichment limits uprate and restart scale."
+  },
+  {
+   "from": "renewables_storage_additions",
+   "to": "power_generation_additions",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Solar, wind and storage are the largest share of new MW by count and the fastest to build."
+  },
+  {
+   "from": "battery_storage_capacity",
+   "to": "renewables_storage_additions",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Storage makes solar and wind usable against always-on AI load."
+  },
+  {
+   "from": "renewables_storage_additions",
+   "to": "ai_firm_load_requirement",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Firmed by storage, intermittent supply covers part of the load that would otherwise need firm generation."
+  },
+  {
+   "from": "clean_energy_policy_support",
+   "to": "renewables_storage_additions",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Credits and procurement rules set solar and storage economics against gas."
+  },
+  {
+   "from": "clean_energy_policy_support",
+   "to": "nuclear_uprates_restarts",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Nuclear production credits and loan support underwrite restarts."
+  },
+  {
+   "from": "coal_retirement_deferrals",
+   "to": "firm_capacity_reserve_margin",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Keeping older units online holds up reserve margin in shortage regions."
+  },
+  {
+   "from": "firm_capacity_reserve_margin",
+   "to": "ai_power_supply_adequacy",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "A thicker firm margin means new load can connect without displacing others."
+  },
+  {
+   "from": "power_generation_additions",
+   "to": "firm_capacity_reserve_margin",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Net additions of firm capacity rebuild the margin."
+  },
+  {
+   "from": "datacenter_power_demand",
+   "to": "firm_capacity_reserve_margin",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Load growth outpacing firm additions erodes margin; PJM cleared 6.8 GW short of its requirement in July 2026."
+  },
+  {
+   "from": "power_generation_additions",
+   "to": "ai_power_supply_adequacy",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Additions are the direct supply side of adequacy."
+  },
+  {
+   "from": "datacenter_power_demand",
+   "to": "ai_power_supply_adequacy",
+   "relation": "crowds_out",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Load consumes the same constrained grid capacity that other users and later datacenters draw on."
+  },
+  {
+   "from": "transformer_switchgear_supply",
+   "to": "electrical_equipment_lead_times",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "A few OEMs and multi-year lead times limit both grid and on-site substation equipment."
+  },
+  {
+   "from": "transformer_switchgear_supply",
+   "to": "transmission_buildout",
+   "relation": "constrains",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Lines and substations cannot be built without transformers and breakers."
+  },
+  {
+   "from": "transmission_buildout",
+   "to": "grid_interconnection_queue",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "New lines and substations clear the queue of requests waiting on grid capacity."
+  },
+  {
+   "from": "permitting_timelines",
+   "to": "transmission_buildout",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Multi-year siting and environmental approvals are the schedule risk in every line."
+  },
+  {
+   "from": "permitting_timelines",
+   "to": "time_to_power_gap",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Slower approvals add months to every power path, including on-site plants."
+  },
+  {
+   "from": "interconnection_reform",
+   "to": "grid_interconnection_queue",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Fast-track studies for dispatchable or paired generation shorten queue time."
+  },
+  {
+   "from": "grid_interconnection_queue",
+   "to": "time_to_power_gap",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Queue wait is the main driver of how long a built shell waits for power."
+  },
+  {
+   "from": "electrical_equipment_lead_times",
+   "to": "time_to_power_gap",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Equipment delivery dates set the earliest energisation date for on-site and grid paths."
+  },
+  {
+   "from": "time_to_power_gap",
+   "to": "datacenter_utilization_rate",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Shells built but not energised cannot be used."
+  },
+  {
+   "from": "time_to_power_gap",
+   "to": "speed_to_power_premium",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "The scarcer and later power is, the more a developer will pay for earlier delivery."
+  },
+  {
+   "from": "time_to_power_gap",
+   "to": "ai_power_supply_adequacy",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "A widening gap is the direct measure of inadequacy at the datacenter site."
+  },
+  {
+   "from": "time_to_power_gap",
+   "to": "ai_capex_digestion_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Spenders pause orders when already-built capacity cannot be energised; the physical path into the cycle graph's digestion risk."
+  },
+  {
+   "from": "datacenter_construction_capacity",
+   "to": "time_to_power_gap",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Shells finish faster than power arrives, so faster construction widens the gap."
+  },
+  {
+   "from": "speed_to_power_premium",
+   "to": "ppa_price_premium",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Developers pay above-market contract prices to get firm supply sooner."
+  },
+  {
+   "from": "ppa_price_premium",
+   "to": "power_purchase_agreements",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Higher premiums attract more generators to sign long-term deals."
+  },
+  {
+   "from": "power_purchase_agreements",
+   "to": "ipp_contracted_earnings",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Contracted premium sales lift generator earnings visibility."
+  },
+  {
+   "from": "capacity_market_price",
+   "to": "power_generation_additions",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A scarcity price at the cap signals investors to build, but the response lags by years and is small so far (525 MW new in July 2026)."
+  },
+  {
+   "from": "capacity_market_price",
+   "to": "electricity_price_inflation",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Capacity charges pass through to retail bills within a delivery year."
+  },
+  {
+   "from": "firm_capacity_reserve_margin",
+   "to": "capacity_market_price",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "A thinner margin pushes clearing prices toward the cap."
+  },
+  {
+   "from": "wholesale_power_price",
+   "to": "electricity_price_inflation",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Wholesale costs pass to retail and industrial bills."
+  },
+  {
+   "from": "wholesale_power_price",
+   "to": "ipp_contracted_earnings",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Merchant volumes and contract resets price off the wholesale level."
+  },
+  {
+   "from": "datacenter_power_demand",
+   "to": "wholesale_power_price",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Added load lifts the marginal price in load-heavy regions."
+  },
+  {
+   "from": "electricity_price_inflation",
+   "to": "ratepayer_backlash_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Visible bill increases are the political trigger for limits on large loads."
+  },
+  {
+   "from": "ratepayer_backlash_risk",
+   "to": "datacenter_power_demand",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Moratoria, cost-allocation rules and local opposition cap how much load can connect."
+  },
+  {
+   "from": "ratepayer_backlash_risk",
+   "to": "time_to_power_gap",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Slower approvals and added conditions lengthen the connection path."
+  },
+  {
+   "from": "extreme_weather_grid_stress",
+   "to": "ratepayer_backlash_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Grid emergencies put load growth in the spotlight and speed political action."
+  },
+  {
+   "from": "extreme_weather_grid_stress",
+   "to": "firm_capacity_reserve_margin",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Extreme peaks and forced outages consume margin."
+  },
+  {
+   "from": "utility_capex_plans",
+   "to": "transmission_buildout",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Rate-base plans pay for new lines, substations and generation."
+  },
+  {
+   "from": "utility_capex_plans",
+   "to": "electricity_price_inflation",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Rate-base recovery lifts retail rates over time."
+  },
+  {
+   "from": "datacenter_power_demand",
+   "to": "utility_capex_plans",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Large-load growth is the stated driver of record utility capex."
+  },
+  {
+   "from": "us_treasury_yields",
+   "to": "utility_capex_plans",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Higher long yields raise the financing cost of rate-base growth and slow the plans."
+  },
+  {
+   "from": "power_share_of_datacenter_tco",
+   "to": "speed_to_power_premium",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "When power is a small cost share, developers accept large premiums for speed, so a higher share makes them price-sensitive."
+  },
+  {
+   "from": "gas_turbine_backlog",
+   "to": "power_equipment_oem_orders",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Backlog and slot reservations are the order readout at turbine OEMs."
+  },
+  {
+   "from": "transformer_switchgear_supply",
+   "to": "power_equipment_oem_orders",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Multi-year lead times mean orders are booked far ahead of shipments."
+  },
+  {
+   "from": "fuel_cell_onsite_power",
+   "to": "power_equipment_oem_orders",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Binding agreements are booked as fuel-cell backlog."
+  },
+  {
+   "from": "hyperscaler_capex",
+   "to": "power_equipment_oem_orders",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Datacenter capex is now the largest incremental buyer of power equipment."
+  },
+  {
+   "from": "ai_investor_sentiment",
+   "to": "power_equity_ai_beta",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Power equities move with AI sentiment more than with utility fundamentals."
+  },
+  {
+   "from": "ipp_contracted_earnings",
+   "to": "power_equity_ai_beta",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Contracts with hyperscalers tie the IPP equity story to AI-capex durability."
+  },
+  {
+   "from": "power_equity_ai_beta",
+   "to": "stranded_power_asset_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "If AI sentiment falls, capital cost for new plants rises, and marginal projects get shelved or stranded."
+  },
+  {
+   "from": "ai_capex_digestion_risk",
+   "to": "stranded_power_asset_risk",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A pause in orders leaves already-committed turbines, PPAs and grid upgrades with less load than assumed."
+  },
+  {
+   "from": "ai_power_supply_adequacy",
+   "to": "datacenter_utilization_rate",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Adequate deliverable power keeps built capacity filled."
+  },
+  {
+   "from": "ai_power_supply_adequacy",
+   "to": "ai_capex_cycle_trajectory",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Energy supply is one of the physical bottlenecks deciding whether capex converts to live capacity; slack here supports the expansion path."
+  },
+  {
+   "from": "ai_power_supply_adequacy",
+   "to": "ai_capex_digestion_risk",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Adequate power reduces the chance that capex is held up by energisation delays."
+  },
+  {
+   "from": "electricity_price_inflation",
+   "to": "ai_power_supply_adequacy",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Higher prices ration load and weaken political tolerance, though they also attract supply."
+  },
+  {
+   "from": "energy_efficiency_pue",
+   "to": "ai_power_supply_adequacy",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "More compute per MW makes the same supply support more capacity."
+  }
+ ]
+}

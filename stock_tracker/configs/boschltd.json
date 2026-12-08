@@ -1,0 +1,44 @@
+{
+  "slug": "boschltd",
+  "display_name": "Bosch Ltd",
+  "yf_ticker": "BOSCHLTD.NS",
+  "exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=BOSCHLTD",
+  "bse_scrip_code": "500530",
+  "db_path": "~/project-companion/data/boschltd.db",
+  "wyckoff_period": "2y",
+  "thesis_mode": "distribution_watch",
+  "fno": true,
+  "sector": {
+    "name": "Auto Ancillary / Auto Parts",
+    "cyclicality": "cyclical",
+    "peer_tickers": [
+      "SUNDRMFAST.NS",
+      "MOTHERSON.NS",
+      "ENDURANCE.NS"
+    ],
+    "benchmark_ticker": "AUTOBEES.NS",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": null
+  },
+  "management": {
+    "promoter_group": "Robert Bosch GmbH (German MNC parent)",
+    "track_record": "Long-tenured MNC-backed promoter, professionally run auto ancillary bellwether; no major governance controversies on record as of this baseline.",
+    "governance_flags": [],
+    "last_reviewed": "2026-08-08"
+  },
+  "news_queries": [
+    "Bosch Ltd India news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Bosch Ltd block deal OR bulk deal",
+    "Bosch Ltd promoter Robert Bosch stake OR pledge",
+    "Bosch Ltd order win OR EV auto components 2026",
+    "auto ancillary sector outlook India 2026",
+    "Bosch Ltd promoter governance OR SEBI OR related party"
+  ],
+  "knowledge_graph": "stock_knowledge_graphs/boschltd-growth-prospects-domain.json",
+  "watch_level": 40602.81,
+  "watch_level_label": "2026-07-21 pre-breakout swing low (last higher low before the 2026-08-05 volume-spike rally to new 52w highs)",
+  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 40602.81 on volume > 2x 20-week avg' could not fire -- 2x-average weeks ran 9/138 = 7%, and the highest weekly volume ratio since the 2026-08-06 baseline was 1.75x -- the gate has not once been satisfiable in the life of this thesis. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 39705.00, the 2026-07-29 pre-breakout swing low, with the 200DMA (~39087) just under it, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 40602.81 (the 2026-07-21 pre-breakout swing low). NOT MET -- spot 45000 is 12% above it. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
+  "baseline_date": "2026-08-06",
+  "baseline_notes": "First run (2026-08-08, a Saturday -- markets closed; also 2026-08-07 Friday returned no yfinance data, likely an NSE holiday, so 2026-08-06 Thursday is the last real trading day with data and is what's recorded here). No prior DB state. Price (close 42,000, high 42,920) is sitting ~1.6% below its 52w high (43,650) and ~50% above its 52w low (28,610/28,423 depending on window) -- near the top of its 1y range, which per standing 'avoid cyclicals near peak' caution warrants distribution_watch framing rather than reading the rally as a fresh buy signal, especially for a cyclical auto-ancillary name. The Wyckoff analyzer's 2y-window read (Accumulation-A, score 25, confidence 50, support 35,913.67 dated 2026-01-02) is contradictory to the live price action -- it's reading a stale Selling-Climax-awaiting-AR structure ~16% below current price while price has already rallied to new highs, so this phase read should be treated skeptically, not as an accumulation signal, until a live re-check confirms it's still relevant. Notable: 2026-08-05 saw a sharp volume spike (116,771 vs a typical 15,000-40,000 range) coinciding with a rally from ~41,200 to 42,920 -- worth checking news for a driver (results, order win, etc.) on the next run. watch_level set at the last clear higher low (2026-07-21, 40,602.81) before this breakout move -- a weekly close back below it on elevated volume would be the first concrete Sign-of-Weakness that the breakout failed and distribution is underway. get_support_resistance MCP call errored ('volume_multiple' KeyError) on this baseline run -- relied on analyze_accumulation's support level instead; worth retrying next run in case it was a transient bug."
+}

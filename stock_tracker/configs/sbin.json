@@ -1,0 +1,16 @@
+{
+  "slug": "sbin",
+  "display_name": "State Bank of India",
+  "yf_ticker": "SBIN.NS",
+  "exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=SBIN",
+  "db_path": "~/project-companion/data/sbin.db",
+  "wyckoff_period": "1y",
+  "fno": true,
+  "news_queries": [
+    "SBI State Bank of India news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "State Bank of India block deal OR bulk deal",
+    "State Bank of India NIM OR asset quality OR credit growth 2026",
+    "State Bank of India QIP OR government stake OR LIC holding"
+  ]
+}

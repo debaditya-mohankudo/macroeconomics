@@ -1,0 +1,639 @@
+{
+  "meta": {
+    "title": "Nifty 50 index -- flow/positioning/earnings prospect signal graph",
+    "as_of": "2026-09-30",
+    "frame": "Index-level graph, same schema as the other stock_knowledge_graphs/ files. The index's price is constituent EPS times a multiple set at the margin by foreign flow versus a domestic-institutional cushion, and its membership is reset twice a year in the reconstitution (the Sept-2026 review swaps Wipro for BSE), so the graph carries both the flow/positioning mechanics and the rejig's passive-flow mechanics. Imports the shared macro/flow nodes as external_plug so merge_graphs.py --trace compares its read with fii-flows-domain and india-market-open-signal-domain. Terminal node is nifty50_index_prospect = index_earnings_delivery x index_pe_multiple, net of index_crowding_risk.",
+    "external_plugs_from": [
+      "fii-flows-domain.json",
+      "us-macro-domain.json",
+      "rbi-functions-domain.json",
+      "index-inflows-domain.json"
+    ],
+    "how_to_read": {
+      "convention": "Every native node carries a `signal` field: tailwind, overhang, overheat_risk, consensus_risk or context. Trace nifty50_index_prospect as index_earnings_delivery (india_earnings_growth, earnings_revisions, less crude_oil_price and global_growth_scare) multiplied by index_pe_multiple (fii_equity_flows net of dii_absorption_ratio, less india_vix, us_treasury_yields and rbi_policy_rate).",
+      "watch_lens": [
+        "dii_absorption_ratio falling below ~70% is the sign the cushion is breaking",
+        "fii_short_squeeze_risk is the upside tail, not a thesis",
+        "expiry sessions distort OI -- use net positions",
+        "rejig: trace nifty50_reconstitution_event through passive_index_flows to the inclusion/exclusion flows; the effect is concentrated at the effective-eve close and is a stock-level, not headline-index, event"
+      ]
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "contradicts": "source is evidence inconsistent with the target's stated value, casting doubt on it",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "distorts": "source technically skews the target's measured value away from the underlying economic reality",
+    "drives": "an increase in the source causally pushes the target",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "nifty50_index_prospect",
+      "label": "Nifty 50 index forward prospect",
+      "category": "outcome",
+      "signal": "context",
+      "definition": "Terminal node -- a composite read, not a price target: index_earnings_delivery x index_pe_multiple, discounted by index_crowding_risk. Answers whether the index is a hold, an oversold-bounce candidate or a further-downside setup."
+    },
+    {
+      "id": "index_earnings_delivery",
+      "label": "Nifty 50 aggregate earnings delivery",
+      "category": "earnings",
+      "signal": "context",
+      "definition": "Delivered and expected EPS growth of the 50 constituents in aggregate. Fed by india_earnings_growth and earnings_revisions, lowered by crude_oil_price and global_growth_scare. The fundamental half of nifty50_index_prospect."
+    },
+    {
+      "id": "index_pe_multiple",
+      "label": "Nifty 50 forward P/E multiple",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "The multiple the market pays for that EPS. Set at the margin by fii_equity_flows net of the dii_absorption_ratio cushion, compressed by india_vix and us_treasury_yields, calibrated against india_equity_valuation. The sentiment half of nifty50_index_prospect."
+    },
+    {
+      "id": "dii_absorption_ratio",
+      "label": "DII absorption of FII selling",
+      "category": "flow",
+      "signal": "tailwind",
+      "definition": "DII net cash buying divided by FII net cash selling on the same session. Near 100% means the multiple is held by domestic money; a falling ratio means the cushion is breaking and FII flow starts setting the price."
+    },
+    {
+      "id": "fii_short_squeeze_risk",
+      "label": "FII index-futures short-squeeze risk",
+      "category": "risk",
+      "signal": "overheat_risk",
+      "definition": "Upside tail: a very large net FII index-futures short (fii_index_futures_positioning) into an oversold tape (index_oversold_technical) means any crude or yield relief forces covering and a sharp, positioning-driven rally that is not a fundamental re-rating."
+    },
+    {
+      "id": "index_oversold_technical",
+      "label": "Nifty 50 oversold technical state",
+      "category": "state",
+      "signal": "context",
+      "definition": "Daily/hourly RSI, distance below key supports/resistances and days of consecutive decline. Says a bounce is mechanically likely; carries no view on whether earnings or flow justify holding it."
+    },
+    {
+      "id": "index_breadth",
+      "label": "Nifty 50 advance/decline breadth",
+      "category": "signal",
+      "signal": "context",
+      "definition": "Advancers versus decliners among the 50 on a session. Collapsed breadth (3 up / 47 down) marks capitulation; a partial recovery in breadth with the index down corroborates that selling intensity is fading."
+    },
+    {
+      "id": "nifty_weight_concentration",
+      "label": "Nifty 50 sector-weight concentration",
+      "category": "positioning",
+      "signal": "overhang",
+      "definition": "A handful of sectors (Financials ~35%+ per the Nifty Bank graph, then IT and Energy) carry most of the index weight, so FII liquidation of heavyweight names moves the headline index more than breadth suggests."
+    },
+    {
+      "id": "hormuz_crude_shock",
+      "label": "Hormuz / Iran supply shock",
+      "category": "exogenous",
+      "signal": "overhang",
+      "definition": "The US-Iran deadlock over the Strait of Hormuz and the oil-supply risk it carries. The upstream driver of crude and, through inflation and hike odds, of US yields."
+    },
+    {
+      "id": "global_growth_scare",
+      "label": "Global growth scare",
+      "category": "exogenous",
+      "signal": "overhang",
+      "definition": "Demand-side scare distinct from the oil shock: US consumer confidence at a 12-year low, elevated energy costs feeding inflation while growth weakens, and Fed hike odds still rising."
+    },
+    {
+      "id": "put_call_hedging_bid",
+      "label": "Index-options hedging bid",
+      "category": "signal",
+      "signal": "context",
+      "definition": "FII net long index puts and short index calls (participant OI), with India VIX rising. Read as protection being bought, not complacency."
+    },
+    {
+      "id": "index_crowding_risk",
+      "label": "Nifty 50 positioning and narrative crowding",
+      "category": "sentiment",
+      "signal": "consensus_risk",
+      "definition": "Retail net long index futures while FIIs are net short creates a lopsided book: retail is on the wrong side of the marginal seller, and a fall triggers forced retail liquidation."
+    },
+    {
+      "id": "expiry_derivatives_distortion",
+      "label": "Expiry-day open-interest distortion",
+      "category": "mechanism",
+      "signal": "context",
+      "definition": "Open interest collapses across every participant on an F&O expiry session as contracts roll off, so raw day-on-day OI changes on expiry mix roll-off with real position change. Compare net positions and ratios, not absolute size."
+    },
+    {
+      "id": "fii_equity_flows",
+      "label": "FII equity flows",
+      "category": "external_plug",
+      "definition": "Net foreign institutional buying/selling of Indian equities. The marginal price setter for the index multiple.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "domestic_dii_flows",
+      "label": "Domestic institutional flows",
+      "category": "external_plug",
+      "definition": "Net buying by mutual funds, insurers and other domestic institutions; the cushion against FII selling.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "india_vix",
+      "label": "India VIX",
+      "category": "external_plug",
+      "definition": "NSE's implied-volatility index; the fear gauge for the index.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "india_equity_valuation",
+      "label": "India equity valuation",
+      "category": "external_plug",
+      "definition": "Absolute and relative valuation of Indian equities versus history and peers.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "india_earnings_growth",
+      "label": "India earnings growth",
+      "category": "external_plug",
+      "definition": "Aggregate Indian corporate earnings growth.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "earnings_revisions",
+      "label": "Earnings revisions",
+      "category": "external_plug",
+      "definition": "Direction of analyst estimate revisions.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "fii_index_futures_positioning",
+      "label": "FII index-futures positioning",
+      "category": "external_plug",
+      "definition": "FII net long/short in index futures (participant-wise OI); a derivative read of intent alongside cash flow.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price",
+      "category": "external_plug",
+      "definition": "Brent price; India imports most of its crude.",
+      "external_plug": "fii-flows-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "definition": "US 10y/30y yields; the global discount-rate anchor.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "inr_strength",
+      "label": "Rupee strength",
+      "category": "external_plug",
+      "definition": "INR versus USD.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "rbi_policy_rate",
+      "label": "RBI policy rate",
+      "category": "external_plug",
+      "definition": "Repo rate and the RBI's reaction to inflation and currency.",
+      "external_plug": "rbi-functions-domain.json"
+    },
+    {
+      "id": "mf_sip_flows",
+      "label": "Mutual-fund SIP flows",
+      "category": "external_plug",
+      "definition": "Monthly systematic-plan inflows; the sticky domestic bid.",
+      "external_plug": "index-inflows-domain.json"
+    },
+    {
+      "id": "passive_index_flows",
+      "label": "Passive index flows",
+      "category": "external_plug",
+      "definition": "ETF/index-fund creations tracking the Nifty.",
+      "external_plug": "index-inflows-domain.json"
+    },
+    {
+      "id": "nifty50_reconstitution_event",
+      "label": "Nifty 50 semi-annual reconstitution",
+      "category": "trigger",
+      "signal": "context",
+      "definition": "NSE Indices' twice-yearly (March/September) review of the broad-market indices. The change is announced weeks ahead and takes effect after the close of the session before the effective date, so passive funds trade the closing print and the index carries new constituents from the next open."
+    },
+    {
+      "id": "free_float_mcap_threshold_rule",
+      "label": "Free-float market-cap inclusion rule",
+      "category": "rule",
+      "signal": "context",
+      "definition": "Six-month average free-float market cap; an outsider enters only if it is at least 1.5x the smallest incumbent and is F&O-eligible. Decides who is added and who is removed."
+    },
+    {
+      "id": "index_inclusion_passive_demand",
+      "label": "Passive demand from index inclusion",
+      "category": "flow",
+      "signal": "tailwind",
+      "definition": "Forced buying by Nifty-tracking funds/ETFs of the incoming stock at the effective-eve close, sized by passive AUM times its new free-float weight. Mechanical, not a view on the company."
+    },
+    {
+      "id": "index_exclusion_passive_supply",
+      "label": "Passive supply from index exclusion",
+      "category": "flow",
+      "signal": "overhang",
+      "definition": "Forced selling by Nifty 50 trackers of the outgoing stock, partly offset when the stock joins the Nifty Next 50 and that index's trackers buy."
+    },
+    {
+      "id": "rebalance_closing_auction_volume",
+      "label": "Rebalance-day closing volume",
+      "category": "mechanism",
+      "signal": "context",
+      "definition": "Passive funds execute at the effective-eve close, so volume and price impact concentrate in the closing auction and tend to fade after. Also inflates gross buy/sell figures on that session, and passive funds are recorded as DIIs. Observed 09-29: BSE 6.7x and Wipro 15.9x their 6-session average volume, each closing on the day's extreme."
+    },
+    {
+      "id": "constituent_sector_mix_shift",
+      "label": "Index sector-mix shift from the swap",
+      "category": "positioning",
+      "signal": "context",
+      "definition": "The swap changes the sector weights: an IT name out and a capital-markets/exchange name in lowers IT weight and raises Financials."
+    },
+    {
+      "id": "nifty_next50_reshuffle",
+      "label": "Nifty Next 50 knock-on changes",
+      "category": "signal",
+      "signal": "context",
+      "definition": "The demoted stock and any exits/entries at the Next 50 level, each with its own passive flow. Reads through to the individual stocks (several are tracked in this repo) rather than to the headline index."
+    },
+    {
+      "id": "etf_creation_data",
+      "label": "ETF / index-fund creation data",
+      "category": "external_plug",
+      "definition": "Exchange and AMFI data on units created in index-tracking ETFs and funds; the direct measure of flow into a named index.",
+      "external_plug": "index-inflows-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "index_earnings_delivery",
+      "to": "nifty50_index_prospect",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "EPS is the fundamental half of the index outcome."
+    },
+    {
+      "from": "index_pe_multiple",
+      "to": "nifty50_index_prospect",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The multiple is the sentiment half of the index outcome."
+    },
+    {
+      "from": "index_crowding_risk",
+      "to": "nifty50_index_prospect",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A lopsided retail-long / FII-short book raises forced-liquidation risk on a further fall."
+    },
+    {
+      "from": "india_earnings_growth",
+      "to": "index_earnings_delivery",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Aggregate corporate EPS growth is the base of index earnings."
+    },
+    {
+      "from": "earnings_revisions",
+      "to": "index_earnings_delivery",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Direction of analyst revisions leads delivered EPS."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "index_earnings_delivery",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "High crude squeezes OMC and input-cost-heavy margins and raises the inflation the RBI must fight."
+    },
+    {
+      "from": "global_growth_scare",
+      "to": "index_earnings_delivery",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Weak global demand hits export-linked earnings (IT, pharma, metals)."
+    },
+    {
+      "from": "hormuz_crude_shock",
+      "to": "crude_oil_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The Hormuz deadlock is the proximate driver of Brent."
+    },
+    {
+      "from": "hormuz_crude_shock",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Oil-driven inflation lifts Fed hike odds and long yields."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "inr_strength",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher oil import bill widens the current account and weakens the rupee."
+    },
+    {
+      "from": "inr_strength",
+      "to": "fii_equity_flows",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A weaker rupee raises FII dollar-return risk and adds to selling."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "fii_equity_flows",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher US yields pull EM equity allocation toward Treasuries."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "india_equity_valuation",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher risk-free rate compresses the equity risk premium and multiples."
+    },
+    {
+      "from": "global_growth_scare",
+      "to": "fii_equity_flows",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A growth scare raises global risk-off and EM outflow."
+    },
+    {
+      "from": "fii_equity_flows",
+      "to": "index_pe_multiple",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Foreign flow is the marginal price setter for Indian large caps."
+    },
+    {
+      "from": "nifty_weight_concentration",
+      "to": "fii_equity_flows",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "FII liquidation of heavyweight Financials/IT moves the headline index more than breadth suggests."
+    },
+    {
+      "from": "mf_sip_flows",
+      "to": "domestic_dii_flows",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "SIP inflows are the sticky domestic bid."
+    },
+    {
+      "from": "passive_index_flows",
+      "to": "domestic_dii_flows",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Index-fund creations buy the Nifty basket mechanically."
+    },
+    {
+      "from": "domestic_dii_flows",
+      "to": "dii_absorption_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "DII net buying is the numerator of the absorption ratio."
+    },
+    {
+      "from": "dii_absorption_ratio",
+      "to": "index_pe_multiple",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "High absorption holds the multiple despite FII selling; a falling ratio hands price-setting back to FIIs."
+    },
+    {
+      "from": "fii_index_futures_positioning",
+      "to": "fii_equity_flows",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A very large FII index-futures short agrees with the cash selling and signals continued intent."
+    },
+    {
+      "from": "fii_index_futures_positioning",
+      "to": "fii_short_squeeze_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The bigger the net short, the larger the short-covering rally on any relief."
+    },
+    {
+      "from": "index_oversold_technical",
+      "to": "fii_short_squeeze_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Deeply oversold RSI means shorts are already in profit and quick to cover."
+    },
+    {
+      "from": "index_breadth",
+      "to": "index_oversold_technical",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Collapsed then partly recovering breadth agrees with the oversold read."
+    },
+    {
+      "from": "fii_short_squeeze_risk",
+      "to": "index_pe_multiple",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A squeeze lifts the index on positioning alone -- not a fundamental re-rating."
+    },
+    {
+      "from": "india_vix",
+      "to": "index_pe_multiple",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher implied vol compresses the multiple investors will pay."
+    },
+    {
+      "from": "india_vix",
+      "to": "put_call_hedging_bid",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Rising VIX with FII net long puts shows hedging demand is bid."
+    },
+    {
+      "from": "put_call_hedging_bid",
+      "to": "index_crowding_risk",
+      "relation": "contradicts",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Protection is being bought, so the market is not unhedged-complacent."
+    },
+    {
+      "from": "expiry_derivatives_distortion",
+      "to": "fii_index_futures_positioning",
+      "relation": "distorts",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "On an expiry session all participants' OI drops on roll-off, so day-on-day changes are unreliable."
+    },
+    {
+      "from": "india_equity_valuation",
+      "to": "index_pe_multiple",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Historical and relative valuation sets the band the multiple is judged against."
+    },
+    {
+      "from": "rbi_policy_rate",
+      "to": "index_pe_multiple",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A higher policy rate raises the discount rate and bond-equity yield gap."
+    },
+    {
+      "from": "free_float_mcap_threshold_rule",
+      "to": "nifty50_reconstitution_event",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The 1.5x free-float and F&O-eligibility tests decide the add and the drop."
+    },
+    {
+      "from": "nifty50_reconstitution_event",
+      "to": "index_inclusion_passive_demand",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The addition forces index-tracker buying at the effective-eve close."
+    },
+    {
+      "from": "nifty50_reconstitution_event",
+      "to": "index_exclusion_passive_supply",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The removal forces index-tracker selling at the effective-eve close."
+    },
+    {
+      "from": "passive_index_flows",
+      "to": "index_inclusion_passive_demand",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Passive AUM tracking the Nifty times the new weight sets the size of the forced buy."
+    },
+    {
+      "from": "passive_index_flows",
+      "to": "index_exclusion_passive_supply",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Passive AUM tracking the Nifty times the old weight sets the size of the forced sell."
+    },
+    {
+      "from": "etf_creation_data",
+      "to": "passive_index_flows",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Creation/redemption data confirms the passive AUM actually tracking the index."
+    },
+    {
+      "from": "index_inclusion_passive_demand",
+      "to": "rebalance_closing_auction_volume",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Trackers trade at the close, concentrating volume there."
+    },
+    {
+      "from": "index_exclusion_passive_supply",
+      "to": "rebalance_closing_auction_volume",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Same closing-auction execution on the sell side."
+    },
+    {
+      "from": "rebalance_closing_auction_volume",
+      "to": "domestic_dii_flows",
+      "relation": "distorts",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Rebalance trades are booked under DIIs, inflating gross buy/sell on the effective-eve session. Passive funds fund the incoming stock by selling the other constituents within fixed AUM, so the net DII print is roughly unaffected; the distortion is in gross volume and counterparties. Inference, not confirmed for the 09-29 print."
+    },
+    {
+      "from": "nifty50_reconstitution_event",
+      "to": "nifty_next50_reshuffle",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The demoted Nifty 50 name and other Next 50 changes are cascaded from the same review."
+    },
+    {
+      "from": "nifty50_reconstitution_event",
+      "to": "constituent_sector_mix_shift",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Which sector the incoming and outgoing names sit in decides the weight shift."
+    },
+    {
+      "from": "constituent_sector_mix_shift",
+      "to": "nifty_weight_concentration",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Adding a Financials-classified name while dropping IT raises Financials' dominance."
+    },
+    {
+      "from": "nifty50_reconstitution_event",
+      "to": "index_earnings_delivery",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Swapping a low-growth laggard for a higher-growth name lifts aggregate index EPS growth marginally."
+    },
+    {
+      "from": "nifty50_reconstitution_event",
+      "to": "index_pe_multiple",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "The incoming stock trades at a higher multiple than the outgoing one, lifting the headline index P/E mechanically."
+    }
+  ]
+}

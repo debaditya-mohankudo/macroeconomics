@@ -1,0 +1,44 @@
+{
+  "slug": "ceg",
+  "display_name": "Constellation Energy Corporation",
+  "yf_ticker": "CEG",
+  "exchange": "NASDAQ",
+  "nse_url": null,
+  "bse_scrip_code": null,
+  "db_path": "~/project-companion/data/ceg.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "sector": {
+    "name": "Independent Power Producers / Nuclear Generation",
+    "cyclicality": "cyclical",
+    "peer_tickers": ["VST", "TLN", "NRG"],
+    "benchmark_ticker": "XLU",
+    "cap_tier": "large",
+    "cap_tier_benchmark_ticker": "^NDX"
+  },
+  "news_queries": [
+    "Constellation Energy news site:reuters.com OR site:bloomberg.com OR site:cnbc.com",
+    "Constellation Energy CEG stock",
+    "Constellation Energy PPA OR hyperscaler OR Google OR Microsoft OR Meta OR Amazon nuclear",
+    "Constellation Energy Calpine OR uprate OR NRC OR FERC OR PJM capacity auction",
+    "Constellation Energy earnings OR guidance"
+  ],
+  "watch_level": 247.20,
+  "watch_level_label": "2026-09-30 secondary-test low (4.45M, 1.5x 20d avg) -- the higher low above the 07-01 SC 228.63; 10-05 close 267.62 is 8.3% above it",
+  "invalidation_trigger": "TWO TIERS, volume is evidence not a gate. (1) SOFT: two consecutive weekly closes below 247.20 (09-30 ST low) = the higher low failed and the range retests the SC. (2) HARD: any weekly close below 228.63 (07-01 selling-climax low) = the 228.63-305.80 range failed, markdown from the 412.70 high resumes.",
+  "accumulation_trigger": {
+    "status": "phase_b",
+    "sequence_required": ["SC", "AR", "ST", "Spring_or_LPS", "SOS", "BUEC"],
+    "printed": {
+      "SC": "2026-07-01 low 228.63, 8.69M (2.1x)",
+      "AR": "2026-09-08 high 305.80 (close 299.05, 3.83M, 1.5x)",
+      "ST": "2026-09-18 close 254.71 (6.54M, 2.3x) and 2026-09-30 low 247.20 (4.45M, 1.5x) -- higher lows, but on above-average volume, not a quiet test"
+    },
+    "sos_definition": "a daily close above 305.80 (AR high) on >=1.5x the 20d average volume"
+  },
+  "baseline_date": "2026-10-05",
+  "baseline_notes": "Config created 2026-10-06 premarket, keyed to the 2026-10-05 settled close 267.62 (+3.93%, 3.52M = 1.14x 20d). Shape: markdown from the 412.70 all-time high (2025-10-15) through a Jan-26 break (280.68) and a failed Feb-May recovery (329.88, 322.78) to a selling climax at 228.63 on 07-01 (8.69M, 2.1x). Automatic rally to 282.50 (Aug) and 305.80 (09-08), then a heavy-volume retest: 09-14 -7.1% (1.45x), 09-18 254.71 (2.33x), 09-30 low 247.20 (1.5x). Higher low, but supply on the test was not light, so the ST is unproven. The analyzer's mechanical read (Structure-Violated vs a Jan-16 SC at 299.08) is stale -- it anchors on the older January climax, not the July one; treat its phase as non-informative until it re-anchors. DMAs 10-05: 10DMA 261.53, 20DMA 267.13, 50DMA 271.34, 100DMA 267.53, 200DMA 287.30 -- price at the 20/100, under the 50 and 200, 20DMA below 50DMA. Catalyst at baseline: 10-06 premarket Google / Constellation deal (20-year PPA, 890 MW new uprate capacity at 11 PJM units from 2028, >$4.3B CEG investment; plus a 15-year 2,700 MW supply deal from the existing fleet), premarket ~290.47 (+8.5%) -- NOT a settled print, and still below the 305.80 AR high. Third hyperscaler nuclear contract in a fortnight (Amazon / Calvert Cliffs 690 MW on 09-30). Macro context: 10y UST 5.31% cycle high on 10-05 (rate-sensitive utility multiple). Delivery %, shareholding and F&O do not apply (US listing); FINRA short volume is the stand-in, context only. Fundamentals companion: ontology/ai-energy-supply-domain.json (nuclear_ppas, nuclear_uprates_restarts, time_to_power_gap) -- no per-company knowledge graph yet.",
+  "next_watch_dates": {
+    "q3_earnings_est": "2026-11-05"
+  }
+}

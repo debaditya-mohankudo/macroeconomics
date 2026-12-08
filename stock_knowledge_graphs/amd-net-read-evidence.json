@@ -1,0 +1,95 @@
+{
+  "_note": "Snapshot mapping of amd-growth-prospects-domain.json watch_next to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "as_of": "2026-09-26",
+  "source": "watch_next (updated 2026-09-26) of amd-growth-prospects-domain.json, config.knowledge_graph for stock_tracker/configs/amd.json",
+  "evidence": {
+    "mi400_mi450_hyperscaler_backlog": {
+      "state": 1,
+      "why": "OpenAI 6GW multi-generation build, Meta $60B/5yr supply commitment with a custom co-engineered MI450 variant, Oracle 50,000 MI450 GPUs from Q3 2026 -- real, multi-year, disclosed at Advancing AI 2026, giving revenue visibility through 2027 per sell-side (~$7.2B MI400-family 2026 revenue est., Visible Alpha)"
+    },
+    "second_source_gpu_demand": {
+      "state": 1,
+      "why": "Three of the largest possible buyers (OpenAI, Meta, Oracle) signing multi-year commitments is itself evidence hyperscalers want a credible non-Nvidia AI-GPU supplier, independent of AMD's product merits alone"
+    },
+    "data_center_mix_shift": {
+      "state": 1,
+      "why": "Data Center ~58% of Q2 CY2026 revenue, the first quarter it became the clear largest segment -- mix shift toward the higher-margin segment is underway and reported"
+    },
+    "server_cpu_share_gains": {
+      "state": 1,
+      "why": "EPYC continuing to take server-CPU share from Intel Xeon -- the steadier, less AI-cycle-exposed growth leg, consistent with the multi-year trend"
+    },
+    "chip_price_increase": {
+      "state": 1,
+      "why": "AMD notified partners of a ~10% Q4 2026 price increase tied to higher TSMC wafer costs -- a concrete, disclosed pricing-power event this run"
+    },
+    "guidance_credibility": {
+      "state": 1,
+      "why": "Q2 CY2026 beat (revenue $11.54B, +50% YoY) plus a specific, credible Q3 guide (~$13.0B +/- $300M) issued alongside the MI450 backlog disclosure"
+    },
+    "earnings_surprise": {
+      "state": 1,
+      "why": "Q2 CY2026 revenue +50% YoY with Data Center becoming the clear largest segment for the first time -- a genuine beat, the proximate driver of the 2026-09-21/22 re-rating alongside the backlog disclosure"
+    },
+    "price_momentum": {
+      "state": 1,
+      "why": "09-24 close $629.26, 09-25 +2.38% to ~$644 -- fresh high after the 09-23 -2% profit-taking dip; ~+194% YTD, still extended; HIGH"
+    },
+    "analyst_consensus": {
+      "state": 0,
+      "why": "BofA raised PT $620->$720 (Buy, 09-25) -- first top-tier target back above price (~$644 after +2.38% 09-25) -- but the cited averages (S&P Global $616.51, MarketBeat $565.13) haven't caught up and still sit below price; one target doesn't flip the consensus read, stays LOW"
+    },
+    "nvda_competition": {
+      "state": 1,
+      "why": "Nvidia still an estimated ~70% of AI-accelerator demand with an intact CUDA moat and annual Blackwell/Rubin roadmap cadence -- the competitive constraint remains elevated/binding on AMD's addressable share and pricing power"
+    },
+    "customer_concentration_risk": {
+      "state": 1,
+      "why": "The incremental Data Center GPU growth story is concentrated in three named anchor customers (OpenAI, Meta, Oracle), none of it yet signed-and-paid revenue -- elevated concentration by construction of the backlog disclosed this run"
+    },
+    "custom_silicon_share": {
+      "state": 1,
+      "why": "Hyperscaler in-house ASIC programs (Google TPU, Meta MTIA, Microsoft Maia, an OpenAI program via Broadcom) continue to win merchant-GPU-addressable workloads -- the same TAM-capping trend documented in the NVDA sibling graph applies to AMD's addressable pool too"
+    },
+    "china_market_access": {
+      "state": 0,
+      "why": "No confirmed AMD-specific MI-series China licence flow reported this run (unlike Nvidia's H200 licences to ~10 Chinese firms); guidance is conservative on China -- treated as unrealised upside, not yet a live positive signal"
+    }
+  },
+  "skipped": {
+    "data_center_gpu_revenue": "derived segment-revenue node -- left for BP to infer from mi400_mi450_hyperscaler_backlog / shippable_volume",
+    "data_center_cpu_revenue": "derived segment-revenue node -- left for BP to infer from server_cpu_share_gains",
+    "client_revenue": "not freshly pulled this run -- left for BP to infer from x86_client_share",
+    "gaming_revenue": "not freshly pulled this run -- left for BP to infer",
+    "embedded_revenue": "soft/recovering per meta narrative but no fresh figure this run -- left for BP to infer",
+    "revenue": "derived node -- left for BP to infer",
+    "shippable_volume": "not directly reported this run (no AMD-specific CoWoS/HBM allocation figure) -- left for BP to infer",
+    "cowos_advanced_packaging": "background supply-chain node, not repulled this run -- left for BP to infer",
+    "hbm_supply": "background supply-chain node, not repulled this run -- left for BP to infer",
+    "leading_edge_foundry_capacity": "background supply-chain node, not repulled this run -- left for BP to infer",
+    "rocm_software_maturity": "no fresh milestone (e.g. a named production deployment beyond the three anchor customers) reported this run -- left for BP to infer",
+    "intel_competition": "not freshly assessed this run -- left for BP to infer",
+    "x86_client_share": "not freshly pulled this run -- left for BP to infer",
+    "console_semi_custom_cycle": "not relevant to this run's catalysts -- left for BP to infer",
+    "pricing_power": "derived node -- left for BP to infer from chip_price_increase / rocm_software_maturity / nvda_competition",
+    "gross_margin": "no fresh GAAP/non-GAAP margin figure pulled this run beyond the segment-mix narrative -- left for BP to infer",
+    "opex_growth": "not freshly pulled this run -- left for BP to infer",
+    "operating_margin": "derived earnings node -- left for BP to infer",
+    "net_income": "derived earnings node -- left for BP to infer",
+    "diluted_eps": "not freshly pulled this run -- left for BP to infer",
+    "free_cash_flow": "not freshly pulled this run -- left for BP to infer",
+    "buyback_activity": "not freshly pulled this run -- left for BP to infer",
+    "return_on_capital_employed": "derived node -- left for BP to infer",
+    "ai_compute_demand": "background macro node, not repulled this run -- left for BP to infer",
+    "hyperscaler_capex": "big-five 2026 capex guide (~$660-725B) referenced in meta but not repulled fresh this run -- left for BP to infer",
+    "ai_capex_cycle_trajectory": "external_plug, not pulled this run -- left for BP to infer",
+    "ai_capex_bubble_risk": "external_plug, not pulled this run -- left for BP to infer",
+    "cost_of_capital": "derived valuation node -- left for BP to infer",
+    "valuation_multiple": "derived valuation node -- left for BP to infer",
+    "earnings_power": "derived node -- left for BP to infer",
+    "lisa_su_leadership": "no fresh leadership news this run -- left for BP to infer",
+    "market_sentiment": "derived sentiment node -- left for BP to infer",
+    "fed_funds_rate": "external_plug, not pulled this run -- left for BP to infer",
+    "us_treasury_yields": "external_plug, not pulled this run -- left for BP to infer"
+  }
+}

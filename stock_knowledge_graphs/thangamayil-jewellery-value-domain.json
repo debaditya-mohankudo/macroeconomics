@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "title": "Thangamayil Jewellery — company value/prospect ontology graph",
+    "as_of": "2026-09-25",
+    "frame": "Standalone graph, same schema as ../ontology graphs, specialised to Thangamayil Jewellery (THANGAMAYL.NS) — not the full sector story but what differentiates THIS name from Titan/Kalyan/Senco within the same gold rally: deep Tamil Nadu / South India concentration, small-cap microstructure (ASM Stage 1 surveillance, tightened circuit band, elevated margin), and revenue exposure to NRI West-Asia remittance-funded gold demand. The fundamental x sentiment spine reuses the shared cross-graph ids earnings_power / valuation_multiple / delivery_percentage rather than stock-name-prefixed variants, so merge_graphs.py --trace lines it up with the other company graphs; only the terminal node thangamayl_stock_prospect keeps a slug prefix. Parent sector vocabulary is indian-gold-jewellery-sector-signal-domain.json — domestic_gold_price, organized_retail_formalisation, consumer_gold_price_elasticity, government_gold_conservation_campaign, gold_metal_loan_funding and studded_jewellery_mix plug in from there as external_plug rather than being redefined here. Reference material, not a live data feed; tracked in git, an update is its own commit.",
+    "seed_terms": [
+      "tamil_nadu_south_india_concentration",
+      "regional_brand_trust",
+      "store_network",
+      "nri_remittance_gold_demand",
+      "west_asia_geopolitical_risk",
+      "asm_surveillance_stage1",
+      "small_cap_liquidity",
+      "promoter_kmp_pay_governance",
+      "delivery_percentage",
+      "wyckoff_distribution_thesis",
+      "earnings_power",
+      "valuation_multiple",
+      "thangamayl_stock_prospect"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target. Terminal node is thangamayl_stock_prospect = earnings_power (fundamental arm) x valuation_multiple (sentiment/positioning arm), net of the ASM-microstructure and West-Asia-concentration overhangs that are specific to this name rather than the sector at large.",
+      "fundamental_arm": [
+        "tamil_nadu_south_india_concentration + regional_brand_trust feeding organized_retail_formalisation locally, converted into revenue via store_network",
+        "nri_remittance_gold_demand as a demand channel layered on top of the sector's wedding_festive_demand and coin_and_bar_demand, but one this company is unusually exposed to versus diversified peers",
+        "domestic_gold_price's ASP effect and consumer_gold_price_elasticity apply exactly as in the sector graph — no company-specific override"
+      ],
+      "sentiment_positioning_arm": [
+        "small_cap_liquidity and asm_surveillance_stage1 compressing and accelerating price discovery mechanically, independent of the fundamental thesis",
+        "delivery_percentage and wyckoff_distribution_thesis as the live technical read the stock-tracker config is actively monitoring post the 2026-07-27 Buying Climax",
+        "promoter_kmp_pay_governance as a minor but recent institutional-alignment friction point"
+      ],
+      "risk_lens": [
+        "west_asia_geopolitical_risk directly hitting nri_remittance_gold_demand — a company-specific channel most large-cap peers don't share to the same degree",
+        "asm_surveillance_stage1 suppressing liquidity and widening spreads independent of the underlying thesis",
+        "government_gold_conservation_campaign and gold_price_correction_risk apply from the sector graph unchanged"
+      ]
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "suppresses": "source mechanically dampens the target's normal behaviour (liquidity, price discovery) independent of fundamentals"
+  },
+  "nodes": [
+    {
+      "id": "thangamayl_stock_prospect",
+      "label": "Thangamayil Jewellery forward stock prospect",
+      "category": "outcome",
+      "signal": "context",
+      "definition": "The outcome node — earnings_power (fundamental arm) multiplied by valuation_multiple (sentiment/positioning arm), net of the company-specific overhangs (west_asia_geopolitical_risk, asm_surveillance_stage1) that sit on top of the sector-wide picture in indian-gold-jewellery-sector-signal-domain.json. Slug-prefixed because per-company terminal nodes must not merge across graphs."
+    },
+    {
+      "id": "earnings_power",
+      "label": "Earnings power (forward)",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "Company-level forward earnings power — shared cross-graph id, the fundamental arm of the terminal node as in the other company graphs. Raised by tamil_nadu_south_india_concentration, regional_brand_trust and store_network converting organized_retail_formalisation into revenue locally, plus nri_remittance_gold_demand; lowered by west_asia_geopolitical_risk and the sector's own consumer_gold_price_elasticity / capex_working_capital_intensity (external_plug)."
+    },
+    {
+      "id": "valuation_multiple",
+      "label": "Valuation multiple (P/E)",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "The multiple the market pays for a rupee of earnings_power — shared cross-graph id, here read as the trailing P/E. Compressed mechanically by asm_surveillance_stage1 and small_cap_liquidity independent of fundamentals; moved by wyckoff_distribution_thesis resolving either direction and by promoter_kmp_pay_governance as a minor governance-discount factor."
+    },
+    {
+      "id": "tamil_nadu_south_india_concentration",
+      "label": "Tamil Nadu / South India revenue concentration",
+      "category": "demand",
+      "signal": "context",
+      "definition": "Thangamayil's store network and customer base is heavily concentrated in Tamil Nadu and South India, versus Titan/Kalyan's pan-India footprint — a regional-heritage-chain identity within the sector's organized_retail_formalisation trend (external_plug from indian-gold-jewellery-sector-signal-domain.json)."
+    },
+    {
+      "id": "regional_brand_trust",
+      "label": "Regional heritage-brand trust",
+      "category": "moat",
+      "signal": "growth_driver",
+      "definition": "Multi-decade brand recognition and purity-assurance trust built specifically within the South Indian market — the local-formalisation counterpart to Titan/Tanishq's pan-India brand premium, converting tamil_nadu_south_india_concentration into a defensible customer base against both the unorganised trade and pan-India entrants."
+    },
+    {
+      "id": "store_network",
+      "label": "Store network",
+      "category": "growth",
+      "signal": "context",
+      "definition": "Thangamayil's own store count and expansion pace within its South Indian core market — the company-specific instance of the sector's store_expansion_capex (external_plug), scaled to a small-cap regional chain rather than a pan-India rollout."
+    },
+    {
+      "id": "nri_remittance_gold_demand",
+      "label": "NRI West-Asia remittance-funded gold demand",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "Gold purchases funded by remittances from South Indian expatriate workers in West Asia (Gulf) — a demand channel layered on top of the sector's wedding_festive_demand and coin_and_bar_demand (external_plug), but one Thangamayil's South Indian/expat customer base is unusually exposed to relative to diversified pan-India peers like Titan or Kalyan."
+    },
+    {
+      "id": "west_asia_geopolitical_risk",
+      "label": "West Asia geopolitical conflict risk",
+      "category": "demand",
+      "signal": "overhang",
+      "definition": "Conflict or disruption in West Asia (Gulf) that interrupts remittance flows from the expatriate community funding nri_remittance_gold_demand — a company-specific demand-channel risk more concentrated for Thangamayil than for sector peers with a more geographically diversified customer base."
+    },
+    {
+      "id": "asm_surveillance_stage1",
+      "label": "ASM Stage 1 surveillance",
+      "category": "positioning",
+      "signal": "overhang",
+      "definition": "SEBI's Additional Surveillance Measure Stage 1 classification, imposing a tightened daily circuit band (5%, down from the standard 10%) and elevated margin (~28%) on the stock — mechanically compresses and accelerates price discovery independent of the underlying fundamental or technical thesis."
+    },
+    {
+      "id": "small_cap_liquidity",
+      "label": "Small-cap liquidity constraints",
+      "category": "positioning",
+      "signal": "overhang",
+      "definition": "Thangamayil's small-cap market size means moves are structurally sharper and faster than a large-cap tape even before asm_surveillance_stage1 is layered on top — a baseline microstructure difference from Titan/Kalyan that generic large-cap Wyckoff timing assumptions understate."
+    },
+    {
+      "id": "delivery_percentage",
+      "label": "Delivery percentage",
+      "category": "positioning",
+      "signal": "context",
+      "definition": "The proportion of traded volume settled by actual delivery rather than intraday squaring-off — shared cross-graph id, a corroborating signal the stock-tracker config uses alongside price action to judge whether a move reflects genuine accumulation/distribution or leveraged intraday churn amplified by asm_surveillance_stage1's margin requirement."
+    },
+    {
+      "id": "wyckoff_distribution_thesis",
+      "label": "Post-Buying-Climax distribution/re-accumulation thesis",
+      "category": "signal",
+      "signal": "context",
+      "definition": "The live Wyckoff read being tracked since the 2026-07-27 Buying Climax and 2026-07-29/30 lower-circuit crash: whether the subsequent Automatic Reaction low (4611, confirmed 2026-08-05) and range-forming step 1 (confirmed 2026-08-14) resolve into a re-accumulation range (Secondary Test -> Spring -> Sign of Strength -> Last Point of Support) or into confirmed distribution (a weekly close below the 5226 watch level on volume >2x the 20-week average)."
+    },
+    {
+      "id": "promoter_kmp_pay_governance",
+      "label": "Promoter/KMP remuneration governance friction",
+      "category": "governance",
+      "signal": "headwind",
+      "definition": "Institutional-shareholder dissent on key-managerial-personnel remuneration revisions — at the 26th AGM (2026-07-29), 28.72% against the CFO's pay revision and 35.36% against the GM's pay revision — a recent institutional-alignment friction point, not a regulatory or fraud concern, but notable given the small-cap ASM backdrop where governance perception carries extra weight."
+    },
+    {
+      "id": "domestic_gold_price",
+      "label": "Domestic gold price (INR/10g)",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "The realised INR/10g price Indian buyers and jewellers transact at (international_gold_price x inr_usd_rate_gold + import_duty_gold). Its ASP-driven revenue effect applies to Thangamayil exactly as to the rest of the organised cohort.",
+      "external_plug": "indian-gold-jewellery-sector-signal-domain.json"
+    },
+    {
+      "id": "consumer_gold_price_elasticity",
+      "label": "Consumer gold-price elasticity",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "How far unit buyer volume and average grammage per purchase fall as domestic_gold_price rises. Sector-wide; no Thangamayil-specific override.",
+      "external_plug": "indian-gold-jewellery-sector-signal-domain.json"
+    },
+    {
+      "id": "government_gold_conservation_campaign",
+      "label": "Government gold-conservation campaign",
+      "category": "external_plug",
+      "signal": "overhang",
+      "definition": "The PM's public appeals to curb gold buying plus the 2026-05-13 import-duty hike (6%->15%). A sector-wide policy headwind Thangamayil inherits in full.",
+      "external_plug": "indian-gold-jewellery-sector-signal-domain.json"
+    },
+    {
+      "id": "organized_retail_formalisation",
+      "label": "Organised-retail formalisation",
+      "category": "external_plug",
+      "signal": "tailwind",
+      "definition": "The multi-year structural shift of jewellery purchase from unbranded goldsmiths to branded chains. Lifts Thangamayil's regional formalisation story the same way it lifts pan-India peers'.",
+      "external_plug": "indian-gold-jewellery-sector-signal-domain.json"
+    },
+    {
+      "id": "gold_metal_loan_funding",
+      "label": "Gold-metal-loan inventory funding",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "The GML mechanism organised jewellers use to fund gold inventory in metal terms rather than cash. Determines how much of gold_price_correction_risk lands on Thangamayil's own P&L versus being structurally hedged.",
+      "external_plug": "indian-gold-jewellery-sector-signal-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "tamil_nadu_south_india_concentration",
+      "to": "regional_brand_trust",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Decades of regional presence is what built the heritage-brand trust in the first place — the concentration is the substrate the trust was built on."
+    },
+    {
+      "from": "regional_brand_trust",
+      "to": "store_network",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Established local trust supports the case for further store rollout within the same core market, lowering the customer-acquisition cost of each new store versus entering a market cold."
+    },
+    {
+      "from": "store_network",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Additional stores in the core South Indian market convert the regional-formalisation opportunity into incremental revenue, the company-specific instance of the sector's store_expansion_capex mechanism."
+    },
+    {
+      "from": "tamil_nadu_south_india_concentration",
+      "to": "nri_remittance_gold_demand",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The South Indian customer base is the specific population with heavy West-Asia expatriate ties, so the regional concentration is what makes this remittance-funded demand channel material to Thangamayil in the first place."
+    },
+    {
+      "from": "nri_remittance_gold_demand",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Remittance-funded gold purchases are an incremental demand channel on top of ordinary wedding/festive and investment-motive buying, flowing through Thangamayil's tills specifically."
+    },
+    {
+      "from": "west_asia_geopolitical_risk",
+      "to": "nri_remittance_gold_demand",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Conflict or instability in the Gulf disrupts expatriate employment and remittance flows, directly reducing the funding available for this demand channel."
+    },
+    {
+      "from": "west_asia_geopolitical_risk",
+      "to": "earnings_power",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Via the nri_remittance_gold_demand channel, a company-specific fundamental exposure most diversified pan-India peers (Titan, Kalyan) do not share to the same degree."
+    },
+    {
+      "from": "asm_surveillance_stage1",
+      "to": "small_cap_liquidity",
+      "relation": "suppresses",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The tightened 5% circuit band and ~28% margin requirement compound the baseline small-cap liquidity constraint, capping how much a session can move regardless of underlying supply/demand equilibrium-finding speed."
+    },
+    {
+      "from": "small_cap_liquidity",
+      "to": "wyckoff_distribution_thesis",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Compressed, accelerated price discovery means a circuit-lock session is a more heavily weighted signal for this stock than an ordinary day's close would be for a liquid large-cap, per the tracker config's timeframe_adaptation logic."
+    },
+    {
+      "from": "delivery_percentage",
+      "to": "wyckoff_distribution_thesis",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A delivery percentage jump at a key fib retracement level (e.g. the +7.44pp jump at fib-0.382 logged 2026-09-04) corroborates genuine accumulation/distribution rather than leveraged intraday churn."
+    },
+    {
+      "from": "wyckoff_distribution_thesis",
+      "to": "valuation_multiple",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A resolution toward confirmed re-accumulation (Sign of Strength, Last Point of Support) would support the multiple; confirmed distribution (a weekly close below 5226 on heavy volume) would pressure it down instead — direction genuinely undetermined as of 2026-09-07."
+    },
+    {
+      "from": "asm_surveillance_stage1",
+      "to": "valuation_multiple",
+      "relation": "suppresses",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Surveillance-driven liquidity suppression and wider bid-ask spreads discourage institutional participation, capping the multiple independent of the underlying thesis resolving bullish or bearish."
+    },
+    {
+      "from": "promoter_kmp_pay_governance",
+      "to": "valuation_multiple",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Institutional dissent on KMP pay is a minor governance-alignment signal that can modestly weigh on institutional willingness to pay up for the multiple, though it is a pay-structure friction rather than a fraud/compliance issue."
+    },
+    {
+      "from": "domestic_gold_price",
+      "to": "earnings_power",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "External_plug from indian-gold-jewellery-sector-signal-domain.json — the same ASP-driven revenue mechanism applies to Thangamayil as to the rest of the organised jewellery cohort."
+    },
+    {
+      "from": "consumer_gold_price_elasticity",
+      "to": "earnings_power",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "External_plug from indian-gold-jewellery-sector-signal-domain.json — buyer-volume and grammage sensitivity to record gold prices applies sector-wide, Thangamayil included."
+    },
+    {
+      "from": "government_gold_conservation_campaign",
+      "to": "earnings_power",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "External_plug from indian-gold-jewellery-sector-signal-domain.json — the PM's gold-conservation appeals and the 2026-05-13 import-duty hike (6%->15%) are sector-wide policy headwinds Thangamayil inherits in full, flagged specifically as a structural margin/demand risk in the stock-tracker config's own perspective.specific_risks."
+    },
+    {
+      "from": "organized_retail_formalisation",
+      "to": "regional_brand_trust",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "External_plug from indian-gold-jewellery-sector-signal-domain.json — the sector-wide shift from unorganised goldsmiths to branded chains lifts Thangamayil's regional formalisation story the same way it lifts Titan's/Kalyan's pan-India one."
+    },
+    {
+      "from": "gold_metal_loan_funding",
+      "to": "earnings_power",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "External_plug from indian-gold-jewellery-sector-signal-domain.json — the sector-wide GML inventory-funding mechanism determines how much of gold_price_correction_risk lands on Thangamayil's own P&L versus being structurally hedged, same as for larger peers."
+    },
+    {
+      "from": "earnings_power",
+      "to": "thangamayl_stock_prospect",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The fundamental arm of the terminal node -- higher forward earnings power raises the stock prospect, same convention as the sibling company graphs (e.g. enrin_earnings_growth -> enrin_stock_price)."
+    },
+    {
+      "from": "valuation_multiple",
+      "to": "thangamayl_stock_prospect",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The sentiment/positioning arm of the terminal node -- a richer multiple the market is willing to pay raises the stock prospect for a given earnings_power."
+    }
+  ]
+}

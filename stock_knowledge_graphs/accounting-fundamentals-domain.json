@@ -1,0 +1,1375 @@
+{
+  "meta": {
+    "title": "Accounting-statement fundamentals — stock evaluation ontology graph",
+    "as_of": "2026-09-07",
+    "frame": "A standalone graph, in the same schema as us-macro-domain.json / large-cap-bank-domain.json (meta / relation_types / nodes / edges), of the terms used to judge a stock from its accounting statements alone — income statement, cash flow statement, balance sheet, and the forensic / governance signals that say how much to trust the first three. Deliberately narrow: no macro, sector, sentiment, technical or ownership terms (those live in us-macro-domain.json, the sector graphs, and fii-flows-domain.json) — this graph answers only 'what do the filed numbers say about the business and how much should they be believed', condensing to one terminal node, fundamental_accounting_value. Every term is defined only in terms of other terms in this graph. Nothing in the codebase consumes this file — it is reference material for a bottom-up accounting read, tracked in git; an update needs its own commit.",
+    "seed_terms": [
+      "revenue",
+      "revenue_growth",
+      "operating_margin",
+      "net_profit_margin",
+      "operating_cash_flow",
+      "free_cash_flow",
+      "capex",
+      "working_capital_change",
+      "return_on_equity",
+      "return_on_capital_employed",
+      "debt_to_equity",
+      "interest_coverage_ratio",
+      "accrual_ratio",
+      "earnings_quality",
+      "auditor_quality",
+      "related_party_transactions",
+      "contingent_liabilities"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target through the accounting chain. Trace paths into fundamental_accounting_value: strong operating economics plus cash that confirms the reported profit plus a clean forensic read is a high-conviction accounting picture; any one leg failing should discount the others.",
+      "green_lights": [
+        "steady revenue_growth built on core_earnings, not one_off_reliance or other_income",
+        "expanding or stable operating_margin and ebitda_margin, positive operating_leverage on volume growth",
+        "cash_conversion_ratio near or above 1, a short or shrinking cash_conversion_cycle, capex_intensity funded from operating_cash_flow without new total_debt",
+        "positive and growing free_cash_flow, a sustainable dividend_payout_ratio, a comfortable interest_coverage_ratio and low debt_to_equity",
+        "capital_allocation directing free_cash_flow to buyback_activity and dividends when return_on_capital_employed clears cost_of_capital, and to reinvestment when it doesn't; a diversified client base",
+        "return_on_equity and return_on_capital_employed earned through net_profit_margin and asset_turnover rather than a stretched equity_multiplier",
+        "low accrual_ratio, no qualified_audit_opinion, a stable auditor tenure, immaterial related_party_transactions, high segment_reporting_transparency"
+      ],
+      "red_flags": [
+        "revenue_growth outrunning cash_conversion_ratio — profit on paper, not in the bank",
+        "operating_margin propped up by other_income or exceptional_items, minority_interest quietly eating the consolidated number",
+        "a lengthening cash_conversion_cycle (receivable_days or inventory_days rising, payable_days falling) absorbing cash even as revenue grows",
+        "capex_intensity structurally exceeding operating_cash_flow, forcing total_debt higher to fund growth or maintain the asset base",
+        "a high accrual_ratio, rising goodwill_intangibles with latent impairment_risk, weak segment_reporting_transparency",
+        "an unexplained auditor_change, any qualified_audit_opinion, a restatement_history, or material undisclosed related_party_transactions and contingent_liabilities",
+        "revenue leaning on a handful of concentrated clients; capital_allocation sinking free_cash_flow into low-return acquisitions that build goodwill_intangibles, or buyback_activity funded by new total_debt at a valuation peak"
+      ]
+    }
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "obscures": "source makes the target harder to read accurately from filed statements, independent of the target's true level"
+  },
+  "nodes": [
+    {
+      "id": "fundamental_accounting_value",
+      "label": "Fundamental accounting value",
+      "category": "outcome",
+      "proxy": "an accounting-only fair-value read: quality-adjusted earning power, cash generation and balance-sheet strength, net of forensic doubt",
+      "definition": "The terminal node — what the filed accounting statements alone say the business is worth, before any market, sentiment or macro overlay. Raised by durable core_earnings, strong free_cash_flow and return_on_capital_employed earned without excess leverage; discounted by weak earnings_quality, forensic red flags, and balance-sheet risk from total_debt, goodwill_intangibles or contingent_liabilities."
+    },
+    {
+      "id": "revenue",
+      "label": "Revenue",
+      "category": "earnings",
+      "proxy": "total sales / turnover",
+      "definition": "The top line. Grown by revenue_growth; its recognition timing and quality are set by revenue_recognition_policy. Scales gross_margin and operating_margin into absolute profit and is the denominator of capex_intensity and asset_turnover."
+    },
+    {
+      "id": "revenue_growth",
+      "label": "Revenue growth",
+      "category": "earnings",
+      "proxy": "YoY / QoQ growth in revenue",
+      "definition": "The pace of top-line expansion. Raises revenue and, through operating_leverage, operating_margin; a growth rate not matched by cash_conversion_ratio is the classic quality warning — growth that isn't turning into cash."
+    },
+    {
+      "id": "client_concentration",
+      "label": "Client / customer concentration",
+      "category": "business_model",
+      "proxy": "revenue share taken by the top 1 / 5 / 10 clients, per segment or MD&A disclosure",
+      "definition": "How much of revenue depends on a small number of customers. High concentration hands those customers pricing leverage that caps operating_margin, and makes revenue and revenue_growth more volatile — losing one account is a step-down, not a wobble — so it is a standing quality discount on an otherwise healthy top line. Read from disclosure notes alongside segment_reporting_transparency."
+    },
+    {
+      "id": "revenue_recognition_policy",
+      "label": "Revenue recognition policy",
+      "category": "governance",
+      "proxy": "percentage-of-completion, bill-and-hold, channel-stuffing incidence, disclosed accounting-policy notes",
+      "definition": "The specific choice of when and how revenue is booked. An aggressive policy inflates reported revenue and revenue_growth ahead of cash and obscures the true accrual_ratio; a conservative, consistent policy raises confidence in every downstream income-statement number."
+    },
+    {
+      "id": "operating_leverage",
+      "label": "Operating leverage",
+      "category": "earnings",
+      "proxy": "% change in operating profit / % change in revenue",
+      "definition": "How much of a revenue swing drops through to operating profit, set by the fixed-vs-variable cost mix. Positive operating leverage means revenue_growth raises operating_margin; negative leverage means margin compresses even as revenue grows."
+    },
+    {
+      "id": "gross_margin",
+      "label": "Gross margin",
+      "category": "earnings",
+      "proxy": "(revenue - cost of goods sold) / revenue",
+      "definition": "Profitability before operating costs — the raw pricing-power-versus-input-cost line. Determines operating_margin jointly with operating expense ratios; a structurally falling gross margin is the earliest sign of pricing pressure or input-cost inflation."
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating margin",
+      "category": "earnings",
+      "proxy": "operating profit (EBIT) / revenue",
+      "definition": "Core profitability from the business itself, before other_income, interest and tax. Determined by gross_margin and operating_leverage; the cleanest single-line proxy for core_earnings quality and the main input to ebitda_margin and return_on_capital_employed."
+    },
+    {
+      "id": "ebitda_margin",
+      "label": "EBITDA margin",
+      "category": "earnings",
+      "proxy": "EBITDA / revenue",
+      "definition": "Operating margin before depreciation and amortisation — used to compare capital-intensity-differing businesses and as the denominator in cash_conversion_ratio. Determined by operating_margin plus the depreciation add-back."
+    },
+    {
+      "id": "ebit",
+      "label": "EBIT",
+      "category": "earnings",
+      "proxy": "operating profit in absolute currency — operating_margin applied to revenue",
+      "definition": "Absolute earnings before interest and tax. The operating-profit figure interest_coverage_ratio and return_on_capital_employed are actually built on, both of which name 'EBIT' in their proxy; the absolute counterpart to operating_margin, on the same logic as net_income versus net_profit_margin."
+    },
+    {
+      "id": "ebitda",
+      "label": "EBITDA",
+      "category": "earnings",
+      "proxy": "ebit plus the depreciation and amortisation add-back, in absolute currency",
+      "definition": "Absolute earnings before interest, tax, depreciation and amortisation. The denominator of cash_conversion_ratio and the base for net_debt / EBITDA leverage and cross-company EV/EBITDA comparison; the absolute counterpart to ebitda_margin."
+    },
+    {
+      "id": "other_income",
+      "label": "Other income",
+      "category": "earnings",
+      "proxy": "interest income, dividend income, investment gains, non-operating items",
+      "definition": "Income not from core operations. Raises reported net_profit_margin without raising core_earnings; a rising share of profit from other_income is a direct driver of one_off_reliance."
+    },
+    {
+      "id": "exceptional_items",
+      "label": "Exceptional / one-off items",
+      "category": "earnings",
+      "proxy": "asset sales, restructuring credits/charges, litigation settlements, disclosed 'exceptional' line",
+      "definition": "Non-recurring items disclosed separately from operations. Distorts reported net_profit_margin and eps_growth in the period they land; the amount and frequency feeds one_off_reliance and is a standing item earnings_quality has to strip out to find core_earnings."
+    },
+    {
+      "id": "core_earnings",
+      "label": "Core earnings",
+      "category": "earnings",
+      "proxy": "net profit less other_income and exceptional_items, adjusted for a normalised tax_rate",
+      "definition": "Profit from the recurring operating business only. Determined by operating_margin and revenue applied through to the bottom line; the number revenue_growth and operating_margin should actually explain, and the base earnings_quality judges the reported figure against."
+    },
+    {
+      "id": "minority_interest",
+      "label": "Minority interest",
+      "category": "earnings",
+      "proxy": "share of consolidated subsidiary profit not attributable to the parent",
+      "definition": "The slice of group profit that belongs to non-controlling shareholders of a subsidiary. A rising minority_interest share means consolidated net_profit_margin overstates what the parent's own shareholders actually receive — relevant wherever return_on_equity is read off consolidated numbers."
+    },
+    {
+      "id": "interest_expense",
+      "label": "Interest expense",
+      "category": "earnings",
+      "definition": "The cash cost of servicing total_debt: the blended coupon on the debt stack multiplied by the amount outstanding, so it is raised both by borrowing more and by borrowing dearer (cost_of_capital). A charge below the operating line -- it sits between ebit and net_income, which is why operating_margin can hold while net_income falls. The mechanism behind total_debt's effect on interest_coverage_ratio, which this graph previously asserted as a direct edge without naming the charge that carries it."
+    },
+    {
+      "id": "tax_rate",
+      "label": "Effective tax rate",
+      "category": "earnings",
+      "proxy": "tax expense / pre-tax profit",
+      "definition": "The effective rate paid, distinct from the statutory rate. A tax rate depressed by one-off credits or incentive sunset clauses inflates near-term eps_growth in a way that reverses; normalising it is part of isolating core_earnings."
+    },
+    {
+      "id": "net_profit_margin",
+      "label": "Net profit margin",
+      "category": "earnings",
+      "proxy": "net profit / revenue",
+      "definition": "Bottom-line profitability. Determined by operating_margin, other_income, exceptional_items, minority_interest and tax_rate together — the composite the market reads as 'the margin' but that needs unpacking to find core_earnings. The margin term in dupont_decomposition."
+    },
+    {
+      "id": "net_income",
+      "label": "Net income",
+      "category": "earnings",
+      "proxy": "reported net profit attributable to shareholders, in absolute currency terms",
+      "definition": "The absolute-currency counterpart to net_profit_margin — net_profit_margin applied to revenue. Divided by the fully diluted share count to give diluted_eps; the direct rupee/dollar figure a buyback_activity-driven share-count change acts on independent of any margin change."
+    },
+    {
+      "id": "diluted_eps",
+      "label": "Diluted EPS",
+      "category": "earnings",
+      "proxy": "net profit attributable to shareholders / fully diluted share count",
+      "definition": "Per-share earnings after dilution from options / convertibles. Raised by net_income, lowered by share issuance and offset by buybacks shrinking the share count; the base eps_growth is computed on."
+    },
+    {
+      "id": "eps_growth",
+      "label": "EPS growth",
+      "category": "earnings",
+      "proxy": "YoY growth in diluted_eps",
+      "definition": "The headline growth number most quoted. Raised by core_earnings growth (durable) or by one_off_reliance / a falling tax_rate (not durable) — the same number can mean very different things for fundamental_accounting_value depending on which drove it."
+    },
+    {
+      "id": "accrual_ratio",
+      "label": "Accrual ratio",
+      "category": "earnings_quality",
+      "proxy": "(net profit - operating_cash_flow) / average total assets, or net profit - OCF - investing cash flow",
+      "definition": "The gap between accounting profit and cash profit, scaled by the asset base. Raised by revenue_recognition_policy aggressiveness and working_capital_change deterioration; a high or rising accrual ratio is the single best-documented statistical predictor of future earnings disappointment and directly lowers earnings_quality."
+    },
+    {
+      "id": "cash_conversion_ratio",
+      "label": "Cash conversion ratio",
+      "category": "earnings_quality",
+      "proxy": "operating_cash_flow / EBITDA (or / net profit)",
+      "definition": "How much of reported operating profit actually shows up as cash. Corroborates (or contradicts) operating_margin and core_earnings — a ratio persistently below 1 means revenue_growth and margin expansion are not being realised in cash, gating true earnings_quality regardless of the income statement's story."
+    },
+    {
+      "id": "one_off_reliance",
+      "label": "One-off reliance",
+      "category": "earnings_quality",
+      "proxy": "share of profit growth attributable to other_income and exceptional_items rather than core_earnings",
+      "definition": "How dependent reported growth is on non-recurring items. Raised by a rising other_income share and frequent exceptional_items; directly erodes earnings_quality even when eps_growth looks strong on the surface."
+    },
+    {
+      "id": "earnings_quality",
+      "label": "Earnings quality",
+      "category": "earnings_quality",
+      "proxy": "composite read: accrual_ratio, cash_conversion_ratio, one_off_reliance, restatement_history",
+      "definition": "How much reported profit can be trusted as a repeatable, cash-backed number. Lowered by a high accrual_ratio, weak cash_conversion_ratio, high one_off_reliance and any restatement_history; raised by a revenue_recognition_policy applied consistently and conservatively. The single node that discounts reported net_profit_margin and return_on_equity on their way into fundamental_accounting_value."
+    },
+    {
+      "id": "operating_cash_flow",
+      "label": "Operating cash flow (OCF)",
+      "category": "cash_flow",
+      "proxy": "cash generated from operations, per the cash flow statement",
+      "definition": "Cash actually generated by the business before investing and financing activity. Determined by core_earnings adjusted for working_capital_change and non-cash items; corroborates net_profit_margin via cash_conversion_ratio, and is the base capex is funded from before free_cash_flow or new total_debt is needed."
+    },
+    {
+      "id": "working_capital_change",
+      "label": "Working capital change",
+      "category": "cash_flow",
+      "proxy": "change in (receivables + inventory - payables) between periods",
+      "definition": "The cash absorbed or released by the operating cycle. Driven by receivable_days, inventory_days and payable_days together (the cash_conversion_cycle); a growth phase that lengthens the cycle consumes operating_cash_flow even as revenue and profit both rise."
+    },
+    {
+      "id": "receivable_days",
+      "label": "Receivable days (DSO)",
+      "category": "cash_flow",
+      "proxy": "trade receivables / revenue x 365",
+      "definition": "How long customers take to pay. Rising receivable_days lengthens the cash_conversion_cycle and is a common vector for revenue_recognition_policy aggressiveness (booking sales that haven't been collected, or won't be)."
+    },
+    {
+      "id": "inventory_days",
+      "label": "Inventory days (DIO)",
+      "category": "cash_flow",
+      "proxy": "inventory / cost of goods sold x 365",
+      "definition": "How long inventory sits before sale. Rising inventory_days lengthens the cash_conversion_cycle and can signal weakening demand or channel stuffing ahead of a revenue miss."
+    },
+    {
+      "id": "payable_days",
+      "label": "Payable days (DPO)",
+      "category": "cash_flow",
+      "proxy": "trade payables / cost of goods sold x 365",
+      "definition": "How long the company takes to pay suppliers. Higher payable_days shortens the cash_conversion_cycle and eases working_capital_change — but if pushed too far becomes a form of off-balance-sheet financing that reverses sharply if supplier terms tighten."
+    },
+    {
+      "id": "cash_conversion_cycle",
+      "label": "Cash conversion cycle (CCC)",
+      "category": "cash_flow",
+      "proxy": "receivable_days + inventory_days - payable_days",
+      "definition": "The net number of days cash is tied up in the operating cycle. Determined by receivable_days and inventory_days (+) and payable_days (-); a shortening CCC releases cash into operating_cash_flow at a given revenue level, a lengthening one absorbs it via working_capital_change."
+    },
+    {
+      "id": "capex",
+      "label": "Capital expenditure",
+      "category": "cash_flow",
+      "proxy": "cash outflow on PP&E and capitalised intangibles, per the investing section",
+      "definition": "Cash spent to maintain or grow the asset base. Sized relative to revenue and operating_cash_flow as capex_intensity; subtracted from operating_cash_flow to get free_cash_flow, and over time adds to capital_employed and, if intangible-heavy, to goodwill_intangibles."
+    },
+    {
+      "id": "capex_intensity",
+      "label": "Capex intensity",
+      "category": "cash_flow",
+      "proxy": "capex / revenue, or capex / operating_cash_flow",
+      "definition": "How much of the business's cash generation or top line must be reinvested just to sustain or grow the asset base. High and rising capex_intensity structurally caps free_cash_flow and, if it outruns operating_cash_flow, forces reliance on total_debt or equity issuance."
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow (FCF)",
+      "category": "cash_flow",
+      "proxy": "operating_cash_flow - capex",
+      "definition": "Cash left after maintaining and growing the asset base — the cash actually available to shareholders and lenders. Determined by operating_cash_flow (+) and capex (-); funds dividend_payout_ratio and debt paydown, and is the numerator of fcf_yield."
+    },
+    {
+      "id": "fcf_yield",
+      "label": "FCF yield",
+      "category": "cash_flow",
+      "proxy": "free_cash_flow / market cap or enterprise value",
+      "definition": "Free cash flow scaled to the price paid for the business — the cash-statement counterpart to an earnings yield. A durable, high fcf_yield built on genuine free_cash_flow (not a capex holiday) is one of the strongest single readings feeding fundamental_accounting_value."
+    },
+    {
+      "id": "dividend_payout_ratio",
+      "label": "Dividend payout ratio",
+      "category": "cash_flow",
+      "proxy": "dividends paid / net profit, or / free_cash_flow",
+      "definition": "The share of profit or free cash flow returned to shareholders. Sustainable only if covered by free_cash_flow rather than funded by new total_debt; a payout ratio persistently exceeding FCF coverage is itself a forensic red flag."
+    },
+    {
+      "id": "capital_allocation",
+      "label": "Capital allocation",
+      "category": "cash_flow",
+      "proxy": "the split of free_cash_flow across dividend_payout_ratio, buyback_activity, debt paydown, capex and acquisitions, weighed against return_on_capital_employed vs cost_of_capital",
+      "definition": "How management deploys the free cash the business generates. A record of directing cash to shareholder return when return_on_capital_employed exceeds cost_of_capital, and to reinvestment or debt paydown when the incremental return is higher there, raises fundamental_accounting_value; cash sunk into low-return acquisitions that build goodwill_intangibles destroys it. The management-behaviour node several stock_knowledge_graphs/ company graphs had modelled locally."
+    },
+    {
+      "id": "buyback_activity",
+      "label": "Share buyback activity",
+      "category": "cash_flow",
+      "proxy": "value of shares repurchased / market cap, and the resulting change in the fully diluted share count",
+      "definition": "Capital returned by repurchasing and extinguishing shares rather than paying a dividend. Funded from free_cash_flow; shrinks the diluted_eps denominator so eps_growth runs ahead of net_income growth. A buyback executed below fundamental_accounting_value transfers value to continuing holders; one above it destroys value — the sign depends on the price paid. Added as the one shared version several company graphs (Apple, Lululemon, TCS) had each defined locally."
+    },
+    {
+      "id": "total_debt",
+      "label": "Total debt",
+      "category": "balance_sheet",
+      "proxy": "gross financial debt (short + long term borrowings)",
+      "definition": "Gross borrowings on the balance sheet. Raised when capex_intensity or working_capital_change outruns operating_cash_flow; determines debt_to_equity and capital_employed, and its servicing cost sets interest_coverage_ratio."
+    },
+    {
+      "id": "net_debt",
+      "label": "Net debt",
+      "category": "balance_sheet",
+      "proxy": "total_debt minus cash and cash equivalents",
+      "definition": "Borrowings net of the cash cushion. The more decision-relevant leverage figure for solvency and for whether free_cash_flow is actually being used to delever; feeds a cleaner debt_to_equity read than gross debt alone."
+    },
+    {
+      "id": "debt_to_equity",
+      "label": "Debt-to-equity ratio",
+      "category": "balance_sheet",
+      "proxy": "total_debt (or net_debt) / net worth",
+      "definition": "Balance-sheet leverage. Raised by total_debt growth outrunning net_worth growth; constrains further borrowing capacity and is the leverage term dupont_decomposition's equity_multiplier is built from — the same leverage that flatters return_on_equity also raises risk."
+    },
+    {
+      "id": "interest_coverage_ratio",
+      "label": "Interest coverage ratio",
+      "category": "balance_sheet",
+      "proxy": "EBIT / interest expense",
+      "definition": "How many times over operating profit covers debt-servicing cost. Lowered by rising total_debt or a weakening operating_margin; a ratio approaching 1-2x is a solvency warning regardless of how healthy the income statement otherwise looks."
+    },
+    {
+      "id": "current_ratio",
+      "label": "Current ratio",
+      "category": "balance_sheet",
+      "proxy": "current assets / current liabilities",
+      "definition": "Short-term liquidity cushion. A ratio well above 1 signals ability to meet near-term obligations without refinancing; a ratio compressed by a lengthening cash_conversion_cycle or ballooning current-portion debt is an early liquidity-stress signal."
+    },
+    {
+      "id": "net_worth",
+      "label": "Net worth (book value)",
+      "category": "balance_sheet",
+      "proxy": "total equity attributable to shareholders",
+      "definition": "Accumulated shareholder capital plus retained core_earnings, net of dividends and any impairment_risk write-downs. Determines return_on_equity's denominator and, with total_debt, capital_employed."
+    },
+    {
+      "id": "capital_employed",
+      "label": "Capital employed",
+      "category": "balance_sheet",
+      "proxy": "net_worth plus total_debt",
+      "definition": "The total capital base — equity and debt together — funding the business. Determines return_on_capital_employed together with operating profit, and is the denominator dupont_decomposition's equity_multiplier relates net_worth to."
+    },
+    {
+      "id": "goodwill_intangibles",
+      "label": "Goodwill and intangibles",
+      "category": "balance_sheet",
+      "proxy": "goodwill + intangible assets / total assets",
+      "definition": "The non-cash, acquisition- or capitalisation-driven share of the balance sheet. Inflates net_worth and capital_employed without matching cash-earning power, raises impairment_risk, and a high share relative to tangible net_worth is a standing quality discount on the balance sheet."
+    },
+    {
+      "id": "impairment_risk",
+      "label": "Impairment risk",
+      "category": "balance_sheet",
+      "proxy": "headroom in goodwill / intangible / capitalised-asset carrying value versus a discounted-cash-flow or realisable-value test",
+      "definition": "The probability a carried asset gets written down. Raised by a large goodwill_intangibles base sitting on weakening core_earnings or a stalled capex project; a realised impairment is a direct, one-time hit to net_profit_margin (via exceptional_items) and to net_worth."
+    },
+    {
+      "id": "contingent_liabilities",
+      "label": "Contingent liabilities",
+      "category": "balance_sheet",
+      "proxy": "disclosed off-balance-sheet guarantees, pending litigation, disputed tax demands, as a share of net_worth",
+      "definition": "Obligations disclosed in notes but not booked on the balance sheet. A large or growing figure relative to net_worth is latent, undiscounted downside that erodes confidence in the reported balance sheet even before any liability crystallises."
+    },
+    {
+      "id": "asset_turnover",
+      "label": "Asset turnover",
+      "category": "returns",
+      "proxy": "revenue / total assets",
+      "definition": "How efficiently the asset base generates revenue. The efficiency term in dupont_decomposition, distinct from net_profit_margin and the equity_multiplier; a rising asset_turnover with stable margin is a higher-quality path to return_on_equity than pure leverage."
+    },
+    {
+      "id": "equity_multiplier",
+      "label": "Equity multiplier",
+      "category": "returns",
+      "proxy": "total assets / net_worth",
+      "definition": "The leverage term in dupont_decomposition — how many rupees of assets each rupee of equity supports. Raised by debt_to_equity; flatters return_on_equity mechanically without improving the underlying business, which is why dupont_decomposition matters more than the headline ROE."
+    },
+    {
+      "id": "dupont_decomposition",
+      "label": "DuPont decomposition",
+      "category": "returns",
+      "proxy": "ROE = net_profit_margin x asset_turnover x equity_multiplier",
+      "definition": "The identity that splits return_on_equity into margin, efficiency and leverage. Determines how much of a given ROE is earned through pricing/cost control (net_profit_margin), operational efficiency (asset_turnover), or balance-sheet leverage (equity_multiplier) — the same headline ROE reads very differently for fundamental_accounting_value depending on the mix."
+    },
+    {
+      "id": "return_on_equity",
+      "label": "Return on equity (ROE)",
+      "category": "returns",
+      "proxy": "net profit / average net_worth",
+      "definition": "Profit generated per unit of shareholder capital. Determined by dupont_decomposition's three terms; a high ROE built on net_profit_margin and asset_turnover (not equity_multiplier) is a durable green light for fundamental_accounting_value, while a leverage-driven ROE is a lower-quality signal."
+    },
+    {
+      "id": "return_on_capital_employed",
+      "label": "Return on capital employed (ROCE)",
+      "category": "returns",
+      "proxy": "EBIT / capital_employed",
+      "definition": "Return earned on the full capital base — equity and debt together, before the tax and interest choices that distort return_on_equity. Determined by operating_margin and asset_turnover applied against capital_employed; the cleaner cross-company comparison because it isn't inflated by leverage the way ROE can be."
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital",
+      "category": "valuation",
+      "proxy": "blended required return (WACC), or an equity-only discount rate for a debt-light business",
+      "definition": "The required rate of return used to discount future earnings and cash flows into present value — the denominator side of any earnings-to-value translation, complementing fundamental_accounting_value's numerator-side (earnings, cash, quality) view. Raised by debt_to_equity and business-specific risk; return_on_capital_employed earned above this rate is genuine value creation, below it is value destruction regardless of the headline return level."
+    },
+    {
+      "id": "auditor_quality",
+      "label": "Auditor quality",
+      "category": "governance",
+      "proxy": "Big-4 / top-tier vs second-tier auditor, audit-firm tenure and reputation",
+      "definition": "The standing and rigour of the statutory auditor. A reputable, long-tenured auditor lowers the odds of an undetected revenue_recognition_policy abuse or unresolved related_party_transactions issue, and any change is read against auditor_change."
+    },
+    {
+      "id": "auditor_change",
+      "label": "Auditor change",
+      "category": "governance",
+      "proxy": "an unscheduled resignation or replacement of the statutory auditor, stated reason if any",
+      "definition": "A change in statutory auditor outside a routine, disclosed rotation cycle. One of the sharpest and most specific forensic red flags — obscures confidence in every prior-period number and directly erodes earnings_quality until a subsequent clean audit cycle passes."
+    },
+    {
+      "id": "qualified_audit_opinion",
+      "label": "Qualified audit opinion",
+      "category": "governance",
+      "proxy": "a qualification, emphasis-of-matter, or adverse opinion in the audit report",
+      "definition": "The auditor's own flag that a specific disclosed number should not be taken at face value. Directly erodes earnings_quality and obscures the reliability of whichever line item (usually contingent_liabilities, going-concern, or an accounting-policy dispute) it attaches to."
+    },
+    {
+      "id": "restatement_history",
+      "label": "Restatement history",
+      "category": "governance",
+      "proxy": "count and materiality of prior-period financial restatements",
+      "definition": "A track record of correcting previously filed numbers. Realised, historical evidence against earnings_quality — distinct from qualified_audit_opinion (prospective) — and a strong prior for future accrual_ratio and revenue_recognition_policy problems recurring."
+    },
+    {
+      "id": "related_party_transactions",
+      "label": "Related-party transactions",
+      "category": "governance",
+      "proxy": "value and disclosure quality of transactions with promoters, group entities, or management-linked parties, as a share of revenue",
+      "definition": "Business conducted with connected parties rather than at arm's length. Large or opaque related-party flows obscure whether reported revenue and margins reflect genuine market transactions, and are a standing channel for value leakage that discounts fundamental_accounting_value independent of the headline numbers."
+    },
+    {
+      "id": "segment_reporting_transparency",
+      "label": "Segment reporting transparency",
+      "category": "governance",
+      "proxy": "granularity and consistency of segment-level revenue, margin and capital-employed disclosure across periods",
+      "definition": "How much a multi-business company discloses at the segment level. Poor or shifting segment disclosure obscures which business actually drives revenue_growth, operating_margin and return_on_capital_employed, and is itself read as a governance signal alongside auditor_quality."
+    }
+  ],
+  "edges": [
+    {
+      "from": "revenue_recognition_policy",
+      "to": "revenue",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The policy choice sets when and how much of an economic sale is booked as revenue in a given period."
+    },
+    {
+      "from": "revenue_recognition_policy",
+      "to": "accrual_ratio",
+      "relation": "obscures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "An aggressive policy (bill-and-hold, percentage-of-completion front-loading) books revenue and profit ahead of the matching cash, widening the accrual gap."
+    },
+    {
+      "from": "revenue_growth",
+      "to": "revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Growth is definitionally the change in the revenue level."
+    },
+    {
+      "from": "revenue_growth",
+      "to": "operating_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Via operating_leverage, incremental revenue on a partly fixed cost base drops through at a higher margin than the average."
+    },
+    {
+      "from": "operating_leverage",
+      "to": "operating_margin",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Positive operating leverage is precisely the mechanism by which revenue growth expands margin; negative leverage compresses it."
+    },
+    {
+      "from": "gross_margin",
+      "to": "operating_margin",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Operating margin is gross margin less operating expenses as a share of revenue."
+    },
+    {
+      "from": "operating_margin",
+      "to": "ebitda_margin",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "EBITDA margin adds back depreciation and amortisation to operating margin."
+    },
+    {
+      "from": "operating_margin",
+      "to": "ebit",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "EBIT is the operating margin applied to the revenue base."
+    },
+    {
+      "from": "revenue",
+      "to": "ebit",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "EBIT scales with the revenue base at a given operating margin."
+    },
+    {
+      "from": "ebit",
+      "to": "ebitda",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "EBITDA is EBIT plus the depreciation and amortisation add-back."
+    },
+    {
+      "from": "ebitda_margin",
+      "to": "ebitda",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The parallel identity — EBITDA is the margin applied to revenue, the same way net_profit_margin and revenue both determine net_income."
+    },
+    {
+      "from": "ebit",
+      "to": "interest_coverage_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "EBIT is the numerator of the coverage ratio — operating profit available to service the interest charge."
+    },
+    {
+      "from": "ebit",
+      "to": "return_on_capital_employed",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "ROCE is EBIT over capital_employed; EBIT is the numerator."
+    },
+    {
+      "from": "ebitda",
+      "to": "cash_conversion_ratio",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "EBITDA is the denominator of the cash conversion ratio; a larger base lowers the ratio for a given operating cash flow."
+    },
+    {
+      "from": "operating_margin",
+      "to": "core_earnings",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Core earnings flow from operating profit through financing cost and a normalised tax rate, excluding other_income and exceptional_items."
+    },
+    {
+      "from": "other_income",
+      "to": "net_profit_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Other income adds directly to reported net profit without any change to the operating business."
+    },
+    {
+      "from": "other_income",
+      "to": "one_off_reliance",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A rising share of profit from non-operating income is exactly what one_off_reliance measures."
+    },
+    {
+      "from": "exceptional_items",
+      "to": "net_profit_margin",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Exceptional gains or charges move reported net profit in the period they are booked, independent of operations."
+    },
+    {
+      "from": "exceptional_items",
+      "to": "one_off_reliance",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Frequent or large exceptional items are the other direct input to one_off_reliance."
+    },
+    {
+      "from": "minority_interest",
+      "to": "net_profit_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Profit attributable to non-controlling shareholders is netted out of what the parent's shareholders receive; a rising minority share understates this for anyone reading the consolidated top-line margin naively."
+    },
+    {
+      "from": "tax_rate",
+      "to": "net_profit_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher effective tax rate mechanically reduces the profit that reaches the bottom line."
+    },
+    {
+      "from": "revenue",
+      "to": "net_profit_margin",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Net profit margin is net profit scaled by revenue; revenue is the base the ratio is computed against."
+    },
+    {
+      "from": "net_profit_margin",
+      "to": "net_income",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Net income is net profit margin applied to the revenue base."
+    },
+    {
+      "from": "revenue",
+      "to": "net_income",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Net income scales with the revenue base at a given margin."
+    },
+    {
+      "from": "net_income",
+      "to": "diluted_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Diluted EPS is net income divided by the fully diluted share count."
+    },
+    {
+      "from": "revenue_growth",
+      "to": "diluted_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Growing the revenue base, at a stable margin, grows absolute earnings and thus EPS."
+    },
+    {
+      "from": "diluted_eps",
+      "to": "eps_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "EPS growth is the period-over-period change in diluted EPS by definition."
+    },
+    {
+      "from": "core_earnings",
+      "to": "eps_growth",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "EPS growth driven by core_earnings expansion is durable; the same eps_growth number driven by one_off_reliance or a falling tax_rate is not."
+    },
+    {
+      "from": "one_off_reliance",
+      "to": "eps_growth",
+      "relation": "obscures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "One-off items can produce a headline EPS growth number that does not reflect any improvement in the underlying business."
+    },
+    {
+      "from": "core_earnings",
+      "to": "operating_cash_flow",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Operating cash flow starts from core operating profit, adjusted for non-cash items and working capital movement."
+    },
+    {
+      "from": "working_capital_change",
+      "to": "operating_cash_flow",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Cash absorbed into building receivables or inventory (or released by stretching payables) is subtracted from or added to operating profit to arrive at operating cash flow."
+    },
+    {
+      "from": "receivable_days",
+      "to": "cash_conversion_cycle",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Slower collection directly lengthens the cycle."
+    },
+    {
+      "from": "inventory_days",
+      "to": "cash_conversion_cycle",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Inventory sitting longer before sale directly lengthens the cycle."
+    },
+    {
+      "from": "payable_days",
+      "to": "cash_conversion_cycle",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Taking longer to pay suppliers shortens the net cash tied up in the cycle."
+    },
+    {
+      "from": "cash_conversion_cycle",
+      "to": "working_capital_change",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A lengthening cycle at a given revenue level is what shows up as cash absorbed into working capital; a shortening one releases cash."
+    },
+    {
+      "from": "receivable_days",
+      "to": "revenue_recognition_policy",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A sudden jump in receivable days alongside strong reported revenue growth is a common tell for aggressive or premature revenue booking."
+    },
+    {
+      "from": "operating_cash_flow",
+      "to": "cash_conversion_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash conversion ratio is operating cash flow scaled by EBITDA or net profit."
+    },
+    {
+      "from": "ebitda_margin",
+      "to": "cash_conversion_ratio",
+      "relation": "calibrates",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Cash conversion ratio is judged against the EBITDA (or profit) base it is meant to convert — the same OCF reads differently against a higher or lower margin base."
+    },
+    {
+      "from": "cash_conversion_ratio",
+      "to": "earnings_quality",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A ratio near or above 1 confirms reported profit is backed by cash; a persistently weak ratio contradicts the income statement's story and is direct evidence against earnings quality."
+    },
+    {
+      "from": "accrual_ratio",
+      "to": "earnings_quality",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A high or rising accrual ratio is the best-documented statistical signal of low-quality, non-cash-backed earnings likely to disappoint going forward."
+    },
+    {
+      "from": "one_off_reliance",
+      "to": "earnings_quality",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Growth leaning on non-recurring items is not repeatable and overstates the durable earning power the market should price."
+    },
+    {
+      "from": "revenue_recognition_policy",
+      "to": "earnings_quality",
+      "relation": "calibrates",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A consistently conservative policy raises confidence in every reported number; an aggressive or shifting policy lowers it."
+    },
+    {
+      "from": "restatement_history",
+      "to": "earnings_quality",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A realised track record of restating prior numbers is direct historical evidence against the reliability of reported earnings."
+    },
+    {
+      "from": "operating_cash_flow",
+      "to": "capex",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A business ideally funds its reinvestment from cash it generates rather than external capital; ample OCF removes the need to borrow for capex."
+    },
+    {
+      "from": "capex",
+      "to": "capex_intensity",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Capex intensity is capex scaled by revenue or operating cash flow."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "free_cash_flow",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher required reinvestment leaves less operating cash flow free for shareholders and lenders."
+    },
+    {
+      "from": "operating_cash_flow",
+      "to": "free_cash_flow",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Free cash flow is operating cash flow minus capex."
+    },
+    {
+      "from": "capex",
+      "to": "free_cash_flow",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Capex is subtracted from operating cash flow in the free cash flow identity."
+    },
+    {
+      "from": "capex_intensity",
+      "to": "total_debt",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Reinvestment need structurally exceeding operating cash flow forces the gap to be plugged with borrowing or equity issuance."
+    },
+    {
+      "from": "capex",
+      "to": "goodwill_intangibles",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Capitalised development spend and acquisition-linked capex add to the intangible share of the asset base over time."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "fcf_yield",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "FCF yield is free cash flow scaled to the price paid for the business."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "dividend_payout_ratio",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A payout genuinely covered by free cash flow is sustainable; one that isn't must be funded from debt or cash reserves."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "capital_allocation",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Free cash flow is what there is to allocate; the discipline and mix of the allocation is the separate question."
+    },
+    {
+      "from": "capital_allocation",
+      "to": "dividend_payout_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The dividend is one lever the allocation decision sets."
+    },
+    {
+      "from": "capital_allocation",
+      "to": "buyback_activity",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Buybacks are the other shareholder-return lever the allocation decision sets."
+    },
+    {
+      "from": "return_on_capital_employed",
+      "to": "capital_allocation",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Whether reinvestment or shareholder return is the value-maximising use of a marginal rupee depends on ROCE relative to cost_of_capital."
+    },
+    {
+      "from": "capital_allocation",
+      "to": "fundamental_accounting_value",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Cash returned or used to delever when incremental ROCE is below cost_of_capital, and reinvested when it is above, compounds value; the reverse — empire-building M&A, buybacks at a peak — destroys it."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "diluted_eps",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Repurchasing and cancelling shares shrinks the denominator, lifting per-share earnings without any change in net_income."
+    },
+    {
+      "from": "buyback_activity",
+      "to": "fundamental_accounting_value",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Accretive only when shares are bought below intrinsic value; a buyback above it is value-destructive despite the EPS optics — sign is price-dependent."
+    },
+    {
+      "from": "client_concentration",
+      "to": "operating_margin",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A few large customers hold pricing leverage that compresses realised rates at renewal."
+    },
+    {
+      "from": "client_concentration",
+      "to": "revenue_growth",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Concentrated revenue is more volatile — a single lost account is a step-down in the growth rate, not noise."
+    },
+    {
+      "from": "client_concentration",
+      "to": "fundamental_accounting_value",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Undiversified revenue risk is a standing discount on an otherwise healthy top line, independent of the current margin."
+    },
+    {
+      "from": "total_debt",
+      "to": "net_debt",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Net debt is gross debt minus cash, so gross debt is the starting point."
+    },
+    {
+      "from": "net_debt",
+      "to": "debt_to_equity",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Debt-to-equity scales net (or gross) debt by shareholder net worth."
+    },
+    {
+      "from": "net_worth",
+      "to": "debt_to_equity",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A larger equity base lowers the ratio for a given debt level."
+    },
+    {
+      "from": "total_debt",
+      "to": "interest_coverage_ratio",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "More debt means more interest expense to cover from the same operating profit."
+    },
+    {
+      "from": "operating_margin",
+      "to": "interest_coverage_ratio",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A stronger operating margin, at a given revenue and debt level, raises EBIT relative to the fixed interest charge."
+    },
+    {
+      "from": "cash_conversion_cycle",
+      "to": "current_ratio",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A lengthening cycle ties up more cash in receivables and inventory relative to current liabilities, compressing near-term liquidity."
+    },
+    {
+      "from": "debt_to_equity",
+      "to": "current_ratio",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A rising short-term portion of debt load, alongside overall leverage, pressures the current-liabilities side of the ratio."
+    },
+    {
+      "from": "net_worth",
+      "to": "capital_employed",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Capital employed is net worth plus total debt by definition."
+    },
+    {
+      "from": "total_debt",
+      "to": "capital_employed",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Debt is the other component of the capital-employed identity."
+    },
+    {
+      "from": "core_earnings",
+      "to": "net_worth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Retained core earnings, net of dividends, compound the shareholder equity base over time."
+    },
+    {
+      "from": "impairment_risk",
+      "to": "net_worth",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A realised write-down of goodwill or intangibles is charged against equity, reducing net worth in the period it crystallises."
+    },
+    {
+      "from": "goodwill_intangibles",
+      "to": "impairment_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The larger the carried non-cash asset base, the more there is that could fail a recoverability test."
+    },
+    {
+      "from": "core_earnings",
+      "to": "impairment_risk",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A healthy, growing earnings base supports the discounted-cash-flow tests that keep carried goodwill and intangibles above their impairment threshold."
+    },
+    {
+      "from": "goodwill_intangibles",
+      "to": "capital_employed",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Goodwill and intangibles sit inside total assets and inflate the equity side of capital employed without matching operating cash generation."
+    },
+    {
+      "from": "goodwill_intangibles",
+      "to": "fundamental_accounting_value",
+      "relation": "obscures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A high non-cash asset share makes book-based return measures look stronger than the cash-generating reality, and carries impairment_risk that has not yet been recognised."
+    },
+    {
+      "from": "revenue",
+      "to": "asset_turnover",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Asset turnover is revenue scaled by the total asset base — more revenue per unit of assets raises it directly."
+    },
+    {
+      "from": "debt_to_equity",
+      "to": "equity_multiplier",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More debt relative to equity means each rupee of equity supports more total assets."
+    },
+    {
+      "from": "net_profit_margin",
+      "to": "dupont_decomposition",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Margin is the first multiplicative term in the ROE identity."
+    },
+    {
+      "from": "asset_turnover",
+      "to": "dupont_decomposition",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Efficiency is the second multiplicative term in the ROE identity."
+    },
+    {
+      "from": "equity_multiplier",
+      "to": "dupont_decomposition",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Leverage is the third multiplicative term in the ROE identity."
+    },
+    {
+      "from": "dupont_decomposition",
+      "to": "return_on_equity",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "ROE is exactly the product of the three DuPont terms."
+    },
+    {
+      "from": "equity_multiplier",
+      "to": "return_on_equity",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A rising ROE driven mainly by the leverage term rather than margin or turnover is a lower-quality version of the same headline number."
+    },
+    {
+      "from": "operating_margin",
+      "to": "return_on_capital_employed",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Operating profit is the numerator of ROCE, so a higher margin at a given revenue level raises it."
+    },
+    {
+      "from": "asset_turnover",
+      "to": "return_on_capital_employed",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "More revenue generated per unit of the asset base raises operating profit relative to capital employed even at a stable margin."
+    },
+    {
+      "from": "capital_employed",
+      "to": "return_on_capital_employed",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A larger capital base, for the same operating profit, mechanically lowers the return earned on it."
+    },
+    {
+      "from": "return_on_equity",
+      "to": "fundamental_accounting_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A high, sustained ROE earned through margin and efficiency is a core driver of accounting-based value."
+    },
+    {
+      "from": "return_on_capital_employed",
+      "to": "fundamental_accounting_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "ROCE is the leverage-neutral return measure and a primary quality-adjusted value driver."
+    },
+    {
+      "from": "debt_to_equity",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher leverage raises financial risk and the cost of debt, lifting the blended required return."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "fundamental_accounting_value",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A higher discount rate lowers the present value of a given stream of future earnings and cash flows."
+    },
+    {
+      "from": "return_on_capital_employed",
+      "to": "cost_of_capital",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "ROCE is only genuine value creation when it clears the cost of capital; the same ROCE reads very differently against a low or high discount rate."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "fundamental_accounting_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Cash actually available to shareholders and lenders, not just accounting profit, is what ultimately funds returns and delevering."
+    },
+    {
+      "from": "fcf_yield",
+      "to": "fundamental_accounting_value",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A high cash yield on the business, corroborated by genuine (not capex-starved) free cash flow, is a direct value signal."
+    },
+    {
+      "from": "earnings_quality",
+      "to": "fundamental_accounting_value",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Every other input — margins, ROE, ROCE — is only as trustworthy as the earnings quality behind it; low quality discounts all of them on the way into the terminal value read."
+    },
+    {
+      "from": "debt_to_equity",
+      "to": "fundamental_accounting_value",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "High leverage caps the value read even where returns look strong, because it raises financial risk and can flatter ROE mechanically."
+    },
+    {
+      "from": "interest_coverage_ratio",
+      "to": "fundamental_accounting_value",
+      "relation": "gates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Thin coverage means solvency risk can override an otherwise healthy operating picture."
+    },
+    {
+      "from": "contingent_liabilities",
+      "to": "fundamental_accounting_value",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Large undiscounted off-balance-sheet exposure is latent downside not reflected in the reported balance sheet strength."
+    },
+    {
+      "from": "auditor_quality",
+      "to": "earnings_quality",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A reputable, rigorous auditor lowers the odds that aggressive revenue_recognition_policy or related_party_transactions issues go undetected."
+    },
+    {
+      "from": "auditor_change",
+      "to": "earnings_quality",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "An unscheduled auditor change is one of the sharpest forensic red flags and casts doubt on the reliability of prior filings until a subsequent clean cycle passes."
+    },
+    {
+      "from": "auditor_change",
+      "to": "fundamental_accounting_value",
+      "relation": "obscures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "The change itself makes every reported number harder to trust regardless of what it eventually turns out to mean."
+    },
+    {
+      "from": "qualified_audit_opinion",
+      "to": "earnings_quality",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "The auditor's own qualification is a direct statement that a specific reported figure should not be taken at face value."
+    },
+    {
+      "from": "qualified_audit_opinion",
+      "to": "contingent_liabilities",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Qualifications and emphasis-of-matter paragraphs most often attach to disputed liabilities, going-concern doubts, or unresolved litigation."
+    },
+    {
+      "from": "restatement_history",
+      "to": "accrual_ratio",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A company with a history of restatements is a strong prior for accrual-driven earnings management recurring."
+    },
+    {
+      "from": "related_party_transactions",
+      "to": "earnings_quality",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Large or opaque connected-party dealings raise doubt over whether reported revenue and margins reflect genuine arm's-length economics."
+    },
+    {
+      "from": "related_party_transactions",
+      "to": "fundamental_accounting_value",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Related-party channels are a standing route for value leakage to promoters or group entities at minority shareholders' expense."
+    },
+    {
+      "from": "segment_reporting_transparency",
+      "to": "earnings_quality",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Granular, consistent segment disclosure makes it possible to verify which business actually drives the consolidated numbers, supporting confidence in them."
+    },
+    {
+      "from": "segment_reporting_transparency",
+      "to": "fundamental_accounting_value",
+      "relation": "obscures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Poor segment disclosure (as an absence) hides deteriorating economics in one business behind a healthy consolidated blend."
+    },
+    {
+      "from": "total_debt",
+      "to": "interest_expense",
+      "relation": "raises",
+      "sign": "+",
+      "note": "More debt outstanding means more cash interest to service it."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "interest_expense",
+      "relation": "raises",
+      "sign": "+",
+      "note": "The rate the debt prices at; a higher cost of capital lifts the blended coupon as debt rolls, even with the amount outstanding unchanged."
+    },
+    {
+      "from": "interest_expense",
+      "to": "interest_coverage_ratio",
+      "relation": "lowers",
+      "sign": "-",
+      "note": "The denominator of coverage -- this is the charge total_debt's own edge to coverage is shorthand for."
+    },
+    {
+      "from": "interest_expense",
+      "to": "net_income",
+      "relation": "lowers",
+      "sign": "-",
+      "note": "A fixed charge between ebit and the bottom line, which is why net_income can fall on a flat operating_margin."
+    }
+  ]
+}

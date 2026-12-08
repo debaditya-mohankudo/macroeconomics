@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "title": "Gold price action — ontology graph",
+    "as_of": "2026-10-31",
+    "frame": "A standalone graph, same schema as gold-price-domain.json, for reading the PATH of gold_price rather than its long-run drivers: where spot sits against its trend lines and named levels, what is selling it (a rates repricing, cross-asset deleveraging, or a failed safe-haven bid), how much speculative and ETF positioning is left to unwind, and whether floor demand and a stabilisation signal have appeared. gold-price-domain.json explains physical demand and supply; us-macro-domain.json holds the macro drivers; this graph sits on top and answers 'what phase is the price in'. Drivers enter as external_plug nodes from their owner files. Terminal node gold_trend_state. Living watch_next in the SQLite store. Reference material for a conservative holder: it ranks downside state and positioning risk, it is not an entry-timing tool.",
+    "seed_terms": [
+      "gold_price",
+      "gold_trend_state",
+      "gold_selloff_driver_regime",
+      "speculative_crowding_residual",
+      "gold_stabilisation_signal"
+    ],
+    "how_to_read": {
+      "convention": "An edge says how an increase in the source moves the target.",
+      "bullish_signals": [
+        "daily close back above $4,000 with RSI turning up",
+        "speculative net long unwind pausing for a week",
+        "ETF holdings stable or rising on dips",
+        "selloff classified as deleveraging that fades, not rates"
+      ],
+      "bearish_signals": [
+        "hike odds and real yields rising together (rates regime)",
+        "speculative_crowding_residual still high while unwind continues",
+        "record ETF holdings starting to redeem",
+        "oil above $100 feeding inflation while safe_haven_bid stays suppressed"
+      ]
+    }
+  },
+  "relation_types": {
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "classifies": "source (a cross-asset tell or its sign) identifies the target drawdown regime; no causal claim, a diagnostic mapping",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "dampens": "an increase in the source causally pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "drives": "an increase in the source causally pushes the target",
+    "ends": "an increase / activation of the source terminates the target regime",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "exposes": "source creates or widens a structural vulnerability in the target that need not fire immediately but can trigger sharply",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "gold_price",
+      "label": "Gold price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Spot gold in USD. Here it is the series whose path, not its drivers, is being classified: level against trend, drawdown, round-number support.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_real_interest_rate",
+      "label": "US real rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "The cost of holding a zero-yield asset; its rise is the main channel by which a hawkish Fed pushes gold lower.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "The 10-year near 5% sets the carry gold must beat.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_dollar_index",
+      "label": "US dollar index (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Gold is priced in dollars; dollar strength is a secondary headwind.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Oil above $100 can lift safe-haven demand or, through inflation, hike odds; which one wins is what classifies the selloff.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "geopolitical_risk",
+      "label": "Geopolitical risk (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "The conflict premium that normally feeds the safe-haven bid.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "global_risk_sentiment",
+      "label": "Global risk sentiment (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Risk-off lifts gold; equity-led liquidation can sell it instead.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "central_bank_gold_buying",
+      "label": "Central bank gold buying (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-macro-domain.json",
+      "definition": "Official-sector purchases, price-insensitive structural demand that sets a floor.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "fed_hike_probability",
+      "label": "Fed hike probability (imported)",
+      "category": "external_plug",
+      "proxy": "imported from fed-rate-hike-signal-domain.json",
+      "definition": "Odds the FOMC raises at the next meeting; the proximate rates driver of gold in October 2026.",
+      "external_plug": "fed-rate-hike-signal-domain.json"
+    },
+    {
+      "id": "gold_etf_flows",
+      "label": "Gold ETF flows (imported)",
+      "category": "external_plug",
+      "proxy": "imported from gold-price-domain.json",
+      "definition": "Western financial gold demand through ETFs; holdings are a stock that can be redeemed.",
+      "external_plug": "gold-price-domain.json"
+    },
+    {
+      "id": "comex_futures_positioning",
+      "label": "COMEX futures positioning (imported)",
+      "category": "external_plug",
+      "proxy": "imported from gold-price-domain.json",
+      "definition": "Speculative futures positioning in gold; the CFTC non-commercial net long is its measured form.",
+      "external_plug": "gold-price-domain.json"
+    },
+    {
+      "id": "forced_deleveraging",
+      "label": "Forced deleveraging (imported)",
+      "category": "external_plug",
+      "proxy": "imported from equity-drawdown-classifier-domain.json",
+      "definition": "Leveraged holders selling liquid winners to meet losses elsewhere; the alternative explanation for a gold fall.",
+      "external_plug": "equity-drawdown-classifier-domain.json"
+    },
+    {
+      "id": "gold_trend_position",
+      "label": "Gold vs its moving averages",
+      "category": "price",
+      "proxy": "XAU/USD against the 4H/daily 50- and 200-period averages",
+      "definition": "Where spot sits relative to its own trend lines. Below both, with the 50 under the 200, is a downtrend. On 2026-10-30 spot was about 57 points under the 4H 50-period and 176 under the 200-period."
+    },
+    {
+      "id": "gold_death_cross",
+      "label": "Gold death cross",
+      "category": "signal",
+      "proxy": "50-period average below the 200-period",
+      "definition": "The 50-period average crossing under the 200-period. It confirms a trend that has already run, so it corroborates a downtrend and does not predict one. Present on the 4H chart since mid-September 2026."
+    },
+    {
+      "id": "gold_drawdown_from_high",
+      "label": "Gold drawdown from high",
+      "category": "price",
+      "proxy": "Percent below the August 2026 high near $4,695",
+      "definition": "How far spot has fallen from its latest high. About -17% at $3,880 against $4,695; the measure of how much of the rally is already undone."
+    },
+    {
+      "id": "gold_round_number_support",
+      "label": "$4,000 support",
+      "category": "reference",
+      "proxy": "The $4,000/oz level",
+      "definition": "A widely watched level (UBS named it on 2026-10-23 as a retest and floor). Its failure removes the stated floor; it calibrates how decisive a break reads. Broke on 2026-10-30 (close about $3,876)."
+    },
+    {
+      "id": "gold_momentum",
+      "label": "Gold momentum (RSI)",
+      "category": "signal",
+      "proxy": "RSI(14) on the 4H chart",
+      "definition": "Speed of the move. High teens on 2026-10-23, 40 on 2026-10-30: a bounce that did not turn. Low readings signal exhaustion only when price also stops making lower lows."
+    },
+    {
+      "id": "gold_daily_move_size",
+      "label": "Gold single-day move size",
+      "category": "signal",
+      "proxy": "Daily percent change, spot",
+      "definition": "The size of the last session against normal. -3.5 to -3.6% on 2026-10-30. A very large down day with no rebound is capitulation-style or trend-acceleration depending on follow-through."
+    },
+    {
+      "id": "speculative_net_long_unwind",
+      "label": "Speculative net-long unwind",
+      "category": "flow",
+      "proxy": "Week-on-week change in CFTC COMEX non-commercial net long",
+      "definition": "Contracts of speculative longs being closed. -13.4k in the week to 2026-10-27, net about +186k from +200k; all from long liquidation, shorts flat."
+    },
+    {
+      "id": "speculative_crowding_residual",
+      "label": "Speculative crowding still in place",
+      "category": "positioning",
+      "proxy": "Non-commercial long as percent of open interest, with short share",
+      "definition": "How much speculative length remains to be sold. 56% long against 9% short on 2026-10-27, so a one-sided book is still present after a month of unwinding."
+    },
+    {
+      "id": "gold_etf_holding_overhang",
+      "label": "Gold ETF holding overhang",
+      "category": "positioning",
+      "proxy": "World Gold Council ETF holdings in tonnes",
+      "definition": "A record 4,256 tonnes at end-September 2026 after a record $31B Q3 inflow. A large base of recent buyers who are now below their entry price can redeem into weakness."
+    },
+    {
+      "id": "rates_driven_selloff",
+      "label": "Rates-driven gold selloff",
+      "category": "mechanism",
+      "proxy": "Gold down with real yields and hike odds up",
+      "definition": "Gold falling because a hawkish Fed and a 5% 10-year raise the cost of carry. Seen 2026-10-28 to 10-30: Fed held 10-2 with two hike dissents, PCE 3.6%, Dec hike odds about 75-85%."
+    },
+    {
+      "id": "oil_inflation_channel",
+      "label": "Oil-to-inflation channel",
+      "category": "mechanism",
+      "proxy": "WTI/Brent above $100 feeding PCE and hike pricing",
+      "definition": "The second effect of oil on gold: through inflation and the Fed it raises the opportunity cost faster than the fear it creates lifts safe-haven demand."
+    },
+    {
+      "id": "safe_haven_bid",
+      "label": "Safe-haven bid",
+      "category": "flow",
+      "proxy": "Gold demand from conflict and risk-off",
+      "definition": "Demand that rises with geopolitical risk. Suppressed in late October 2026 despite oil above $100 and a Middle East conflict: the signal that rates, not fear, are in control."
+    },
+    {
+      "id": "deleveraging_selloff",
+      "label": "Cross-asset deleveraging selloff",
+      "category": "mechanism",
+      "proxy": "Gold down with equities/crypto and real yields falling",
+      "definition": "Gold sold to fund losses elsewhere. The 2026-10-22 pattern (real yields down 12bp, SMH -6%, crypto liquidations). The tell is gold falling while real yields fall."
+    },
+    {
+      "id": "gold_selloff_driver_regime",
+      "label": "Gold selloff driver regime",
+      "category": "regime",
+      "proxy": "Rates-driven vs deleveraging vs safe-haven failure",
+      "definition": "Classified state of what is selling gold. Rates-driven persists as long as hike odds and yields stay high, and ends on a data shock; deleveraging fades with the equity/crypto tape."
+    },
+    {
+      "id": "structural_floor_demand",
+      "label": "Structural floor demand",
+      "category": "demand",
+      "proxy": "Central bank plus ETF base buying below trend",
+      "definition": "Price-insensitive and valuation-driven buying that absorbs selling. A floor holds only if it is observed to buy the dip, not assumed."
+    },
+    {
+      "id": "gold_stabilisation_signal",
+      "label": "Gold stabilisation signal",
+      "category": "signal",
+      "proxy": "Daily close back above $4,000, RSI turning up, net long stops falling",
+      "definition": "Evidence the selloff has run out of sellers. Requires price confirmation and a pause in speculative unwinding together."
+    },
+    {
+      "id": "gold_trend_state",
+      "label": "Gold trend state",
+      "category": "outcome",
+      "proxy": "Downtrend continuation / range / basing",
+      "definition": "The terminal node: where the gold price path stands and its likely next phase, read from trend position, positioning left to unwind, driver regime and floor demand."
+    }
+  ],
+  "edges": [
+    {
+      "from": "fed_hike_probability",
+      "to": "us_real_interest_rate",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Higher hike odds lift the expected policy path and with it real yields."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "oil_inflation_channel",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Oil above $100 feeds inflation and the Fed debate."
+    },
+    {
+      "from": "oil_inflation_channel",
+      "to": "fed_hike_probability",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Hot energy-driven inflation lifts December hike pricing."
+    },
+    {
+      "from": "us_real_interest_rate",
+      "to": "rates_driven_selloff",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Rising real yields raise the opportunity cost of holding gold."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "rates_driven_selloff",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A 10-year near 5% sets a high carry hurdle for a zero-yield asset."
+    },
+    {
+      "from": "fed_hike_probability",
+      "to": "rates_driven_selloff",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Hike odds move gold through the policy-path channel directly."
+    },
+    {
+      "from": "us_dollar_index",
+      "to": "rates_driven_selloff",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A firm dollar usually accompanies the same hawkish repricing."
+    },
+    {
+      "from": "geopolitical_risk",
+      "to": "safe_haven_bid",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Conflict normally lifts demand for gold as a refuge."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "safe_haven_bid",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Risk-on lowers the bid; risk-off raises it."
+    },
+    {
+      "from": "oil_inflation_channel",
+      "to": "safe_haven_bid",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "When oil lifts hike odds faster than fear, the refuge bid is overridden."
+    },
+    {
+      "from": "forced_deleveraging",
+      "to": "deleveraging_selloff",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Margin and loss funding force sales of liquid winners such as gold."
+    },
+    {
+      "from": "rates_driven_selloff",
+      "to": "gold_selloff_driver_regime",
+      "relation": "classifies",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Gold falling with real yields rising identifies a rates regime."
+    },
+    {
+      "from": "deleveraging_selloff",
+      "to": "gold_selloff_driver_regime",
+      "relation": "classifies",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Gold falling with real yields falling and equities/crypto down identifies deleveraging."
+    },
+    {
+      "from": "safe_haven_bid",
+      "to": "gold_selloff_driver_regime",
+      "relation": "classifies",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A failing refuge bid in a conflict marks rates control."
+    },
+    {
+      "from": "rates_driven_selloff",
+      "to": "gold_price",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Cost-of-carry repricing pushes spot down."
+    },
+    {
+      "from": "deleveraging_selloff",
+      "to": "gold_price",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Forced sales push spot down regardless of rates."
+    },
+    {
+      "from": "safe_haven_bid",
+      "to": "gold_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Refuge demand lifts spot when it is active."
+    },
+    {
+      "from": "gold_price",
+      "to": "gold_trend_position",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Position against the averages is arithmetic on the price series."
+    },
+    {
+      "from": "gold_trend_position",
+      "to": "gold_death_cross",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A close under both averages and a 50 under the 200 describe the same downtrend."
+    },
+    {
+      "from": "gold_price",
+      "to": "gold_drawdown_from_high",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Drawdown is price relative to its prior high."
+    },
+    {
+      "from": "gold_round_number_support",
+      "to": "gold_trend_position",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "A break of the named level is read against the trend lines for follow-through."
+    },
+    {
+      "from": "gold_price",
+      "to": "gold_daily_move_size",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The day move is the change in the series."
+    },
+    {
+      "from": "gold_daily_move_size",
+      "to": "gold_momentum",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A large down day pushes RSI lower."
+    },
+    {
+      "from": "gold_momentum",
+      "to": "gold_stabilisation_signal",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "A rising RSI with a higher low is an early stabilisation tell; alone it is not."
+    },
+    {
+      "from": "gold_price",
+      "to": "speculative_net_long_unwind",
+      "relation": "drives",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Falling price triggers stops and long liquidation by momentum holders."
+    },
+    {
+      "from": "comex_futures_positioning",
+      "to": "speculative_crowding_residual",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Residual length is the level of the same positioning series."
+    },
+    {
+      "from": "speculative_net_long_unwind",
+      "to": "speculative_crowding_residual",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Each week of liquidation reduces the remaining overhang."
+    },
+    {
+      "from": "speculative_crowding_residual",
+      "to": "gold_trend_state",
+      "relation": "exposes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A still one-sided book leaves further forced selling available."
+    },
+    {
+      "from": "gold_etf_flows",
+      "to": "gold_etf_holding_overhang",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Holdings are the cumulative sum of ETF flows."
+    },
+    {
+      "from": "gold_etf_holding_overhang",
+      "to": "gold_trend_state",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Record holdings bought near the high are a redemption risk into weakness."
+    },
+    {
+      "from": "central_bank_gold_buying",
+      "to": "structural_floor_demand",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Official buying is price-insensitive and absorbs supply."
+    },
+    {
+      "from": "gold_etf_flows",
+      "to": "structural_floor_demand",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "ETF inflows on dips confirm the floor; outflows deny it."
+    },
+    {
+      "from": "structural_floor_demand",
+      "to": "gold_stabilisation_signal",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Observed dip buying is what turns a level into a floor."
+    },
+    {
+      "from": "gold_round_number_support",
+      "to": "gold_stabilisation_signal",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A daily close back above $4,000 is the reclaim test."
+    },
+    {
+      "from": "speculative_net_long_unwind",
+      "to": "gold_stabilisation_signal",
+      "relation": "dampens",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Unwinding must pause before stabilisation can be believed."
+    },
+    {
+      "from": "gold_selloff_driver_regime",
+      "to": "gold_trend_state",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A rates regime persists until a data shock; deleveraging fades faster."
+    },
+    {
+      "from": "gold_trend_position",
+      "to": "gold_trend_state",
+      "relation": "drives",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Below both trend lines is the base for a downtrend reading."
+    },
+    {
+      "from": "gold_death_cross",
+      "to": "gold_trend_state",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Confirms the downtrend; late as an entry signal."
+    },
+    {
+      "from": "gold_drawdown_from_high",
+      "to": "gold_trend_state",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Depth of fall alone says nothing about whether it is over; it sizes what is undone."
+    },
+    {
+      "from": "gold_stabilisation_signal",
+      "to": "gold_trend_state",
+      "relation": "ends",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Confirmed stabilisation ends the downtrend state."
+    }
+  ]
+}

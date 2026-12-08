@@ -1,0 +1,13 @@
+{
+  "dashboard": "Market Signals",
+  "takeaway": "FII still bought on 12-01 (+604 cr, fading) while Nifty fell 0.98%; a Dec-9 Fed hike is priced at 95%, and the 11-27 AI-capex read still shows credit cracking with no capex cut.",
+  "tile_fields": ["label", "value", "as_of", "source", "skill"],
+  "tiles": [
+    {"id": "india-open", "stale_days": 1, "label": "India open", "graph": "ontology/india-market-open-signal-domain.json", "skill": "/india-market-open-signal"},
+    {"id": "fed-hike", "stale_days": 3, "label": "Fed hike odds", "graph": "ontology/fed-rate-hike-signal-domain.json", "skill": "/fed-rate-hike-odds"},
+    {"id": "fii-dii", "stale_days": 1, "label": "FII/DII flow", "graph": "ontology/fii-flows-domain.json", "skill": "/fii-dii-flow-outlook"},
+    {"id": "risk-regime", "stale_days": 7, "label": "Risk regime", "graph": "ontology/risk-regime-tier-allocation-domain.json", "skill": "/india-risk-regime"},
+    {"id": "dxy", "stale_days": 2, "label": "DXY", "graph": "ontology/dxy-rise-signal-domain.json", "skill": "/dxy-rise-odds-signals", "extra": {"label": "Funding", "field": "tile_funding"}},
+    {"id": "ai-rotation", "stale_days": 7, "label": "AI rotation", "graph": "ontology/ai-capex-cycle-domain.json", "skill": "/ai-capex-cycle-n-bubble"}
+  ]
+}

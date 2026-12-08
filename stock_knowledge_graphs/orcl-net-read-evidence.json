@@ -1,0 +1,24 @@
+{
+  "_note": "Snapshot mapping of oracle-growth-prospects-domain.json watch_next.net_read (nodes) to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it. founder_leadership left unclamped (net read neutral).",
+  "as_of": "2026-09-25",
+  "source": "watch_next.net_read (09-25 refresh) + stock_tracker/configs/orcl.json live checkpoint 2026-09-25 (confidence 54->56) + web search on the 09-25 session (Morgan Stanley PT cut + SRT/CLN evaluation)",
+  "evidence": {
+    "ai_bubble_verdict": {"state": 1, "why": "Imported from ontology/ai-capex-bubble-domain.json's factor-graph run as of 2026-09-26: P(ai_bubble_verdict HIGH)=0.804 (snapshot slug ai-capex-bubble). A re-read signal -- flip to 0 when that graph's verdict drops below 0.5 (e.g. geopolitical / China-decoupling easing)."},
+    "rpo_backlog": {"state": 1, "why": "$664B, +$209B YoY (QoQ add decelerated to +$26B); no disclosed adjustment from the Project Jupiter dispute -- unchanged, no new print since 09-10"},
+    "oci_revenue": {"state": 1, "why": "+121% YoY to $7.4B, above the 58-64% guide -- unchanged, no new print since 09-10"},
+    "oci_ramp_trajectory": {"state": 0, "why": "Project Jupiter (part of the Stargate buildout) force-majeure'd 09-24 -- NM permit denials pushed the site from an Aug-2026 to a Feb-2027 target; no resolution/update as of 09-25"},
+    "cloud_applications_revenue": {"state": 0, "why": "SaaS +10%, soft -- unchanged, no new print since 09-10"},
+    "license_support_revenue": {"state": 0, "why": "-3% YoY -- unchanged, no new print since 09-10"},
+    "operating_cash_flow": {"state": 1, "why": "record $23B in Q1, +184% YoY -- unchanged, no new print since 09-10"},
+    "free_cash_flow": {"state": 0, "why": "-$5B in Q1; inflection to positive not yet happened -- unchanged, no new print since 09-10"},
+    "debt_issuance": {"state": 0, "why": "Q1 $20B raise was equity (ATM), not debt -- unchanged, no new print since 09-10"},
+    "credit_rating": {"state": 0, "why": "S&P BBB- since 07-09, Moody's negative outlook; NEW 09-25: Morgan Stanley disclosed it is evaluating SRT/CLN risk-transfer structures on its own AI-datacenter loan book in response to the force-majeure notice -- a bank-side financing-risk signal reinforcing the credit-stress read, not a ratings action itself"},
+    "customer_concentration_risk": {"state": 1, "why": "OpenAI/Stargate >50% of backlog; 09-24 force-majeure notice remains the live concrete signal, reinforced 09-25 by Morgan Stanley generalizing it into a systemic AI-datacenter financing concern"},
+    "earnings_surprise": {"state": 1, "why": "EPS beat ~10%, guidance raised (Q1 FY2027, 09-10) -- unchanged, no new print since"},
+    "guidance_credibility": {"state": 0, "why": "Oracle publicly disputes the force-majeure's framing ('remains on our planned schedule') while simultaneously trying to shift payment risk to the landlord -- unresolved tension as of 09-25"},
+    "fed_funds_rate": {"state": 1, "why": "no fresh yield/FOMC read sourced for 09-25 -- carried over from 09-24 (10y ~5.11%, Oct hike ~73% priced); not re-verified this run"},
+    "analyst_consensus": {"state": 1, "why": "36 buy / 7 hold / 1 sell, target $239 (09-14 print) still above spot; NEW 09-25: Morgan Stanley (already counted among the holds) cut its own PT $213->$207 (Equal Weight maintained) -- a trim within an existing hold, not a new downgrade, so the aggregate buy-heavy consensus state is unchanged"},
+    "market_sentiment": {"state": 0, "why": "sector RS deepened further 09-25: 6mo -1.1% (first time outright negative) vs peers strongly positive -- worse than 09-24's +0.6%, extending the collapse"},
+    "price_momentum": {"state": 0, "why": "09-25: settled $137.10 (-1.75%) on 23.3M vol, well below 09-24's 56.3M spike -- still below the 50DMA/VPOC (deepening slightly) but a quieter drift, not a second climactic break; short volume eased -2.4pp vs 10d avg, the opposite of 09-24's rising conviction"}
+  }
+}

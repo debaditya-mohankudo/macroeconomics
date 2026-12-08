@@ -1,0 +1,1291 @@
+{
+ "meta": {
+  "title": "Inflows into Indian market indices (cap tier and sector) — ontology graph",
+  "as_of": "2026-09-20",
+  "frame": "A standalone graph, in the same schema as fii-flows-domain.json, mapping where capital entering Indian listed equity actually lands: which cap tier (large / mid / small) and which sector index gets the largest share. Capital sources (SIP, lump sum and NFO, retail direct, passive and ETF, EPFO, foreign) are routed by channels (SEBI category, benchmark mapping, flexi-cap discretion, FPI sector tilt) into tier and sector inflow nodes, with allocation drivers (relative performance, tier valuation, risk appetite, redemptions, intake caps) deciding the split. No source publishes an inflow number per index, so the tier and sector inflow nodes are inferred from category, ETF and FPI series; the measurement nodes name each series.",
+  "seed_terms": [
+   "cap_tier_inflow_leadership",
+   "sector_inflow_leadership",
+   "fii_equity_flows",
+   "domestic_dii_flows",
+   "passive_index_flows",
+   "mf_sip_flows",
+   "benchmark_mapping"
+  ],
+  "how_to_read": {
+   "convention": "An edge says how an increase in the source moves the target. Read the outcome nodes by ranking the tier and sector inflow nodes against each other; the drivers explain why the ranking is what it is.",
+   "measurement": {
+    "cap_tier": "AMFI category net flows (large / mid / small / flexi / large-and-mid) for active money; ETF and index-fund flows for passive money by index; NSDL for foreign money, though NSDL does not split by tier",
+    "sector": "NSDL fortnightly sector-wise FPI investment (22 sectors) is the only direct sector flow series; add AMFI sectoral / thematic flows and sector-ETF creations",
+    "caveat": "Active fund flow is not index inflow. It lands on the benchmark's constituents, not the index, and a flexi-cap inflow has no fixed tier. Counting only AMFI category flows understates the large-cap tier because foreign, EPFO and passive money go there.",
+    "investor_type": "watch_next.investor_matrix puts each cohort's monthly amount beside where it landed. FII and DII come from exchange cash data (NSDL differs, see the FII row); the mutual-fund, SIP, lump-sum and passive rows come from AMFI; retail direct has no series."
+   },
+   "tier_drivers": [
+    "rising retail_risk_appetite and strong relative_index_performance -> mid and small-cap inflow up, large-cap fund inflow down",
+    "stretched relative_tier_valuation, fund_house_inflow_caps and redemption_pressure -> mid / small inflow capped, marginal rupee returns to large caps",
+    "fii_equity_flows and epfo_etf_flows -> large-cap inflow regardless of domestic retail mood"
+   ],
+   "sector_drivers": [
+    "fii_sector_tilt and index_weight_concentration decide financials and IT, the heavy-weight sectors",
+    "sector_policy_tailwind, nfo_supply and thematic fund flow decide infra, PSU and defence",
+    "sector_earnings_momentum is the leading signal for a rotation from one sector to another"
+   ]
+  }
+ },
+ "relation_types": {
+  "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+  "calibrates": "source sets the reference level or band the target is judged against",
+  "constrains": "source sets a cost, ceiling or floor on the target",
+  "determines": "source is a formal, arithmetic or definitional input to the target's value",
+  "diverts": "source reallocates a fixed pool of capital between competing destinations",
+  "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+  "lowers": "an increase in the source pushes the target down (inverse)",
+  "pressures": "directional but lagged or conditional push; see sign + mechanism",
+  "raises": "an increase in the source pushes the target up",
+  "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+  "transmits_to": "source passes through to the target via a named channel or mechanism"
+ },
+ "nodes": [
+  {
+   "id": "fund_cash_buffer",
+   "label": "Fund cash buffer",
+   "category": "signal",
+   "proxy": "Mata Securities Cash Holding Trends in Equity MFs: cash as % of AUM by fund category and AMC",
+   "definition": "The share of equity-fund assets held back as cash rather than invested, which sets how much of each new rupee a manager can defer instead of buying stocks in the fund's tier."
+  },
+  {
+   "id": "cap_tier_inflow_leadership",
+   "label": "Cap-tier inflow leadership",
+   "category": "outcome",
+   "proxy": "share of large / mid / small in AMFI category net flows + tier-mapped ETF flows + FPI flows by tier",
+   "definition": "The outcome node. Which market-cap tier (large / mid / small) is absorbing the largest share of net domestic and foreign equity inflow, and whether that share is rising or falling."
+  },
+  {
+   "id": "sector_inflow_leadership",
+   "label": "Sector inflow leadership",
+   "category": "outcome",
+   "proxy": "FPI sector-wise net investment (NSDL) + sectoral ETF net flows + sectoral/thematic fund net flows",
+   "definition": "The outcome node. Which sector index is absorbing the largest share of net inflow, and whether that leadership is broadening or narrowing."
+  },
+  {
+   "id": "fii_equity_flows",
+   "label": "FII flows into Indian equity",
+   "category": "external_plug",
+   "proxy": "net FPI purchases of Indian listed equity (NSDL)",
+   "definition": "External plug (fii-flows-domain.json). net foreign portfolio capital into Indian listed equity",
+   "external_plug": "fii-flows-domain.json"
+  },
+  {
+   "id": "domestic_dii_flows",
+   "label": "Domestic institutional flows",
+   "category": "external_plug",
+   "proxy": "net DII purchases, monthly equity MF SIP run-rate",
+   "definition": "External plug (fii-flows-domain.json). net DII buying, mutual-fund SIPs, insurers, EPFO",
+   "external_plug": "fii-flows-domain.json"
+  },
+  {
+   "id": "india_equity_valuation",
+   "label": "India equity valuation",
+   "category": "external_plug",
+   "proxy": "Nifty forward P/E vs own history",
+   "definition": "External plug (fii-flows-domain.json). the forward multiple India listed equity trades at",
+   "external_plug": "fii-flows-domain.json"
+  },
+  {
+   "id": "india_earnings_growth",
+   "label": "India earnings growth",
+   "category": "external_plug",
+   "proxy": "Nifty EPS growth",
+   "definition": "External plug (fii-flows-domain.json). growth in aggregate India corporate earnings",
+   "external_plug": "fii-flows-domain.json"
+  },
+  {
+   "id": "mf_sip_flows",
+   "label": "Mutual-fund SIP flows",
+   "category": "flow",
+   "proxy": "AMFI monthly SIP contribution (Aug 2026: record Rs 32,297 cr, all schemes)",
+   "definition": "Monthly systematic-investment inflow into equity mutual funds; autopilot money whose scheme mix drifts slowly."
+  },
+  {
+   "id": "gross_lump_sum_investors",
+   "label": "Gross lump-sum investors",
+   "category": "demand",
+   "proxy": "AMFI funds mobilised minus SIP inflow, by category (Aug 2026: equity Rs 47,469 cr; small cap 7,359; mid cap 7,026; flexi cap 8,051; thematic 6,436; large cap 2,522). Includes NFO and switch-in money.",
+   "definition": "The investors who deploy discretionary one-time money into equity funds rather than a standing SIP: HNIs, family offices, distributor-led lump sums and self-directed retail. Their timing follows recent returns, so they are the marginal, performance-chasing cohort."
+  },
+  {
+   "id": "mf_lumpsum_flows",
+   "label": "Mutual-fund lump-sum and NFO flows",
+   "category": "flow",
+   "proxy": "AMFI category net inflow minus SIP contribution",
+   "definition": "Discretionary one-time purchases into equity funds, including new-fund-offer subscriptions."
+  },
+  {
+   "id": "long_only_return_drag",
+   "label": "Long-only index and fund return drag",
+   "category": "signal",
+   "proxy": "Nifty 50 trailing 1y, 2y and 3y return (1y -10.5%, 2y -11.8%, 3y about 4.4% a year as of 2026-10-03, from risk-regime-tier-allocation-domain.json), and category fund returns net of fees",
+   "definition": "Poor trailing returns from index funds and long-only active funds, which pushes wealthy investors toward strategies that can short or hedge. Raises the appeal of sif_flows; weakens the case for passive and large-cap fund money. Inferred driver: timing matches the SIF inflow surge but is not separated from new-launch supply or from investors chasing SIF returns."
+  },
+  {
+   "id": "sif_flows",
+   "label": "Specialised Investment Fund (SIF) flows",
+   "category": "external_plug",
+   "proxy": "SIF net inflow and AUM from AMFI's separate SIF disclosure (not in the monthly category report); folios and average ticket",
+   "definition": "External plug (sif-domain.json). Net money into SEBI's Specialised Investment Fund category (Rs 10 lakh minimum ticket, long-short and hybrid strategies), a high-net-worth route that sits between mutual funds and PMS. Hybrid long-short takes most assets, equity ex-top-100 long-short takes a growing share of inflows. Driven by new launches, wealthy-investor switching and weak long-only returns (long_only_return_drag); inferred, not yet shown to be new money rather than redemptions from mutual funds, PMS or alternative funds.",
+   "external_plug": "sif-domain.json"
+  },
+  {
+   "id": "retail_direct_flows",
+   "label": "Retail direct equity flows",
+   "category": "flow",
+   "proxy": "NSE client-category cash turnover, new demat accounts",
+   "definition": "Net buying of listed stocks and ETFs by individual investors outside mutual funds."
+  },
+  {
+   "id": "passive_index_flows",
+   "label": "Passive index and ETF flows",
+   "category": "flow",
+   "proxy": "AMFI passive net inflow (Aug 2026: Rs 10,876 cr; equity ETFs Rs 7,237 cr)",
+   "definition": "Net creations in index funds and equity ETFs, which buy constituents mechanically in index-weight proportion."
+  },
+  {
+   "id": "epfo_etf_flows",
+   "label": "EPFO and institutional ETF flows",
+   "category": "flow",
+   "proxy": "EPFO ETF purchases, CPSE/Bharat 22 ETF unit creations",
+   "definition": "Provident-fund and other institutional allocation to equity via Nifty 50 / Sensex ETFs, historically the largest single ETF buyer."
+  },
+  {
+   "id": "benchmark_mapping",
+   "label": "Benchmark mapping",
+   "category": "mechanism",
+   "definition": "Active fund flows land on constituent stocks of the scheme's benchmark, so a category flow is an inflow to that benchmark's tier rather than to the index itself."
+  },
+  {
+   "id": "flexi_multicap_tier_allocation",
+   "label": "Flexi- and multi-cap tier allocation",
+   "category": "mechanism",
+   "proxy": "flexi-cap net flow (Aug 2026: Rs 5,059 cr); portfolio tier weights",
+   "definition": "Discretion flexi-cap fund managers and mandatory-split multi-cap funds use to route the same inflow across large, mid and small caps."
+  },
+  {
+   "id": "sip_scheme_mix",
+   "label": "SIP scheme mix",
+   "category": "mechanism",
+   "proxy": "AMFI monthly report SIP column by category (new from Aug 2026)",
+   "definition": "The split of SIP registrations across scheme categories; it fixes how much autopilot money reaches each tier regardless of current sentiment."
+  },
+  {
+   "id": "amfi_mcap_reclassification",
+   "label": "AMFI half-yearly tier reclassification",
+   "category": "trigger",
+   "proxy": "AMFI half-yearly categorisation list",
+   "definition": "The January / July AMFI list that moves stocks between large, mid and small tier (top 100 / 101-250 / 251+ by market cap), forcing tier funds and tier indices to rebalance."
+  },
+  {
+   "id": "index_weight_concentration",
+   "label": "Index weight concentration",
+   "category": "positioning",
+   "proxy": "sector weights in Nifty 50 / Nifty 500",
+   "definition": "How much of a broad index sits in a few sectors or stocks; index-weight-proportional flows are only as diversified as this."
+  },
+  {
+   "id": "large_cap_fund_flows",
+   "label": "Large-cap fund net flows",
+   "category": "flow",
+   "proxy": "AMFI large-cap net flow (Aug 2026: -Rs 1,147 cr; Jul: -Rs 1,322 cr)",
+   "definition": "Net inflow into SEBI large-cap category funds (top-100 mandate), benchmarked to Nifty 100 / Nifty 50-type indices."
+  },
+  {
+   "id": "mid_cap_fund_flows",
+   "label": "Mid-cap fund net flows",
+   "category": "flow",
+   "proxy": "AMFI mid-cap net flow (Aug 2026: Rs 6,989 cr)",
+   "definition": "Net inflow into SEBI mid-cap category funds, benchmarked to Nifty Midcap 150."
+  },
+  {
+   "id": "small_cap_fund_flows",
+   "label": "Small-cap fund net flows",
+   "category": "flow",
+   "proxy": "AMFI small-cap net flow (Aug 2026: Rs 7,973 cr, highest equity category)",
+   "definition": "Net inflow into SEBI small-cap category funds, benchmarked to Nifty Smallcap 250."
+  },
+  {
+   "id": "sectoral_thematic_fund_flows",
+   "label": "Sectoral and thematic fund net flows",
+   "category": "flow",
+   "proxy": "AMFI sectoral (Aug 2026: -Rs 53 cr) and thematic (Rs 1,766 cr) net flow",
+   "definition": "Net inflow into sector- and theme-restricted funds; the active-fund route into sector indices."
+  },
+  {
+   "id": "nfo_supply",
+   "label": "New-fund-offer supply",
+   "category": "supply",
+   "proxy": "AMFI NFO mobilisation by category",
+   "definition": "The number and size of new thematic and sectoral fund launches; new supply creates flow into a theme that existing funds would not."
+  },
+  {
+   "id": "large_cap_index_inflow",
+   "label": "Large-cap index inflow",
+   "category": "flow",
+   "proxy": "large-cap fund flow + Nifty 50 / Sensex ETF creations + FII large-cap buying",
+   "definition": "Net capital reaching the large-cap tier (Nifty 50 / Nifty 100).",
+   "index": "Nifty 50 / Nifty 100"
+  },
+  {
+   "id": "mid_cap_index_inflow",
+   "label": "Mid-cap index inflow",
+   "category": "flow",
+   "proxy": "mid-cap fund flow + midcap-index fund and ETF creations + mid-tier share of flexi-cap",
+   "definition": "Net capital reaching the mid-cap tier (Nifty Midcap 150).",
+   "index": "Nifty Midcap 150"
+  },
+  {
+   "id": "small_cap_index_inflow",
+   "label": "Small-cap index inflow",
+   "category": "flow",
+   "proxy": "small-cap fund flow + smallcap-index fund and ETF creations + retail direct small-cap buying",
+   "definition": "Net capital reaching the small-cap tier (Nifty Smallcap 250).",
+   "index": "Nifty Smallcap 250"
+  },
+  {
+   "id": "financials_index_inflow",
+   "label": "Financials index inflow",
+   "category": "sector",
+   "proxy": "FPI financial-services flow; Bank / Financial Services ETF creations",
+   "definition": "Net capital reaching financial-services indices (banks, NBFCs, insurers).",
+   "index": "Nifty Bank / Nifty Financial Services"
+  },
+  {
+   "id": "it_index_inflow",
+   "label": "IT index inflow",
+   "category": "sector",
+   "proxy": "FPI IT flow; IT ETF creations",
+   "definition": "Net capital reaching the IT-services index.",
+   "index": "Nifty IT"
+  },
+  {
+   "id": "auto_index_inflow",
+   "label": "Auto index inflow",
+   "category": "sector",
+   "proxy": "FPI automobiles flow; auto ETF creations",
+   "definition": "Net capital reaching the auto and auto-ancillary index.",
+   "index": "Nifty Auto"
+  },
+  {
+   "id": "fmcg_consumption_index_inflow",
+   "label": "FMCG and consumption index inflow",
+   "category": "sector",
+   "proxy": "FPI FMCG / consumer-services flow",
+   "definition": "Net capital reaching FMCG and consumer-facing indices.",
+   "index": "Nifty FMCG / Nifty India Consumption"
+  },
+  {
+   "id": "pharma_healthcare_index_inflow",
+   "label": "Pharma and healthcare index inflow",
+   "category": "sector",
+   "proxy": "FPI healthcare flow; pharma ETF creations",
+   "definition": "Net capital reaching pharma and healthcare indices.",
+   "index": "Nifty Pharma / Nifty Healthcare"
+  },
+  {
+   "id": "metal_index_inflow",
+   "label": "Metal index inflow",
+   "category": "sector",
+   "proxy": "FPI metals flow; metal ETF creations",
+   "definition": "Net capital reaching the metals and mining index.",
+   "index": "Nifty Metal"
+  },
+  {
+   "id": "realty_index_inflow",
+   "label": "Realty index inflow",
+   "category": "sector",
+   "proxy": "FPI realty flow",
+   "definition": "Net capital reaching the real-estate index.",
+   "index": "Nifty Realty"
+  },
+  {
+   "id": "energy_index_inflow",
+   "label": "Energy and oil-gas index inflow",
+   "category": "sector",
+   "proxy": "FPI oil & gas and power flow",
+   "definition": "Net capital reaching oil, gas, power and energy indices.",
+   "index": "Nifty Energy / Nifty Oil & Gas"
+  },
+  {
+   "id": "infra_capex_index_inflow",
+   "label": "Infrastructure and capital-goods index inflow",
+   "category": "sector",
+   "proxy": "FPI capital-goods flow; infra / defence ETF creations",
+   "definition": "Net capital reaching infrastructure, capital-goods and defence-manufacturing indices.",
+   "index": "Nifty Infrastructure / Nifty India Defence"
+  },
+  {
+   "id": "psu_index_inflow",
+   "label": "PSU index inflow",
+   "category": "sector",
+   "proxy": "CPSE / Bharat 22 / PSU-bank ETF creations",
+   "definition": "Net capital reaching public-sector-enterprise and PSU-bank indices.",
+   "index": "Nifty PSE / Nifty PSU Bank"
+  },
+  {
+   "id": "relative_index_performance",
+   "label": "Relative index performance",
+   "category": "signal",
+   "proxy": "1y / 3y relative return vs Nifty 500; mcp sector_relative_strength for sector",
+   "definition": "Trailing return of a tier or sector index against the broad market; retail flow chases it with a lag."
+  },
+  {
+   "id": "relative_tier_valuation",
+   "label": "Relative tier valuation",
+   "category": "valuation",
+   "proxy": "Midcap 150 and Smallcap 250 forward P/E vs Nifty 50",
+   "definition": "The P/E premium or discount of mid and small caps against large caps versus its own history."
+  },
+  {
+   "id": "retail_risk_appetite",
+   "label": "Retail risk appetite",
+   "category": "sentiment",
+   "proxy": "share of small / mid-cap in SIP and lump-sum flow; new SIP registrations vs stoppages",
+   "definition": "How much risk domestic retail investors are willing to add, showing in SIP step-ups and the shift to higher-beta categories."
+  },
+  {
+   "id": "redemption_pressure",
+   "label": "Redemption pressure",
+   "category": "signal",
+   "proxy": "AMFI redemptions, SIP stoppage ratio",
+   "definition": "Net investor withdrawals from equity funds, which force selling in the same tiers the funds hold."
+  },
+  {
+   "id": "fund_house_inflow_caps",
+   "label": "Fund-house inflow caps",
+   "category": "policy_action",
+   "proxy": "AMC circulars restricting lump-sum in small-cap schemes",
+   "definition": "Fund-house limits on lump-sum or SIP intake into small- and mid-cap schemes when valuations or liquidity look stretched."
+  },
+  {
+   "id": "sebi_category_rules",
+   "label": "SEBI categorisation rules",
+   "category": "policy",
+   "proxy": "SEBI scheme categorisation circular",
+   "definition": "SEBI scheme-categorisation rules that fix each category's tier mandate, sector concentration and overlap limits."
+  },
+  {
+   "id": "fii_sector_tilt",
+   "label": "FII sector tilt",
+   "category": "positioning",
+   "proxy": "NSDL fortnightly sector-wise FPI investment (22 sectors)",
+   "definition": "How foreign portfolio money concentrates in specific sectors and in large-cap liquid names."
+  },
+  {
+   "id": "sector_earnings_momentum",
+   "label": "Sector earnings momentum",
+   "category": "signal",
+   "proxy": "sector EPS revisions, quarterly result surprise",
+   "definition": "Direction of earnings revisions in a sector; flows follow a sector once revisions turn up."
+  },
+  {
+   "id": "sector_policy_tailwind",
+   "label": "Sector policy tailwind",
+   "category": "policy",
+   "proxy": "budget allocation, PLI, defence procurement, rate-cycle stance",
+   "definition": "Government spending, incentive schemes or regulatory change that lifts a sector's outlook."
+  },
+  {
+   "id": "amfi_category_net_flows",
+   "label": "AMFI category net flows",
+   "category": "signal",
+   "proxy": "AMFI monthly report, released ~8th-10th of the following month",
+   "definition": "Monthly AMFI data on net inflow by scheme category; the direct measure of active fund flows by cap tier and sector-theme funds."
+  },
+  {
+   "id": "nsdl_sector_fpi_flows",
+   "label": "NSDL sector-wise FPI flows",
+   "category": "signal",
+   "proxy": "NSDL Fortnightly Sector-wise FPI Investment",
+   "definition": "Fortnightly NSDL data on foreign net investment across 22 sectors; the only direct sector-level flow measure."
+  },
+  {
+   "id": "etf_creation_data",
+   "label": "ETF creation and redemption data",
+   "category": "signal",
+   "proxy": "AMFI passive monthly, NSE ETF AUM by scheme",
+   "definition": "Exchange and AMFI data on units created in index-tracking ETFs and funds, the direct measure of flow into a named index."
+  }
+ ],
+ "edges": [
+  {
+   "from": "small_cap_index_inflow",
+   "to": "relative_tier_valuation",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Money that must be deployed into a narrow, illiquid tier bids up its multiples; the mid / small-cap P/E premium is partly the product of the inflow, which closes a reinforcing loop with the brakes on this tier."
+  },
+  {
+   "from": "mid_cap_index_inflow",
+   "to": "relative_tier_valuation",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Mid-cap scheme money is deployed into a limited set of constituents, bidding up their multiples relative to large caps."
+  },
+  {
+   "from": "fund_cash_buffer",
+   "to": "small_cap_index_inflow",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Small-cap funds hold cash (6.0% of AUM in Jun, 6.5% in Jul, 6.8% in Aug), so part of each month's inflow is held back instead of bought; it lowers the tier's net buying but does not switch it off."
+  },
+  {
+   "from": "fund_cash_buffer",
+   "to": "mid_cap_index_inflow",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Mid-cap funds hold less cash (4.8% of AUM in Jun, 4.3% in Aug) and drew it down as inflow rose, so the buffer absorbs little of the mid-tier inflow."
+  },
+  {
+   "from": "mf_sip_flows",
+   "to": "sip_scheme_mix",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Total SIP inflow is allocated by scheme mix; the mix sets how much autopilot money each category receives."
+  },
+  {
+   "from": "sip_scheme_mix",
+   "to": "large_cap_fund_flows",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "SIPs registered into large-cap and index-tracking schemes become large-cap fund inflow every month with no new decision."
+  },
+  {
+   "from": "sip_scheme_mix",
+   "to": "mid_cap_fund_flows",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "SIPs registered into mid-cap schemes flow in monthly regardless of sentiment."
+  },
+  {
+   "from": "sip_scheme_mix",
+   "to": "small_cap_fund_flows",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "SIPs registered into small-cap schemes flow in monthly regardless of sentiment."
+  },
+  {
+   "from": "mf_lumpsum_flows",
+   "to": "small_cap_fund_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Discretionary lump sums are the marginal, performance-chasing money and skew to higher-beta categories."
+  },
+  {
+   "from": "mf_lumpsum_flows",
+   "to": "mid_cap_fund_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Discretionary lump sums are the marginal, performance-chasing money and skew to higher-beta categories."
+  },
+  {
+   "from": "mf_lumpsum_flows",
+   "to": "sectoral_thematic_fund_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "NFO and lump-sum money is the funding source for theme funds."
+  },
+  {
+   "from": "nfo_supply",
+   "to": "sectoral_thematic_fund_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "A launched theme fund creates flow into the theme that no existing scheme would have received."
+  },
+  {
+   "from": "nfo_supply",
+   "to": "mf_lumpsum_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "NFOs are marketed as lump-sum products and pull discretionary money."
+  },
+  {
+   "from": "passive_index_flows",
+   "to": "benchmark_mapping",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Index funds and ETFs buy the index directly, so passive flow is the one channel that maps one-to-one onto a named index."
+  },
+  {
+   "from": "epfo_etf_flows",
+   "to": "passive_index_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "EPFO and institutional ETF buying is included in ETF creations and tilts toward Nifty 50 / Sensex."
+  },
+  {
+   "from": "epfo_etf_flows",
+   "to": "large_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "EPFO allocates through Nifty 50 / Sensex ETFs, all large-cap."
+  },
+  {
+   "from": "passive_index_flows",
+   "to": "large_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Most passive assets track Nifty 50 / Sensex, so the passive channel lands mainly in large caps."
+  },
+  {
+   "from": "passive_index_flows",
+   "to": "mid_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Midcap-index funds and ETFs buy Nifty Midcap 150 constituents in weight proportion."
+  },
+  {
+   "from": "passive_index_flows",
+   "to": "small_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Smallcap-index funds and ETFs buy Nifty Smallcap 250 constituents in weight proportion."
+  },
+  {
+   "from": "benchmark_mapping",
+   "to": "large_cap_index_inflow",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Large-cap fund and large-cap-benchmarked flows land on Nifty 100-type constituents."
+  },
+  {
+   "from": "benchmark_mapping",
+   "to": "mid_cap_index_inflow",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Mid-cap fund flows land on Nifty Midcap 150-type constituents."
+  },
+  {
+   "from": "benchmark_mapping",
+   "to": "small_cap_index_inflow",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Small-cap fund flows land on Nifty Smallcap 250-type constituents."
+  },
+  {
+   "from": "large_cap_fund_flows",
+   "to": "benchmark_mapping",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Category flow is the input that benchmark mapping routes to a tier."
+  },
+  {
+   "from": "mid_cap_fund_flows",
+   "to": "benchmark_mapping",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Category flow is the input that benchmark mapping routes to a tier."
+  },
+  {
+   "from": "small_cap_fund_flows",
+   "to": "benchmark_mapping",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Category flow is the input that benchmark mapping routes to a tier."
+  },
+  {
+   "from": "flexi_multicap_tier_allocation",
+   "to": "large_cap_index_inflow",
+   "relation": "diverts",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Flexi-cap managers hold a fixed pool and shift it between tiers; a lower large-cap weight is a higher mid or small-cap weight."
+  },
+  {
+   "from": "flexi_multicap_tier_allocation",
+   "to": "mid_cap_index_inflow",
+   "relation": "diverts",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Same fixed pool, moved into or out of the mid tier."
+  },
+  {
+   "from": "flexi_multicap_tier_allocation",
+   "to": "small_cap_index_inflow",
+   "relation": "diverts",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Same fixed pool, moved into or out of the small tier."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "benchmark_mapping",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Sector and theme funds are benchmarked to sector indices, so their flow lands on that sector's constituents."
+  },
+  {
+   "from": "domestic_dii_flows",
+   "to": "mf_sip_flows",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Mutual-fund SIPs are the largest component of domestic institutional buying."
+  },
+  {
+   "from": "domestic_dii_flows",
+   "to": "mid_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "DII buying reaches beyond the large-cap tier where foreign money is absent, widening tier reach."
+  },
+  {
+   "from": "domestic_dii_flows",
+   "to": "small_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "DII buying reaches beyond the large-cap tier where foreign money is absent, widening tier reach."
+  },
+  {
+   "from": "fii_equity_flows",
+   "to": "large_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Foreign money is concentrated in the liquid, index-heavy large-cap tier."
+  },
+  {
+   "from": "fii_equity_flows",
+   "to": "fii_sector_tilt",
+   "relation": "transmits_to",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Foreign net flow is spread by sector according to the tilt before it reaches an index."
+  },
+  {
+   "from": "retail_direct_flows",
+   "to": "small_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Direct retail buying skews to small caps and to low-priced high-beta stocks."
+  },
+  {
+   "from": "retail_direct_flows",
+   "to": "mid_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Direct retail buying also reaches the mid tier."
+  },
+  {
+   "from": "relative_index_performance",
+   "to": "retail_risk_appetite",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Strong trailing mid and small-cap returns lift retail willingness to add risk."
+  },
+  {
+   "from": "retail_risk_appetite",
+   "to": "small_cap_fund_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Higher risk appetite moves lump sums and SIP step-ups toward small-cap schemes."
+  },
+  {
+   "from": "retail_risk_appetite",
+   "to": "mid_cap_fund_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Higher risk appetite moves lump sums and SIP step-ups toward mid-cap schemes."
+  },
+  {
+   "from": "retail_risk_appetite",
+   "to": "large_cap_fund_flows",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Higher risk appetite reduces demand for the defensive tier, which explains large-cap fund outflows while other categories take inflow."
+  },
+  {
+   "from": "relative_tier_valuation",
+   "to": "flexi_multicap_tier_allocation",
+   "relation": "calibrates",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "A wide mid / small-cap premium over large caps sets the level at which managers trim those tiers."
+  },
+  {
+   "from": "relative_tier_valuation",
+   "to": "fund_house_inflow_caps",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Stretched small- and mid-cap valuations prompt fund houses to cap lump-sum intake."
+  },
+  {
+   "from": "fund_house_inflow_caps",
+   "to": "small_cap_fund_flows",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "An intake cap puts a ceiling on new money into small-cap schemes regardless of demand."
+  },
+  {
+   "from": "fund_house_inflow_caps",
+   "to": "mid_cap_fund_flows",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "An intake cap puts a ceiling on new money into mid-cap schemes regardless of demand."
+  },
+  {
+   "from": "redemption_pressure",
+   "to": "mid_cap_index_inflow",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "medium",
+   "mechanism": "Withdrawals from mid-cap funds force net selling of that tier."
+  },
+  {
+   "from": "redemption_pressure",
+   "to": "small_cap_index_inflow",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Withdrawals from small-cap funds force selling in the least liquid tier."
+  },
+  {
+   "from": "relative_tier_valuation",
+   "to": "large_cap_index_inflow",
+   "relation": "diverts",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "When mid and small caps are expensive relative to history, the marginal rupee returns to large caps."
+  },
+  {
+   "from": "india_equity_valuation",
+   "to": "relative_tier_valuation",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Broad market valuation is the base against which the tier premium is measured."
+  },
+  {
+   "from": "india_earnings_growth",
+   "to": "sector_earnings_momentum",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Aggregate earnings growth is the sum of the sector earnings paths."
+  },
+  {
+   "from": "sebi_category_rules",
+   "to": "large_cap_fund_flows",
+   "relation": "constrains",
+   "sign": "±",
+   "confidence": "high",
+   "mechanism": "SEBI fixes the large-cap mandate at the top 100 stocks by market cap."
+  },
+  {
+   "from": "sebi_category_rules",
+   "to": "sectoral_thematic_fund_flows",
+   "relation": "constrains",
+   "sign": "±",
+   "confidence": "high",
+   "mechanism": "SEBI limits sector and theme funds to their stated theme and restricts overlap between schemes."
+  },
+  {
+   "from": "amfi_mcap_reclassification",
+   "to": "benchmark_mapping",
+   "relation": "gates",
+   "sign": "±",
+   "confidence": "high",
+   "mechanism": "A stock crossing a tier boundary changes which funds must hold or sell it, altering where the same flow lands."
+  },
+  {
+   "from": "amfi_mcap_reclassification",
+   "to": "mid_cap_index_inflow",
+   "relation": "pressures",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Stocks promoted into or demoted out of the mid tier force tier funds and mid-cap index products to trade."
+  },
+  {
+   "from": "fii_sector_tilt",
+   "to": "financials_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Foreign money is heavily weighted to financial services, the largest sector by index weight."
+  },
+  {
+   "from": "fii_sector_tilt",
+   "to": "it_index_inflow",
+   "relation": "raises",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Foreign IT flow follows US-demand and rate views and can switch sign quickly."
+  },
+  {
+   "from": "fii_sector_tilt",
+   "to": "auto_index_inflow",
+   "relation": "raises",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Foreign auto flow follows the consumption and export cycle."
+  },
+  {
+   "from": "fii_sector_tilt",
+   "to": "fmcg_consumption_index_inflow",
+   "relation": "raises",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Foreign consumption flow follows the rural and urban demand read."
+  },
+  {
+   "from": "fii_sector_tilt",
+   "to": "pharma_healthcare_index_inflow",
+   "relation": "raises",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Foreign healthcare flow follows the US generics and hospital-cycle read."
+  },
+  {
+   "from": "fii_sector_tilt",
+   "to": "energy_index_inflow",
+   "relation": "raises",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Foreign oil-gas and power flow follows crude and regulatory reads."
+  },
+  {
+   "from": "fii_sector_tilt",
+   "to": "metal_index_inflow",
+   "relation": "raises",
+   "sign": "±",
+   "confidence": "low",
+   "mechanism": "Foreign metals flow follows the global commodity cycle."
+  },
+  {
+   "from": "fii_sector_tilt",
+   "to": "realty_index_inflow",
+   "relation": "raises",
+   "sign": "±",
+   "confidence": "low",
+   "mechanism": "Foreign realty flow follows the rate cycle."
+  },
+  {
+   "from": "fii_sector_tilt",
+   "to": "infra_capex_index_inflow",
+   "relation": "raises",
+   "sign": "±",
+   "confidence": "medium",
+   "mechanism": "Foreign capital-goods flow follows government and private capex reads."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "infra_capex_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Thematic funds concentrate in infrastructure, defence and manufacturing themes."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "psu_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "PSU and CPSE themes are a standing thematic category."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "financials_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Banking and financial-services funds are a standing sector category."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "it_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Technology funds are a standing sector category."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "pharma_healthcare_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Pharma and healthcare funds are a standing sector category."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "auto_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Auto-themed funds are a small category; flow is a minor contributor."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "fmcg_consumption_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Consumption-themed funds are a standing thematic category."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "energy_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Energy-themed funds are a small category."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "metal_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Metal funds are rare; flow comes mostly from ETFs and FPIs."
+  },
+  {
+   "from": "sectoral_thematic_fund_flows",
+   "to": "realty_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Realty funds are rare; flow comes mostly from FPIs."
+  },
+  {
+   "from": "passive_index_flows",
+   "to": "financials_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Broad-index passive money is placed in financials in proportion to its index weight."
+  },
+  {
+   "from": "passive_index_flows",
+   "to": "psu_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "CPSE and PSU-bank ETFs are dedicated passive vehicles for the PSU tier."
+  },
+  {
+   "from": "index_weight_concentration",
+   "to": "financials_index_inflow",
+   "relation": "amplifies",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "A large financials weight lets weight-proportional flows send a disproportionate rupee amount to it."
+  },
+  {
+   "from": "relative_index_performance",
+   "to": "retail_direct_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Retail direct buying chases a sector or tier that is visibly outperforming."
+  },
+  {
+   "from": "sector_earnings_momentum",
+   "to": "fii_sector_tilt",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Upward revisions are the trigger for foreign money to overweight a sector."
+  },
+  {
+   "from": "sector_earnings_momentum",
+   "to": "sectoral_thematic_fund_flows",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Rising sector earnings supports the marketing and demand case for theme funds."
+  },
+  {
+   "from": "sector_policy_tailwind",
+   "to": "infra_capex_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Capex allocations and procurement drive orders and the case for holding infrastructure and capital goods."
+  },
+  {
+   "from": "sector_policy_tailwind",
+   "to": "psu_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "State ownership makes the PSU tier a direct policy play."
+  },
+  {
+   "from": "sector_policy_tailwind",
+   "to": "nfo_supply",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "A visible policy tailwind is the trigger for asset managers to launch a theme fund."
+  },
+  {
+   "from": "large_cap_index_inflow",
+   "to": "cap_tier_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each tier's net inflow is an arithmetic component of the tier-share ranking."
+  },
+  {
+   "from": "mid_cap_index_inflow",
+   "to": "cap_tier_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each tier's net inflow is an arithmetic component of the tier-share ranking."
+  },
+  {
+   "from": "small_cap_index_inflow",
+   "to": "cap_tier_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each tier's net inflow is an arithmetic component of the tier-share ranking."
+  },
+  {
+   "from": "financials_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "it_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "auto_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "fmcg_consumption_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "pharma_healthcare_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "metal_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "realty_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "energy_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "infra_capex_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "psu_index_inflow",
+   "to": "sector_inflow_leadership",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Each sector's net inflow is an arithmetic component of the sector-share ranking."
+  },
+  {
+   "from": "cap_tier_inflow_leadership",
+   "to": "index_weight_concentration",
+   "relation": "pressures",
+   "sign": "±",
+   "confidence": "low",
+   "mechanism": "Persistent tier leadership shifts index weights, which changes where later weight-proportional flows land."
+  },
+  {
+   "from": "amfi_category_net_flows",
+   "to": "large_cap_fund_flows",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "AMFI reports the large-cap category net flow directly."
+  },
+  {
+   "from": "amfi_category_net_flows",
+   "to": "mid_cap_fund_flows",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "AMFI reports the mid-cap category net flow directly."
+  },
+  {
+   "from": "amfi_category_net_flows",
+   "to": "small_cap_fund_flows",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "AMFI reports the small-cap category net flow directly."
+  },
+  {
+   "from": "amfi_category_net_flows",
+   "to": "sectoral_thematic_fund_flows",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "AMFI reports sectoral and thematic category net flow separately."
+  },
+  {
+   "from": "nsdl_sector_fpi_flows",
+   "to": "fii_sector_tilt",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "NSDL's 22-sector fortnightly series is the direct reading of foreign sector tilt."
+  },
+  {
+   "from": "etf_creation_data",
+   "to": "passive_index_flows",
+   "relation": "signals",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "ETF unit creations and index-fund net flow are the direct passive-flow reading."
+  },
+  {
+   "from": "gross_lump_sum_investors",
+   "to": "mf_lumpsum_flows",
+   "relation": "determines",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "The cohort's deployment of one-time money is the lump-sum flow; the flow is the cohort's spending, arithmetically."
+  },
+  {
+   "from": "relative_index_performance",
+   "to": "gross_lump_sum_investors",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "high",
+   "mechanism": "Lump-sum investors chase recent relative winners with a lag; a strong mid or small-cap run brings them in."
+  },
+  {
+   "from": "retail_risk_appetite",
+   "to": "gross_lump_sum_investors",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "medium",
+   "mechanism": "Higher risk appetite releases idle cash into equity funds as lump sums, faster than it changes SIP registrations."
+  },
+  {
+   "from": "fund_house_inflow_caps",
+   "to": "gross_lump_sum_investors",
+   "relation": "constrains",
+   "sign": "-",
+   "confidence": "high",
+   "mechanism": "Intake caps are aimed at lump sums, the one leg a fund house can refuse; SIPs are usually left open."
+  },
+  {
+   "from": "sif_flows",
+   "to": "small_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Equity ex-top-100 long-short SIFs hold mid and small caps; net long exposure is partly offset by the short leg, so the effect is smaller than the inflow."
+  },
+  {
+   "from": "sif_flows",
+   "to": "mid_cap_index_inflow",
+   "relation": "raises",
+   "sign": "+",
+   "confidence": "low",
+   "mechanism": "Equity ex-top-100 long-short SIFs hold mid and small caps; net long exposure is partly offset by the short leg, so the effect is smaller than the inflow."
+  },
+  {
+   "from": "sif_flows",
+   "to": "mf_lumpsum_flows",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Wealthy investors may switch from mutual-fund lump sums and PMS into SIFs; unverified, because AMFI does not report the source of SIF money."
+  },
+  {
+   "from": "long_only_return_drag",
+   "to": "passive_index_flows",
+   "relation": "lowers",
+   "sign": "-",
+   "confidence": "low",
+   "mechanism": "Disappointing index returns erode the case for passive money at the margin; August passive equity flow is still positive, so the effect is not yet visible."
+  }
+ ]
+}

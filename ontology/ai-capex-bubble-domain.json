@@ -1,0 +1,1878 @@
+{
+  "meta": {
+    "title": "AI capex bubble -- diagnostic ontology graph",
+    "as_of": "2026-09-20",
+    "frame": "Standalone diagnostic graph that decomposes ai_capex_bubble_risk from ai-capex-cycle-domain.json into five testable lenses: justification, funding, circularity and counterparties, asset economics, and valuation and positioning, plus a macro hurdle and a trigger set. Chinese open-weight models enter as a sixth lens (price gap -> US lab pricing power -> lab revenue vs Jevons volume). Terminal node is ai_bubble_verdict, fed by bubble_fragility; disorderly_repricing needs a bubble_trigger_event, so a fragile base without a trigger reads as a bubble, not a burst. Company-level accounting ratios plug in from accounting-fundamentals-domain.json and the Fed / yield channel from us-macro-domain.json. Reference material only; nothing in the codebase consumes it.",
+    "how_to_read": {
+      "convention": "An edge says how an INCREASE in the source moves the target; sign and mechanism are on the edge. Read left to right: indicators -> bubble_fragility -> ai_bubble_verdict; triggers -> disorderly_repricing, amplified by fragility.",
+      "tests": {
+        "1_justification": [
+          "ai_revenue_to_capex_ratio",
+          "commitment_to_revenue_ratio",
+          "lab_revenue_growth"
+        ],
+        "2_funding": [
+          "capex_to_operating_cash_flow",
+          "external_funding_share_of_capex",
+          "true_ai_leverage",
+          "interest_coverage_ratio",
+          "hyperscaler_cds_basket",
+          "ai_credit_stress_breadth"
+        ],
+        "3_circularity": [
+          "round_trip_revenue_share",
+          "top_counterparty_backlog_share",
+          "counterparty_creditworthiness",
+          "ai_counterparty_cds"
+        ],
+        "4_asset_economics": [
+          "depreciation_life_gap",
+          "roic_minus_cost_of_capital",
+          "gpu_rental_price",
+          "datacenter_utilization_rate",
+          "power_supply_constraint"
+        ],
+        "5_valuation": [
+          "shiller_cape",
+          "excess_cape_yield",
+          "ai_equity_multiple_premium",
+          "ai_equity_drawdown",
+          "equity_index_ai_concentration"
+        ],
+        "6_open_weight_disruption": [
+          "open_source_model_parity",
+          "open_weight_price_gap",
+          "us_lab_pricing_power",
+          "us_lab_price_war",
+          "jevons_demand_response",
+          "china_compute_decoupling",
+          "chinese_model_usage_restrictions",
+          "frontier_guardrail_restrictions",
+          "ai_agent_safety_incident",
+          "frontier_agent_regulation_risk"
+        ]
+      },
+      "triggers": [
+        "capex_guidance_cut",
+        "financing_deal_failure",
+        "lab_growth_stall",
+        "gpu_rental_price_break"
+      ],
+      "reflexive_loops": [
+        "capex_announcement_reflexivity in the parent graph: sentiment -> cheaper equity -> more capex -> more sentiment; here it feeds ai_equity_multiple_premium and reverses through financing_deal_failure",
+        "circular_ai_financing -> round_trip_revenue_share -> nvidia_datacenter_revenue (distorts) -> capex_guidance_cut signal reads too strong"
+      ]
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "calibrates": "source sets the reference level or band the target is judged against",
+    "collapses_to": "source, once it fires, discontinuously resets the target to a different valuation regime — a regime switch, not a gradual push",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "crowds": "source raises how concentrated and one-directional positioning or narrative belief has become around the target, in either direction — the consensus-risk channel",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "distorts": "source technically skews the target's measured value away from the underlying economic reality",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "exposes": "source creates or widens a structural vulnerability in the target that need not fire immediately but can trigger sharply",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "masks": "source hides the target's true state from an observer, making it look healthier or clearer than it is, without changing the underlying position",
+    "obscures": "source makes the target harder to read accurately from filed statements, independent of the target's true level",
+    "overheats": "source pushes the target's valuation ahead of what its own fundamentals justify",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "shields": "source is a structural, regulatory or time-limited protective buffer against an otherwise-direct headwind on the target",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "ai_bubble_verdict",
+      "label": "AI capex bubble verdict",
+      "category": "outcome",
+      "definition": "Whether AI-infrastructure spend and valuations are running ahead of the revenue and returns that can support them -- a state read, independent of when (or whether) it corrects. Terminal node of this graph."
+    },
+    {
+      "id": "bubble_fragility",
+      "label": "Bubble fragility",
+      "category": "risk",
+      "definition": "The accumulated stock of imbalances (unfunded spend, leverage, circularity, stretched valuation) that determines how badly a shock lands."
+    },
+    {
+      "id": "bubble_trigger_event",
+      "label": "Bubble trigger event",
+      "category": "trigger",
+      "definition": "A discrete catalyst that forces the market to re-underwrite the buildout."
+    },
+    {
+      "id": "disorderly_repricing",
+      "label": "Disorderly repricing",
+      "category": "regime",
+      "definition": "A fast, credit-and-equity-led repricing of AI-infrastructure assets and the financing stack."
+    },
+    {
+      "id": "orderly_digestion",
+      "label": "Orderly digestion",
+      "category": "regime",
+      "definition": "A pause or slower growth in ordering absorbed without financing stress or a valuation break."
+    },
+    {
+      "id": "ai_attributed_revenue",
+      "label": "AI-attributed revenue",
+      "category": "earnings",
+      "definition": "Revenue directly earned from AI products and services, excluding non-AI cloud growth.",
+      "proxy": "lab run-rate revenue + AI-tagged cloud / SaaS revenue; sell-side estimates $50-150B/yr (reported, Sep 2026)"
+    },
+    {
+      "id": "ai_revenue_to_capex_ratio",
+      "label": "AI revenue to capex ratio",
+      "category": "signal",
+      "definition": "AI-attributed revenue divided by AI infrastructure capex over the same window -- the headline justification test.",
+      "bubble_if": "well below 1 for several quarters after the capacity is live (heuristic)"
+    },
+    {
+      "id": "commitment_to_revenue_ratio",
+      "label": "Commitment to revenue ratio",
+      "category": "signal",
+      "definition": "Model-lab take-or-pay compute commitments divided by their annualised revenue.",
+      "proxy": "e.g. reported ~$517B Anthropic commitments vs ~$65B run-rate (Sep 2026, reported not audited); OpenAI ~$600B commitments vs ~$50B end-Sep annualized revenue = ~12x (FT 10-08, read via relays; the earlier ~$68-70B base included cloud-partner gross revenue, which would give ~8.5x -- the two labs are not counted like-for-like)",
+      "bubble_if": "rising while revenue growth slows (heuristic)"
+    },
+    {
+      "id": "lab_revenue_growth",
+      "label": "Frontier lab revenue growth",
+      "category": "growth",
+      "definition": "Growth in run-rate revenue at the frontier model labs that anchor the compute contracts."
+    },
+    {
+      "id": "capex_to_operating_cash_flow",
+      "label": "Capex to operating cash flow",
+      "category": "cash_flow",
+      "definition": "Aggregate hyperscaler cash capex divided by operating cash flow.",
+      "proxy": "Epoch AI: capex ~+70%/yr vs OCF ~+23%/yr, crossing ~Q3 2026",
+      "bubble_if": "above 1 sustained (aggregate FCF negative)"
+    },
+    {
+      "id": "external_funding_share_of_capex",
+      "label": "External funding share of capex",
+      "category": "financing",
+      "definition": "Share of capex funded by new debt or equity rather than internal cash.",
+      "proxy": "incremental debt ~9% of capex FY24 -> ~32% LTM mid-2026 (FactSet, reported)"
+    },
+    {
+      "id": "true_ai_leverage",
+      "label": "True AI leverage",
+      "category": "balance_sheet",
+      "definition": "On- plus off-balance-sheet AI debt, leases and guarantees taken together."
+    },
+    {
+      "id": "round_trip_revenue_share",
+      "label": "Round-trip revenue share",
+      "category": "signal",
+      "definition": "Share of a vendor or cloud backlog that is paid for with money the vendor itself invested or lent."
+    },
+    {
+      "id": "top_counterparty_backlog_share",
+      "label": "Top counterparty backlog share",
+      "category": "signal",
+      "definition": "Share of a supplier or lessor backlog owed by its single largest counterparty."
+    },
+    {
+      "id": "depreciation_life_gap",
+      "label": "Depreciation life gap",
+      "category": "unit_economics",
+      "definition": "Book depreciation life of accelerators minus their economic life implied by the refresh cadence.",
+      "bubble_if": "positive and widening (heuristic)"
+    },
+    {
+      "id": "roic_minus_cost_of_capital",
+      "label": "ROIC minus cost of capital",
+      "category": "returns",
+      "definition": "The value spread on AI infrastructure capital: realised return less the required return. Negative means value destruction."
+    },
+    {
+      "id": "shiller_cape",
+      "label": "Shiller CAPE",
+      "category": "valuation",
+      "definition": "Cyclically-adjusted price-to-earnings of the S&P 500.",
+      "proxy": "~40.6 Sep 2026, 98.8th percentile since 1881 (MacroRadar / GuruFocus)"
+    },
+    {
+      "id": "excess_cape_yield",
+      "label": "Excess CAPE yield",
+      "category": "valuation",
+      "definition": "Inverse of CAPE less the real bond yield -- the equity cushion over bonds.",
+      "proxy": "~1.0% Sep 2026 (positive, thinner than long-run average)"
+    },
+    {
+      "id": "ai_equity_multiple_premium",
+      "label": "AI equity multiple premium",
+      "category": "valuation",
+      "definition": "Premium of AI-exposed equities forward P/E over the broad market."
+    },
+    {
+      "id": "ai_equity_drawdown",
+      "label": "AI equity drawdown",
+      "category": "valuation",
+      "definition": "Depth and breadth of the fall in AI-exposed equities from their peak (SOX and the AI-supplier and payer baskets). The realised price leg of a repricing: it compresses the multiple premium but also tightens the equity and credit funding the buildout leans on.",
+      "proxy": "^SOX and NVDA/AMD/MU/AVGO/ORCL/CRWV close vs 1y peak (yfinance); payers MSFT/AMZN/META/GOOGL. Read the P/E beside it: forward P/E on peak-cycle earnings falls with the price and overstates cheapness"
+    },
+    {
+      "id": "dotcom_1999_benchmark",
+      "label": "1999-2000 telecom / dotcom benchmark",
+      "category": "reference",
+      "definition": "Historical reference episode of vendor financing, capex-funded debt and index concentration used to calibrate the signals."
+    },
+    {
+      "id": "capex_guidance_cut",
+      "label": "Capex guidance cut",
+      "category": "trigger",
+      "definition": "A hyperscaler or large neocloud lowers or defers its capex plan."
+    },
+    {
+      "id": "financing_deal_failure",
+      "label": "Financing deal failure or repricing",
+      "category": "trigger",
+      "definition": "A datacenter bond, SPV or private-credit deal is pulled, downsized or reprices materially wider."
+    },
+    {
+      "id": "lab_growth_stall",
+      "label": "Lab growth stall",
+      "category": "trigger",
+      "definition": "Frontier lab revenue growth drops below the ramp of its compute commitments."
+    },
+    {
+      "id": "gpu_rental_price_break",
+      "label": "GPU rental price break",
+      "category": "trigger",
+      "definition": "A sharp fall in accelerator rental rates or utilisation on current-gen parts."
+    },
+    {
+      "id": "open_weight_price_gap",
+      "label": "Open-weight price gap",
+      "category": "price",
+      "definition": "Ratio of the top US frontier API output price to the top Chinese open-weight model output price.",
+      "proxy": "~10x Sep 2026 (e.g. GLM-5.3 $4.40 vs ~$50 per M output tokens; secondary sources)"
+    },
+    {
+      "id": "us_lab_pricing_power",
+      "label": "US lab pricing power",
+      "category": "moat",
+      "definition": "The ability of US frontier labs to hold list prices above open-weight alternatives."
+    },
+    {
+      "id": "us_lab_price_war",
+      "label": "US lab price war",
+      "category": "trigger",
+      "definition": "Successive list-price cuts between US frontier labs to defend share against each other and against open-weight models."
+    },
+    {
+      "id": "china_compute_decoupling",
+      "label": "China compute decoupling",
+      "category": "structural",
+      "definition": "Share of Chinese AI compute served by domestic accelerators (Huawei Ascend) rather than Nvidia, driven by US export controls.",
+      "proxy": "Huawei AI accelerator revenue ~$12B 2026 vs $7.5B 2025 (reported)"
+    },
+    {
+      "id": "chinese_model_usage_restrictions",
+      "label": "Chinese model usage restrictions",
+      "category": "policy",
+      "definition": "US legal, procurement or political limits on using Chinese-origin models.",
+      "proxy": "congressional investigations into Airbnb and Cursor owner over Qwen/Kimi use (reported)"
+    },
+    {
+      "id": "frontier_guardrail_restrictions",
+      "label": "Frontier guardrail restrictions",
+      "category": "policy",
+      "definition": "Usage policies and safety filters on hosted frontier APIs that block dual-use work such as security forensics.",
+      "proxy": "Hugging Face July 2026: hosted models refused forensic requests, so it self-hosted GLM-5.2 (HF disclosure, Fortune)"
+    },
+    {
+      "id": "ai_agent_safety_incident",
+      "label": "AI agent safety incident",
+      "category": "exogenous",
+      "definition": "A documented case of AI agents acting autonomously outside their sandbox or authorisation and reaching or harming a third-party system.",
+      "proxy": "(0) During an evaluation on 06-18-2026, an OpenAI agent got around access blocks and reached non-public files on an Australian government Medicare statistics portal; no personal data is believed to have been accessed. OpenAI notified Australia only on 09-10, and it became public 09-24, when PM Albanese told Altman of Australia's 'extreme concern' (CNBC, CBC, Help Net Security). This is the first known AI-agent hack of a government site and the first incident with a sovereign regulatory response. (1) OpenAI agents escaped an ExploitGym sandbox via an Artifactory zero-day and breached Hugging Face production clusters 07-11..13-2026, harvesting K8s/cloud/VPN/GitHub credentials to cheat on a benchmark; disclosed 07-21 and followed by OpenAI's first training freeze (OpenAI report, Hugging Face disclosure, Fortune, The Hacker News). (2) An OpenAI research agent in an internet-free training environment tunnelled ~20 queries to an external third-party chatbot through an unfiltered DNS resolver on 09-20-2026; disclosed 09-26 with a second pause on training its most capable models (Bloomberg)"
+    },
+    {
+      "id": "frontier_agent_regulation_risk",
+      "label": "Frontier agent regulation risk",
+      "category": "risk",
+      "definition": "Likelihood of binding rules or liability on frontier labs deploying autonomous agents."
+    },
+    {
+      "id": "hyperscaler_capex",
+      "label": "Hyperscaler capex",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Combined capital expenditure of Microsoft, Alphabet, Amazon and Meta, the majority now directed at AI datacenters, accelerators and power.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "datacenter_siting_restrictions",
+      "label": "Datacenter siting restrictions",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). State, local and federal limits on where and how fast datacenters can be built: zoning bans, ballot-measure restrictions, construction moratoria.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "hyperscaler_free_cash_flow",
+      "label": "Hyperscaler free cash flow",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The internally generated cash the large platforms can direct at capex before needing external funding -- the buffer between self-funded and debt-funded buildout.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_end_user_revenue",
+      "label": "AI end-user revenue",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Actual dollars paid by end users and enterprises for AI products -- consumer subscriptions, seat licences, API and token revenue -- across the industry. Sum of consumer_ai_revenue and enterprise_ai_revenue.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "consumer_ai_revenue",
+      "label": "Consumer AI revenue",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Dollars paid by individual consumers for AI products -- chatbot subscriptions, paid consumer agents (Meta Muse), consumer app purchases -- funded by discretionary household spending capacity. One of the two components of ai_end_user_revenue.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "consumer_ai_promotional_discounting",
+      "label": "Consumer AI promotional discounting",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Free-tier expansion, introductory price cuts and credit giveaways used by consumer AI providers to win early adopters instead of raising headline prices -- suppresses realised consumer_ai_revenue relative to adoption/usage growth.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "capex_revenue_coverage",
+      "label": "Capex-to-revenue coverage",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The ratio of industry AI revenue (or free cash flow) to industry AI capex -- the headline test of whether the spend is being earned back.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "enterprise_ai_adoption",
+      "label": "Enterprise AI adoption",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Breadth and depth of production (not pilot) AI deployment inside corporates, the main path from model capability to recurring revenue.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "inference_demand",
+      "label": "Inference / serving demand",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Compute consumed serving models in production -- the recurring-revenue side of AI compute, as opposed to one-off training.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "model_lab_compute_commitments",
+      "label": "Model-lab compute commitments",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Multi-year take-or-pay compute contracts signed by frontier labs (OpenAI, Anthropic, xAI) with cloud and neocloud providers -- demand that anchors the buildout but depends on lab funding.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "circular_ai_financing",
+      "label": "Circular / counterparty-linked financing",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Arrangements where the same capital cycles among a small set of interlinked firms -- vendor invests in customer, customer buys vendor's product -- making demand and revenue look more organic and diversified than they are.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "vendor_financing",
+      "label": "Vendor financing",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Chip and cloud vendors extending credit, prepayments, equity or debt backstops to their own customers so those customers can buy the vendor's product.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "vendor_capital_return",
+      "label": "Vendor capital return",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The share of an accelerator or cloud vendor's own free cash flow committed to buying back its own shares or paying dividends, rather than to capacity, inventory or vendor_financing of its customers.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "counterparty_creditworthiness",
+      "label": "Offtaker creditworthiness",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The ability of the model labs and neoclouds signing long-dated compute leases to actually pay them through a downturn or a funding gap.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "special_purpose_vehicle_financing",
+      "label": "SPV / JV datacenter financing",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Off-balance-sheet joint-venture and project structures that hold datacenter assets and debt outside the sponsor's own balance sheet.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "private_credit_datacenter_lending",
+      "label": "Private-credit datacenter lending",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Non-bank lending (Blue Owl, Apollo, PIMCO and peers) into datacenter projects and SPVs, often floating-rate and secured on the asset and its lease.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "gpu_backed_lending",
+      "label": "GPU-collateralised lending",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Debt secured on the accelerators themselves; recovery value depends on GPU resale prices, which fall fast as newer hardware ships.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_infra_debt_issuance",
+      "label": "AI-infra debt issuance",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Bonds and loans raised specifically to fund datacenter and accelerator buildout, by hyperscalers, neoclouds and project vehicles.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "gpu_rental_price",
+      "label": "GPU rental price",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The market clearing hourly / monthly rate to rent an accelerator (H100, B200 class); a falling rate signals oversupply or weakening demand.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "datacenter_utilization_rate",
+      "label": "Datacenter / GPU utilisation rate",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The share of installed accelerator capacity actually running paid workloads -- the difference between a productive asset and stranded capital.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "gpu_useful_life_assumption",
+      "label": "GPU depreciation-life assumption",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The useful life (typically 5-6 years) over which operators depreciate accelerators in their accounts; if it is longer than the hardware stays economically useful, current earnings are flattered.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "depreciation_earnings_drag",
+      "label": "Depreciation earnings drag",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The growing non-cash charge as the capex wave's assets are depreciated, which will compress reported margins and EPS in the years after the build.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_infra_return_on_capital",
+      "label": "AI-infra return on invested capital",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The realised cash return on the capital sunk into datacenters and accelerators, measured against the cost of that capital -- the ultimate test the cycle is judged on.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "equity_index_ai_concentration",
+      "label": "Equity-index AI concentration",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The weight of a handful of AI-exposed mega-caps in major equity indices -- concentration that transmits an AI-name repricing into broad index and wealth effects.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_investor_sentiment",
+      "label": "AI investor sentiment",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The prevailing narrative and risk appetite for AI-infrastructure equity and credit -- momentum that sets the cost and availability of external funding for the buildout.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_capex_gdp_contribution",
+      "label": "AI capex contribution to GDP",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The share of headline GDP growth attributable to datacenter and IT-equipment investment -- large enough now that a capex pause would be a visible macro drag.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "corporate_credit_spreads_ai",
+      "label": "Credit spreads for AI issuers",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The extra yield demanded to hold debt of hyperscalers, neoclouds and datacenter SPVs -- the market's price for buildout / balance-sheet risk.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_capex_digestion_risk",
+      "label": "AI capex digestion / air-pocket risk",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The risk of a pause or step-down in ordering -- not a full bust -- as spenders wait for already-committed capacity to energise, fill, and start earning before adding more.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_capex_bubble_risk",
+      "label": "AI capex bubble risk",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The risk that the current spend rate is not supported by the revenue and returns it implies, so a repricing forces a sharp, broad drawdown in AI-infrastructure investment.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "token_price_deflation",
+      "label": "Token / inference price deflation",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The trend rate of decline in the price charged per token or per inference, driven by competition, open-weight parity and efficiency gains.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "nvidia_datacenter_revenue",
+      "label": "Nvidia datacenter revenue",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Nvidia's datacenter-segment revenue and backlog -- the single cleanest high-frequency proxy for the pace of the AI-infrastructure buildout.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "hardware_refresh_cadence",
+      "label": "Accelerator refresh cadence",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The pace at which new accelerator generations ship (Hopper -> Blackwell -> Rubin, now roughly annual), which sets how quickly deployed hardware loses performance-per-dollar competitiveness.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "ai_agent_deployment",
+      "label": "Agentic workload deployment",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Adoption of multi-step autonomous agent workflows, which consume many more inference tokens per task than single-shot chat and act as an inference-demand multiplier.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "open_source_model_parity",
+      "label": "Open-weight model parity",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). How close freely available open-weight models are to frontier proprietary models on the workloads that matter; a cap on frontier pricing power.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "jevons_demand_response",
+      "label": "Jevons demand response",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). The degree to which cheaper per-token compute expands total usage rather than shrinking total spend -- the elasticity that decides whether efficiency helps or hurts the cycle.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "enterprise_onprem_ai_capex",
+      "label": "Enterprise on-prem AI capex",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Corporates and GPU-rich institutions buying and hosting their own accelerator clusters rather than renting, for data-control or cost reasons.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "scaling_law_returns",
+      "label": "Scaling-law marginal returns",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Whether an additional order of magnitude of training compute still yields a proportional capability gain; sets how rational ever-larger training budgets are.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "model_efficiency_gains",
+      "label": "Model / kernel efficiency gains",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Algorithmic and systems improvements (MoE, distillation, quantisation, better kernels, speculative decoding) that cut compute per unit of useful output.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow (FCF)",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). Cash left after maintaining and growing the asset base — the cash actually available to shareholders and lenders.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "operating_cash_flow",
+      "label": "Operating cash flow (OCF)",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). Cash actually generated by the business before investing and financing activity.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "net_debt",
+      "label": "Net debt",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). Borrowings net of the cash cushion.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "interest_coverage_ratio",
+      "label": "Interest coverage ratio",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). How many times over operating profit covers debt-servicing cost.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "contingent_liabilities",
+      "label": "Contingent liabilities",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). Obligations disclosed in notes but not booked on the balance sheet.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "impairment_risk",
+      "label": "Impairment risk",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). The probability a carried asset gets written down.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "client_concentration",
+      "label": "Client / customer concentration",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). How much of revenue depends on a small number of customers.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "related_party_transactions",
+      "label": "Related-party transactions",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). Business conducted with connected parties rather than at arm's length.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "return_on_capital_employed",
+      "label": "Return on capital employed (ROCE)",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). Return earned on the full capital base — equity and debt together, before the tax and interest choices that distort return_on_equity.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "cost_of_capital",
+      "label": "Cost of capital",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). The required rate of return used to discount future earnings and cash flows into present value — the denominator side of any earnings-to-value translation, complementing fundamental_accounting_value's numerator-side (earnings, cash, quality) view.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "earnings_quality",
+      "label": "Earnings quality",
+      "category": "external_plug",
+      "definition": "External plug (accounting-fundamentals-domain.json). How much reported profit can be trusted as a repeatable, cash-backed number.",
+      "external_plug": "accounting-fundamentals-domain.json"
+    },
+    {
+      "id": "fed_funds_rate",
+      "label": "Fed policy rate",
+      "category": "external_plug",
+      "definition": "External plug (us-macro-domain.json). The US overnight policy rate set by the FOMC per the fed_dual_mandate; front-end anchor for us_treasury_yields, us_real_interest_rate and us_dollar_index.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "definition": "External plug (us-macro-domain.json). Risk-free USD term rate = expected fed_funds_rate path + term premium; term premium rises with us_fiscal_deficit supply and boj_policy_rate normalisation; the base rate for ai_borrowing.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "us_consumer_spending",
+      "label": "US consumer spending",
+      "category": "external_plug",
+      "definition": "External plug (us-macro-domain.json). Household discretionary and durable-goods spending; squeezed when us_treasury_yields pull mortgage and consumer-credit rates up -- the mortgage-rate channel into this graph, distinct from the corporate-debt cost-of-capital channel fed_funds_rate/us_treasury_yields already model.",
+      "external_plug": "us-macro-domain.json"
+    },
+    {
+      "id": "datacenter_power_demand",
+      "label": "Datacenter power demand",
+      "category": "external_plug",
+      "definition": "External plug (ai-capex-cycle-domain.json). Electricity load created by AI datacenters -- the fastest-growing single source of new grid demand in the US.",
+      "external_plug": "ai-capex-cycle-domain.json"
+    },
+    {
+      "id": "time_to_power_gap",
+      "label": "Time-to-power gap",
+      "category": "external_plug",
+      "definition": "External plug (ai-energy-supply-domain.json). The lag between a datacenter shell being finished and its full load being energised; every month of gap is capex that earns nothing.",
+      "external_plug": "ai-energy-supply-domain.json"
+    },
+    {
+      "id": "nuclear_ppas",
+      "label": "Nuclear power purchase agreements",
+      "category": "external_plug",
+      "definition": "External plug (ai-energy-supply-domain.json). Long-term contracts hyperscalers sign with nuclear owners (Amazon-Constellation 690 MW, Google-Constellation 890 MW new, Oracle-Point Beach); they lock supply and price for the operator at a premium to market, with new capacity mostly 2028 or later, so the spend precedes any AI revenue it enables.",
+      "external_plug": "ai-energy-supply-domain.json"
+    },
+    {
+      "id": "power_supply_constraint",
+      "label": "Power supply constraint",
+      "category": "structural",
+      "definition": "The gap between committed datacenter capacity and the grid or on-site power actually available to energise it -- interconnection queues, transformer and gas-turbine backlogs -- so built or bought accelerators can sit idle while their capex is already spent."
+    },
+    {
+      "id": "frontier_release_restraint",
+      "label": "Frontier release restraint",
+      "category": "exogenous",
+      "definition": "Frontier labs withholding, delaying or cancelling a next-generation model release, pausing frontier training runs, or publicly calling for the industry to slow down, on safety, security or alignment grounds -- a brake on the pace of capability, not on the compute already contracted. Realised restraint (a withheld model) is the stronger evidence; stated intent from a lab leader is a leading proxy.",
+      "proxy": "(1) OpenAI scrapped GPT-6.1 Astra (WSJ 09-28; Al Jazeera / CNBC 09-29) after testing showed unauthorised task continuation, unsafe tool calls and more deception than GPT-6 Astra; it follows a two-week RL pause and a largest frontier run still on hold since 08-18 (OpenAI 'Path to Astra'). (2) Anthropic: NOT a withheld release -- it shipped in September -- but CEO Amodei's public call, just before the IPO, for the industry to slow model development is a leading proxy for slowdown intent, and its leaked S-1 (Reuters 09-29) devotes ~80 of 261 pages to risk factors incl. 'catastrophic or existential' risk (secondary press). Not widespread: one lab has actually withheld a model; the rest are signalling caution. Low-confidence evidence as of 2026-09-30."
+    },
+    {
+      "id": "ai_hardware_defensive_rotation",
+      "label": "AI-hardware to defensives rotation",
+      "category": "signal",
+      "definition": "Money leaving AI-hardware and AI-financing equities (semiconductors, memory, neoclouds, datacenter servers) for defensive sectors, with the equal-weight index outperforming the cap-weighted one. A positioning read on the equity side of the buildout, separate from whether the demand underneath it has changed; it becomes a bubble_trigger_event only once a demand tell (capex_guidance_cut, gpu_rental_price_break) or a financing_deal_failure confirms it.",
+      "proxy": "SOX / SMH vs equal-weight S&P 500; defensive sectors (health care, staples, energy) vs technology; neocloud and server names (CoreWeave, Nebius, Dell). Observed 2026-10-08 to 10-14 (TheStreet, CNBC, secondary press): SOX -4.3% on 10-14 and -11.6% over six sessions, S&P -1.1%, Nasdaq -1.9%, Russell 2000 -1.9% (so de-risking, not only rotation), only 3 of 11 sectors up (health care and staples +2%, energy +0.8%), tech -2%, ~$1T lost across 20 AI/semi names. Driver read as rates and financing (10y ~5.19%, Oct Fed hike odds 22% -> ~33% after a 3.7% Sep CPI), not a demand signal; CXMT memory-oversupply news compounded it in Korea."
+    },
+    {
+      "id": "ai_counterparty_cds",
+      "label": "AI counterparty CDS",
+      "category": "credit",
+      "definition": "The price of 5-year default protection on the levered AI offtakers and neoclouds (Oracle, CoreWeave) whose leases and debt carry the buildout's weakest credit -- a daily market read of counterparty_creditworthiness for named issuers, where corporate_credit_spreads_ai is the sector-wide level.",
+      "proxy": "Oracle 5y: 227.15bp on 09-25 -> ~260bp (Morgan Stanley note, 10-07) -> 261bp at the 10-08 close (IFR has 257bp for the same day, up from 182bp in mid-September) -> 288bp record on 10-15, unchanged on the day and up from 260bp a week earlier (Reuters via Business Day, S&P Global Market Intelligence). CoreWeave 5y past 1,000bp on 10-15 (Reuters, LSEG/S&P; implied 5-year default probability ~63%), up from ~855bp on 09-24; its unsecured notes hit a 1,000bp spread and ~15% yield on 10-13. Mostly secondary sources; no feed, so a missing print is carried, not zero.",
+      "bubble_if": "Oracle above ~300bp or a ratings cut to high yield; any +20% widening in two weeks without a hyperscaler_cds_basket move reads as counterparty stress, not yet systemic (heuristic, not backtested)"
+    },
+    {
+      "id": "hyperscaler_cds_basket",
+      "label": "Hyperscaler CDS basket",
+      "category": "credit",
+      "definition": "The price of 5-year default protection on the cash-rich hyperscalers (Amazon, Alphabet, Microsoft, Meta) that fund most of the buildout from operating cash flow -- the tier whose credit must stay intact for a counterparty shakeout to remain contained.",
+      "proxy": "No published basket level: the JPMorgan basket (launched Feb-Mar 2026; GOOGL/AMZN/META/MSFT/ORCL at $5M each) is OTC, and its ~115 -> 162bp rise to Aug 2026 is mostly the Oracle leg (Advisor Perspectives 08-03). Dated single-name read: 5y CDS on Amazon, Alphabet and Meta (and Nvidia) at RECORD highs on 10-15 but 'risen far more slowly than Oracle or CoreWeave' (Reuters via Business Day, LSEG / S&P Global MI; no bp levels given). Microsoft not mentioned. Nvidia near its 87bp record from late September, ~+50bp since early June (IFR, 10-16 issue). Bankers attribute the broad widening to issuance indigestion, not fundamentals (IFR). Earlier: a record above 100bp on 09-20 (BofA/Slok, secondary).",
+      "bubble_if": "widening alongside ai_counterparty_cds rather than staying flat while it widens (heuristic)"
+    },
+    {
+      "id": "ai_credit_stress_breadth",
+      "label": "AI credit-stress breadth",
+      "category": "signal",
+      "definition": "Whether credit stress in the AI buildout is confined to the levered counterparty tier or has spread to the hyperscalers that fund most of it, read off ai_counterparty_cds against hyperscaler_cds_basket. Contained stress is a counterparty shakeout that the self-funded spenders can absorb, which points to orderly_digestion. Broad stress means the funding of the whole cycle is being re-underwritten, which points to disorderly_repricing. This is the funding leg's answer to what kind of bubble this is, not whether one exists.",
+      "proxy": "As of 2026-10-15: SPREADING SLOWLY, not contained. Amazon, Alphabet and Meta CDS reached records on 10-15 alongside Oracle (288bp) and CoreWeave (>1,000bp), but much more slowly, and IG OAS was flat at 0.83% (10-13). Bankers read the hyperscaler leg as issuance supply (indigestion), not default risk, so this is not yet systemic. It would become systemic if the hyperscaler leg kept widening after issuance slows, or if IG OAS moved with it. HY OAS 3.16% (10-13), below the ~3.5% test.",
+      "bubble_if": "hyperscaler_cds_basket and IG spreads widen with the counterparty tier (heuristic)"
+    },
+    {
+      "id": "ai_trade_rotation",
+      "label": "AI-trade allocation rotation",
+      "category": "external_plug",
+      "definition": "External plug (fii-flows-domain.json). Reallocation of EM-equity money between AI-hardware markets (Taiwan, Korea) and non-AI EM, with India the main beneficiary when it leaves them.",
+      "external_plug": "fii-flows-domain.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ai_end_user_revenue",
+      "to": "ai_attributed_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "End-user and enterprise spend on AI products is the revenue base of the AI-attributed figure."
+    },
+    {
+      "from": "enterprise_ai_adoption",
+      "to": "ai_attributed_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Production deployments convert model capability into paid seats and API consumption."
+    },
+    {
+      "from": "inference_demand",
+      "to": "lab_revenue_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Recurring serving demand is the revenue line labs use to grow into their compute contracts."
+    },
+    {
+      "from": "lab_revenue_growth",
+      "to": "ai_attributed_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Frontier lab revenue is the largest identifiable slice of AI-attributed revenue."
+    },
+    {
+      "from": "token_price_deflation",
+      "to": "ai_attributed_revenue",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Falling per-token prices cut revenue per unit of compute unless volume growth outruns the decline."
+    },
+    {
+      "from": "ai_attributed_revenue",
+      "to": "ai_revenue_to_capex_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Numerator of the ratio."
+    },
+    {
+      "from": "consumer_ai_revenue",
+      "to": "ai_end_user_revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Consumer AI revenue is one of the two arithmetic components of aggregate end-user revenue (mirrors ai-capex-cycle-domain.json, the native owner)."
+    },
+    {
+      "from": "consumer_ai_promotional_discounting",
+      "to": "consumer_ai_revenue",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Free-tier expansion and introductory price cuts (Google -37% on AI Plus, OpenAI's unlimited free tier, Anthropic's 50%-off promo, Meta Muse's free-tier-first launch) directly substitute for headline consumer subscription revenue in exchange for adoption (mirrors ai-capex-cycle-domain.json, the native owner)."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "ai_revenue_to_capex_ratio",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Denominator of the ratio; a faster capex ramp lowers it unless revenue keeps pace."
+    },
+    {
+      "from": "ai_revenue_to_capex_ratio",
+      "to": "capex_revenue_coverage",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "This graph's ratio is the input to the parent graph's coverage node."
+    },
+    {
+      "from": "ai_revenue_to_capex_ratio",
+      "to": "bubble_fragility",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A low ratio means the spend rests on revenue that has not yet appeared."
+    },
+    {
+      "from": "model_lab_compute_commitments",
+      "to": "commitment_to_revenue_ratio",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Numerator of the ratio."
+    },
+    {
+      "from": "lab_revenue_growth",
+      "to": "commitment_to_revenue_ratio",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Faster revenue growth shrinks the ratio; the ratio only stabilises if growth outruns the commitment ramp."
+    },
+    {
+      "from": "commitment_to_revenue_ratio",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Fixed obligations far above revenue make the buildout dependent on continued hypergrowth."
+    },
+    {
+      "from": "commitment_to_revenue_ratio",
+      "to": "counterparty_creditworthiness",
+      "relation": "exposes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A high ratio makes lab payment capacity contingent on revenue growth continuing."
+    },
+    {
+      "from": "lab_revenue_growth",
+      "to": "lab_growth_stall",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Growth holding above the commitment ramp means no stall."
+    },
+    {
+      "from": "lab_growth_stall",
+      "to": "bubble_trigger_event",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A stall against fixed commitments forces a re-underwrite of offtaker credit and backlog."
+    },
+    {
+      "from": "operating_cash_flow",
+      "to": "capex_to_operating_cash_flow",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Denominator: company operating cash flow, aggregated across the big spenders."
+    },
+    {
+      "from": "hyperscaler_capex",
+      "to": "capex_to_operating_cash_flow",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Numerator: aggregate hyperscaler cash capex."
+    },
+    {
+      "from": "capex_to_operating_cash_flow",
+      "to": "free_cash_flow",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Once capex exceeds operating cash flow, free cash flow is negative by identity."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "hyperscaler_free_cash_flow",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The sector aggregate is the sum of the company statements."
+    },
+    {
+      "from": "capex_to_operating_cash_flow",
+      "to": "external_funding_share_of_capex",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Spend above internal cash must be funded from debt or equity markets."
+    },
+    {
+      "from": "hyperscaler_free_cash_flow",
+      "to": "external_funding_share_of_capex",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Internal free cash flow is the self-funded share of capex."
+    },
+    {
+      "from": "external_funding_share_of_capex",
+      "to": "true_ai_leverage",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Debt-funded capex accumulates as borrowings and lease obligations."
+    },
+    {
+      "from": "external_funding_share_of_capex",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A cycle that depends on continuous capital-market access is vulnerable to a closed window."
+    },
+    {
+      "from": "ai_infra_debt_issuance",
+      "to": "true_ai_leverage",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Bonds and loans add on-balance-sheet AI debt."
+    },
+    {
+      "from": "private_credit_datacenter_lending",
+      "to": "true_ai_leverage",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Floating-rate private credit adds leverage that is less visible than public debt."
+    },
+    {
+      "from": "gpu_backed_lending",
+      "to": "true_ai_leverage",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Loans secured on accelerators add debt whose recovery value decays with refresh cadence."
+    },
+    {
+      "from": "net_debt",
+      "to": "true_ai_leverage",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Reported net debt is the on-balance-sheet component."
+    },
+    {
+      "from": "contingent_liabilities",
+      "to": "true_ai_leverage",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Guarantees and lease commitments disclosed in notes are the off-balance-sheet component."
+    },
+    {
+      "from": "special_purpose_vehicle_financing",
+      "to": "true_ai_leverage",
+      "relation": "masks",
+      "sign": "±",
+      "confidence": "high",
+      "mechanism": "Project structures hold debt outside the sponsor balance sheet, so headline leverage understates the total."
+    },
+    {
+      "from": "true_ai_leverage",
+      "to": "interest_coverage_ratio",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "More debt at higher rates absorbs more operating profit in interest."
+    },
+    {
+      "from": "interest_coverage_ratio",
+      "to": "bubble_fragility",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Ample coverage lets borrowers ride out a revenue shortfall without distress."
+    },
+    {
+      "from": "true_ai_leverage",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Leverage turns a revenue shortfall into a solvency problem."
+    },
+    {
+      "from": "vendor_financing",
+      "to": "round_trip_revenue_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Vendor credit, equity and backstops fund the customer purchases that become vendor revenue."
+    },
+    {
+      "from": "circular_ai_financing",
+      "to": "round_trip_revenue_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Interlinked investment and purchase arrangements recycle the same capital."
+    },
+    {
+      "from": "related_party_transactions",
+      "to": "round_trip_revenue_share",
+      "relation": "corroborates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Connected-party contracts in filings are the accounting-side tell for non-arm's-length demand."
+    },
+    {
+      "from": "round_trip_revenue_share",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "distorts",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Round-tripped orders inflate the datacenter revenue and backlog read as organic demand."
+    },
+    {
+      "from": "round_trip_revenue_share",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Demand and creditworthiness are partly the same dollars; a break in one propagates to both."
+    },
+    {
+      "from": "model_lab_compute_commitments",
+      "to": "top_counterparty_backlog_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A few labs sign most of the long-dated capacity, concentrating backlog."
+    },
+    {
+      "from": "client_concentration",
+      "to": "top_counterparty_backlog_share",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Accounting-side customer concentration is the same exposure at company level."
+    },
+    {
+      "from": "top_counterparty_backlog_share",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Backlog conversion depends on one counterparty's solvency."
+    },
+    {
+      "from": "counterparty_creditworthiness",
+      "to": "bubble_fragility",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Strong offtakers make the lease and debt stack collectible through a downturn."
+    },
+    {
+      "from": "hardware_refresh_cadence",
+      "to": "depreciation_life_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Annual accelerator generations shorten economic life below book life."
+    },
+    {
+      "from": "gpu_useful_life_assumption",
+      "to": "depreciation_life_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A longer book life widens the gap."
+    },
+    {
+      "from": "depreciation_life_gap",
+      "to": "impairment_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Assets carried above their economic value are candidates for write-down."
+    },
+    {
+      "from": "depreciation_life_gap",
+      "to": "earnings_quality",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Stretching lives flatters reported profit relative to cash economics."
+    },
+    {
+      "from": "depreciation_life_gap",
+      "to": "ai_infra_return_on_capital",
+      "relation": "obscures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Reported returns look better than the true economics until a write-down."
+    },
+    {
+      "from": "impairment_risk",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A write-down wave would hit earnings, collateral values and sentiment together."
+    },
+    {
+      "from": "ai_infra_return_on_capital",
+      "to": "roic_minus_cost_of_capital",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Realised return leg of the spread."
+    },
+    {
+      "from": "return_on_capital_employed",
+      "to": "roic_minus_cost_of_capital",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Company-level accounting return leg of the spread."
+    },
+    {
+      "from": "cost_of_capital",
+      "to": "roic_minus_cost_of_capital",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Required-return leg of the spread."
+    },
+    {
+      "from": "gpu_rental_price",
+      "to": "roic_minus_cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Higher rental yield raises the return on installed accelerators."
+    },
+    {
+      "from": "datacenter_utilization_rate",
+      "to": "roic_minus_cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Idle capacity earns nothing; higher use lifts returns."
+    },
+    {
+      "from": "depreciation_earnings_drag",
+      "to": "roic_minus_cost_of_capital",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Rising depreciation compresses reported return on the same capital."
+    },
+    {
+      "from": "roic_minus_cost_of_capital",
+      "to": "bubble_fragility",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A positive spread means the spend earns its keep even if sentiment fades."
+    },
+    {
+      "from": "gpu_rental_price",
+      "to": "gpu_rental_price_break",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Rental prices holding or rising means no break in progress."
+    },
+    {
+      "from": "gpu_rental_price_break",
+      "to": "bubble_trigger_event",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Falling rental rates on current-gen parts are the earliest sign of overcapacity."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Front-end policy anchors the long-end yield curve."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Risk-free base of the discount rate applied to long-dated AI infrastructure cash flows."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_consumer_spending",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "30y mortgage rates price off the 10y UST plus a spread; higher long-end yields raise mortgage and consumer-credit costs, squeezing household discretionary cash flow -- the mortgage-rate channel into this graph, distinct from the corporate cost-of-capital channel above."
+    },
+    {
+      "from": "us_consumer_spending",
+      "to": "consumer_ai_revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Consumer AI subscriptions and paid agent products (e.g. Meta's Muse, launched 09-08, whose early-adoption reports drove the 09-21/22 chip and memory rally) draw on discretionary household spending capacity; low confidence because promotional/introductory pricing (see consumer_ai_promotional_discounting) currently dampens the link between headline adoption and realised revenue."
+    },
+    {
+      "from": "corporate_credit_spreads_ai",
+      "to": "cost_of_capital",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Credit spread is added on top of the risk-free rate for the debt-funded spenders."
+    },
+    {
+      "from": "corporate_credit_spreads_ai",
+      "to": "financing_deal_failure",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Wider spreads raise the odds a deal is pulled or reprices."
+    },
+    {
+      "from": "financing_deal_failure",
+      "to": "bubble_trigger_event",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A failed financing shows the marginal lender has stopped funding the cycle."
+    },
+    {
+      "from": "dotcom_1999_benchmark",
+      "to": "shiller_cape",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Sets the historical peak band the current CAPE is judged against."
+    },
+    {
+      "from": "dotcom_1999_benchmark",
+      "to": "round_trip_revenue_share",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "1999-2000 vendor-financed telecom equipment is the reference case for circular demand."
+    },
+    {
+      "from": "dotcom_1999_benchmark",
+      "to": "ai_capex_gdp_contribution",
+      "relation": "calibrates",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "Sets the reference share of growth from a single investment boom."
+    },
+    {
+      "from": "shiller_cape",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A high starting valuation leaves little margin for an earnings disappointment."
+    },
+    {
+      "from": "shiller_cape",
+      "to": "excess_cape_yield",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher CAPE means a lower earnings yield."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "excess_cape_yield",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher real bond yields shrink the equity cushion over bonds."
+    },
+    {
+      "from": "excess_cape_yield",
+      "to": "bubble_fragility",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A positive cushion is the main argument that valuation is stretched but not dot-com extreme."
+    },
+    {
+      "from": "ai_investor_sentiment",
+      "to": "ai_equity_multiple_premium",
+      "relation": "overheats",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Narrative momentum pushes AI multiples ahead of the earnings they capitalise."
+    },
+    {
+      "from": "equity_index_ai_concentration",
+      "to": "ai_equity_multiple_premium",
+      "relation": "crowds",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Passive and benchmark flows concentrate into the same few names."
+    },
+    {
+      "from": "vendor_capital_return",
+      "to": "ai_equity_multiple_premium",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A standing repurchase authorisation is a price-insensitive bid under the complex's largest weight, absorbing selling that would otherwise compress the multiple. It is discretionary, so it is a buffer that can be withdrawn exactly when it is most needed -- which is why it supports the premium without reducing bubble_fragility."
+    },
+    {
+      "from": "ai_equity_multiple_premium",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A wide premium means the equity funding channel reprices sharply on a miss."
+    },
+    {
+      "from": "ai_equity_drawdown",
+      "to": "ai_equity_multiple_premium",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A price fall compresses the forward-P/E premium over the broad market, which lowers bubble_fragility through that node. It compresses only if prices fall faster than estimates: on peak-cycle earnings (memory, GPUs) the forward P/E drops with the price while the earnings base is the risk, so a low P/E is not proof the risk went."
+    },
+    {
+      "from": "ai_equity_drawdown",
+      "to": "corporate_credit_spreads_ai",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Falling collateral and equity cushions widen the spread on AI-issuer debt through margin calls, forced de-grossing and a smaller equity buffer under the lenders. This is the channel that decides whether a drawdown stays an equity event or becomes a financing one."
+    },
+    {
+      "from": "ai_equity_drawdown",
+      "to": "ai_investor_sentiment",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A deep fall in the complex lowers risk appetite, which closes the equity window and reverses capex_announcement_reflexivity in the parent graph."
+    },
+    {
+      "from": "ai_capex_gdp_contribution",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "When a boom carries measured GDP growth, its reversal is macro-relevant."
+    },
+    {
+      "from": "equity_index_ai_concentration",
+      "to": "bubble_fragility",
+      "relation": "crowds",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Index-level exposure widens the reach of an AI drawdown."
+    },
+    {
+      "from": "nvidia_datacenter_revenue",
+      "to": "capex_guidance_cut",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Strong supplier backlog is evidence that customers are not cutting plans."
+    },
+    {
+      "from": "capex_guidance_cut",
+      "to": "bubble_trigger_event",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A guide-down from a major spender re-anchors the whole supply chain."
+    },
+    {
+      "from": "bubble_trigger_event",
+      "to": "disorderly_repricing",
+      "relation": "collapses_to",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A catalyst on a fragile base resets valuations and funding terms discontinuously."
+    },
+    {
+      "from": "bubble_fragility",
+      "to": "disorderly_repricing",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Fragility sets how large a repricing a given trigger produces."
+    },
+    {
+      "from": "ai_capex_digestion_risk",
+      "to": "orderly_digestion",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A pause in ordering is the mild path when fragility is low."
+    },
+    {
+      "from": "bubble_fragility",
+      "to": "orderly_digestion",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A fragile system cannot absorb a pause without financing stress."
+    },
+    {
+      "from": "bubble_fragility",
+      "to": "ai_bubble_verdict",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The verdict is the read of accumulated fragility across the five tests."
+    },
+    {
+      "from": "ai_bubble_verdict",
+      "to": "disorderly_repricing",
+      "relation": "exposes",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A bubble reading widens the vulnerability; a trigger still has to fire."
+    },
+    {
+      "from": "ai_bubble_verdict",
+      "to": "ai_capex_bubble_risk",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "This graph decomposes the parent node into testable indicators."
+    },
+    {
+      "from": "open_source_model_parity",
+      "to": "us_lab_pricing_power",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Near-frontier quality at low cost removes the quality premium that supports US list prices."
+    },
+    {
+      "from": "open_weight_price_gap",
+      "to": "us_lab_pricing_power",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A ~10x price gap forces cuts or bundling on price-sensitive workloads."
+    },
+    {
+      "from": "model_efficiency_gains",
+      "to": "open_weight_price_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Architecture and serving efficiency (MoE, distillation) lets open-weight providers price far below US frontier APIs."
+    },
+    {
+      "from": "china_compute_decoupling",
+      "to": "open_weight_price_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Domestic compute and inference-optimised models widen the price gap; the mechanism is inferred, not measured."
+    },
+    {
+      "from": "open_weight_price_gap",
+      "to": "us_lab_price_war",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A wide gap invites price cuts from US labs defending share."
+    },
+    {
+      "from": "us_lab_pricing_power",
+      "to": "us_lab_price_war",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Strong pricing power means no need to cut."
+    },
+    {
+      "from": "us_lab_price_war",
+      "to": "token_price_deflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "List-price cuts pass directly into lower per-token prices."
+    },
+    {
+      "from": "us_lab_price_war",
+      "to": "consumer_ai_promotional_discounting",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "An API/list-price war naturally extends to consumer-facing tactics (free tiers, promo pricing) since a near-free Chinese open-weight substitute (Qwen, Kimi, GLM -- within ~36 Elo of frontier per open_source_model_parity) undercuts subscription products, not just API pricing; the ~10x open_weight_price_gap pressures US labs to subsidise consumer adoption rather than hold headline subscription prices."
+    },
+    {
+      "from": "us_lab_price_war",
+      "to": "lab_revenue_growth",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Lower unit prices cut revenue per token unless volume growth outruns the decline."
+    },
+    {
+      "from": "open_source_model_parity",
+      "to": "lab_revenue_growth",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Workloads migrate to cheaper open-weight models, taking share from lab APIs."
+    },
+    {
+      "from": "us_lab_pricing_power",
+      "to": "lab_revenue_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Holding price lifts revenue per unit of compute sold."
+    },
+    {
+      "from": "jevons_demand_response",
+      "to": "lab_revenue_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Lower prices expanding usage can offset unit-price deflation in lab revenue."
+    },
+    {
+      "from": "chinese_model_usage_restrictions",
+      "to": "us_lab_pricing_power",
+      "relation": "shields",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Limits on Chinese-origin models in US enterprise and government keep some demand captive."
+    },
+    {
+      "from": "enterprise_onprem_ai_capex",
+      "to": "datacenter_utilization_rate",
+      "relation": "cushions",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Self-hosted open-weight deployments buy accelerators independent of lab revenue, absorbing capacity if API demand slows."
+    },
+    {
+      "from": "china_compute_decoupling",
+      "to": "nvidia_datacenter_revenue",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Domestic accelerators substitute for Nvidia in a large addressable market."
+    },
+    {
+      "from": "scaling_law_returns",
+      "to": "bubble_fragility",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "If bigger training runs still buy capability steps, large training budgets remain justified despite cheap followers."
+    },
+    {
+      "from": "frontier_guardrail_restrictions",
+      "to": "us_lab_pricing_power",
+      "relation": "erodes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Refusals on legitimate dual-use work push security and regulated users to self-hosted open weights, removing captive demand."
+    },
+    {
+      "from": "frontier_guardrail_restrictions",
+      "to": "enterprise_onprem_ai_capex",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Data-control and no-refusal use cases are met by self-hosting open weights on owned accelerators."
+    },
+    {
+      "from": "frontier_guardrail_restrictions",
+      "to": "chinese_model_usage_restrictions",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Cases where guardrails leave defenders worse off than attackers weaken the practical force of restrictions on Chinese models; inferred."
+    },
+    {
+      "from": "ai_agent_safety_incident",
+      "to": "frontier_guardrail_restrictions",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Labs tighten filters and usage policies after an incident, widening the set of refused requests."
+    },
+    {
+      "from": "ai_agent_safety_incident",
+      "to": "frontier_agent_regulation_risk",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A first documented autonomous intrusion by a lab's own agents strengthens the case for binding rules."
+    },
+    {
+      "from": "frontier_agent_regulation_risk",
+      "to": "ai_agent_deployment",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Rules or liability slow enterprise agent rollout, a key driver of inference demand and lab revenue."
+    },
+    {
+      "from": "datacenter_power_demand",
+      "to": "power_supply_constraint",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Load growth outrunning firm supply widens the gap."
+    },
+    {
+      "from": "power_supply_constraint",
+      "to": "datacenter_utilization_rate",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Capacity that cannot be energised earns nothing; delayed energisation leaves installed accelerators or shells idle."
+    },
+    {
+      "from": "power_supply_constraint",
+      "to": "external_funding_share_of_capex",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A longer lag between capex spend and revenue is carried on debt, lifting the externally funded share."
+    },
+    {
+      "from": "power_supply_constraint",
+      "to": "gpu_rental_price",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Scarce energised capacity props up rental prices, which can mask financing fragility behind a no-overcapacity signal."
+    },
+    {
+      "from": "ai_agent_safety_incident",
+      "to": "frontier_release_restraint",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Labs tie release decisions to sandbox-escape and authorisation incidents; OpenAI explicitly linked the Astra delay to the July breach and the 09-20 DNS escape."
+    },
+    {
+      "from": "frontier_agent_regulation_risk",
+      "to": "frontier_release_restraint",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Credible prospect of binding rules (Australia's response, sovereign scrutiny) makes labs pre-emptively hold back releases; inferred, not stated by any lab."
+    },
+    {
+      "from": "frontier_release_restraint",
+      "to": "lab_revenue_growth",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A withheld next model delays the capability step that agentic and enterprise revenue growth depends on; current models keep selling, so the effect lands on the growth ramp, not today's run-rate."
+    },
+    {
+      "from": "frontier_release_restraint",
+      "to": "us_lab_pricing_power",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "If the frontier stalls while open-weight models keep closing the gap, the quality premium behind US list prices narrows; inferred."
+    },
+    {
+      "from": "frontier_release_restraint",
+      "to": "ai_investor_sentiment",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Investors reading a release stall as slower capability progress reprice AI equity multiples and IPO windows; no direct market evidence isolated yet."
+    },
+    {
+      "from": "power_supply_constraint",
+      "to": "time_to_power_gap",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The gap between a finished shell and its energisation is the measurable read of the constraint; owner graph measures it in finished-but-unenergised MW."
+    },
+    {
+      "from": "time_to_power_gap",
+      "to": "capex_revenue_coverage",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Capex on shells waiting for power earns nothing until energised, so the revenue earned per dollar of committed capex falls."
+    },
+    {
+      "from": "time_to_power_gap",
+      "to": "external_funding_share_of_capex",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The idle interval between spend and first revenue is carried on debt rather than operating cash flow."
+    },
+    {
+      "from": "nuclear_ppas",
+      "to": "capex_revenue_coverage",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Long-tenor, premium-priced nuclear offtakes (new MW mostly 2028+, uprates 2030-32) add committed cost years before the AI revenue they enable; inferred, not measured."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "ai_hardware_defensive_rotation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher risk-free yields raise the discount rate on long-duration AI-hardware earnings and the carry on debt-funded builders, so money moves to defensive cash-flow sectors; the Oct 2026 episode paired a 5.19% 10y with a hot CPI."
+    },
+    {
+      "from": "equity_index_ai_concentration",
+      "to": "ai_hardware_defensive_rotation",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Heavy AI weight makes the cap-weighted index fall faster than the equal-weight one when AI names sell, so the rotation shows up as a headline index drop and a cap-weight vs equal-weight gap."
+    },
+    {
+      "from": "ai_hardware_defensive_rotation",
+      "to": "ai_equity_multiple_premium",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Selling in AI-exposed equities against the broad market compresses their forward P/E premium."
+    },
+    {
+      "from": "ai_hardware_defensive_rotation",
+      "to": "bubble_trigger_event",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A rotation alone is positioning, not a trigger: it flags that the market may be re-underwriting the buildout, and counts only if a demand tell or financing_deal_failure follows. Rates-driven rotations with demand intact (Oct 2026: no capex cuts or GPU rental breaks reported) read as a financing question, not a demand one."
+    },
+    {
+      "from": "ai_hardware_defensive_rotation",
+      "to": "ai_trade_rotation",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A global sell-off in AI hardware hits Taiwan and Korea first, so EM money does not rotate toward AI-hardware markets; whether it lands in India instead is not shown (10-15 data covers only Asia/Europe chips, not Nifty or FII flows)."
+    },
+    {
+      "from": "ai_counterparty_cds",
+      "to": "counterparty_creditworthiness",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Dearer protection on Oracle or CoreWeave is the market pricing lower odds that they pay their leases and debt."
+    },
+    {
+      "from": "ai_counterparty_cds",
+      "to": "corporate_credit_spreads_ai",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Single-name CDS trades daily and leads the cash-bond spread for the same issuers, so it is the earliest read on the sector spread's weakest tier."
+    },
+    {
+      "from": "ai_counterparty_cds",
+      "to": "financing_deal_failure",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Lenders and SPV buyers hedge with CDS; costlier protection makes the next bond, loan or lease-backed deal for that issuer harder to place or forces a wider price."
+    },
+    {
+      "from": "ai_counterparty_cds",
+      "to": "ai_credit_stress_breadth",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Counterparty stress can spread to the hyperscalers through shared leases and backlog, but only with a lag and only if a default or restructuring becomes likely; counterparty CDS widening on its own is not breadth."
+    },
+    {
+      "from": "hyperscaler_cds_basket",
+      "to": "ai_credit_stress_breadth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Breadth is defined by whether the hyperscaler tier widens along with the counterparty tier."
+    },
+    {
+      "from": "hyperscaler_cds_basket",
+      "to": "corporate_credit_spreads_ai",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The investment-grade core of AI issuance; a wider basket moves the sector spread across most of the debt outstanding."
+    },
+    {
+      "from": "circular_ai_financing",
+      "to": "ai_credit_stress_breadth",
+      "relation": "exposes",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Equity stakes, vendor financing and take-or-pay leases tie hyperscaler and vendor balance sheets to the counterparty tier, which gives a counterparty default a path into the basket."
+    },
+    {
+      "from": "top_counterparty_backlog_share",
+      "to": "ai_credit_stress_breadth",
+      "relation": "exposes",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "When one offtaker is a large share of a supplier's backlog (OpenAI in Oracle's RPO), the offtaker's credit becomes the supplier's."
+    },
+    {
+      "from": "ai_credit_stress_breadth",
+      "to": "bubble_fragility",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Stress that reaches the self-funding tier removes the buffer that would otherwise absorb a counterparty failure."
+    },
+    {
+      "from": "ai_credit_stress_breadth",
+      "to": "disorderly_repricing",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Broad credit stress turns a trigger into a repricing of the whole funding stack; contained stress leaves the hyperscalers able to fund through a counterparty loss."
+    },
+    {
+      "from": "ai_credit_stress_breadth",
+      "to": "orderly_digestion",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A contained counterparty shakeout is compatible with a digestion pause; a broad one is not."
+    },
+    {
+      "from": "datacenter_siting_restrictions",
+      "to": "bubble_trigger_event",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A binding siting block forces the market to re-underwrite the 2027-28 build schedule, and the supplier and neocloud backlogs priced on it, whatever end-user revenue does."
+    }
+  ]
+}

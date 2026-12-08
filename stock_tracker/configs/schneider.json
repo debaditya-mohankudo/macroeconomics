@@ -1,0 +1,80 @@
+{
+  "slug": "schneider",
+  "display_name": "Schneider Electric Infrastructure",
+  "yf_ticker": "SCHNEIDER.NS",
+"exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=SCHNEIDER",
+  "bse_scrip_code": "534139",
+  "db_path": "~/project-companion/data/schneider.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "distribution_watch",
+  "news_queries": [
+    "Schneider Electric Infrastructure news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Schneider Electric Infrastructure block deal OR bulk deal",
+    "Schneider Electric Infrastructure promoter stake OR pledge",
+    "Schneider Electric Infrastructure order win OR data center OR semiconductor",
+    "Schneider Electric Infrastructure governance OR SEBI OR related party"
+  ],
+  "watch_level": 1066,
+  "watch_level_label": "60-day swing low prior to the Aug 2026 rally leg (last consolidation floor before this earnings-crash leg); confluent with the 0.5 fib retracement (Rs1059.92, within 0.6%) of the full Rs571.85->Rs1548 rally -- two independent methods landing in the same ~Rs1060 zone makes a break of this level a stronger signal than watch_level alone. Secondary waypoint: a manually-computed 63-day VPOC sits at Rs1100.99 (poc_share 9%, Low conviction) en route to the Rs1060 confluence zone -- watch for a pause/reaction here over the next few sessions, but it is not part of the confluence itself (context only, not standalone-alertable).",
+  "invalidation_trigger": "Weekly close below 1066 on volume > 2x 20-week avg (Sign of Weakness confirming distribution) [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "baseline_date": "2026-08-18",
+  "baseline_notes": "Feb 2025-Aug 2026: strong markup from ~Rs579 (52w low) to an ATH of Rs1548, driven by record order intake/backlog (data center + semiconductor demand). On 2026-08-17, Q1 FY27 results showed a heavy PAT miss on margin compression despite a revenue beat and record order intake -- see results_history for figures. Stock fell ~11.5% on heavy volume, now below 20DMA/50DMA but still well above 200DMA. Not yet confirmed distribution -- an extended, expensive stock taking a violent earnings-driven hit on heavy volume is the classic setup this thesis_mode watches; needs confirmation (a break of the prior swing-low floor on heavy volume) or invalidation (reclaiming the 50DMA area with improving delivery %) before the read is settled either way. Surveillance check: not under ASM (exited Jun 2023) or GSM, trades in normal EQ series (not Call Auction Session) -- no circuit-band distortion to account for in reading volume/price signals, unlike THANGAMAYL's ASM-adapted timeframe logic. Sector-wide margin context (see sector_context below): the harsh reaction is a valuation unwind amplified by sector-wide copper margin pressure, not evidence of company-specific mismanagement -- doesn't change the distribution_watch thesis mechanics (still watching the Rs1066 confluence), but supports treating margin recovery pace (Q2-Q4 FY27 guidance) as sector-linked, not Schneider-idiosyncratic.",
+  "results_history": [
+    {
+      "period": "Q1 FY27",
+      "result_date": "2026-08-17",
+      "filing_board_approved": "2026-08-14",
+      "source": "BSE scrip 534139 filing, 2026-08-19 pull",
+      "revenue_cr": 651.4,
+      "revenue_yoy_pct": 4.8,
+      "ebitda_cr": 41,
+      "ebitda_yoy_pct": -44.4,
+      "ebitda_margin_pct": 6.3,
+      "ebitda_margin_bps_yoy": -550,
+      "pat_cr": 12.4,
+      "pat_prior_year_cr": 41.2,
+      "pat_yoy_pct": -69.9,
+      "order_intake_cr": 915,
+      "order_intake_yoy_pct": 0.5,
+      "order_intake_note": "record in absolute terms though flat YoY",
+      "backlog_cr": 2169,
+      "backlog_yoy_pct": 32.7,
+      "stock_reaction_pct": -11.5,
+      "volume": 2282209,
+      "volume_vs_20d_avg_multiple": 5.8,
+      "pre_results_pe_ttm": "117-142x, up from ~70x end-2025",
+      "margin_pressure_cause": "input costs (copper), FX, legacy fixed-price contract execution lag"
+    }
+  ],
+  "sector_context": {
+    "last_updated": "2026-08-19",
+    "theme": "copper-driven margin compression across capital goods / electricals, not Schneider-specific",
+    "copper_drivers": [
+      "price went from <$9,000/tonne (early 2025) to >$13,000/tonne (Jan 2026), ~45% spike",
+      "structural supply deficit -- JPMorgan est. 330,000-ton 2026 shortfall",
+      "falling ore grades; Chile/Codelco output down ~28% since 2020",
+      "US 50% copper import tariff pulling metal into American channels",
+      "AI-datacenter/EV/grid-buildout demand competing for the same copper driving Schneider's own order book"
+    ],
+    "peer_comparison": [
+      {"company": "Schneider Electric Infra", "pre_results_pe_ttm": "117-142x", "pat_yoy_pct": -69.9, "stock_reaction_pct": -11.5},
+      {"company": "Orient Electric", "pre_results_pe_ttm": "40-47x", "pat_yoy_pct": 79.7, "revenue_yoy_pct": 23.5, "stock_reaction_pct": -4.6, "note": "fell despite profit growth, on margin-compression concerns"},
+      {"company": "Quality Power Electrical Equip.", "pre_results_pe_ttm": "47-68x", "pat_yoy_pct": 36, "stock_reaction_pct": null, "note": "accelerating profit, spared a selloff"}
+    ],
+    "read": "reaction severity scales with pre-results valuation, not just the size of the margin miss -- Schneider's richer multiple (117-142x vs peers' 40-68x) amplified an otherwise sector-wide margin story into an outsized single-stock drawdown"
+  },
+  "accumulation_trigger": {
+    "status": "not_yet_applicable",
+    "why_not_yet": "The Aug 17 crash is a single session so far -- no floor has formed yet, nothing in the sequence below has occurred. This field exists so future runs know what to watch for once a floor starts forming.",
+    "sequence_required": [
+      "1. Price stops making new lows for multiple weeks post-crash, with volume contracting toward normal levels",
+      "2. Secondary Test (ST) -- a retest of the crash low on materially lower volume",
+      "3. Spring (optional) -- a brief false breakdown below the ST low that quickly reclaims it",
+      "4. Sign of Strength (SOS) -- a strong rally on expanding volume back above pre-crash resistance (~1350-1400)",
+      "5. Last Point of Support (LPS) -- a pullback after the SOS holding well above the Spring/ST low, on light volume"
+    ],
+    "update_instructions": "Do not backfill this field with guessed levels -- only log what has actually printed on the chart."
+  }
+}

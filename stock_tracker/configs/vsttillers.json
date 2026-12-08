@@ -1,0 +1,45 @@
+{
+  "slug": "vsttillers",
+  "display_name": "VST Tillers Tractors",
+  "yf_ticker": "VSTTILLERS.NS",
+"exchange": "NSE",
+  "fno": false,
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=VSTTILLERS",
+  "bse_scrip_code": "531266",
+  "db_path": "~/project-companion/data/vsttillers.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "sector": {
+    "name": "Farm Equipment / Tractors",
+    "cyclicality": "cyclical",
+    "peer_tickers": ["ESCORTS.NS", "SWARAJENG.NS", "M&M.NS"],
+    "benchmark_ticker": "AUTOBEES.NS",
+    "cap_tier": "small",
+    "cap_tier_benchmark_ticker": "NIFTYSMLCAP250.NS"
+  },
+  "management": {
+    "promoter_group": "Surendra/Ravindra family (Arun Vellore Surendra, V T Ravindra, and related family members)",
+    "track_record": "Long-standing promoter-family-run small-cap; ~55.5% promoter holding. Promoter V.K. Surendra (holder of 22.38% stake) passed away 2026-01-28, with the stake transmitted off-market to family (S Mahalakshmi acquired 3.07% via transmission, disclosed 2026-08-04). Company confirmed no promoter share encumbrance for FY26. No SEBI action or governance controversy found on record.",
+    "governance_flags": [
+      "Promoter succession event: V.K. Surendra (22.38% stake) died 2026-01-28, holding transmitted to family members off-market -- watch for any consolidation/discord in the promoter group post-succession, though no dispute reported as of 2026-08-25."
+    ],
+    "last_reviewed": "2026-08-25"
+  },
+  "news_queries": [
+    "VST Tillers Tractors news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "VST Tillers Tractors block deal OR bulk deal",
+    "VST Tillers Tractors promoter stake OR transmission OR succession",
+    "VST Tillers Tractors quarterly results OR earnings",
+    "tractor industry sector outlook India 2026 rural demand monsoon",
+    "VST Tillers Tractors SEBI OR governance OR related party"
+  ],
+  "watch_level": null,
+  "watch_level_label": null,
+  "invalidation_trigger": "Weekly close below the current Wyckoff SC/support level (dynamic -- re-derived each run from wyckoff_state.support_level) on volume > 2x avg would signal the decline is resuming rather than bottoming [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "price_alert_threshold": 3.0,
+  "volume_spike_multiple": 2.0,
+  "baseline_date": "2026-08-25",
+  "baseline_notes": "ATH ~6374 (2025-12-29) -> current ~4435, a ~30% drawdown over ~8 months. Prior Wyckoff read was a confirmed Distribution-E (markdown) that resolved 2026-02-17. Since mid-May 2026 price has ranged roughly 4275-4850 for ~3.5 months -- analyzer now reads this as Accumulation-A (Stopping the Downtrend, AR confirmed), score 35/100, confidence 65. Support 4418 (2026-08-06), resistance 4709 (2026-08-14). Current price 4435 sits near support, inside the range. Earliest possible accumulation stage only -- no ST, Spring, SOS, or LPS yet. Needs: a Secondary Test holding near the range low on lower volume, then a Spring (false break below support that quickly reclaims) or a break above 4709 (AR high) on expanding volume as SOS, then an LPS pullback as the real entry trigger.",
+  "decline_context_hint": "Breakdown traces to Q4 FY26 PAT -79% YoY (headline scare, reported mid-May 2026, ~when the decline started) but was mostly a Rs33.74Cr investment fair-value loss -- adjusted PAT excl. that was actually +36% YoY. Plus July 2026 sales -9.6-10% YoY, power-tiller-specific (tractor volume +12.5% FY26). Hint: may be more headline/segment-specific than core-business deterioration -- recheck against Q2 FY27 results and monthly sales prints.",
+  "liquidity_hint": "2026-08-25: broker-reported avg participants trading over last few days <100, no buying today (unverified against NSE data -- NO. OF TRADES in the delivery archive runs in the thousands, a different metric). Daily volume itself is thin (mostly 3k-9k shares, only spiking to 30-50k on the Aug-06/13/14 events) -- real illiquidity/slippage risk for entries/exits at this size, and low participation makes single-day price moves less informative."
+}

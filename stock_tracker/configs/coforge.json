@@ -1,0 +1,39 @@
+{
+  "slug": "coforge",
+  "display_name": "Coforge Limited",
+  "yf_ticker": "COFORGE.NS",
+"exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=COFORGE",
+  "bse_scrip_code": "532541",
+  "db_path": "~/project-companion/data/coforge.db",
+  "wyckoff_period": "1y",
+  "thesis_mode": "accumulation_watch",
+  "fno": true,
+  "sector": {
+    "name": "IT Services (Mid-cap/Engineering-AI)",
+    "cyclicality": "cyclical",
+    "peer_tickers": ["PERSISTENT.NS", "MPHASIS.NS", "LTIM.NS"],
+    "benchmark_ticker": "^CNXIT",
+    "cap_tier": "mid",
+    "cap_tier_benchmark_ticker": "NIFTYMIDCAP150.NS"
+  },
+  "management": {
+    "promoter_group": "None -- 0% promoter holding. Formerly backed by Baring Private Equity Asia (BPEA, now EQT), which fully exited by August 2023; company is now widely held with a dispersed institutional base (DII ~42-54%, FII ~24-35% per Trendlyne, no controlling shareholder).",
+    "track_record": "No promoter/controlling-shareholder governance history to track -- public-market-standard governance. Formerly NIIT Technologies, rebranded Coforge post-BPEA acquisition. No SEBI action or governance controversy found as of this baseline (2026-08-09).",
+    "governance_flags": [],
+    "last_reviewed": "2026-08-09"
+  },
+  "news_queries": [
+    "Coforge news site:economictimes.com OR site:moneycontrol.com OR site:bseindia.com",
+    "Coforge block deal OR bulk deal",
+    "Coforge Encora integration OR synergy update",
+    "Coforge deal win OR order book 2026",
+    "IT services sector outlook India US demand 2026",
+    "Coforge SEBI OR related party OR governance"
+  ],
+  "watch_level": 1560.08,
+  "watch_level_label": "2026-07-28 earnings-gap day low (Q1 FY27 results + Encora M&A catalyst) -- the low of the day the stock gapped up ~10%",
+  "invalidation_trigger": "Weekly close below the current Wyckoff SC/support level on volume > 2x avg -- support level is dynamic, re-derived each run from wyckoff_state.support_level. Secondary manual watch: a weekly close below 1560.08 would fully close the 2026-07-28 earnings gap and cast doubt on the breakout holding. [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
+  "baseline_date": "2026-08-07",
+  "baseline_notes": "First run (2026-08-09, a Sunday -- markets closed, no live fetch performed; 2026-08-07 Friday is the last real trading day and is what's recorded here: close 1776.00, 52w range 1003.45-1975.81, so price sits ~10% below its 52w high and ~77% above its 52w low -- elevated, but the elevation is fundamentally driven, not pure technical froth (see below), which is why this is framed accumulation_watch rather than triggering the standing 'avoid cyclicals near peak' distribution caution outright. Stock traded 1350-1550 for ~2 months (May-July 2026), then gapped up ~10% on 2026-07-28 (open 1562, close 1678, vol 5.3x avg) on Q1 FY27 results: revenue Rs5,528Cr (+49% YoY, partly Encora-driven), PAT Rs519Cr (+110% YoY), EBITDA margin 20.3% (+280bps YoY), plus a $158M 5yr UK deal win (announced 2026-07-24) and order book $2.23B (+44% YoY). This followed the ~$2.35B Encora acquisition (closed May 2026), a transformational deal expected to add ~$2B of AI/engineering/data/cloud revenue in FY27. Price continued to ~1780 over the following week and has consolidated 1717-1814 since (as of 2026-08-07). No promoter overhang to monitor (0% promoter holding, BPEA/EQT fully exited 2023) -- unusual among tracked configs, most of which watch promoter-stake/pledge news; Coforge's governance risk surface is smaller by construction. Wyckoff analyzer (1y window) gives a genuinely mixed read worth treating skeptically until confirmed on a live re-run: it flags SC 2025-12-29 (low=1625.67, 4.8x vol), PS 2025-09-29, AR 2026-02-03 (high=1750.89), and a Spring on 2026-07-28 (low=1560.08, 4.0% break, recovery in 4 bars) -- an accumulation-style sequence -- but its headline verdict is 'DISTRIBUTION B -- Phase B Distribution Buildup (Early), risk score 40/100 moderate', with the accumulation Phase C/Spring read explicitly flagged by the tool itself as a 'superseded structure... history, not live risk'. Given the fundamental strength behind the July rally (real earnings beat + M&A, not just technical momentum) and clean shareholding, accumulation_watch was chosen for this baseline, but the analyzer's own distribution-risk flag means the next run should re-check this read carefully rather than assume it always favors the bullish case. No SOS or LPS confirmed yet -- this is an early-stage read. Analyst consensus and target-price figures found during initial research were inconsistent/implausible (a '2026 consensus target of Rs8,000-9,500' against a Rs1,776 stock is clearly bad data) and were not recorded here -- Step 5b-ii should fetch a clean analyst_forecasts row on the next real run rather than trust that initial search."
+}

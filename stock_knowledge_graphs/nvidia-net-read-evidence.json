@@ -1,0 +1,100 @@
+{
+  "_note": "Snapshot mapping of nvidia-growth-prospects-domain.json watch_next to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "as_of": "2026-09-26",
+  "source": "watch_next (updated 2026-09-26) of nvidia-growth-prospects-domain.json, config.knowledge_graph for stock_tracker/configs/nvda.json. No new NVDA earnings print since Q2 FY2027; Q3 FY2027 (~mid-Nov 2026) not yet reflected.",
+  "evidence": {
+    "nvidia_datacenter_revenue": {
+      "state": 1,
+      "why": "$89.0B in Q2 FY2027, +117% YoY, supply-constrained -- unchanged since 09-08, the demand signal has not rolled over"
+    },
+    "supply_constraint": {
+      "state": 1,
+      "why": "Management said it could have shipped ~2x if not supply-limited; unmet demand is a forward revenue cushion, unchanged"
+    },
+    "blackwell_rubin_roadmap_cadence": {
+      "state": 1,
+      "why": "Blackwell Ultra shipping in volume, Rubin guided into 2027, no reported slippage this round"
+    },
+    "guidance_credibility": {
+      "state": 1,
+      "why": "A long run of beat-and-raise quarters; the $108B Q3 guide is the credibility anchor, unchanged"
+    },
+    "free_cash_flow": {
+      "state": 1,
+      "why": ">$60B/yr run-rate, net cash balance sheet, funding a large buyback"
+    },
+    "china_market_access": {
+      "state": 0,
+      "why": "Flipped from the 09-08 read: H200 licences exist for ~10 Chinese firms but Beijing has not cleared imports -- reportedly zero units actually shipped to China as of Aug-Sep 2026. Licensed but stalled, not realised upside anymore"
+    },
+    "earnings_surprise": {
+      "state": 1,
+      "why": "Q2 FY2027 was a record beat (revenue $96.2B +106% YoY, datacenter $89.0B +117% YoY); still the most recent print, unchanged"
+    },
+    "gross_margin": {
+      "state": 0,
+      "why": "Still guided down to ~74% Q3, flagged to trough near 71-72%; no new print to confirm or refute, unchanged"
+    },
+    "custom_silicon_substitution": {
+      "state": 1,
+      "why": "Intensifying: ASIC AI-server share tracking ~27.8% of 2026 (+44.6% YoY), Broadcom guiding $100B+ 2027 AI revenue off a $73B backlog, and Anthropic disclosed a large TPU scale-up (1GW 2026 -> 5GW 2027 -> 10GW 2028) -- the first frontier lab, not just a hyperscaler, visibly diversifying off Nvidia"
+    },
+    "circular_ai_financing": {
+      "state": 1,
+      "why": "Unchanged since 09-08: reported OpenAI backstop talks, CoreWeave/xAI stakes"
+    },
+    "customer_concentration_risk": {
+      "state": 1,
+      "why": "Unchanged: a handful of hyperscalers plus OpenAI and a few neoclouds are most of datacenter revenue"
+    },
+    "price_momentum": {
+      "state": 0,
+      "why": "Rejected at $230 on 09-25, close $224.96 (from ~$227.38 09-22) -- relative lag vs AMD (+2.4% 09-25) and MU (~+279% YTD) widening, not extended; stays LOW"
+    },
+    "analyst_consensus": {
+      "state": 1,
+      "why": "Average target drifted UP to ~$320-330 (58 analysts, Strong Buy/Buy) from ~$300-325 on 09-08, even as price stayed flat -- implied Street upside widened, the opposite direction from AMD where price is above both cited consensus targets"
+    }
+  },
+  "skipped": {
+    "data_center_revenue": "derived node -- left for BP to infer",
+    "compute_gpu_revenue": "not freshly pulled this run -- left for BP to infer",
+    "networking_revenue": "not freshly pulled this run -- left for BP to infer",
+    "gaming_revenue": "not freshly pulled this run -- left for BP to infer",
+    "pro_viz_auto_revenue": "not freshly pulled this run -- left for BP to infer",
+    "revenue": "derived node -- left for BP to infer",
+    "ai_compute_demand": "background macro node -- left for BP to infer",
+    "hyperscaler_capex": "big-five 2026 capex guide referenced in meta but not repulled fresh -- left for BP to infer",
+    "sovereign_ai_spend": "not freshly pulled this run -- left for BP to infer",
+    "neocloud_offtake": "not freshly pulled this run -- left for BP to infer",
+    "inference_demand_shift": "not freshly pulled this run -- left for BP to infer",
+    "cowos_advanced_packaging": "background supply-chain node -- left for BP to infer",
+    "hbm_supply": "background supply-chain node -- left for BP to infer",
+    "leading_edge_foundry_capacity": "background supply-chain node -- left for BP to infer",
+    "shippable_volume": "derived node -- left for BP to infer",
+    "average_selling_price": "not freshly pulled this run -- left for BP to infer",
+    "cuda_software_moat": "structural, not re-assessed this run -- left for BP to infer",
+    "networking_attach": "not freshly pulled this run -- left for BP to infer",
+    "pricing_power": "derived node -- left for BP to infer",
+    "custom_silicon_share": "background aggregate node -- left for BP to infer",
+    "amd_competition": "secondary to custom_silicon_substitution this run -- left for BP to infer",
+    "full_rack_systems_mix": "not freshly pulled this run -- left for BP to infer",
+    "opex_growth": "not freshly pulled this run -- left for BP to infer",
+    "operating_margin": "derived earnings node -- left for BP to infer",
+    "net_income": "derived earnings node -- left for BP to infer",
+    "non_gaap_eps": "not freshly pulled this run -- left for BP to infer",
+    "buyback_activity": "not freshly pulled this run -- left for BP to infer",
+    "nvidia_customer_investments": "not freshly pulled this run -- left for BP to infer",
+    "return_on_capital_employed": "derived node -- left for BP to infer",
+    "ai_capex_cycle_trajectory": "external_plug, not pulled this run -- left for BP to infer",
+    "ai_capex_bubble_risk": "external_plug, not pulled this run -- left for BP to infer",
+    "gpu_useful_life_assumption": "external_plug, not pulled this run -- left for BP to infer",
+    "cost_of_capital": "derived valuation node -- left for BP to infer",
+    "valuation_multiple": "derived valuation node -- left for BP to infer",
+    "earnings_power": "derived node -- left for BP to infer",
+    "jensen_leadership": "no fresh leadership news this run -- left for BP to infer",
+    "market_sentiment": "derived sentiment node -- left for BP to infer",
+    "fed_funds_rate": "external_plug, not pulled this run -- left for BP to infer",
+    "us_treasury_yields": "external_plug, not pulled this run -- left for BP to infer"
+  }
+}

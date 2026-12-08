@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "title": "Finolex Cables Ltd — growth prospects ontology graph",
+    "as_of": "2026-09-11",
+    "revision_note": "2026-09-11 initial version. Standalone per-company graph; no Indian wires-and-cables sector graph exists yet to specialise from. Terminal node: fincables_stock_price.",
+    "frame": "Same meta / relation_types / nodes / edges schema as the other stock_knowledge_graphs/ company graphs. Maps what sets the price of Finolex Cables (FINCABLES.NS / BOM:500144), India's #3-4 organised wires-and-cables maker with two structurally different segments bolted together: a large, low-volatility electrical-cables business (house wires as a housing-cycle proxy, ~10.5% margin) and a smaller, currently super-normal-margin communication-cables (optical fibre / copper telecom) business riding an AI-datacentre fibre-demand wave. Terminal node fincables_stock_price = fincables_earnings_growth x fincables_pe_multiple, net of overhangs. The central tension is communication_cable_margin_normalisation: Q1 FY27 margins of ~30% in the comms segment were inflated by consumption of older, cheaper raw-material inventory and management itself guides these down toward low-double-digits as fresh, market-priced inventory feeds through -- the market is paying a 28x P/E partly for a margin level the company says will not persist. A second axis is the promoter-group related-party structure with Finolex Industries (PVC resin maker, same Chhabria family) plus a large legacy investment portfolio (~Rs 1,570 Cr) sitting on the balance sheet, and a 2016-2023 promoter family succession dispute that resolved in Prakash Chhabria's favour (Deepak Chhabria exited the board Oct 2023) but leaves a thin governance-sentiment scar. Reuses debt_to_equity / operating_cash_flow / return_on_capital_employed from accounting-fundamentals-domain.json and the shared sentiment ids (market_sentiment, price_momentum, delivery_percentage, fno_positioning, analyst_consensus, promoter_holding) by id, per stock_knowledge_graphs/README.md. Reference material, not a live data feed; tracked in git, an update is its own commit.",
+    "seed_terms": [
+      "electrical_cables_revenue", "communication_cables_revenue", "communication_cable_margin",
+      "communication_cable_margin_normalisation", "electrical_cable_margin", "housing_construction_cycle",
+      "fiber_capacity_expansion", "ai_datacenter_fibre_demand", "copper_price_passthrough",
+      "pvc_price_linkage", "finolex_industries_related_party", "promoter_family_dispute_overhang",
+      "investment_portfolio", "finolex_jpower_jv", "dealer_distribution_network", "fmeg_diversification",
+      "conglomerate_entry_threat", "unorganised_to_organised_shift", "fincables_earnings_growth",
+      "fincables_pe_multiple", "fincables_stock_price"
+    ],
+    "how_to_read": {
+      "convention": "Every node carries a `signal` field: growth_driver (structural, earnings-side, durable), tailwind (helps now, can reverse), headwind (structural drag), overhang (standing risk that hits hard if it fires), overheat_risk (valuation ahead of fundamentals), consensus_risk (positioning / narrative crowding), context (macro / plug, no strong directional read alone). Trace the ELECTRICAL arm (housing_construction_cycle + unorganised_to_organised_shift + dealer_distribution_network -> electrical_cables_revenue -> electrical_cable_margin, stable) alongside the COMMUNICATION arm (ai_datacenter_fibre_demand + fiber_capacity_expansion -> communication_cables_revenue -> communication_cable_margin, currently inflated, gated by communication_cable_margin_normalisation as raw_material_inventory_cycle turns over) into fincables_earnings_growth -> fincables_stock_price. The RAW-MATERIAL arm (copper_price_passthrough, pvc_price_linkage via finolex_industries_related_party) sets the cost floor under both segments. The GOVERNANCE / CAPITAL-STRUCTURE arm (promoter_family_dispute_overhang, investment_portfolio, finolex_jpower_jv, promoter_holding) sits under fincables_pe_multiple alongside the ordinary sentiment nodes (analyst_consensus, overvaluation_concern, price_momentum, market_sentiment) and the COMPETITION arm (conglomerate_entry_threat from UltraTech Ultravolt / Adani, existing rivalry with polycab_kei_havells_rivalry).",
+      "growth_prospect_up": [
+        "ai_datacenter_fibre_demand is a new, structurally different demand source for communication_cables_revenue on top of the usual telecom-capex cycle, and management is doubling fiber_capacity_expansion (4M km -> 8M km by Q2 FY27, Rs 300 Cr capex) to meet it",
+        "housing_construction_cycle plus unorganised_to_organised_shift (GST formalisation) keep electrical_cables_revenue growing at a stable ~10.5% margin -- the low-volatility base of the business",
+        "dealer_distribution_network (5,000+ channel partners, 150,000+ retail touch points) is a genuine moat, reinforced by Northeast-India expansion (Guwahati, Shillong, Agartala) into under-penetrated demand",
+        "export_ramp (Rs 30 Cr -> Rs 52 Cr FY25 -> ~Rs 50 Cr in Q1 FY27 alone, 50+ countries) is a small but fast-growing incremental revenue line, partly riding the same AI-datacentre fibre demand into the US",
+        "fmeg_diversification (switches, MCBs, fans, water heaters, LED under the Finolex brand) targets Rs 500 Cr by FY28 (from ~Rs 128 Cr H1 FY25) -- optionality, not yet proven at scale",
+        "finolex_jpower_jv (49% Finolex / 51% J-Power-Sumitomo, HT/EHV cables) reported moving toward profitability in FY26 commentary -- a slow second earnings stream",
+        "investment_portfolio (~Rs 1,570 Cr, incl. Finolex Industries stake, mutual funds, treasury) is a cash cushion that can fund fiber_capacity_expansion and fmeg_diversification without leverage (debt_to_equity near zero)",
+        "pvc_price_linkage via finolex_industries_related_party gives assured, often lower-cost PVC-compound feedstock vs peers who buy PVC on the open market"
+      ],
+      "growth_prospect_down": [
+        "communication_cable_margin_normalisation is the central near-term risk: Q1 FY27's ~30% comms-segment margin was inflated by cheap legacy inventory and management itself guides it down toward low-double-digits as raw_material_inventory_cycle turns to market-priced stock -- a large share of the current earnings beat is not repeatable",
+        "overvaluation_concern: P/E ~28x, P/B ~3.9x (Sep-2026) against a consensus price target (~Rs 1,106, since revised down from ~Rs 1,159) that sits well BELOW the spot price (~Rs 1,363) -- the stock has run ahead of where sell-side models it",
+        "conglomerate_entry_threat: UltraTech's Rs 1,800 Cr Ultravolt cable venture and a reported Adani Group entry triggered a sector-wide ~9% selloff (Polycab, KEI, RR Kabel, Finolex) in late 2025/early 2026 -- large, deep-pocketed new entrants threaten pricing power in both electrical and comms cables",
+        "polycab_kei_havells_rivalry: Polycab is ~4x Finolex's revenue and aggressively expanding FMEG; Motilal Oswal (Dec-2025) explicitly prefers Polycab and KEI over Finolex -- Finolex is the smaller, less FMEG-scaled player in a consolidating field",
+        "copper_price_passthrough is not instantaneous -- copper is ~70-75% of cable cost, and the lag between procurement and finished-goods pricing creates margin volatility on rapid commodity swings in either direction",
+        "promoter_family_dispute_overhang: the 2016-2023 Chhabria family succession fight (Deepak Chhabria exited the board Oct 2023 after NCLAT rejected his appeal) is legally resolved but leaves a residual governance-sentiment discount and a promoter_holding (~35.9%) that is comparatively thin for a family-controlled Indian industrial",
+        "fmeg_diversification carries lower margins and unproven execution against entrenched Polycab / Havells / V-Guard appliance franchises -- the Rs 500 Cr FY28 target requires sustaining ~40%+ growth in a segment Finolex has no historical scale in"
+      ],
+      "reflexive_loops": [
+        "fincables_stock_price -> price_momentum -> market_sentiment -> fincables_pe_multiple -> fincables_stock_price is positive (self-reinforcing in either direction; recent +40-50% 6/12-month rally has itself been a driver of the current 28x multiple)",
+        "communication_cables_revenue -> communication_cable_margin -> fincables_earnings_growth -> fincables_stock_price -> fincables_pe_multiple is the central fragile loop: strong headline comms growth is currently earning a rich multiple, but communication_cable_margin_normalisation (already guided by management) can pull both the earnings and the multiple down together on the next few quarters' prints",
+        "conglomerate_entry_threat -> polycab_kei_havells_rivalry -> market_sentiment is a shared-fate loop across the whole listed wires-and-cables set: a single large new entrant's capacity announcement sold off Finolex alongside Polycab/KEI/RR Kabel even though Finolex's own fundamentals hadn't changed"
+      ]
+    }
+  },
+
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "corroborates": "moves together via a shared driver or independent confirmation, not direct causation — a second tell that raises confidence in a reading",
+    "erodes": "source degrades the durability, quality, return profile or market trust of the target",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "cushions": "source is a buffer or funding source that absorbs shocks to the target without being consumed by ordinary operations",
+    "threatens": "source is a new, not-yet-realised competitive force whose materialisation would degrade the target"
+  },
+
+  "nodes": [
+    { "id": "fincables_stock_price", "label": "Finolex Cables (FINCABLES.NS / BOM:500144) share price / market cap", "category": "outcome", "signal": "context", "definition": "The outcome node -- fincables_earnings_growth (the fundamental side) multiplied by fincables_pe_multiple (the sentiment / positioning side), net of Finolex-specific overhangs (communication_cable_margin_normalisation, conglomerate_entry_threat, promoter_family_dispute_overhang).", "metric": "~Rs 1,363 / market cap ~Rs 19,917 Cr / P/E ~28.3x / P/B ~3.9x (9 Sep 2026)" },
+
+    { "id": "fincables_earnings_growth", "label": "Finolex Cables earnings growth", "category": "valuation", "signal": "context", "definition": "Forward earnings growth -- the blend of electrical_cable_margin (stable) and communication_cable_margin (currently elevated, normalising) applied to growing revenue in both segments. The fundamental half of fincables_stock_price.", "metric": "Q1 FY27 PAT ~Rs 221-249 Cr (+53-59% YoY); FY26 standalone PAT Rs 622.87 Cr (+14% YoY)" },
+    { "id": "fincables_pe_multiple", "label": "Finolex Cables P/E multiple", "category": "valuation", "signal": "context", "definition": "The multiple the market pays for a rupee of Finolex earnings. The sentiment / positioning half of fincables_stock_price. Raised by ai_datacenter_fibre_demand narrative and market_sentiment; lowered by overvaluation_concern, conglomerate_entry_threat and promoter_family_dispute_overhang.", "metric": "~28.3x trailing, ~3.9x P/B (Sep-2026)" },
+
+    { "id": "electrical_cables_revenue", "label": "Electrical cables segment revenue", "category": "segment", "signal": "growth_driver", "definition": "House wires, industrial LT/HT cables and solar-application cables -- the largest, most stable revenue line. Driven by housing_construction_cycle, unorganised_to_organised_shift and dealer_distribution_network.", "metric": "Broad-based Q1 FY27 volume strength; automotive/industrial/solar ~60% growth" },
+    { "id": "electrical_cable_margin", "label": "Electrical cables segment EBITDA margin", "category": "earnings", "signal": "context", "definition": "Management-guided sustainable margin level for the electrical-cables segment. Stable relative to the communication segment.", "metric": "~10.5%" },
+    { "id": "housing_construction_cycle", "label": "Housing / real-estate construction cycle", "category": "demand", "signal": "context", "definition": "House-wire demand is a standard proxy for residential construction activity; a macro/context driver of electrical_cables_revenue, not Finolex-specific." },
+    { "id": "unorganised_to_organised_shift", "label": "Unorganised-to-organised market-share shift", "category": "demand", "signal": "tailwind", "definition": "GST formalisation and regulatory push moving wire/cable purchases from unbranded local manufacturers to organised players like Finolex, Polycab, Havells, KEI.", "metric": "Finolex ~22% share of the organised wires market" },
+    { "id": "dealer_distribution_network", "label": "Dealer / channel-partner distribution network", "category": "moat", "signal": "growth_driver", "definition": "5,000+ channel partners and 150,000+ retail touch points; the most frequently cited competitive moat in the Indian wires-and-cables sector. Reinforced by Northeast-India expansion (Guwahati, Shillong, Agartala).", "metric": "5,000+ channel partners; 150,000+ retail touch points" },
+
+    { "id": "communication_cables_revenue", "label": "Communication cables segment revenue", "category": "segment", "signal": "growth_driver", "definition": "Optical-fibre and copper telecom cables. Smaller than electrical_cables_revenue but currently the higher-margin, faster-narrative segment, driven by ai_datacenter_fibre_demand and fiber_capacity_expansion.", "metric": "Q1 FY27 volumes below prior-year comparable period even as margins ran high (mix/pricing effect)" },
+    { "id": "communication_cable_margin", "label": "Communication cables segment EBITDA margin", "category": "earnings", "signal": "overheat_risk", "definition": "Currently elevated segment margin, partly a function of consuming older, cheaper raw-material inventory rather than a sustainable structural level. Feeds fincables_earnings_growth directly and, via the narrative, fincables_pe_multiple.", "metric": "~30% in Q1 FY27, guided down toward low-double-digits" },
+    { "id": "communication_cable_margin_normalisation", "label": "Communication-cable margin normalisation", "category": "earnings", "signal": "headwind", "definition": "The management-guided process by which communication_cable_margin declines from its current inventory-inflated ~30% toward a low-double-digit sustainable level as raw_material_inventory_cycle turns over to market-priced stock. Gates how much of the current earnings beat is durable.", "metric": "Guided transition path not yet fully realised as of Q1 FY27" },
+    { "id": "raw_material_inventory_cycle", "label": "Raw-material inventory cost cycle", "category": "cost", "signal": "context", "definition": "The lag between when Finolex procures copper/PVC/optical-fibre inputs and when finished goods using that inventory are sold -- the mechanical driver of communication_cable_margin_normalisation and of electrical/comms margin volatility generally." },
+    { "id": "ai_datacenter_fibre_demand", "label": "AI-datacentre driven fibre demand", "category": "demand", "signal": "growth_driver", "definition": "A new, structurally distinct demand source for optical fibre (hyperscaler/datacentre buildout, partly export-linked to the US) layered on top of the traditional telecom-capex cycle. The narrative driver behind fiber_capacity_expansion and part of the current fincables_pe_multiple re-rating.", "metric": "Cited in Q1 FY27 management commentary as an emerging demand driver" },
+    { "id": "fiber_capacity_expansion", "label": "Optical-fibre draw capacity expansion", "category": "investment", "signal": "growth_driver", "definition": "Capex programme doubling fibre-draw capacity to meet ai_datacenter_fibre_demand and telecom-capex growth. Funded internally, no leverage required given investment_portfolio and low debt_to_equity.", "metric": "4M km -> 8M km by Q2 FY27; Rs 300 Cr capex" },
+    { "id": "export_ramp", "label": "Export revenue ramp", "category": "growth", "signal": "tailwind", "definition": "Fast-growing but still small export line, partly riding the same AI-datacentre fibre demand into overseas (including US) markets. Reinforces communication_cables_revenue and electrical_cables_revenue.", "metric": "Rs 30 Cr -> Rs 52 Cr (FY24->FY25); ~Rs 50 Cr in Q1 FY27 alone; 50+ countries" },
+
+    { "id": "fmeg_diversification", "label": "FMEG diversification (switches, MCBs, fans, water heaters, LED)", "category": "growth", "signal": "tailwind", "definition": "Diversification into fast-moving electrical goods under the Finolex brand, targeting scale comparable to peers' appliance businesses. Lower margin and unproven at scale relative to electrical_cables_revenue and communication_cables_revenue.", "metric": "H1 FY25 ~Rs 128 Cr (vs ~Rs 100 Cr H1 FY24); target Rs 500 Cr by FY28" },
+
+    { "id": "copper_price_passthrough", "label": "Copper price pass-through mechanism", "category": "earnings", "signal": "context", "definition": "Contractual/pricing linkage between copper input cost and cable selling price, intended to protect margin from copper volatility. Copper is ~70-75% of cable manufacturing cost; pass-through is imperfect due to procurement-to-sale timing lag (raw_material_inventory_cycle).", "metric": "Copper ~70-75% of cost of goods" },
+    { "id": "pvc_price_linkage", "label": "PVC-compound price linkage via Finolex Industries", "category": "cost", "signal": "context", "definition": "Backward-integration-style supply relationship for PVC compound (a key cable-sheathing input) with finolex_industries_related_party, providing feedstock security and often lower cost than open-market PVC purchase.", "metric": "Related-party supply arrangement" },
+    { "id": "finolex_industries_related_party", "label": "Finolex Industries Ltd (promoter-group PVC resin maker)", "category": "governance", "signal": "context", "definition": "Same Chhabria promoter family; India's key vertically-integrated domestic PVC resin producer and Finolex Cables' PVC-compound supplier. Not a subsidiary of Finolex Cables -- a related party under common promoter control. Promoter holding in Finolex Industries ~52.5%.", "metric": "Promoter holding ~52.5% in Finolex Industries" },
+
+    { "id": "finolex_jpower_jv", "label": "Finolex J-Power Systems JV (HT/EHV cables)", "category": "corporate_action", "signal": "tailwind", "definition": "49% Finolex / 51% J-Power-Sumitomo Electric joint venture manufacturing 500kV+ high-tension cables near Pune. Reported moving toward profitability in FY26 commentary -- a slow-building second earnings stream outside the standalone financials' main segments.", "metric": "49% Finolex stake; reported approaching profitability FY26" },
+    { "id": "investment_portfolio", "label": "Investment portfolio / treasury holdings", "category": "balance_sheet", "signal": "context", "definition": "Legacy accumulated investments (stake in Finolex Industries, mutual funds, treasury instruments) sitting on the balance sheet alongside near-zero net debt. Cushions capex and diversification spend without requiring leverage or dilution.", "metric": "~Rs 1,570 Cr (up from ~Rs 874 Cr in March 2020)" },
+    { "id": "debt_to_equity", "label": "Debt-to-equity ratio", "category": "external_plug", "signal": "context", "definition": "Near-zero for Finolex Cables, meaning capex and diversification are self-funded.",
+    "external_plug": "accounting-fundamentals-domain.json", "metric": "Near-zero / net-cash-like position" },
+    { "id": "operating_cash_flow", "label": "Operating cash flow", "category": "external_plug", "signal": "context", "definition": "Underpins the balance-sheet strength that funds fiber_capacity_expansion and fmeg_diversification internally.",
+    "external_plug": "accounting-fundamentals-domain.json" },
+    { "id": "return_on_capital_employed", "label": "Return on capital employed", "category": "external_plug", "signal": "context", "definition": "A quality check on how efficiently the segment mix and investment_portfolio convert into returns.",
+    "external_plug": "accounting-fundamentals-domain.json" },
+
+    { "id": "promoter_holding", "label": "Promoter shareholding", "category": "positioning", "signal": "consensus_risk", "definition": "Shared id with the other stock_knowledge_graphs/ company graphs. Chhabria family promoter holding in Finolex Cables -- comparatively thin for a family-controlled Indian industrial, and a legacy of the family split with Finolex Industries.", "metric": "~35.9%" },
+    { "id": "promoter_family_dispute_overhang", "label": "Chhabria family succession dispute overhang", "category": "governance", "signal": "overhang", "definition": "The 2016-2023 dispute between Prakash Chhabria and Deepak Chhabria (with the KP Chhabria faction) over control of holding company Orbit Electricals and, by extension, Finolex Cables and Finolex Industries. Legally resolved (Deepak Chhabria ceased as Executive Chairman Oct 2023; NCLAT rejected his appeal) but leaves a residual governance-sentiment discount.", "metric": "Prakash Chhabria faction ~78% of Orbit Electricals vs Deepak/KP Chhabria faction ~7%, as of late 2023" },
+
+    { "id": "conglomerate_entry_threat", "label": "Large-conglomerate new-entrant threat (UltraTech Ultravolt, Adani)", "category": "competition", "signal": "overhang", "definition": "UltraTech Cement's Rs 1,800 Cr Ultravolt cable venture and a reported Adani Group entry into wires-and-cables. Deep-pocketed new entrants that could pressure industry-wide pricing and market share over 2-3 years regardless of Finolex's own execution.", "metric": "UltraTech Ultravolt Rs 1,800 Cr venture; triggered ~9% sector-wide selloff (Polycab, KEI, RR Kabel, Finolex) on announcement" },
+    { "id": "polycab_kei_havells_rivalry", "label": "Existing rivalry (Polycab, KEI Industries, Havells, RR Kabel, V-Guard)", "category": "competition", "signal": "headwind", "definition": "Established competitive set. Polycab is ~4x Finolex's revenue and scaling FMEG aggressively; KEI focuses on institutional/EHV projects; Havells and V-Guard dominate consumer appliances. Sell-side (Motilal Oswal, Dec-2025) has explicitly preferred Polycab/KEI over Finolex.", "metric": "Polycab revenue ~4x Finolex's" },
+
+    { "id": "analyst_consensus", "label": "Sell-side consensus rating and target", "category": "sentiment", "signal": "consensus_risk", "definition": "Aggregate analyst view on Finolex Cables. Shared id with the other stock_knowledge_graphs/ company graphs. Consensus target sits below spot, and multiple analysts cut targets through 2025-26.", "metric": "Consensus target ~Rs 1,106 (down from ~Rs 1,159) vs price ~Rs 1,363 (Sep-2026); rated Strong Buy by some, Neutral by others (e.g. ICICI Securities)" },
+    { "id": "overvaluation_concern", "label": "Overvaluation concern", "category": "valuation", "signal": "overheat_risk", "definition": "The view that Finolex's multiple has run ahead of its earnings quality given communication_cable_margin_normalisation risk and the gap between spot price and consensus target. Caps fincables_pe_multiple.", "metric": "P/E ~28.3x, P/B ~3.9x vs consensus target implying downside from spot" },
+    { "id": "market_sentiment", "label": "Broad market / sector sentiment", "category": "sentiment", "signal": "consensus_risk", "definition": "Shared id with the other stock_knowledge_graphs/ company graphs. Drives fincables_pe_multiple alongside stock-specific factors; also the transmission channel for conglomerate_entry_threat sector-wide selloffs." },
+    { "id": "price_momentum", "label": "Price momentum", "category": "positioning", "signal": "consensus_risk", "definition": "Shared id with the other stock_knowledge_graphs/ company graphs.", "metric": "+40.7% 6-month, +50.96% 12-month (as of 9 Sep 2026)" }
+  ],
+
+  "edges": [
+    { "from": "housing_construction_cycle", "to": "electrical_cables_revenue", "relation": "raises", "sign": "+", "notes": "House-wire demand tracks residential construction activity" },
+    { "from": "unorganised_to_organised_shift", "to": "electrical_cables_revenue", "relation": "raises", "sign": "+", "notes": "GST formalisation shifts share from unbranded to organised players" },
+    { "from": "dealer_distribution_network", "to": "electrical_cables_revenue", "relation": "raises", "sign": "+", "notes": "Reach and channel depth convert demand into Finolex sales specifically" },
+    { "from": "electrical_cables_revenue", "to": "electrical_cable_margin", "relation": "corroborates", "sign": "+", "notes": "Volume growth supports stable segment economics at scale" },
+    { "from": "electrical_cable_margin", "to": "fincables_earnings_growth", "relation": "determines", "sign": "+" },
+
+    { "from": "ai_datacenter_fibre_demand", "to": "communication_cables_revenue", "relation": "raises", "sign": "+" },
+    { "from": "ai_datacenter_fibre_demand", "to": "fiber_capacity_expansion", "relation": "pressures", "sign": "+", "notes": "New demand source is the stated reason for accelerating the capacity ramp" },
+    { "from": "fiber_capacity_expansion", "to": "communication_cables_revenue", "relation": "raises", "sign": "+" },
+    { "from": "export_ramp", "to": "communication_cables_revenue", "relation": "raises", "sign": "+" },
+    { "from": "export_ramp", "to": "electrical_cables_revenue", "relation": "raises", "sign": "+" },
+    { "from": "communication_cables_revenue", "to": "communication_cable_margin", "relation": "corroborates", "sign": "+" },
+    { "from": "raw_material_inventory_cycle", "to": "communication_cable_margin", "relation": "pressures", "sign": "+", "notes": "Cheap legacy inventory currently inflates the margin" },
+    { "from": "raw_material_inventory_cycle", "to": "communication_cable_margin_normalisation", "relation": "determines", "sign": "+" },
+    { "from": "communication_cable_margin_normalisation", "to": "communication_cable_margin", "relation": "lowers", "sign": "-", "notes": "The guided glide-down as legacy inventory depletes" },
+    { "from": "communication_cable_margin", "to": "fincables_earnings_growth", "relation": "determines", "sign": "+" },
+    { "from": "communication_cable_margin_normalisation", "to": "overvaluation_concern", "relation": "signals", "sign": "+", "notes": "A large unrealised margin-decline risk sitting under a rich multiple" },
+
+    { "from": "fmeg_diversification", "to": "fincables_earnings_growth", "relation": "raises", "sign": "+", "notes": "Small but growing incremental revenue/earnings line" },
+    { "from": "polycab_kei_havells_rivalry", "to": "fmeg_diversification", "relation": "constrains", "sign": "-", "notes": "Entrenched appliance-segment competitors cap FMEG scale-up pace" },
+    { "from": "finolex_jpower_jv", "to": "fincables_earnings_growth", "relation": "raises", "sign": "+" },
+
+    { "from": "copper_price_passthrough", "to": "electrical_cable_margin", "relation": "constrains", "sign": "±", "notes": "Imperfect, lagged pass-through creates two-way margin volatility" },
+    { "from": "copper_price_passthrough", "to": "communication_cable_margin", "relation": "constrains", "sign": "±" },
+    { "from": "raw_material_inventory_cycle", "to": "copper_price_passthrough", "relation": "gates", "sign": "±", "notes": "The procurement-to-sale lag is what makes the pass-through imperfect" },
+    { "from": "finolex_industries_related_party", "to": "pvc_price_linkage", "relation": "determines", "sign": "+" },
+    { "from": "pvc_price_linkage", "to": "electrical_cable_margin", "relation": "raises", "sign": "+", "notes": "Assured, often lower-cost PVC-compound feedstock vs open-market purchase" },
+
+    { "from": "investment_portfolio", "to": "fiber_capacity_expansion", "relation": "cushions", "sign": "+", "notes": "Funds capex without leverage" },
+    { "from": "investment_portfolio", "to": "fmeg_diversification", "relation": "cushions", "sign": "+" },
+    { "from": "operating_cash_flow", "to": "fiber_capacity_expansion", "relation": "cushions", "sign": "+" },
+    { "from": "debt_to_equity", "to": "return_on_capital_employed", "relation": "signals", "sign": "±", "notes": "Low leverage supports ROCE quality" },
+    { "from": "return_on_capital_employed", "to": "fincables_earnings_growth", "relation": "signals", "sign": "+" },
+
+    { "from": "promoter_family_dispute_overhang", "to": "promoter_holding", "relation": "signals", "sign": "±", "notes": "The dispute's outcome shaped today's ~35.9% Finolex Cables promoter holding" },
+    { "from": "promoter_family_dispute_overhang", "to": "fincables_pe_multiple", "relation": "overhangs", "sign": "-", "notes": "Residual governance-sentiment discount even post-resolution" },
+    { "from": "promoter_holding", "to": "market_sentiment", "relation": "signals", "sign": "±" },
+
+    { "from": "conglomerate_entry_threat", "to": "polycab_kei_havells_rivalry", "relation": "corroborates", "sign": "+", "notes": "New entrants intensify the existing competitive set's dynamics" },
+    { "from": "conglomerate_entry_threat", "to": "market_sentiment", "relation": "threatens", "sign": "-", "notes": "Sector-wide ~9% selloff on the UltraTech Ultravolt announcement regardless of Finolex's own fundamentals" },
+    { "from": "conglomerate_entry_threat", "to": "electrical_cable_margin", "relation": "threatens", "sign": "-", "notes": "Potential future pricing pressure if new entrants scale capacity" },
+    { "from": "conglomerate_entry_threat", "to": "communication_cable_margin", "relation": "threatens", "sign": "-" },
+    { "from": "polycab_kei_havells_rivalry", "to": "fincables_pe_multiple", "relation": "erodes", "sign": "-", "notes": "Sell-side preference for larger/faster-scaling peers caps relative re-rating" },
+
+    { "from": "market_sentiment", "to": "fincables_pe_multiple", "relation": "raises", "sign": "+" },
+    { "from": "price_momentum", "to": "market_sentiment", "relation": "corroborates", "sign": "+" },
+    { "from": "fincables_stock_price", "to": "price_momentum", "relation": "determines", "sign": "+", "notes": "Reflexive: past price performance is itself the momentum signal" },
+    { "from": "analyst_consensus", "to": "fincables_pe_multiple", "relation": "signals", "sign": "±" },
+    { "from": "overvaluation_concern", "to": "fincables_pe_multiple", "relation": "lowers", "sign": "-" },
+    { "from": "analyst_consensus", "to": "overvaluation_concern", "relation": "signals", "sign": "+", "notes": "Consensus target sitting below spot is itself evidence for the overvaluation read" },
+
+    { "from": "fincables_earnings_growth", "to": "fincables_stock_price", "relation": "determines", "sign": "+" },
+    { "from": "fincables_pe_multiple", "to": "fincables_stock_price", "relation": "determines", "sign": "+" }
+  ]
+}
