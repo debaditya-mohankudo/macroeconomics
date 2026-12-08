@@ -1,6 +1,6 @@
 """Market Signals tiles: loading and staleness, shared by the fill script, the TUI and the Mac app.
 
-    uv run python -m stock_tracker.utils.market_tiles   # JSON for mac_app/market_signals
+    uv run python -m stock_tracker.utils.market_tiles   # JSON for ~/workspace/mac_app/market_signals
 
 Contract
   * Every tile in tiles.json comes back, in order. A read that fails leaves

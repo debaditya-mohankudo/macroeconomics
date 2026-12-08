@@ -62,4 +62,3 @@ claude_cache_data/
 # Generated chart (gold-silver-correlation skill)
 gold_silver_analysis.png
 dashboards/market-signals/artifact_index.json
-mac_app/**/*.app/
