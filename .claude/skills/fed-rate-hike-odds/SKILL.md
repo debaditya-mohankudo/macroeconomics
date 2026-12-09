@@ -82,6 +82,20 @@ odds more often than a print. Search
 for dated speaker remarks explicitly, and respect the blackout window —
 inside it, no new communication is the expected state.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- venue odds (CME, Kalshi, Polymarket, each on its own line), EFFR, 2y/10y,
+core PCE/CPI (name the measure), the Taylor-rule prescription and its gap.
+No judgment here; the graph computes nothing, so these are only the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- the hawkish and dovish columns by node id, the edge sign and
+mechanism that link them, the self-damping loop check, and whether the reads
+agree with the edge signs. End with the verdict and the falsifier.
+
 ## Where each live node comes from
 
 - `fed_funds_rate` / EFFR, `us_treasury_yields` (2y/10y/30y), real rates and
