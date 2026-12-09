@@ -121,6 +121,17 @@ mac kitty schedule --at HH:MM --title "<read>" --cwd <repo> \
   Score it on the first day it applies (2026-11-06: the second day after
   -5.3%).
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- implied KOSPI gap, KOSPI 200 night futures, EWY, US chip stocks (SOX), USD/KRW, and foreign net flows (each dated, KST/IST). No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- the up and down drivers by node id, the edge sign and mechanism, the gap arithmetic check, and the verdict with the falsifier. End with the verdict and the falsifier.
+
 ## Scoring
 
 Score the prior call in `prior_session_outcome`: the open print against the

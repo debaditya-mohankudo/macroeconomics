@@ -183,6 +183,17 @@ Precedent: 2026-11-02. Reliance reported after the 10-30 close and gapped
 ~122 points because no results check existed; Reliance alone explains most
 of it.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- implied Nifty gap (points and %), GIFT Nifty, US close, Asia opens, Brent, USD/INR, previous-day FII/DII cash, and the F&O tape (PCR, India VIX). No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- the up and down drivers by node id, the edge sign and mechanism, the gap arithmetic check, and the verdict with the falsifier. The USD/INR impact block below stays in the summary. End with the verdict and the falsifier.
+
 ## USD/INR impact (in every summary report)
 
 Every pass puts a short "USD/INR impact" section in the vault note and in the

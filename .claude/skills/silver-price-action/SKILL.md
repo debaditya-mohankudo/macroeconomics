@@ -83,6 +83,17 @@ industrial), supply/demand, cross-asset, then verdict, falsifier and next
 dated prints. Preserve capital: lead with downside,
 and don't suggest adding on a dip.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- settled SI=F bar (date, close, 1d/1w change), gold/silver ratio, real yields, DXY, copper, CFTC COMEX positioning, ETP holdings, and the latest Silver Institute balance. No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- which leg is driving (monetary, industrial, supply/inventory, positioning, cross-asset) by node id, the edge sign and mechanism, whether the reads agree with the edge signs, and the trend state. End with the verdict and the falsifier.
+
 ## Close-out specifics
 
 Vault note: your row in `docs/graph_vault_notes.md`. Put the next COT, CPI/FOMC

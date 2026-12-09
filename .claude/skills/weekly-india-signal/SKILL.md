@@ -107,6 +107,17 @@ web for any of these (`show <owner>.json --brief`):
 for the next week, each naming its node), `flags` (data-quality facts). Write it
 with `watch_next_store put weekly-india-signal-domain.json <file>`.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- the week's Brent move, FII and DII cash net, Nifty, Nifty Bank, Nifty IT, the AI-rotation trade, and USD/INR (each with the week's change). No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- the seven checks by node id (cash-backed, broad, externally supported), the edge sign and mechanism, whether the reads agree with the edge signs, and the verdict. End with the verdict and the falsifier.
+
 ## Close-out
 
 Validate, then log the run to the vault, not memory: write

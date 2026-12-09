@@ -114,6 +114,17 @@ Do not reconcile these into one number — say which view a figure is from:
 - `index-inflows`'s `investor_matrix` is **read across a row, not down the
   column** — sources differ by row and are not additive.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- the day's FII and DII cash net (₹ cr, with date), FII index-futures and options OI by participant, FII long/short ratio, and the investor_matrix rows by tier/sector. No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- the buy and sell drivers by node id, the edge sign and mechanism, the three series that disagree on purpose and which one you trust, and whether the reads agree with the edge signs. End with the verdict and the falsifier.
+
 ## 4. Cadence
 
 Daily capture is manual and has **no scheduler** — the daily `refresh` is

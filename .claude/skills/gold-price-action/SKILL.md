@@ -90,6 +90,17 @@ Then split the rise in the nominal yield: `DFII10` (real) vs `T10YIE`
   watch, not floors. A stabilisation signal needs a weekly close back above
   4,000 with the 10y under ~4.90.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- settled GC=F bar (date, close, 1d/1w change), 10y real yield, DXY, CFTC COMEX net positioning, ETF holdings change, and central-bank buying (latest release). No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- which regime broke the trend (rates/real-yield leg, cross-asset deleveraging, failed haven) by node id, the edge sign and mechanism, whether the reads agree with the edge signs, and the trend state. End with the verdict and the falsifier.
+
 ## Close-out specifics
 
 Put the next COT (Friday 15:30 ET = Saturday 02:00 IST; 01:00 IST during US

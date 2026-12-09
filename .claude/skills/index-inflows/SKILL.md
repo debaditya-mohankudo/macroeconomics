@@ -135,6 +135,17 @@ uv run python -m stock_tracker.utils.fii_dii monthly      # sessions count = com
 - Write with `watch_next_store put ontology/index-inflows-domain.json
   <file.json>`; never re-serialise the graph JSON.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- AMFI category flows (month, ₹ cr), NSDL fortnightly sector-wise FPI (file date, ₹ cr), and the investor_matrix totals. No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- which tier and sector take the inflow by node id, the edge sign and mechanism, the traps you did not reconcile away, and whether the reads agree with the edge signs. End with the verdict and the falsifier.
+
 ## 5. Close out (specifics; the generic steps are the card's)
 
 1. Validate with the graphs it plugs from:

@@ -111,6 +111,17 @@ from ~$0.2bn. The 2026-11-05 baseline (AI-chip selloff day): EUR ~+6bp
 (range -6..+17), JPY ~-15bp (-3..-27), SOFR-EFFR +6bp, CP-bill +7bp, swap
 lines $156M. No stress.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- DXY level and 1m change, Fed/ECB/BoJ policy rates and 2y spreads, EURUSD and USDJPY, cross-currency basis, CFTC speculative positioning, and any data print (NFP/CPI) with its surprise. No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- the rise and fall columns by node id, the edge sign and mechanism (rate differential, haven flow, funding stress, foreign demand, positioning), whether the reads agree with the edge signs, and the odds read. End with the verdict and the falsifier.
+
 ## Close-out specifics
 
 - Tile fields: set top-level `tile_funding` in the watch_next row (one line: JPY/EUR basis vs lines, FRED clear or not); `scripts/fill_market_tiles.py` shows it on the DXY tile.

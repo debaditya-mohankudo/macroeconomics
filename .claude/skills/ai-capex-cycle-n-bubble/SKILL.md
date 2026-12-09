@@ -172,6 +172,17 @@ uv run python scripts/merge_graphs.py --validate \
   stock_knowledge_graphs/accounting-fundamentals-domain.json
 ```
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- hyperscaler capex guides and actuals (name the quarter), semis/AI-chip revenue and backlog prints, financing (debt issuance, vendor financing, off-balance-sheet), power/DC constraints, and the AI-name price and valuation reads. No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- the cycle lens (expand / plateau / draw down) and the bubble lens (justified vs fragile base) by node id, the edge sign and mechanism linking spend to revenue to financing, whether the structural distinction survives, and whether the reads agree with the edge signs. End with the verdict and the falsifier.
+
 ## Close out: the vault note is a dated report, never an append
 
 Save each run as a new note, `Market/Themes/AI Capex Report_<YYYY-MM-DD>.md`

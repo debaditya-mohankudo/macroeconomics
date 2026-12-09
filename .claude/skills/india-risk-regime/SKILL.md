@@ -147,6 +147,17 @@ classify it into a different phase. If yes, edit that `occupies` edge
 not, leave the file untouched. The phase map is not refreshed for its
 own sake.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- tier price extension vs 200DMA, overseas-ETF premiums to NAV, AMFI overseas-fund flows, and tier/commodity relative returns (each dated). No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- each tier's placement between capitulation and euphoria by node id, the crowding layer, the edge sign and mechanism, which tier carries the most forward downside, and any phase-map placement that moved. End with the verdict and the falsifier.
+
 ## 5. Cadence
 
 - Premiums: daily is cheap (`load-etf-premium` after the NSE close). The

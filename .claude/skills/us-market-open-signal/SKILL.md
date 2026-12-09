@@ -137,6 +137,17 @@ mac graph_metrics load_us_open      # Nikkei/HSI/Kospi, DAX/Stoxx/FTSE, ES/NQ se
   `rate_sensitive_sector_premarket`. A split tape (Dow at a low, Nasdaq
   green) is a sector-rotation read, not a muted-gap read.
 
+## Summary format
+
+Close every run's summary in two labelled parts, in this order:
+
+**Quantitative part:** the numbers read from outside, each dated and sourced
+-- implied S&P 500 gap, ES/NQ futures, Asia close, European session, 2y/10y yields, VIX, and any 8:30 ET print with its surprise. No judgment here; the graph computes nothing, so these are only
+the reads.
+
+**Qualitative part (using nodes and edges):** the judgment, built from the
+graph -- the up and down drivers by node id, the edge sign and mechanism, the two gates and which way each runs, and the verdict with the falsifier. End with the verdict and the falsifier.
+
 ## Traps to avoid
 
 Barchart/Investing "morning preview" pieces resurface across years with no
