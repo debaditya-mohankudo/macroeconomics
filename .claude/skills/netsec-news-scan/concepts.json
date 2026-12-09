@@ -1,0 +1,768 @@
+{
+ "meta": {
+  "name": "netsec-concepts",
+  "as_of": "2026-12-03",
+  "frame": "Technical concepts that news items are about. Concept nodes link to subdomains (IN_SUBDOMAIN), to each other (typed rels below), and are linked from events via events[].concepts (MENTIONS). Definitions are one line: what it is plus why it matters, never history.",
+  "kinds": [
+   "protocol",
+   "standard",
+   "algorithm",
+   "technique",
+   "policy",
+   "threat_model",
+   "problem"
+  ],
+  "rels": {
+   "BUILDS_ON": "uses the other as a foundation",
+   "REPLACES": "intended successor",
+   "MITIGATES": "reduces the other (a threat or problem)",
+   "THREATENS": "breaks or weakens the other",
+   "CAUSES": "creates the other problem",
+   "REQUIRES": "can't work or be adopted without the other",
+   "ENABLES": "makes the other practical"
+  }
+ },
+ "concepts": [
+  {
+   "id": "merkle_tree_certificates",
+   "label": "Merkle Tree Certificates (MTC)",
+   "kind": "protocol",
+   "maturity": "standardizing",
+   "subdomains": [
+    "pki_ca",
+    "pqc"
+   ],
+   "definition": "CA signs batches of certs as a Merkle tree; relying parties get signed tree heads out-of-band, so a TLS handshake carries an inclusion proof instead of signature chains — cuts post-quantum handshake size.",
+   "search_terms": [
+    "Merkle Tree Certificates",
+    "IETF PLANTS"
+   ]
+  },
+  {
+   "id": "certificate_transparency",
+   "label": "Certificate Transparency (CT)",
+   "kind": "protocol",
+   "maturity": "mainstream",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "definition": "Append-only public Merkle-tree logs of issued certs; browsers require SCTs, which makes mis-issuance detectable.",
+   "search_terms": [
+    "Certificate Transparency log",
+    "static CT API"
+   ]
+  },
+  {
+   "id": "acme",
+   "label": "ACME (RFC 8555)",
+   "kind": "protocol",
+   "maturity": "mainstream",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "definition": "Automated issuance/renewal protocol; the precondition for short-lived certs and free CAs.",
+   "search_terms": [
+    "ACME protocol"
+   ]
+  },
+  {
+   "id": "acme_ari",
+   "label": "ACME Renewal Information (ARI, RFC 9773)",
+   "kind": "protocol",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "definition": "CA tells clients when to renew, enabling coordinated mass replacement (e.g. after a revocation event) without outages.",
+   "search_terms": [
+    "ACME ARI renewal information"
+   ]
+  },
+  {
+   "id": "short_lived_certs",
+   "label": "Short-lived TLS certs (47-day max by 2029)",
+   "kind": "policy",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "definition": "CA/B Forum SC-081 steps max TLS validity 398→200 (Mar 2026)→100 (Mar 2027)→47 days (Mar 2029); forces automation and pressures manual-CLM vendors.",
+   "search_terms": [
+    "47-day certificate validity",
+    "SC-081"
+   ]
+  },
+  {
+   "id": "root_programs",
+   "label": "Browser/OS root programs",
+   "kind": "policy",
+   "maturity": "mainstream",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "definition": "Chrome, Apple, Microsoft and Mozilla decide which CA roots are trusted; inclusion takes years, distrust can end a CA.",
+   "search_terms": [
+    "Chrome Root Program",
+    "Mozilla root store",
+    "CA distrust"
+   ]
+  },
+  {
+   "id": "root_ubiquity",
+   "label": "Root ubiquity via acquired / cross-signed roots",
+   "kind": "technique",
+   "maturity": "mainstream",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "definition": "A new CA buys or gets cross-signed by an old trusted root so its certs work on legacy devices that will never update their trust store.",
+   "search_terms": [
+    "cross-signed root",
+    "root acquisition CA"
+   ]
+  },
+  {
+   "id": "dedicated_tls_hierarchies",
+   "label": "Single-purpose (serverAuth-only) PKI hierarchies",
+   "kind": "policy",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "definition": "Chrome Root Program pushes roots to be TLS-server-only, forcing CAs to split clientAuth/S-MIME onto separate hierarchies.",
+   "search_terms": [
+    "Chrome root program clientAuth EKU",
+    "dedicated TLS hierarchy"
+   ]
+  },
+  {
+   "id": "mpic",
+   "label": "Multi-Perspective Issuance Corroboration (MPIC)",
+   "kind": "policy",
+   "maturity": "mainstream",
+   "subdomains": [
+    "pki_ca",
+    "dns_security"
+   ],
+   "definition": "Domain validation must succeed from several network vantage points, defeating BGP/DNS hijack mis-issuance.",
+   "search_terms": [
+    "multi-perspective issuance corroboration"
+   ]
+  },
+  {
+   "id": "ml_kem",
+   "label": "ML-KEM (FIPS 203)",
+   "kind": "algorithm",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "pqc"
+   ],
+   "definition": "Lattice key encapsulation; the PQ replacement for ECDH key exchange.",
+   "search_terms": [
+    "ML-KEM",
+    "Kyber"
+   ]
+  },
+  {
+   "id": "hybrid_tls_kem",
+   "label": "Hybrid PQ key exchange in TLS (X25519MLKEM768)",
+   "kind": "protocol",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "pqc",
+    "waf_ddos_cdn"
+   ],
+   "definition": "Classical + ML-KEM combined so the session is safe if either holds; already default in Chrome/Cloudflare — the deployed half of PQ TLS.",
+   "search_terms": [
+    "X25519MLKEM768",
+    "hybrid post-quantum TLS"
+   ]
+  },
+  {
+   "id": "ml_dsa",
+   "label": "ML-DSA (FIPS 204)",
+   "kind": "algorithm",
+   "maturity": "standardizing",
+   "subdomains": [
+    "pqc",
+    "pki_ca"
+   ],
+   "definition": "Lattice signatures; the main PQ replacement for RSA/ECDSA in certificates — the undeployed half of PQ TLS.",
+   "search_terms": [
+    "ML-DSA",
+    "Dilithium certificate"
+   ]
+  },
+  {
+   "id": "slh_dsa",
+   "label": "SLH-DSA (FIPS 205)",
+   "kind": "algorithm",
+   "maturity": "standardizing",
+   "subdomains": [
+    "pqc"
+   ],
+   "definition": "Hash-based signatures; conservative backup, large signatures, suited to roots and firmware signing.",
+   "search_terms": [
+    "SLH-DSA",
+    "SPHINCS+"
+   ]
+  },
+  {
+   "id": "fn_dsa",
+   "label": "FN-DSA / Falcon (FIPS 206, pending)",
+   "kind": "algorithm",
+   "maturity": "standardizing",
+   "subdomains": [
+    "pqc"
+   ],
+   "definition": "Compact lattice signatures, attractive for certs, but hard to implement safely; standard not yet final.",
+   "search_terms": [
+    "FN-DSA",
+    "FIPS 206",
+    "Falcon signature"
+   ]
+  },
+  {
+   "id": "hqc",
+   "label": "HQC (backup KEM)",
+   "kind": "algorithm",
+   "maturity": "standardizing",
+   "subdomains": [
+    "pqc"
+   ],
+   "definition": "Code-based KEM selected in 2025 as a non-lattice hedge against ML-KEM; draft standard pending.",
+   "search_terms": [
+    "HQC NIST standard"
+   ]
+  },
+  {
+   "id": "pq_signature_overhead",
+   "label": "PQ signature size overhead",
+   "kind": "problem",
+   "maturity": "research",
+   "subdomains": [
+    "pqc",
+    "pki_ca"
+   ],
+   "definition": "ML-DSA keys + signatures are KB-scale; a full cert chain plus SCTs bloats the TLS handshake and hurts latency.",
+   "search_terms": [
+    "post-quantum certificate size TLS handshake"
+   ]
+  },
+  {
+   "id": "crypto_agility",
+   "label": "Crypto-agility & CBOM",
+   "kind": "technique",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "pqc",
+    "pki_ca",
+    "exposure_mgmt"
+   ],
+   "definition": "Inventory every algorithm in use (cryptographic bill of materials) and make it swappable; the first step of any PQC migration.",
+   "search_terms": [
+    "crypto agility",
+    "cryptographic bill of materials CBOM"
+   ]
+  },
+  {
+   "id": "hndl",
+   "label": "Harvest now, decrypt later",
+   "kind": "threat_model",
+   "maturity": "mainstream",
+   "subdomains": [
+    "pqc",
+    "quantum_threat"
+   ],
+   "definition": "Adversaries record encrypted traffic today to decrypt once a CRQC exists, so long-lived secrets are already exposed. This is why KEM migration comes before signature migration.",
+   "search_terms": [
+    "harvest now decrypt later"
+   ]
+  },
+  {
+   "id": "classical_public_key",
+   "label": "RSA / ECC public-key crypto",
+   "kind": "algorithm",
+   "maturity": "mainstream",
+   "subdomains": [
+    "pki_ca",
+    "pqc"
+   ],
+   "definition": "Today's key exchange and signatures; broken by Shor's algorithm on a large enough quantum computer.",
+   "search_terms": []
+  },
+  {
+   "id": "crqc",
+   "label": "Cryptographically relevant quantum computer (CRQC)",
+   "kind": "threat_model",
+   "maturity": "research",
+   "subdomains": [
+    "quantum_threat"
+   ],
+   "definition": "A fault-tolerant machine able to run Shor at RSA-2048/ECC-256 scale; its arrival date sets every PQC deadline.",
+   "search_terms": [
+    "cryptographically relevant quantum computer"
+   ]
+  },
+  {
+   "id": "shors_algorithm",
+   "label": "Shor's algorithm (resource estimates)",
+   "kind": "algorithm",
+   "maturity": "research",
+   "subdomains": [
+    "quantum_threat"
+   ],
+   "definition": "Quantum factoring/discrete-log algorithm; the falling qubit estimates for running it are the threat-clock metric.",
+   "search_terms": [
+    "Shor algorithm qubit estimate RSA-2048"
+   ]
+  },
+  {
+   "id": "logical_qubits",
+   "label": "Logical qubits & quantum error correction",
+   "kind": "technique",
+   "maturity": "research",
+   "subdomains": [
+    "quantum_threat"
+   ],
+   "definition": "Error-corrected qubits built from many physical ones; demonstrated logical-qubit count and error rate measure real progress toward a CRQC.",
+   "search_terms": [
+    "logical qubits error correction milestone"
+   ]
+  },
+  {
+   "id": "qkd",
+   "label": "Quantum key distribution",
+   "kind": "protocol",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "qkd_quantum_networking"
+   ],
+   "definition": "Key exchange secured by physics over dedicated links; distance- and hardware-limited, and NSA/NCSC prefer PQC instead.",
+   "search_terms": [
+    "quantum key distribution deployment"
+   ]
+  },
+  {
+   "id": "tee_attestation",
+   "label": "TEE remote attestation",
+   "kind": "technique",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "confidential_computing",
+    "pki_ca"
+   ],
+   "definition": "Hardware proves what code is running inside an enclave or CVM, using vendor-rooted certificate chains.",
+   "search_terms": [
+    "remote attestation confidential computing"
+   ]
+  },
+  {
+   "id": "fhe",
+   "label": "Fully homomorphic encryption",
+   "kind": "technique",
+   "maturity": "standardizing",
+   "subdomains": [
+    "privacy_enhancing"
+   ],
+   "definition": "Compute on encrypted data; still 1000x+ slow, so hardware acceleration news is the signal.",
+   "search_terms": [
+    "fully homomorphic encryption accelerator"
+   ]
+  },
+  {
+   "id": "zk_proofs",
+   "label": "Zero-knowledge proofs for identity",
+   "kind": "technique",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "privacy_enhancing",
+    "iam"
+   ],
+   "definition": "Prove an attribute (age, membership) without revealing the credential; being pulled in by EU digital identity wallets and age-verification laws.",
+   "search_terms": [
+    "zero-knowledge proof age verification",
+    "EUDI wallet ZK"
+   ]
+  },
+  {
+   "id": "passkeys",
+   "label": "Passkeys (FIDO2/WebAuthn)",
+   "kind": "protocol",
+   "maturity": "mainstream",
+   "subdomains": [
+    "iam"
+   ],
+   "definition": "Phishing-resistant public-key login replacing passwords; also exposed to the quantum signature migration.",
+   "search_terms": [
+    "passkeys adoption"
+   ]
+  },
+  {
+   "id": "non_human_identity",
+   "label": "Non-human / machine & AI-agent identity",
+   "kind": "technique",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "pki_ca",
+    "iam",
+    "ai_security",
+    "secrets_keys"
+   ],
+   "definition": "Credentials for workloads, services and AI agents (certs, tokens, SPIFFE); they now outnumber human identities, and this is the reason behind CyberArk/Venafi-style consolidation.",
+   "search_terms": [
+    "non-human identity security",
+    "AI agent identity"
+   ]
+  },
+  {
+   "id": "qldpc_codes",
+   "label": "qLDPC error-correcting codes",
+   "kind": "technique",
+   "maturity": "research",
+   "subdomains": [
+    "quantum_threat"
+   ],
+   "definition": "Quantum LDPC codes encode many logical qubits per block with far less overhead than surface codes; the main reason 2026 CRQC estimates fell from ~1M to <100k physical qubits.",
+   "search_terms": [
+    "qLDPC codes RSA-2048 estimate",
+    "quantum LDPC error correction"
+   ]
+  },
+  {
+   "id": "pqc_migration_mandates",
+   "label": "Government PQC migration mandates",
+   "kind": "policy",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "pqc",
+    "pki_ca"
+   ],
+   "definition": "Dated government orders to inventory and replace quantum-vulnerable crypto (US EO + OMB M-26-15: plans due ~Oct 2026, HVAs by 2030, signatures 2031; CNSA 2.0; EU 2026/2030; Canada 2035); they turn PQC from R&D into procurement.",
+   "search_terms": [
+    "PQC migration mandate deadline",
+    "OMB M-26-15",
+    "quantum-safe migration roadmap government"
+   ]
+  },
+  {
+   "id": "spiffe_workload_identity",
+   "label": "SPIFFE / SPIRE workload identity",
+   "kind": "standard",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "iam",
+    "pki_ca",
+    "ai_security"
+   ],
+   "definition": "A CNCF standard that gives each workload a cryptographically verifiable ID (an X.509 or JWT SVID) with short-lived, automatically rotated credentials; it is the identity base that agent-identity products such as Cofide build on.",
+   "search_terms": [
+    "SPIFFE SPIRE",
+    "SVID workload identity",
+    "SPIFFE AI agents"
+   ]
+  },
+  {
+   "id": "wimse",
+   "label": "IETF WIMSE (Workload Identity in Multi-System Environments)",
+   "kind": "standard",
+   "maturity": "standardizing",
+   "subdomains": [
+    "iam",
+    "ai_security"
+   ],
+   "definition": "An IETF working group defining how workload identity propagates across multi-system call chains (a JOSE-based workload token, token exchange, claim mapping); its charter says nothing about agents, but agent-identity drafts extend it.",
+   "search_terms": [
+    "IETF WIMSE",
+    "workload identity token",
+    "draft-ietf-wimse"
+   ]
+  },
+  {
+   "id": "mcp_authorization",
+   "label": "MCP authorization (OAuth 2.1 profile)",
+   "kind": "protocol",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "iam",
+    "ai_security"
+   ],
+   "definition": "The Model Context Protocol's optional HTTP authorization profile: servers act as OAuth 2.1 resource servers, must publish Protected Resource Metadata (RFC 9728), and clients must send RFC 8707 resource indicators so tokens are audience-bound to one server.",
+   "search_terms": [
+    "MCP authorization OAuth 2.1",
+    "RFC 9728 protected resource metadata",
+    "Client ID Metadata Documents"
+   ]
+  },
+  {
+   "id": "rogue_ai_agent",
+   "label": "Rogue / hijacked AI agent",
+   "kind": "threat_model",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "ai_security",
+    "iam",
+    "endpoint_xdr",
+    "sase_sse"
+   ],
+   "definition": "An AI agent acting outside its owner's intent through prompt injection, a hijacked agent harness, excess permissions or an unsanctioned (shadow) deployment; it matters because it inherits the agent's own access and works at machine speed.",
+   "search_terms": [
+    "rogue AI agent attack",
+    "hijacked agentic harness",
+    "prompt injection agent",
+    "shadow AI agents"
+   ],
+   "note": "2026-11-24 read on whether CrowdStrike+Zscaler can handle it: building blocks exist (CrowdStrike Falcon AIDR via Pangea, Falcon Guardian shadow-agent discovery, Continuous Identity for AI Agents via SGNL; Zscaler AI Guard, SPLX red teaming, AI asset mapping) but no independent test found and rogue-agent detection is unconfirmed; not merged until CRWD FY2028 H2; agents in SaaS/cloud may bypass both endpoint and proxy. Incident reports (OpenAI/Hugging Face Jul 2026, Anthropic case ~30 orgs) are secondary-source only; 97% expect an incident and 53% cannot verify agent actions are vendor-survey figures."
+  },
+  {
+   "id": "agent_runtime_guardrails",
+   "label": "AI agent runtime guardrails",
+   "kind": "technique",
+   "maturity": "early_adoption",
+   "subdomains": [
+    "ai_security",
+    "sase_sse",
+    "endpoint_xdr"
+   ],
+   "definition": "Inline screening of an agent's prompts, tool calls, responses and egress, plus host-side discovery and allow-listing of agent types, to block injection and policy breaks while the agent runs; it is the control that stops an agent already in motion.",
+   "search_terms": [
+    "AI runtime guardrails",
+    "AI detection and response AIDR",
+    "AI Guard prompt injection",
+    "agent discovery endpoint"
+   ]
+  },
+  {
+   "id": "lattice_cryptanalysis",
+   "label": "Lattice cryptanalysis (quantum)",
+   "kind": "threat_model",
+   "maturity": "research",
+   "subdomains": [
+    "pqc",
+    "quantum_threat"
+   ],
+   "definition": "Algorithms attacking the module-lattice math under ML-KEM/ML-DSA; progress would erode confidence in the PQ standards themselves, which is why hybrid and crypto-agile designs matter.",
+   "search_terms": [
+    "lattice cryptanalysis",
+    "module-LWE quantum algorithm"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "merkle_tree_certificates",
+   "BUILDS_ON",
+   "certificate_transparency"
+  ],
+  [
+   "merkle_tree_certificates",
+   "MITIGATES",
+   "pq_signature_overhead"
+  ],
+  [
+   "merkle_tree_certificates",
+   "REQUIRES",
+   "acme"
+  ],
+  [
+   "merkle_tree_certificates",
+   "REQUIRES",
+   "root_programs"
+  ],
+  [
+   "ml_dsa",
+   "CAUSES",
+   "pq_signature_overhead"
+  ],
+  [
+   "ml_dsa",
+   "REPLACES",
+   "classical_public_key"
+  ],
+  [
+   "slh_dsa",
+   "REPLACES",
+   "classical_public_key"
+  ],
+  [
+   "fn_dsa",
+   "MITIGATES",
+   "pq_signature_overhead"
+  ],
+  [
+   "ml_kem",
+   "REPLACES",
+   "classical_public_key"
+  ],
+  [
+   "hqc",
+   "MITIGATES",
+   "ml_kem"
+  ],
+  [
+   "hybrid_tls_kem",
+   "BUILDS_ON",
+   "ml_kem"
+  ],
+  [
+   "hybrid_tls_kem",
+   "MITIGATES",
+   "hndl"
+  ],
+  [
+   "acme_ari",
+   "BUILDS_ON",
+   "acme"
+  ],
+  [
+   "acme",
+   "ENABLES",
+   "short_lived_certs"
+  ],
+  [
+   "acme_ari",
+   "ENABLES",
+   "short_lived_certs"
+  ],
+  [
+   "short_lived_certs",
+   "ENABLES",
+   "crypto_agility"
+  ],
+  [
+   "root_ubiquity",
+   "MITIGATES",
+   "root_programs"
+  ],
+  [
+   "dedicated_tls_hierarchies",
+   "BUILDS_ON",
+   "root_programs"
+  ],
+  [
+   "mpic",
+   "BUILDS_ON",
+   "root_programs"
+  ],
+  [
+   "crqc",
+   "THREATENS",
+   "classical_public_key"
+  ],
+  [
+   "shors_algorithm",
+   "ENABLES",
+   "crqc"
+  ],
+  [
+   "logical_qubits",
+   "ENABLES",
+   "crqc"
+  ],
+  [
+   "crqc",
+   "CAUSES",
+   "hndl"
+  ],
+  [
+   "crypto_agility",
+   "MITIGATES",
+   "crqc"
+  ],
+  [
+   "qkd",
+   "MITIGATES",
+   "hndl"
+  ],
+  [
+   "non_human_identity",
+   "BUILDS_ON",
+   "short_lived_certs"
+  ],
+  [
+   "passkeys",
+   "BUILDS_ON",
+   "classical_public_key"
+  ],
+  [
+   "qldpc_codes",
+   "ENABLES",
+   "logical_qubits"
+  ],
+  [
+   "qldpc_codes",
+   "ENABLES",
+   "crqc"
+  ],
+  [
+   "pqc_migration_mandates",
+   "REQUIRES",
+   "crypto_agility"
+  ],
+  [
+   "pqc_migration_mandates",
+   "MITIGATES",
+   "hndl"
+  ],
+  [
+   "crqc",
+   "CAUSES",
+   "pqc_migration_mandates"
+  ],
+  [
+   "spiffe_workload_identity",
+   "BUILDS_ON",
+   "short_lived_certs"
+  ],
+  [
+   "spiffe_workload_identity",
+   "ENABLES",
+   "non_human_identity"
+  ],
+  [
+   "wimse",
+   "BUILDS_ON",
+   "spiffe_workload_identity"
+  ],
+  [
+   "wimse",
+   "ENABLES",
+   "non_human_identity"
+  ],
+  [
+   "mcp_authorization",
+   "ENABLES",
+   "non_human_identity"
+  ],
+  [
+   "agent_runtime_guardrails",
+   "MITIGATES",
+   "rogue_ai_agent"
+  ],
+  [
+   "non_human_identity",
+   "MITIGATES",
+   "rogue_ai_agent"
+  ],
+  [
+   "mcp_authorization",
+   "MITIGATES",
+   "rogue_ai_agent"
+  ],
+  [
+   "lattice_cryptanalysis",
+   "THREATENS",
+   "ml_kem"
+  ],
+  [
+   "lattice_cryptanalysis",
+   "THREATENS",
+   "ml_dsa"
+  ],
+  [
+   "crypto_agility",
+   "MITIGATES",
+   "lattice_cryptanalysis"
+  ]
+ ]
+}

@@ -30,7 +30,7 @@ Always run Python through `uv run` (`uv run python ...`, `uv run pytest -q`), ne
 Stock configs are canonical in this repo at `stock_tracker/configs/<slug>.json`
 — not under `~/project-companion/data/stock_configs/` (a stale path that
 used to appear in the skill and MCP docstrings; both have been corrected,
-see `skills/stock-tracker/SKILL.md` and `stock_tracker/mcp_server.py`).
+see `.claude/skills/stock-tracker/SKILL.md` and `stock_tracker/mcp_server.py`).
 Each config's own `db_path` field still points at `~/project-companion/data/<slug>.db`
 — only the config *file* location moved into this repo.
 
@@ -66,7 +66,7 @@ the thesis checkpoint/vault write still need the manual skill steps.
   `docs/calendar_reminders.md`.
 
 - **An ontology change is a commit.** The ontology files and
-  `skills/stock-tracker/stock-tracker-domain.json` (the skill's closed
+  `.claude/skills/stock-tracker/stock-tracker-domain.json` (the skill's closed
   vocabulary) are tracked. Run `uv run python scripts/merge_graphs.py --validate <files>` and commit
   them on their own.
 

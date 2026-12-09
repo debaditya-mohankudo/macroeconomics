@@ -4,7 +4,7 @@ Moved verbatim from `CLAUDE.md` (task:667e773d) so it is read on demand, not loa
 
 ## Ontology
 
-`skills/stock-tracker/stock-tracker-domain.json` is the **closed topology of
+`.claude/skills/stock-tracker/stock-tracker-domain.json` is the **closed topology of
 vocabulary for the stock-tracker skill** — every financial term the skill
 and its analyzer reason in (Wyckoff schematic + events, price overlays,
 volume / ownership evidence, fundamentals, sector / relative strength,

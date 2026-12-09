@@ -1,0 +1,122 @@
+graph LR
+  merkle_tree_certificates(["Merkle Tree Certificates (MTC)"])
+  certificate_transparency(["Certificate Transparency (CT)"])
+  acme(["ACME (RFC 8555)"])
+  acme_ari(["ACME Renewal Information (ARI, RFC 9773)"])
+  short_lived_certs(["Short-lived TLS certs (47-day max by 2029)"])
+  root_programs(["Browser/OS root programs"])
+  root_ubiquity(["Root ubiquity via acquired / cross-signed roots"])
+  dedicated_tls_hierarchies(["Single-purpose (serverAuth-only) PKI hierarchies"])
+  mpic(["Multi-Perspective Issuance Corroboration (MPIC)"])
+  ml_kem(["ML-KEM (FIPS 203)"])
+  hybrid_tls_kem(["Hybrid PQ key exchange in TLS (X25519MLKEM768)"])
+  ml_dsa(["ML-DSA (FIPS 204)"])
+  slh_dsa(["SLH-DSA (FIPS 205)"])
+  fn_dsa(["FN-DSA / Falcon (FIPS 206, pending)"])
+  hqc(["HQC (backup KEM)"])
+  pq_signature_overhead[/"PQ signature size overhead"/]
+  crypto_agility(["Crypto-agility & CBOM"])
+  hndl(["Harvest now, decrypt later"])
+  classical_public_key(["RSA / ECC public-key crypto"])
+  crqc(["Cryptographically relevant quantum computer (CRQC)"])
+  shors_algorithm(["Shor's algorithm (resource estimates)"])
+  logical_qubits(["Logical qubits & quantum error correction"])
+  qkd(["Quantum key distribution"])
+  tee_attestation(["TEE remote attestation"])
+  fhe(["Fully homomorphic encryption"])
+  zk_proofs(["Zero-knowledge proofs for identity"])
+  passkeys(["Passkeys (FIDO2/WebAuthn)"])
+  non_human_identity(["Non-human / machine & AI-agent identity"])
+  qldpc_codes(["qLDPC error-correcting codes"])
+  pqc_migration_mandates(["Government PQC migration mandates"])
+  spiffe_workload_identity(["SPIFFE / SPIRE workload identity"])
+  wimse(["IETF WIMSE (Workload Identity in Multi-System Environments)"])
+  mcp_authorization(["MCP authorization (OAuth 2.1 profile)"])
+  merkle_tree_certificates -- BUILDS_ON --> certificate_transparency
+  merkle_tree_certificates -- MITIGATES --> pq_signature_overhead
+  merkle_tree_certificates -- REQUIRES --> acme
+  merkle_tree_certificates -- REQUIRES --> root_programs
+  ml_dsa -- CAUSES --> pq_signature_overhead
+  ml_dsa -- REPLACES --> classical_public_key
+  slh_dsa -- REPLACES --> classical_public_key
+  fn_dsa -- MITIGATES --> pq_signature_overhead
+  ml_kem -- REPLACES --> classical_public_key
+  hqc -- MITIGATES --> ml_kem
+  hybrid_tls_kem -- BUILDS_ON --> ml_kem
+  hybrid_tls_kem -- MITIGATES --> hndl
+  acme_ari -- BUILDS_ON --> acme
+  acme -- ENABLES --> short_lived_certs
+  acme_ari -- ENABLES --> short_lived_certs
+  short_lived_certs -- ENABLES --> crypto_agility
+  root_ubiquity -- MITIGATES --> root_programs
+  dedicated_tls_hierarchies -- BUILDS_ON --> root_programs
+  mpic -- BUILDS_ON --> root_programs
+  crqc -- THREATENS --> classical_public_key
+  shors_algorithm -- ENABLES --> crqc
+  logical_qubits -- ENABLES --> crqc
+  crqc -- CAUSES --> hndl
+  crypto_agility -- MITIGATES --> crqc
+  qkd -- MITIGATES --> hndl
+  non_human_identity -- BUILDS_ON --> short_lived_certs
+  passkeys -- BUILDS_ON --> classical_public_key
+  qldpc_codes -- ENABLES --> logical_qubits
+  qldpc_codes -- ENABLES --> crqc
+  pqc_migration_mandates -- REQUIRES --> crypto_agility
+  pqc_migration_mandates -- MITIGATES --> hndl
+  crqc -- CAUSES --> pqc_migration_mandates
+  spiffe_workload_identity -- BUILDS_ON --> short_lived_certs
+  spiffe_workload_identity -- ENABLES --> non_human_identity
+  wimse -- BUILDS_ON --> spiffe_workload_identity
+  wimse -- ENABLES --> non_human_identity
+  mcp_authorization -- ENABLES --> non_human_identity
+  ev_b4e65739b0{{"2026-10-12: IonQ to acquire zero-trust microsegmentation firm Elisity fo"}}
+  ev_b4e65739b0 -. mentions .-> crypto_agility
+  ev_b4e65739b0 -. mentions .-> non_human_identity
+  ev_b4e65739b0 -. mentions .-> qkd
+  ev_9bf4468645{{"2026-09-29: Cloudflare announces it will become a publicly trusted CA"}}
+  ev_9bf4468645 -. mentions .-> merkle_tree_certificates
+  ev_9bf4468645 -. mentions .-> acme
+  ev_9bf4468645 -. mentions .-> acme_ari
+  ev_9bf4468645 -. mentions .-> root_programs
+  ev_9bf4468645 -. mentions .-> root_ubiquity
+  ev_9bf4468645 -. mentions .-> pq_signature_overhead
+  ev_b03bc08c9e{{"2026-09-10: Newfold Digital (Bluehost, Network Solutions) picks DigiCert"}}
+  ev_b03bc08c9e -. mentions .-> short_lived_certs
+  ev_b03bc08c9e -. mentions .-> acme
+  ev_c30e1126e1{{"2026-08-17: Fortinet acquires Virtue AI for agentic-AI runtime protectio"}}
+  ev_c30e1126e1 -. mentions .-> non_human_identity
+  ev_b6c4e62114{{"2026-07-30: Okta to acquire AI/non-human identity threat-detection start"}}
+  ev_b6c4e62114 -. mentions .-> non_human_identity
+  ev_7b6530c817{{"2026-07-30: IBM + UChicago run verified computation on 70 logical qubits"}}
+  ev_7b6530c817 -. mentions .-> logical_qubits
+  ev_7b6530c817 -. mentions .-> crqc
+  ev_56cb010234{{"2026-07-28: Cyera to acquire non-human identity firm Oasis Security for "}}
+  ev_56cb010234 -. mentions .-> non_human_identity
+  ev_d8a1663651{{"2026-07-27: Keyfactor to acquire Cofide to give AI agents and cloud work"}}
+  ev_d8a1663651 -. mentions .-> non_human_identity
+  ev_d8a1663651 -. mentions .-> short_lived_certs
+  ev_f08c9bddce{{"2026-06-30: Microsoft accelerates Quantum Safe Program, targets 2029 PQC"}}
+  ev_f08c9bddce -. mentions .-> crypto_agility
+  ev_f08c9bddce -. mentions .-> ml_kem
+  ev_f08c9bddce -. mentions .-> ml_dsa
+  ev_f08c9bddce -. mentions .-> hndl
+  ev_dbbb192b95{{"2026-06-24: OMB M-26-15 sets federal PQC migration playbook; agency migr"}}
+  ev_dbbb192b95 -. mentions .-> pqc_migration_mandates
+  ev_dbbb192b95 -. mentions .-> crypto_agility
+  ev_dbbb192b95 -. mentions .-> hndl
+  ev_dbbb192b95 -. mentions .-> ml_kem
+  ev_dbbb192b95 -. mentions .-> ml_dsa
+  ev_78e3ebe0fb{{"2026-06-03: Let's Encrypt commits to Merkle Tree Certificates for post-q"}}
+  ev_78e3ebe0fb -. mentions .-> merkle_tree_certificates
+  ev_78e3ebe0fb -. mentions .-> pq_signature_overhead
+  ev_78e3ebe0fb -. mentions .-> ml_dsa
+  ev_78e3ebe0fb -. mentions .-> certificate_transparency
+  ev_0cf2d24b93{{"2026-03-31: Resource estimate: ~26k neutral-atom qubits break ECC-256 in"}}
+  ev_0cf2d24b93 -. mentions .-> shors_algorithm
+  ev_0cf2d24b93 -. mentions .-> crqc
+  ev_0cf2d24b93 -. mentions .-> classical_public_key
+  ev_95ba03be2a{{"2026-02-12: Pinnacle architecture: RSA-2048 with <100k PHYSICAL qubits u"}}
+  ev_95ba03be2a -. mentions .-> qldpc_codes
+  ev_95ba03be2a -. mentions .-> shors_algorithm
+  ev_95ba03be2a -. mentions .-> crqc
+  ev_95ba03be2a -. mentions .-> classical_public_key

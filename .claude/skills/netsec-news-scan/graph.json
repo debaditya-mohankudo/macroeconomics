@@ -1,0 +1,2269 @@
+{
+ "meta": {
+  "name": "netsec-landscape",
+  "as_of": "2026-12-03",
+  "frame": "Network/cyber security vendors mapped to the subdomains they compete in. FOCUSES_ON weight 'primary' = core revenue line, 'secondary' = real product but not the centre of gravity. ACQUIRED_BY edges carry status (closed | announced | reported) and must be re-verified when status is not 'closed'. Event nodes (events[]) are news items: edges ABOUT -> company and TOUCHES -> subdomain are implied by their company/subdomains fields. Emerging-group subdomains carry maturity + watch_sources (labs, standards bodies) because their news comes from outside the vendor set. events[].concepts link to concepts.json (MENTIONS).",
+  "edge_rels": [
+   "FOCUSES_ON",
+   "ACQUIRED_BY",
+   "IN_GROUP",
+   "ABOUT",
+   "TOUCHES",
+   "MENTIONS"
+  ],
+  "event_types": [
+   "acquisition",
+   "funding",
+   "ipo",
+   "new_capability",
+   "product_launch",
+   "partnership",
+   "standards_regulatory",
+   "divestiture",
+   "initiative",
+   "research_milestone"
+  ],
+  "maturity_levels": [
+   "research",
+   "standardizing",
+   "early_adoption",
+   "mainstream"
+  ]
+ },
+ "groups": [
+  {
+   "id": "network",
+   "label": "Network & edge"
+  },
+  {
+   "id": "endpoint_ops",
+   "label": "Endpoint & security operations"
+  },
+  {
+   "id": "identity_trust",
+   "label": "Identity, PKI & trust"
+  },
+  {
+   "id": "cloud_app_data",
+   "label": "Cloud, application & data"
+  },
+  {
+   "id": "specialized",
+   "label": "Specialized & emerging"
+  },
+  {
+   "id": "emerging",
+   "label": "Emerging & frontier tech"
+  }
+ ],
+ "subdomains": [
+  {
+   "id": "ngfw",
+   "label": "Network firewall / NGFW",
+   "group": "network"
+  },
+  {
+   "id": "sase_sse",
+   "label": "SASE / SSE / Zero-Trust network access",
+   "group": "network"
+  },
+  {
+   "id": "waf_ddos_cdn",
+   "label": "WAF, DDoS & edge/CDN security",
+   "group": "network"
+  },
+  {
+   "id": "dns_security",
+   "label": "DNS security & DDI",
+   "group": "network"
+  },
+  {
+   "id": "endpoint_xdr",
+   "label": "Endpoint protection / EDR / XDR",
+   "group": "endpoint_ops"
+  },
+  {
+   "id": "siem_soar",
+   "label": "SIEM / SOAR / security analytics",
+   "group": "endpoint_ops"
+  },
+  {
+   "id": "mdr_services",
+   "label": "MDR & managed security services",
+   "group": "endpoint_ops"
+  },
+  {
+   "id": "threat_intel",
+   "label": "Threat intelligence & incident response",
+   "group": "endpoint_ops"
+  },
+  {
+   "id": "exposure_mgmt",
+   "label": "Vulnerability / exposure management",
+   "group": "endpoint_ops"
+  },
+  {
+   "id": "iam",
+   "label": "Identity & access management (workforce/customer)",
+   "group": "identity_trust"
+  },
+  {
+   "id": "pam",
+   "label": "Privileged access management",
+   "group": "identity_trust"
+  },
+  {
+   "id": "pki_ca",
+   "label": "Public/private CA, certificate lifecycle & machine identity",
+   "group": "identity_trust"
+  },
+  {
+   "id": "pqc",
+   "label": "Post-quantum cryptography & crypto-agility",
+   "group": "emerging",
+   "maturity": "early_adoption",
+   "watch_sources": [
+    "NIST PQC (FIPS 203/204/205, FIPS 206 FN-DSA, HQC draft, IR 8547 2030/2035 deprecation)",
+    "NSA CNSA 2.0 timelines",
+    "IETF TLS hybrid KEM / LAMPS PQ certs / PLANTS (Merkle Tree Certs)",
+    "Chrome & Apple PQ rollout posts",
+    "EU PQC roadmap, UK NCSC migration timeline"
+   ]
+  },
+  {
+   "id": "secrets_keys",
+   "label": "Secrets, HSM & key management",
+   "group": "identity_trust"
+  },
+  {
+   "id": "cnapp",
+   "label": "Cloud security (CNAPP / CSPM / CWPP)",
+   "group": "cloud_app_data"
+  },
+  {
+   "id": "appsec_supply_chain",
+   "label": "AppSec & software supply chain",
+   "group": "cloud_app_data"
+  },
+  {
+   "id": "api_security",
+   "label": "API security",
+   "group": "cloud_app_data"
+  },
+  {
+   "id": "data_security",
+   "label": "Data security / DSPM / DLP / backup resilience",
+   "group": "cloud_app_data"
+  },
+  {
+   "id": "email_security",
+   "label": "Email & collaboration security",
+   "group": "cloud_app_data"
+  },
+  {
+   "id": "ot_iot",
+   "label": "OT / IoT / cyber-physical security",
+   "group": "specialized"
+  },
+  {
+   "id": "ai_security",
+   "label": "AI security (securing AI & AI agents)",
+   "group": "specialized",
+   "maturity": "early_adoption",
+   "watch_sources": [
+    "OWASP LLM/Agentic Top 10",
+    "MCP / agent-auth specs",
+    "NIST AI RMF"
+   ]
+  },
+  {
+   "id": "browser_security",
+   "label": "Enterprise browser security",
+   "group": "specialized"
+  },
+  {
+   "id": "quantum_threat",
+   "label": "Quantum computing hardware & CRQC threat clock",
+   "group": "emerging",
+   "maturity": "research",
+   "watch_sources": [
+    "logical-qubit / error-correction demos (Google Quantum AI, IBM, Quantinuum, Microsoft, neutral-atom labs)",
+    "resource estimates for RSA-2048 / ECC-256 (arXiv, Gidney et al.)",
+    "vendor roadmaps (IBM Starling, Quantinuum Apollo)",
+    "Global Risk Institute quantum threat timeline report"
+   ]
+  },
+  {
+   "id": "qkd_quantum_networking",
+   "label": "QKD & quantum networking",
+   "group": "emerging",
+   "maturity": "early_adoption",
+   "watch_sources": [
+    "ETSI ISG-QKD",
+    "EuroQCI",
+    "national quantum network pilots",
+    "satellite QKD launches"
+   ]
+  },
+  {
+   "id": "confidential_computing",
+   "label": "Confidential computing (TEEs, attestation)",
+   "group": "emerging",
+   "maturity": "early_adoption",
+   "watch_sources": [
+    "Confidential Computing Consortium",
+    "GPU TEEs (NVIDIA H100/Blackwell CC)",
+    "attestation standards (IETF RATS)"
+   ]
+  },
+  {
+   "id": "privacy_enhancing",
+   "label": "Privacy-enhancing tech (FHE, MPC, ZK proofs)",
+   "group": "emerging",
+   "maturity": "standardizing",
+   "watch_sources": [
+    "ISO/IEC FHE standardisation",
+    "NIST threshold/MPC call",
+    "ZK in identity (EUDI wallet, age verification)"
+   ]
+  }
+ ],
+ "companies": [
+  {
+   "id": "palo_alto",
+   "name": "Palo Alto Networks",
+   "ticker": "PANW",
+   "primary": [
+    "ngfw",
+    "sase_sse",
+    "cnapp",
+    "siem_soar",
+    "pam"
+   ],
+   "secondary": [
+    "endpoint_xdr",
+    "threat_intel",
+    "ai_security",
+    "iam",
+    "pki_ca"
+   ]
+  },
+  {
+   "id": "fortinet",
+   "name": "Fortinet",
+   "ticker": "FTNT",
+   "primary": [
+    "ngfw",
+    "sase_sse"
+   ],
+   "secondary": [
+    "ot_iot",
+    "endpoint_xdr",
+    "siem_soar",
+    "email_security",
+    "ai_security"
+   ]
+  },
+  {
+   "id": "cisco",
+   "name": "Cisco (incl. Splunk)",
+   "ticker": "CSCO",
+   "primary": [
+    "ngfw",
+    "siem_soar",
+    "sase_sse"
+   ],
+   "secondary": [
+    "iam",
+    "dns_security",
+    "email_security",
+    "endpoint_xdr",
+    "ai_security"
+   ]
+  },
+  {
+   "id": "check_point",
+   "name": "Check Point",
+   "ticker": "CHKP",
+   "primary": [
+    "ngfw"
+   ],
+   "secondary": [
+    "sase_sse",
+    "email_security",
+    "cnapp",
+    "ai_security"
+   ]
+  },
+  {
+   "id": "juniper_hpe",
+   "name": "HPE Juniper Networking",
+   "ticker": "HPE",
+   "primary": [
+    "ngfw"
+   ],
+   "secondary": [
+    "sase_sse"
+   ]
+  },
+  {
+   "id": "zscaler",
+   "name": "Zscaler",
+   "ticker": "ZS",
+   "primary": [
+    "sase_sse"
+   ],
+   "secondary": [
+    "data_security",
+    "cnapp",
+    "ai_security",
+    "exposure_mgmt"
+   ]
+  },
+  {
+   "id": "netskope",
+   "name": "Netskope",
+   "ticker": "NTSK",
+   "primary": [
+    "sase_sse",
+    "data_security"
+   ],
+   "secondary": [
+    "ai_security"
+   ]
+  },
+  {
+   "id": "cato",
+   "name": "Cato Networks",
+   "ticker": null,
+   "primary": [
+    "sase_sse"
+   ],
+   "secondary": [
+    "ngfw"
+   ]
+  },
+  {
+   "id": "cloudflare",
+   "name": "Cloudflare",
+   "ticker": "NET",
+   "primary": [
+    "waf_ddos_cdn",
+    "sase_sse",
+    "dns_security"
+   ],
+   "secondary": [
+    "pki_ca",
+    "pqc",
+    "api_security",
+    "email_security",
+    "ai_security",
+    "privacy_enhancing"
+   ]
+  },
+  {
+   "id": "akamai",
+   "name": "Akamai",
+   "ticker": "AKAM",
+   "primary": [
+    "waf_ddos_cdn",
+    "api_security"
+   ],
+   "secondary": [
+    "sase_sse",
+    "dns_security"
+   ]
+  },
+  {
+   "id": "f5",
+   "name": "F5",
+   "ticker": "FFIV",
+   "primary": [
+    "waf_ddos_cdn",
+    "api_security"
+   ],
+   "secondary": [
+    "ai_security"
+   ]
+  },
+  {
+   "id": "infoblox",
+   "name": "Infoblox",
+   "ticker": null,
+   "primary": [
+    "dns_security"
+   ],
+   "secondary": [
+    "threat_intel"
+   ]
+  },
+  {
+   "id": "crowdstrike",
+   "name": "CrowdStrike",
+   "ticker": "CRWD",
+   "primary": [
+    "endpoint_xdr",
+    "siem_soar",
+    "threat_intel"
+   ],
+   "secondary": [
+    "cnapp",
+    "iam",
+    "exposure_mgmt",
+    "ai_security",
+    "mdr_services"
+   ]
+  },
+  {
+   "id": "sentinelone",
+   "name": "SentinelOne",
+   "ticker": "S",
+   "primary": [
+    "endpoint_xdr"
+   ],
+   "secondary": [
+    "siem_soar",
+    "cnapp",
+    "ai_security"
+   ]
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft Security",
+   "ticker": "MSFT",
+   "primary": [
+    "endpoint_xdr",
+    "iam",
+    "siem_soar"
+   ],
+   "secondary": [
+    "email_security",
+    "cnapp",
+    "data_security",
+    "pki_ca",
+    "ai_security",
+    "quantum_threat",
+    "confidential_computing",
+    "pqc"
+   ]
+  },
+  {
+   "id": "google",
+   "name": "Google Cloud Security (incl. Mandiant, Wiz)",
+   "ticker": "GOOGL",
+   "primary": [
+    "cnapp",
+    "threat_intel",
+    "siem_soar"
+   ],
+   "secondary": [
+    "pki_ca",
+    "pqc",
+    "mdr_services",
+    "ai_security",
+    "quantum_threat",
+    "confidential_computing"
+   ]
+  },
+  {
+   "id": "trend_micro",
+   "name": "Trend Micro",
+   "ticker": "4704.T",
+   "primary": [
+    "endpoint_xdr"
+   ],
+   "secondary": [
+    "cnapp",
+    "email_security",
+    "ot_iot"
+   ]
+  },
+  {
+   "id": "sophos",
+   "name": "Sophos (incl. Secureworks)",
+   "ticker": null,
+   "primary": [
+    "endpoint_xdr",
+    "mdr_services"
+   ],
+   "secondary": [
+    "ngfw",
+    "email_security"
+   ]
+  },
+  {
+   "id": "arctic_wolf",
+   "name": "Arctic Wolf",
+   "ticker": null,
+   "primary": [
+    "mdr_services"
+   ],
+   "secondary": [
+    "siem_soar"
+   ]
+  },
+  {
+   "id": "rapid7",
+   "name": "Rapid7",
+   "ticker": "RPD",
+   "primary": [
+    "exposure_mgmt",
+    "siem_soar"
+   ],
+   "secondary": [
+    "mdr_services"
+   ]
+  },
+  {
+   "id": "tenable",
+   "name": "Tenable",
+   "ticker": "TENB",
+   "primary": [
+    "exposure_mgmt"
+   ],
+   "secondary": [
+    "ot_iot",
+    "cnapp"
+   ]
+  },
+  {
+   "id": "qualys",
+   "name": "Qualys",
+   "ticker": "QLYS",
+   "primary": [
+    "exposure_mgmt"
+   ],
+   "secondary": [
+    "cnapp"
+   ]
+  },
+  {
+   "id": "darktrace",
+   "name": "Darktrace",
+   "ticker": null,
+   "primary": [
+    "endpoint_xdr"
+   ],
+   "secondary": [
+    "email_security",
+    "ot_iot"
+   ]
+  },
+  {
+   "id": "vectra",
+   "name": "Vectra AI",
+   "ticker": null,
+   "primary": [
+    "siem_soar"
+   ],
+   "secondary": [
+    "threat_intel"
+   ]
+  },
+  {
+   "id": "okta",
+   "name": "Okta",
+   "ticker": "OKTA",
+   "primary": [
+    "iam"
+   ],
+   "secondary": [
+    "pam",
+    "ai_security"
+   ]
+  },
+  {
+   "id": "cyberark",
+   "name": "CyberArk (incl. Venafi)",
+   "ticker": null,
+   "primary": [
+    "pam",
+    "pki_ca",
+    "secrets_keys"
+   ],
+   "secondary": [
+    "iam"
+   ]
+  },
+  {
+   "id": "ping_identity",
+   "name": "Ping Identity",
+   "ticker": null,
+   "primary": [
+    "iam"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "sailpoint",
+   "name": "SailPoint",
+   "ticker": "SAIL",
+   "primary": [
+    "iam"
+   ],
+   "secondary": [
+    "pam"
+   ]
+  },
+  {
+   "id": "digicert",
+   "name": "DigiCert",
+   "ticker": null,
+   "primary": [
+    "pki_ca"
+   ],
+   "secondary": [
+    "pqc",
+    "dns_security"
+   ]
+  },
+  {
+   "id": "sectigo",
+   "name": "Sectigo (incl. Entrust public CA)",
+   "ticker": null,
+   "primary": [
+    "pki_ca"
+   ],
+   "secondary": [
+    "pqc"
+   ]
+  },
+  {
+   "id": "globalsign",
+   "name": "GlobalSign (GMO)",
+   "ticker": "3788.T",
+   "primary": [
+    "pki_ca"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "lets_encrypt",
+   "name": "Let's Encrypt (ISRG)",
+   "ticker": null,
+   "primary": [
+    "pki_ca"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "keyfactor",
+   "name": "Keyfactor",
+   "ticker": null,
+   "primary": [
+    "pki_ca"
+   ],
+   "secondary": [
+    "pqc",
+    "iam",
+    "secrets_keys"
+   ]
+  },
+  {
+   "id": "appviewx",
+   "name": "AppViewX",
+   "ticker": null,
+   "primary": [
+    "pki_ca"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "entrust",
+   "name": "Entrust",
+   "ticker": null,
+   "primary": [
+    "secrets_keys",
+    "iam"
+   ],
+   "secondary": [
+    "pki_ca",
+    "pqc"
+   ]
+  },
+  {
+   "id": "thales",
+   "name": "Thales (incl. Imperva)",
+   "ticker": "HO.PA",
+   "primary": [
+    "secrets_keys",
+    "waf_ddos_cdn",
+    "data_security"
+   ],
+   "secondary": [
+    "api_security",
+    "pqc",
+    "iam",
+    "qkd_quantum_networking"
+   ]
+  },
+  {
+   "id": "hashicorp_ibm",
+   "name": "IBM (incl. HashiCorp Vault, IBM Quantum)",
+   "ticker": "IBM",
+   "primary": [
+    "secrets_keys"
+   ],
+   "secondary": [
+    "siem_soar",
+    "pqc",
+    "quantum_threat"
+   ]
+  },
+  {
+   "id": "sandboxaq",
+   "name": "SandboxAQ",
+   "ticker": null,
+   "primary": [
+    "pqc"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "wiz",
+   "name": "Wiz",
+   "ticker": null,
+   "primary": [
+    "cnapp"
+   ],
+   "secondary": [
+    "ai_security",
+    "data_security"
+   ]
+  },
+  {
+   "id": "snyk",
+   "name": "Snyk",
+   "ticker": null,
+   "primary": [
+    "appsec_supply_chain"
+   ],
+   "secondary": [
+    "ai_security"
+   ]
+  },
+  {
+   "id": "varonis",
+   "name": "Varonis",
+   "ticker": "VRNS",
+   "primary": [
+    "data_security"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "cyera",
+   "name": "Cyera",
+   "ticker": null,
+   "primary": [
+    "data_security"
+   ],
+   "secondary": [
+    "iam",
+    "ai_security"
+   ]
+  },
+  {
+   "id": "rubrik",
+   "name": "Rubrik",
+   "ticker": "RBRK",
+   "primary": [
+    "data_security"
+   ],
+   "secondary": [
+    "iam"
+   ]
+  },
+  {
+   "id": "proofpoint",
+   "name": "Proofpoint",
+   "ticker": null,
+   "primary": [
+    "email_security",
+    "data_security"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "mimecast",
+   "name": "Mimecast",
+   "ticker": null,
+   "primary": [
+    "email_security"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "abnormal",
+   "name": "Abnormal AI",
+   "ticker": null,
+   "primary": [
+    "email_security"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "armis",
+   "name": "Armis",
+   "ticker": null,
+   "primary": [
+    "ot_iot",
+    "exposure_mgmt"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "claroty",
+   "name": "Claroty",
+   "ticker": null,
+   "primary": [
+    "ot_iot"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "dragos",
+   "name": "Dragos",
+   "ticker": null,
+   "primary": [
+    "ot_iot"
+   ],
+   "secondary": [
+    "threat_intel",
+    "exposure_mgmt",
+    "appsec_supply_chain"
+   ]
+  },
+  {
+   "id": "nozomi",
+   "name": "Nozomi Networks",
+   "ticker": null,
+   "primary": [
+    "ot_iot"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "island",
+   "name": "Island",
+   "ticker": null,
+   "primary": [
+    "browser_security"
+   ],
+   "secondary": [
+    "data_security"
+   ]
+  },
+  {
+   "id": "servicenow",
+   "name": "ServiceNow",
+   "ticker": "NOW",
+   "primary": [],
+   "secondary": [
+    "exposure_mgmt",
+    "ot_iot"
+   ]
+  },
+  {
+   "id": "accenture",
+   "name": "Accenture Security",
+   "ticker": "ACN",
+   "primary": [
+    "mdr_services"
+   ],
+   "secondary": [
+    "ot_iot"
+   ]
+  },
+  {
+   "id": "mitsubishi_electric",
+   "name": "Mitsubishi Electric",
+   "ticker": "6503.T",
+   "primary": [],
+   "secondary": [
+    "ot_iot"
+   ]
+  },
+  {
+   "id": "quantinuum",
+   "name": "Quantinuum",
+   "ticker": null,
+   "primary": [
+    "quantum_threat"
+   ],
+   "secondary": [
+    "qkd_quantum_networking"
+   ]
+  },
+  {
+   "id": "ionq",
+   "name": "IonQ",
+   "ticker": "IONQ",
+   "primary": [
+    "quantum_threat",
+    "qkd_quantum_networking"
+   ],
+   "secondary": [
+    "pqc",
+    "sase_sse"
+   ]
+  },
+  {
+   "id": "psiquantum",
+   "name": "PsiQuantum",
+   "ticker": null,
+   "primary": [
+    "quantum_threat"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "id_quantique",
+   "name": "ID Quantique",
+   "ticker": null,
+   "primary": [
+    "qkd_quantum_networking"
+   ],
+   "secondary": [
+    "pqc"
+   ]
+  },
+  {
+   "id": "toshiba",
+   "name": "Toshiba (QKD)",
+   "ticker": "6502.T",
+   "primary": [
+    "qkd_quantum_networking"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "qci",
+   "name": "Quantum Computing Inc.",
+   "ticker": "QUBT",
+   "primary": [
+    "qkd_quantum_networking"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "pqshield",
+   "name": "PQShield",
+   "ticker": null,
+   "primary": [
+    "pqc"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "qusecure",
+   "name": "QuSecure",
+   "ticker": null,
+   "primary": [
+    "pqc"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "sealsq",
+   "name": "SEALSQ",
+   "ticker": "LAES",
+   "primary": [
+    "pqc"
+   ],
+   "secondary": [
+    "pki_ca",
+    "secrets_keys"
+   ]
+  },
+  {
+   "id": "zama",
+   "name": "Zama",
+   "ticker": null,
+   "primary": [
+    "privacy_enhancing"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "duality",
+   "name": "Duality Technologies",
+   "ticker": null,
+   "primary": [
+    "privacy_enhancing"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "fortanix",
+   "name": "Fortanix",
+   "ticker": null,
+   "primary": [
+    "confidential_computing",
+    "secrets_keys"
+   ],
+   "secondary": [
+    "pqc"
+   ]
+  },
+  {
+   "id": "anjuna",
+   "name": "Anjuna",
+   "ticker": null,
+   "primary": [
+    "confidential_computing"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA (GPU TEEs)",
+   "ticker": "NVDA",
+   "primary": [],
+   "secondary": [
+    "confidential_computing",
+    "quantum_threat"
+   ]
+  },
+  {
+   "id": "elisity",
+   "name": "Elisity",
+   "ticker": null,
+   "primary": [
+    "sase_sse"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "cofide",
+   "name": "Cofide",
+   "ticker": null,
+   "primary": [
+    "iam"
+   ],
+   "secondary": [
+    "ai_security",
+    "pki_ca"
+   ]
+  },
+  {
+   "id": "permiso",
+   "name": "Permiso Security",
+   "ticker": null,
+   "primary": [
+    "iam"
+   ],
+   "secondary": [
+    "ai_security"
+   ]
+  },
+  {
+   "id": "oasis_security",
+   "name": "Oasis Security",
+   "ticker": null,
+   "primary": [
+    "iam"
+   ],
+   "secondary": [
+    "secrets_keys",
+    "ai_security"
+   ]
+  },
+  {
+   "id": "virtue_ai",
+   "name": "Virtue AI",
+   "ticker": null,
+   "primary": [
+    "ai_security"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "console",
+   "name": "Console",
+   "ticker": null,
+   "primary": [
+    "siem_soar"
+   ],
+   "secondary": [
+    "ai_security"
+   ]
+  },
+  {
+   "id": "runzero",
+   "name": "runZero",
+   "ticker": null,
+   "primary": [
+    "exposure_mgmt"
+   ],
+   "secondary": [
+    "ot_iot"
+   ]
+  },
+  {
+   "id": "netrise",
+   "name": "NetRise",
+   "ticker": null,
+   "primary": [
+    "appsec_supply_chain"
+   ],
+   "secondary": [
+    "ot_iot"
+   ]
+  },
+  {
+   "id": "cab_forum",
+   "name": "CA/Browser Forum",
+   "ticker": null,
+   "primary": [
+    "pki_ca"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "aitf",
+   "name": "AI Identity and Trust Foundation (AITF)",
+   "ticker": null,
+   "primary": [
+    "pqc"
+   ],
+   "secondary": [
+    "pki_ca",
+    "ai_security"
+   ]
+  },
+  {
+   "id": "applied_compute",
+   "name": "Applied Compute",
+   "ticker": null,
+   "primary": [
+    "ai_security"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "emudhra",
+   "name": "eMudhra",
+   "ticker": null,
+   "primary": [
+    "pki_ca"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "dreadnode",
+   "name": "Dreadnode",
+   "ticker": null,
+   "primary": [
+    "ai_security"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "fiddler_ai",
+   "name": "Fiddler AI",
+   "ticker": null,
+   "primary": [
+    "ai_security"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "aisle",
+   "name": "AISLE (Cohere Cyber)",
+   "ticker": null,
+   "primary": [
+    "ai_security"
+   ],
+   "secondary": [
+    "exposure_mgmt",
+    "appsec_supply_chain"
+   ]
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "ticker": null,
+   "primary": [
+    "ai_security"
+   ],
+   "secondary": []
+  },
+  {
+   "id": "quantum_emotion",
+   "name": "Quantum eMotion",
+   "ticker": "QNC",
+   "primary": [
+    "pqc"
+   ],
+   "secondary": [
+    "data_security"
+   ]
+  },
+  {
+   "id": "plurilock",
+   "name": "Plurilock Security",
+   "ticker": null,
+   "primary": [
+    "data_security"
+   ],
+   "secondary": []
+  }
+ ],
+ "acquisitions": [
+  {
+   "target": "wiz",
+   "acquirer": "google",
+   "status": "closed",
+   "date": "2026-03",
+   "value_usd_bn": 32,
+   "source": "press (Windsor Drake Q2-2026, multiple)"
+  },
+  {
+   "target": "cyberark",
+   "acquirer": "palo_alto",
+   "status": "closed",
+   "date": "2026-02-11",
+   "value_usd_bn": 25,
+   "source": "PANW 10-Q FY2026"
+  },
+  {
+   "target": "armis",
+   "acquirer": "servicenow",
+   "status": "closed",
+   "date": "2026-04-20",
+   "value_usd_bn": 7.75,
+   "source": "Intelligence Community News / Verdict (closed 2026-04-20, ahead of H2 guidance)"
+  },
+  {
+   "target": "dragos",
+   "acquirer": "accenture",
+   "status": "closed",
+   "date": "2026-09",
+   "value_usd_bn": 4.175,
+   "source": "Majority stake; $4.175B incl. runZero+NetRise (Dragos ~$3.25B); close confirmed by ITWire/SecurityWeek Sept-2026 roundup"
+  },
+  {
+   "target": "nozomi",
+   "acquirer": "mitsubishi_electric",
+   "status": "closed",
+   "date": "2025",
+   "value_usd_bn": 1.0,
+   "source": "press"
+  },
+  {
+   "target": "elisity",
+   "acquirer": "ionq",
+   "status": "closed",
+   "date": "2026-11-04",
+   "value_usd_bn": 1.15,
+   "source": "Closed ~2026-11-04: $1.15B stock + up to $150M earnout (Quantum Insider, QCR)"
+  },
+  {
+   "target": "id_quantique",
+   "acquirer": "ionq",
+   "status": "closed",
+   "date": "2025-05-06",
+   "value_usd_bn": null,
+   "source": "IonQ/Business Wire 2025-05-06 (controlling stake)"
+  },
+  {
+   "target": "cofide",
+   "acquirer": "keyfactor",
+   "status": "closed",
+   "date": "2026-07-27",
+   "value_usd_bn": null,
+   "source": "Keyfactor press release (intent to acquire; SPIFFE/OIDC workload & AI-agent identity) | closed per Keyfactor blog/CEO post, ~Nov 2026, exact date not found"
+  },
+  {
+   "target": "permiso",
+   "acquirer": "okta",
+   "status": "closed",
+   "date": "2026-08-26",
+   "value_usd_bn": 0.2,
+   "source": "Okta 10-Q (quarter ended 2026-07-31): completed 2026-08-26; announced 2026-07-30; ~$200M per TechCrunch source, unconfirmed by Okta"
+  },
+  {
+   "target": "oasis_security",
+   "acquirer": "cyera",
+   "status": "closed",
+   "date": "2026-09-08",
+   "value_usd_bn": 1.0,
+   "source": "Announced 2026-07-28 as LOI (~$700M cash + stock per JNS); completion reported 2026-09-08 by IT Brief/SecurityBrief/Cyber Magazine/Business Wire; Oasis becomes Cyera Identity"
+  },
+  {
+   "target": "virtue_ai",
+   "acquirer": "fortinet",
+   "status": "closed",
+   "date": "2026-08-17",
+   "value_usd_bn": null,
+   "source": "press; terms immaterial"
+  },
+  {
+   "target": "console",
+   "acquirer": "palo_alto",
+   "status": "closed",
+   "date": "2026-09-01",
+   "value_usd_bn": null,
+   "source": "PANW PRNewswire 2026-09-01; $500M unconfirmed"
+  },
+  {
+   "target": "runzero",
+   "acquirer": "dragos",
+   "status": "closed",
+   "date": "2026-09",
+   "value_usd_bn": null,
+   "source": "part of Accenture/Dragos $4.175B package"
+  },
+  {
+   "target": "netrise",
+   "acquirer": "dragos",
+   "status": "closed",
+   "date": "2026-09",
+   "value_usd_bn": null,
+   "source": "part of Accenture/Dragos $4.175B package"
+  },
+  {
+   "target": "varonis",
+   "acquirer": "proofpoint",
+   "status": "announced",
+   "date": "2026-10-15",
+   "value_usd_bn": 6.3,
+   "source": "CyberScoop; $49.75/share cash, Thoma Bravo; close H1 2027"
+  },
+  {
+   "target": "zscaler",
+   "acquirer": "crowdstrike",
+   "status": "announced",
+   "date": "2026-11-23",
+   "value_usd_bn": 43.9,
+   "source": "Zscaler 8-K 2026-11-23 + Ex.2.1 merger agreement: all-stock 1.135 CRWD/ZS (~$260.41, ~34% premium to 11-20 close); $1.4B termination fee payable by Zscaler; end date 2027-11-23 (to 2028-02-23 for antitrust/FDI); close 2H CRWD FY2028"
+  },
+  {
+   "target": "applied_compute",
+   "acquirer": "palo_alto",
+   "status": "announced",
+   "date": "2026-11-18",
+   "value_usd_bn": 4.5,
+   "source": "PANW 8-K 2026-11-17; Bloomberg/SecurityWeek/SiliconANGLE: all-stock, close PANW fiscal Q3 2027"
+  },
+  {
+   "target": "dreadnode",
+   "acquirer": "crowdstrike",
+   "status": "announced",
+   "date": "2026-11-03",
+   "value_usd_bn": null,
+   "source": "CrowdStrike blog; close expected CRWD fiscal Q4 2027; price undisclosed"
+  },
+  {
+   "target": "fiddler_ai",
+   "acquirer": "crowdstrike",
+   "status": "announced",
+   "date": "2026-11-03",
+   "value_usd_bn": null,
+   "source": "CrowdStrike IR release; close expected CRWD fiscal Q4 2027; price undisclosed"
+  },
+  {
+   "target": "aisle",
+   "acquirer": "cohere",
+   "status": "closed",
+   "date": "2026-11-10",
+   "value_usd_bn": null,
+   "source": "secondary coverage (unite.ai): LOI 10-15, closed 11-10, announced 11-13; terms undisclosed"
+  },
+  {
+   "target": "plurilock",
+   "acquirer": "quantum_emotion",
+   "status": "closed",
+   "date": "2026-11-26",
+   "value_usd_bn": 0.024,
+   "source": "The Quantum Insider 11-26 (completion); C$33.8M cash+stock per 09-30 announcement coverage"
+  }
+ ],
+ "historical_rollups": [
+  "Splunk -> Cisco (2024-03)",
+  "Venafi -> CyberArk (2024-10)",
+  "Mandiant -> Google (2022)",
+  "Imperva -> Thales (2023)",
+  "Secureworks -> Sophos (2025-02)",
+  "Entrust public TLS CA business -> Sectigo (2025)",
+  "HashiCorp -> IBM (2025-02)",
+  "Juniper -> HPE (2025-07)"
+ ],
+ "events": [
+  {
+   "id": "ev_3d812c747a",
+   "date": "2026-12-03",
+   "company": "aikido",
+   "type": "funding",
+   "subdomains": [
+    "appsec_supply_chain"
+   ],
+   "concepts": [],
+   "status": "announced",
+   "headline": "Aikido Security raises $370M Series C at $4B (PSG Equity lead)",
+   "detail": "",
+   "url": "https://www.securityweek.com/aikido-securitys-valuation-climbs-to-4b-with-370m-funding-round/",
+   "pki_relevance": "none",
+   "logged_at": "2026-12-03"
+  },
+  {
+   "id": "ev_e12fdf782f",
+   "date": "2026-12-02",
+   "company": "nsa",
+   "type": "standards_regulatory",
+   "subdomains": [
+    "pqc",
+    "pki_ca"
+   ],
+   "concepts": [
+    "pqc_migration_mandates",
+    "lattice_cryptanalysis"
+   ],
+   "status": "announced",
+   "headline": "NSA tells national-security system owners to immediately accelerate PQC; NSA/CISA/ONCD: AI-found results are not an immediate widespread threat",
+   "detail": "Guidance: remove non-approved algorithms (not claimed broken); RSA-3072 stopgap.",
+   "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
+   "pki_relevance": "high",
+   "logged_at": "2026-12-03"
+  },
+  {
+   "id": "ev_91c4809a37",
+   "date": "2026-12-02",
+   "company": "cloudflare",
+   "type": "initiative",
+   "subdomains": [
+    "pqc"
+   ],
+   "concepts": [
+    "pqc_migration_mandates"
+   ],
+   "status": "announced",
+   "headline": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle jointly back moving to NIST PQC as soon as possible",
+   "detail": "Statement of support; no deadline or deliverable.",
+   "url": "https://9to5mac.com/2026/12/02/apple-and-other-tech-giants-back-us-governments-new-encryption-guidance/",
+   "pki_relevance": "medium",
+   "logged_at": "2026-12-03"
+  },
+  {
+   "id": "ev_fecbe1e532",
+   "date": "2026-12-01",
+   "company": "amazon",
+   "type": "product_launch",
+   "subdomains": [
+    "iam",
+    "ai_security"
+   ],
+   "concepts": [
+    "non_human_identity"
+   ],
+   "status": "announced",
+   "headline": "AWS IAM for agents (preview): cryptographically verifiable identity per AI agent; CloudTrail tags agent actions",
+   "detail": "re:Invent. Credential format not stated.",
+   "url": "https://www.logicata.com/blog/31-announcements-aws-reinvent-2026-keynote/",
+   "pki_relevance": "medium",
+   "logged_at": "2026-12-03"
+  },
+  {
+   "id": "ev_17e6e52ba7",
+   "date": "2026-12-01",
+   "company": "amazon",
+   "type": "product_launch",
+   "subdomains": [
+    "appsec_supply_chain",
+    "ai_security"
+   ],
+   "concepts": [
+    "agent_runtime_guardrails"
+   ],
+   "status": "announced",
+   "headline": "AWS Continuum extends to software supply chain, agents and threats (preview / gated preview)",
+   "detail": "",
+   "url": "https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase",
+   "pki_relevance": "none",
+   "logged_at": "2026-12-03"
+  },
+  {
+   "id": "ev_1b5c4a5b58",
+   "date": "2026-12-01",
+   "company": "mint_security",
+   "type": "funding",
+   "subdomains": [
+    "ai_security"
+   ],
+   "concepts": [],
+   "status": "announced",
+   "headline": "Mint Security exits stealth with $35M seed + Series A (AI agent security)",
+   "detail": "",
+   "url": "https://thenextweb.com/news/mint-security-35m-ai-agent-security-stealth",
+   "pki_relevance": "none",
+   "logged_at": "2026-12-03"
+  },
+  {
+   "id": "ev_64bf7d8e35",
+   "date": "2026-11-30",
+   "company": "anthropic",
+   "type": "research_milestone",
+   "subdomains": [
+    "pqc",
+    "quantum_threat"
+   ],
+   "concepts": [
+    "lattice_cryptanalysis",
+    "ml_kem",
+    "ml_dsa"
+   ],
+   "status": "announced",
+   "headline": "Anthropic (with unreleased Claude models) publishes theoretical quantum attack on module-lattice math under ML-KEM/ML-DSA; not practical",
+   "detail": "Secondary coverage: over 2^1000 quantum operations even for ML-KEM-512/ML-DSA-44; no classical improvement. Primary papers not read.",
+   "url": "https://www.tenable.com/blog/anthropics-lattice-cryptography-papers-what-they-mean-for-post-quantum-security",
+   "pki_relevance": "high",
+   "logged_at": "2026-12-03"
+  },
+  {
+   "id": "ev_c3bd6a2afb",
+   "date": "2026-11-26",
+   "company": "quantum_emotion",
+   "type": "acquisition",
+   "subdomains": [
+    "pqc",
+    "data_security"
+   ],
+   "concepts": [],
+   "status": "closed",
+   "headline": "Quantum eMotion completes Plurilock Security acquisition (~C$33.8M cash and stock)",
+   "detail": "Plan of arrangement. Rationale framed as AI- and quantum-secure cybersecurity; QRNG vendor, PQC not named. Value from announcement coverage.",
+   "url": "https://thequantuminsider.com/2026/11/26/quantum-emotion-completes-acquisition-plurilock-security/",
+   "pki_relevance": "low",
+   "logged_at": "2026-11-30"
+  },
+  {
+   "id": "ev_11ff2c3bcb",
+   "date": "2026-11-23",
+   "company": "crowdstrike",
+   "type": "acquisition",
+   "subdomains": [
+    "sase_sse",
+    "endpoint_xdr",
+    "siem_soar"
+   ],
+   "concepts": [],
+   "status": "announced",
+   "headline": "CrowdStrike to acquire Zscaler in all-stock deal valued ~$43.9B (1.135 CRWD shares per ZS share)",
+   "detail": "Implied $260.41/ZS share, ~34% premium to ZS close 2026-11-20 (CRWD close 11-20 basis). Zscaler pays CRWD $1.4B termination fee (superior proposal / adverse recommendation change, plus 12-month tail); no reverse regulatory fee found. End date 2027-11-23, auto-extends to 2028-02-23 for antitrust/FDI; HSR filing by 2027-01-05. Zscaler majority vote; Chaudhry voting agreements ~34%; he joins CRWD board (Class I). Post-close CRWD holders ~84.1%. Close 2H CRWD FY2028. Source: Zscaler 8-K + Ex.2.1 (not CRWD's 8-K, which is earnings only).",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803d8k.htm",
+   "pki_relevance": "medium",
+   "logged_at": "2026-11-24"
+  },
+  {
+   "id": "ev_6e4d585ad3",
+   "date": "2026-11-18",
+   "company": "palo_alto",
+   "type": "acquisition",
+   "subdomains": [
+    "ai_security"
+   ],
+   "concepts": [],
+   "status": "announced",
+   "headline": "Palo Alto Networks to acquire Applied Compute for $4.5B all-stock (AI model customisation/serving platform)",
+   "detail": "Announced with PANW Q1 FY27 earnings (8-K 2026-11-17/18). Applied Compute raised $350M at $3.25B earlier in Nov; CEO becomes co-chief AI officer. Close expected PANW fiscal Q3 2027 pending regulatory clearance. Bloomberg, SecurityWeek, SiliconANGLE agree on value and structure.",
+   "url": "https://www.securityweek.com/palo-alto-networks-to-buy-ai-startup-applied-compute-for-4-5-billion/",
+   "pki_relevance": "low",
+   "logged_at": "2026-11-24"
+  },
+  {
+   "id": "ev_819a929cae",
+   "date": "2026-11-18",
+   "company": "stepsecurity",
+   "type": "funding",
+   "subdomains": [
+    "appsec_supply_chain",
+    "ai_security"
+   ],
+   "concepts": [],
+   "status": "announced",
+   "headline": "StepSecurity raises $20M Series A (Elephant lead) for software supply-chain security",
+   "detail": "Total $23M. Covers developer environments, pipelines and AI agents.",
+   "url": "https://securityweek.com/stepsecurity-secures-20-million-to-expand-supply-chain-protection",
+   "pki_relevance": "none",
+   "logged_at": "2026-11-30"
+  },
+  {
+   "id": "ev_61f3f75efa",
+   "date": "2026-11-17",
+   "company": "quorum_cyber",
+   "type": "acquisition",
+   "subdomains": [
+    "mdr_services"
+   ],
+   "concepts": [],
+   "status": "reported",
+   "headline": "Quorum Cyber completes Ontinue acquisition (MDR); unified portfolio planned early 2027",
+   "detail": "Single source, a personal blog; terms undisclosed. Not confirmed against a press release.",
+   "url": "https://www.shashi.co/2026/11/quorum-cyber-completes-ontinue.html",
+   "pki_relevance": "none",
+   "logged_at": "2026-11-24"
+  },
+  {
+   "id": "ev_55703c9207",
+   "date": "2026-11-16",
+   "company": "corma",
+   "type": "funding",
+   "subdomains": [
+    "ai_security",
+    "siem_soar"
+   ],
+   "concepts": [],
+   "status": "announced",
+   "headline": "Corma raises $125M Series A at $1B valuation (NEA lead) to train foundation models for defensive security",
+   "detail": "",
+   "url": "https://securityweek.com/corma-receives-125-million-to-train-foundation-models-for-defensive-cybersecurity",
+   "pki_relevance": "none",
+   "logged_at": "2026-11-24"
+  },
+  {
+   "id": "ev_303e23ee8a",
+   "date": "2026-11-13",
+   "company": "google",
+   "type": "product_launch",
+   "subdomains": [
+    "pki_ca",
+    "iam",
+    "ai_security"
+   ],
+   "concepts": [
+    "non_human_identity",
+    "spiffe_workload_identity",
+    "wimse"
+   ],
+   "status": "announced",
+   "headline": "Google Cloud Agent Identity: attested SPIFFE-based X.509 identity per AI agent, tokens bound to agent certificate",
+   "detail": "Date = doc retrieval date (docs page, no launch date found). Access tokens cryptographically bound to the agent X.509 cert to prevent token theft. Related IETF draft AIMS (Agent Identity Management System, Mar 2026, builds on WIMSE) cited only by vendor blog (Atlan) - unverified.",
+   "url": "https://docs.cloud.google.com/iam/docs/agent-identity-overview",
+   "pki_relevance": "high",
+   "logged_at": "2026-11-13"
+  },
+  {
+   "id": "ev_b5358ca820",
+   "date": "2026-11-13",
+   "company": "aitf",
+   "type": "initiative",
+   "subdomains": [
+    "pqc",
+    "pki_ca",
+    "ai_security"
+   ],
+   "concepts": [
+    "ml_dsa",
+    "non_human_identity"
+   ],
+   "status": "reported",
+   "headline": "AITF proposes ML-DSA (Dilithium3) certificates for AI agents, GPUs and models",
+   "detail": "Self-published project, not a recognised standards body; status unclear. No evidence any major PKI product issues PQ/hybrid SVIDs today. Date = retrieval date.",
+   "url": "https://computeid.org/",
+   "pki_relevance": "medium",
+   "logged_at": "2026-11-13"
+  },
+  {
+   "id": "ev_b70320581f",
+   "date": "2026-11-10",
+   "company": "daylight",
+   "type": "funding",
+   "subdomains": [
+    "mdr_services",
+    "ai_security"
+   ],
+   "concepts": [],
+   "status": "announced",
+   "headline": "Daylight raises $80M Series B (Goldman Sachs Alternatives lead) for AI security operations",
+   "detail": "",
+   "url": "https://www.securities.io/daylight-raises-80-million-series-b-to-expand-ai-security-operations/",
+   "pki_relevance": "none",
+   "logged_at": "2026-11-24"
+  },
+  {
+   "id": "ev_169005a250",
+   "date": "2026-11-10",
+   "company": "cohere",
+   "type": "acquisition",
+   "subdomains": [
+    "ai_security",
+    "exposure_mgmt",
+    "appsec_supply_chain"
+   ],
+   "concepts": [],
+   "status": "closed",
+   "headline": "Cohere (AI model lab) acquires AISLE and enters cybersecurity as Cohere Cyber",
+   "detail": "LOI 2026-10-15, closed 11-10, announced 11-13; terms undisclosed. Secondary coverage only.",
+   "url": "https://cybermagazine.com/news/why-did-cohere-acquire-agentic-ai-cybersecurity-firm-aisle",
+   "pki_relevance": "none",
+   "logged_at": "2026-11-27"
+  },
+  {
+   "id": "ev_e607d23cab",
+   "date": "2026-11-09",
+   "company": "secured_quantum_services",
+   "type": "product_launch",
+   "subdomains": [
+    "qkd_quantum_networking"
+   ],
+   "concepts": [
+    "qkd"
+   ],
+   "status": "announced",
+   "headline": "Secured Quantum Services activates first commercial QKD-as-a-service nodes in Albuquerque (Toshiba QKD)",
+   "detail": "Press-release based; performance unverified.",
+   "url": "https://thequantuminsider.com/2026/11/09/the-quantum-utility-goes-live-sqs-nodes-now-operational-inalbuquerque-new-mexico/",
+   "pki_relevance": "low",
+   "logged_at": "2026-11-27"
+  },
+  {
+   "id": "ev_6d82e314aa",
+   "date": "2026-11-05",
+   "company": "keyfactor",
+   "type": "acquisition",
+   "subdomains": [
+    "pki_ca",
+    "iam",
+    "secrets_keys"
+   ],
+   "concepts": [
+    "non_human_identity",
+    "spiffe_workload_identity"
+   ],
+   "status": "closed",
+   "headline": "Keyfactor closes Cofide acquisition (workload and AI-agent identity)",
+   "detail": "Close date approximate: Keyfactor blog and CEO post say closed, exact date not found.",
+   "url": "https://www.keyfactor.com/blog/beyond-static-secrets-building-trust-for-the-next-generation-of-workloads-and-ai-agents/",
+   "pki_relevance": "high",
+   "logged_at": "2026-11-11"
+  },
+  {
+   "id": "ev_7d77641749",
+   "date": "2026-11-04",
+   "company": "ionq",
+   "type": "acquisition",
+   "subdomains": [
+    "ngfw",
+    "sase_sse",
+    "qkd_quantum_networking",
+    "pqc"
+   ],
+   "concepts": [],
+   "status": "closed",
+   "headline": "IonQ completes Elisity acquisition: $1.15B stock at close plus up to $150M earnout",
+   "detail": "Closed ~2026-11-04 per Quantum Insider, Quantum Computing Report, CityBiz. Earnout tied to Elisity revenue through Jan 2028; $100M RSU retention pool. Headline up-to-$1.3B included the earnout.",
+   "url": "https://thequantuminsider.com/2026/11/04/ionq-completes-acquisition-zero-trust-security-company-elisity/",
+   "pki_relevance": "medium",
+   "logged_at": "2026-11-11"
+  },
+  {
+   "id": "ev_46b2d876f5",
+   "date": "2026-11-04",
+   "company": "emudhra",
+   "type": "standards_regulatory",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "concepts": [
+    "root_programs",
+    "certificate_transparency"
+   ],
+   "status": "announced",
+   "headline": "Chrome distrusts eMudhra: emSign ECC Root G3 removed, new emSign G1 TLS certs (SCT after 2026-11-16) untrusted from Chrome 153",
+   "detail": "Missed by earlier scans. 2026-10-17 report that private keys of eMudhra subordinate CAs were recoverable (weak entropy). Google blog (Oct 20, updated Nov 4) is the verified source. Secondary only, not read on primary pages: eMudhra board exits global TLS (Oct 22); Mozilla removed G3 in NSS 3.131.1 but not G1; Microsoft removes remaining roots Nov 16; Apple ends G1 trust Nov 30.",
+   "url": "https://blog.google/security/protecting-chrome-and-android-users-from-compromised-emudhra-intermediate-ca-certificates/",
+   "pki_relevance": "high",
+   "logged_at": "2026-11-27"
+  },
+  {
+   "id": "ev_9a06af85db",
+   "date": "2026-11-03",
+   "company": "crowdstrike",
+   "type": "acquisition",
+   "subdomains": [
+    "ai_security"
+   ],
+   "concepts": [
+    "agent_runtime_guardrails"
+   ],
+   "status": "announced",
+   "headline": "CrowdStrike to acquire Fiddler (agent observability) and Dreadnode (AI security testing)",
+   "detail": "Missed by earlier scans. Prices undisclosed (press figures of ~$400M Fiddler, ~$95M Dreadnode unconfirmed). Close expected CRWD fiscal Q4 2027.",
+   "url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-acquire-fiddler-deliver-agent-observability-ai-trust",
+   "pki_relevance": "none",
+   "logged_at": "2026-11-27"
+  },
+  {
+   "id": "ev_aca492fb7d",
+   "date": "2026-11-02",
+   "company": "accenture",
+   "type": "acquisition",
+   "subdomains": [
+    "mdr_services"
+   ],
+   "concepts": [],
+   "status": "announced",
+   "headline": "Accenture to acquire Innotec Security (Spain, ~500 staff)",
+   "detail": "Single-source mention, URL is the tracker index.",
+   "url": "https://www.securityweek.com/topics/ma/",
+   "pki_relevance": "none",
+   "logged_at": "2026-11-11"
+  },
+  {
+   "id": "ev_f6e3dfbcec",
+   "date": "2026-10-28",
+   "company": "alice_bob",
+   "type": "research_milestone",
+   "subdomains": [
+    "quantum_threat",
+    "pqc"
+   ],
+   "concepts": [
+    "shors_algorithm",
+    "qldpc_codes",
+    "crqc"
+   ],
+   "status": "announced",
+   "headline": "Alice & Bob preprint: RSA-2048 with 22,593 physical cat qubits in 3.14 days (LDPC-cat codes)",
+   "detail": "IACR ePrint 2026/2665, company-authored, not peer reviewed. PHYSICAL cat qubits (bit-flips suppressed in hardware, so only phase-flip correction). Variant: ~611k cat qubits for 1.25 h. ECDLP-256: 29,588 qubits in 61.8 min. Claims ~40x fewer physical qubits than Gidney 2025. Prior cat-qubit estimate 49,649. Authors expect convergence in early 2030s. Not comparable to transmon counts.",
+   "url": "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/",
+   "pki_relevance": "high",
+   "logged_at": "2026-11-02"
+  },
+  {
+   "id": "ev_6058e34f9a",
+   "date": "2026-10-22",
+   "company": "iceberg_quantum",
+   "type": "research_milestone",
+   "subdomains": [
+    "quantum_threat",
+    "pqc"
+   ],
+   "concepts": [
+    "qldpc_codes",
+    "shors_algorithm",
+    "crqc"
+   ],
+   "status": "reported",
+   "headline": "Pinnacle 1.2: RSA-2048 with ~72,000 physical qubits in ~3.7 days (99,000 in 5.0 days)",
+   "detail": "Via secondary summary; physical superconducting qubits, qLDPC. Not verified against arXiv.",
+   "url": "https://postquantum.com/security-pqc/alice-bob-rsa-2048-cat-qubits",
+   "pki_relevance": "high",
+   "logged_at": "2026-11-11"
+  },
+  {
+   "id": "ev_e9726b6e57",
+   "date": "2026-10-19",
+   "company": "quantinuum",
+   "type": "research_milestone",
+   "subdomains": [
+    "quantum_threat"
+   ],
+   "concepts": [
+    "logical_qubits"
+   ],
+   "status": "announced",
+   "headline": "Quantinuum Helios: single logical qubit at ~5 errors per million operations (37 physical qubits, ~10x better than Sept)",
+   "detail": "Paper on arXiv/Quantinuum site 2026-10-19. ONE logical qubit, 37 physical, Helios has 98 physical. Error-reduction lambda ~10. Code not named in the article. Best logical-qubit COUNT remains IBM/UChicago 70 (2026-07-30); this is a fidelity record, not a count record.",
+   "url": "https://sciencenews.org/article/quantum-computer-megaquops-error-correction",
+   "pki_relevance": "medium",
+   "logged_at": "2026-11-02"
+  },
+  {
+   "id": "ev_6be767ffff",
+   "date": "2026-10-16",
+   "company": "vista_equity",
+   "type": "divestiture",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "concepts": [
+    "root_ubiquity"
+   ],
+   "status": "announced",
+   "headline": "ASSA ABLOY/HID sells PKI business (IdenTrust, HydrantID, ZeroSSL) to Vista Equity Partners",
+   "detail": "Terms undisclosed. ~$58M 2025 sales. Standalone carve-out via Vista Foundation Fund; close expected Q4 2026 pending approvals. IdenTrust is a publicly trusted CA.",
+   "url": "https://idtechwire.com/vista-equity-partners-agrees-to-acquire-hids-pki-business/",
+   "pki_relevance": "high",
+   "logged_at": "2026-11-11"
+  },
+  {
+   "id": "ev_6351042a76",
+   "date": "2026-10-15",
+   "company": "proofpoint",
+   "type": "acquisition",
+   "subdomains": [
+    "data_security",
+    "email_security",
+    "iam",
+    "ai_security"
+   ],
+   "concepts": [
+    "non_human_identity"
+   ],
+   "status": "announced",
+   "headline": "Proofpoint to acquire Varonis for $6.3B cash ($49.75/share), Thoma Bravo backed",
+   "detail": "52% premium to 2026-06-22 close. Close expected H1 2027. Varonis special meeting 2026-12-22 (record date 2026-11-16, majority of outstanding needed; board unanimous). Regulatory filings not found. Proxy details from Quartr summaries, not the filing.",
+   "url": "https://cyberscoop.com/proofpoint-acquires-varonis-systems-data-security/",
+   "pki_relevance": "low",
+   "logged_at": "2026-11-24"
+  },
+  {
+   "id": "ev_eed3903534",
+   "date": "2026-10-13",
+   "company": "anthropic",
+   "type": "acquisition",
+   "subdomains": [
+    "confidential_computing",
+    "ai_security"
+   ],
+   "concepts": [
+    "tee_attestation"
+   ],
+   "status": "reported",
+   "headline": "Anthropic acquires/licenses confidential-AI startup Opaque Systems and hires team",
+   "detail": "Outlets disagree: acquisition vs license plus acquihire; terms undisclosed.",
+   "url": "https://securityweek.com/anthropic-acquires-confidential-ai-startup-opaque-systems",
+   "pki_relevance": "low",
+   "logged_at": "2026-11-11"
+  },
+  {
+   "id": "ev_b4e65739b0",
+   "date": "2026-10-12",
+   "company": "ionq",
+   "type": "acquisition",
+   "subdomains": [
+    "sase_sse",
+    "pqc",
+    "qkd_quantum_networking",
+    "ai_security"
+   ],
+   "concepts": [
+    "crypto_agility",
+    "non_human_identity",
+    "qkd"
+   ],
+   "status": "announced",
+   "headline": "IonQ to acquire zero-trust microsegmentation firm Elisity for up to $1.3B (all-stock)",
+   "detail": "8-K: $1.15B IonQ stock at close + up to $150M earnout; close expected Q4 2026. Plan: add cryptographic inventory/risk data to Elisity IdentityGraph and pair with IonQ PQC/QKD. A quantum-hardware vendor buying enterprise network security.",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001824920/000119312526419609/ionq-20261009.htm",
+   "pki_relevance": "medium",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_9bf4468645",
+   "date": "2026-09-29",
+   "company": "cloudflare",
+   "type": "new_capability",
+   "subdomains": [
+    "pki_ca",
+    "pqc"
+   ],
+   "status": "announced",
+   "headline": "Cloudflare announces it will become a publicly trusted CA",
+   "detail": "Applied to Chrome/Apple/Microsoft/Mozilla root programs; agreed to acquire an existing root from GlobalSign for legacy-device ubiquity; free ACME (ARI-only) certs; post-quantum Merkle Tree Certificates targeted Q1 2027. Not issuing yet.",
+   "url": "https://darkreading.com/cloud-security/cloudflare-announces-public-certificate-authority-post-quantum-web",
+   "pki_relevance": "high",
+   "logged_at": "2026-10-14",
+   "concepts": [
+    "merkle_tree_certificates",
+    "acme",
+    "acme_ari",
+    "root_programs",
+    "root_ubiquity",
+    "pq_signature_overhead"
+   ]
+  },
+  {
+   "id": "ev_b03bc08c9e",
+   "date": "2026-09-10",
+   "company": "digicert",
+   "type": "partnership",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "concepts": [
+    "short_lived_certs",
+    "acme"
+   ],
+   "status": "announced",
+   "headline": "Newfold Digital (Bluehost, Network Solutions) picks DigiCert for TLS issuance across ~6M customers",
+   "detail": "Reseller/hosting channel win in the shrinking-validity era. DigiCert separately reported Trust Lifecycle Manager ARR +38% YoY (2026-10-08).",
+   "url": "https://www.digicert.com/news/newfold-digital-selects-digicert-to-modernize-digital-trust-infrastructure-for-six-million-customers",
+   "pki_relevance": "high",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_2df4ba2723",
+   "date": "2026-09-01",
+   "company": "palo_alto",
+   "type": "acquisition",
+   "subdomains": [
+    "siem_soar",
+    "ai_security"
+   ],
+   "concepts": [],
+   "status": "closed",
+   "headline": "Palo Alto Networks acquires Console to bring agentic workflows to Cortex",
+   "detail": "Terms undisclosed; one report says ~$500M cash+stock (unconfirmed). Follows Chronosphere, CyberArk, Koi and Portkey in 2026; Embrace Mobile pending.",
+   "url": "https://www.networkworld.com/article/4217170/palo-alto-networks-buys-console-to-boost-agentic-security.html",
+   "pki_relevance": "none",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_5b79eb690f",
+   "date": "2026-09-01",
+   "company": "accenture",
+   "type": "acquisition",
+   "subdomains": [
+    "ot_iot",
+    "exposure_mgmt",
+    "appsec_supply_chain"
+   ],
+   "concepts": [],
+   "status": "closed",
+   "headline": "Accenture closes majority stake in Dragos; Dragos completes runZero and NetRise buys",
+   "detail": "$4.175B package announced 2026-06-18 (Dragos ~$3.25B). Close in Sept-2026; exact day not confirmed, date is approximate. Dragos stays independent; Robert M. Lee CEO+Chair.",
+   "url": "https://itwire.com/it-industry-news/deals/dragos-acquires-netrise-and-runzero-to-expand-its-industry-defining-xot-cybersecurity-platform",
+   "pki_relevance": "none",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_c30e1126e1",
+   "date": "2026-08-17",
+   "company": "fortinet",
+   "type": "acquisition",
+   "subdomains": [
+    "ai_security"
+   ],
+   "concepts": [
+    "non_human_identity"
+   ],
+   "status": "closed",
+   "headline": "Fortinet acquires Virtue AI for agentic-AI runtime protection and red-teaming",
+   "detail": "Terms immaterial. Fortinet's first AI-security asset (new FOCUSES_ON edge: fortinet -> ai_security). Secondary source; verify on Fortinet IR.",
+   "url": "https://ai2.work/blog/fortinet-buys-virtue-ai-securing-autonomous-agents-gets-serious",
+   "pki_relevance": "none",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_b6c4e62114",
+   "date": "2026-07-30",
+   "company": "okta",
+   "type": "acquisition",
+   "subdomains": [
+    "iam",
+    "ai_security"
+   ],
+   "concepts": [
+    "non_human_identity"
+   ],
+   "status": "closed",
+   "headline": "Okta to acquire AI/non-human identity threat-detection startup Permiso for ~$200M",
+   "detail": "Okta 10-Q says acquisition completed 2026-08-26. Price (~$200M) from an unconfirmed TechCrunch source.",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001660134/000166013426000069/okta-20260731.htm",
+   "pki_relevance": "medium",
+   "logged_at": "2026-10-18"
+  },
+  {
+   "id": "ev_7b6530c817",
+   "date": "2026-07-30",
+   "company": "ibm_quantum",
+   "type": "research_milestone",
+   "subdomains": [
+    "quantum_threat"
+   ],
+   "concepts": [
+    "logical_qubits",
+    "crqc"
+   ],
+   "status": "reported",
+   "headline": "IBM + UChicago run verified computation on 70 logical qubits beyond classical simulation",
+   "detail": "70 LOGICAL qubits on Heron; 2,415 logical 2Q gates, 468 logical T gates, ~15 min; logical error ~10x below physical (modest). Error-detected sampling, not deep fault-tolerant Shor. Previous best logged: none (Quantinuum Helios 48 logical, Nov-2025).",
+   "url": "https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits",
+   "pki_relevance": "high",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_56cb010234",
+   "date": "2026-07-28",
+   "company": "cyera",
+   "type": "acquisition",
+   "subdomains": [],
+   "concepts": [],
+   "status": "closed",
+   "headline": "Cyera to acquire non-human identity firm Oasis Security for ~$1B",
+   "detail": "Completion reported 2026-09-08 (IT Brief, SecurityBrief, Cyber Magazine, Business Wire via 01net); Oasis becomes Cyera Identity. Closing date rests on trade-press dating.",
+   "url": "https://cybermagazine.com/news/cyera-completes-its-us-1bn-acquisition-of-oasis-security",
+   "pki_relevance": "none",
+   "logged_at": "2026-11-02"
+  },
+  {
+   "id": "ev_d8a1663651",
+   "date": "2026-07-27",
+   "company": "keyfactor",
+   "type": "acquisition",
+   "subdomains": [
+    "pki_ca",
+    "iam",
+    "ai_security"
+   ],
+   "concepts": [
+    "non_human_identity",
+    "short_lived_certs"
+   ],
+   "status": "announced",
+   "headline": "Keyfactor to acquire Cofide to give AI agents and cloud workloads verified identities",
+   "detail": "Cofide (UK, ex-Venafi leadership) issues short-lived SPIFFE/OIDC identities per workload/agent. Terms undisclosed. Follows Keyfactor $1B+ Summit Partners growth investment (Jul-2026) and $200M ARR. A CLM vendor pushing into workload IAM.",
+   "url": "https://www.keyfactor.com/press-releases/keyfactor-announces-intent-to-acquire-cofide-to-bring-verified-identity-to-ai-agents-and-cloud-workloads/",
+   "pki_relevance": "high",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_f08c9bddce",
+   "date": "2026-06-30",
+   "company": "microsoft",
+   "type": "initiative",
+   "subdomains": [
+    "pqc"
+   ],
+   "status": "announced",
+   "headline": "Microsoft accelerates Quantum Safe Program, targets 2029 PQC transition for critical systems",
+   "detail": "Secondary source (Nasdaq); verify against Microsoft Security blog.",
+   "url": "https://www.nasdaq.com/articles/microsofts-quantum-security-push-1-stock-111-upside-buy-now",
+   "pki_relevance": "high",
+   "logged_at": "2026-10-14",
+   "concepts": [
+    "crypto_agility",
+    "ml_kem",
+    "ml_dsa",
+    "hndl"
+   ]
+  },
+  {
+   "id": "ev_dbbb192b95",
+   "date": "2026-06-24",
+   "company": "us_omb",
+   "type": "standards_regulatory",
+   "subdomains": [
+    "pqc",
+    "pki_ca"
+   ],
+   "concepts": [
+    "pqc_migration_mandates",
+    "crypto_agility",
+    "hndl",
+    "ml_kem",
+    "ml_dsa"
+   ],
+   "status": "announced",
+   "headline": "OMB M-26-15 sets federal PQC migration playbook; agency migration plans due ~late Oct 2026",
+   "detail": "Follows a 2026-06-22 executive order (EO number reported as 14409 or 14412; sources disagree). Plans due 120 days after memo (~2026-10-22). HVAs mitigated by 2030-12-31, signatures 2031, rest 2035; aligned to NIST IR 8547. Civilian agencies only, not NSS.",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+   "pki_relevance": "high",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_78e3ebe0fb",
+   "date": "2026-06-03",
+   "company": "lets_encrypt",
+   "type": "initiative",
+   "subdomains": [
+    "pki_ca",
+    "pqc"
+   ],
+   "concepts": [
+    "merkle_tree_certificates",
+    "pq_signature_overhead",
+    "ml_dsa",
+    "certificate_transparency"
+   ],
+   "status": "announced",
+   "headline": "Let's Encrypt commits to Merkle Tree Certificates for post-quantum authentication",
+   "detail": "Primary post letsencrypt.org/2026/06/03/pq-certs. Reason: ML-DSA-44 adds >10KB worst case vs ~2KB classical. Staging late 2026, production 2027 (per postquantum.com). Also lifetimes to 64 days by Feb-2027, 45 by Feb-2028. With Cloudflare, two of the biggest issuers now on MTC.",
+   "url": "https://gigazine.net/gsc_news/en/20260604-lets-encrypt-merkle-tree/",
+   "pki_relevance": "high",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_29b5da3c98",
+   "date": "2026-04-20",
+   "company": "servicenow",
+   "type": "acquisition",
+   "subdomains": [
+    "exposure_mgmt",
+    "ot_iot"
+   ],
+   "concepts": [],
+   "status": "closed",
+   "headline": "ServiceNow completes $7.75B Armis acquisition",
+   "detail": "All-cash, announced Dec-2025; closed ahead of H2-2026 guidance. Logged now as a status flip (reported -> closed). Ends Armis IPO path.",
+   "url": "https://intelligencecommunitynews.com/servicenow-completes-armis-acquisition/",
+   "pki_relevance": "none",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_0cf2d24b93",
+   "date": "2026-03-31",
+   "company": "oratomic_caltech",
+   "type": "research_milestone",
+   "subdomains": [
+    "quantum_threat",
+    "pqc"
+   ],
+   "status": "reported",
+   "headline": "Resource estimate: ~26k neutral-atom qubits break ECC-256 in ~10 days; ~102k for RSA-2048",
+   "detail": "Caltech/Oratomic paper; part of the 2026 trend of falling CRQC qubit estimates (20M in 2019 -> <1M in 2025 -> ~100k). Estimate, not a demonstration.",
+   "url": "https://www.coindesk.com/markets/2026/03/31/quantum-computers-could-break-crypto-wallet-encryption-with-just-10-000-qubits-researchers-say",
+   "pki_relevance": "high",
+   "logged_at": "2026-10-14",
+   "concepts": [
+    "shors_algorithm",
+    "crqc",
+    "classical_public_key"
+   ]
+  },
+  {
+   "id": "ev_95ba03be2a",
+   "date": "2026-02-12",
+   "company": "pinnacle_qldpc",
+   "type": "research_milestone",
+   "subdomains": [
+    "quantum_threat",
+    "pqc"
+   ],
+   "concepts": [
+    "qldpc_codes",
+    "shors_algorithm",
+    "crqc",
+    "classical_public_key"
+   ],
+   "status": "reported",
+   "headline": "Pinnacle architecture: RSA-2048 with <100k PHYSICAL qubits using qLDPC codes (preprint)",
+   "detail": "arXiv:2602.11457 (date approximated from arXiv id). <100k physical qubits at Gidney-2025 error/timing assumptions (~1 week), vs <1M physical (Gidney May-2025). Unbuilt architecture.",
+   "url": "https://quantumcomputingreport.com/shor-qldpc-codes-and-the-compression-of-rsa-2048-resource-estimates-part-i/amp/",
+   "pki_relevance": "high",
+   "logged_at": "2026-10-14"
+  },
+  {
+   "id": "ev_cd5bc3121c",
+   "date": "2025-04-11",
+   "company": "cab_forum",
+   "type": "standards_regulatory",
+   "subdomains": [
+    "pki_ca"
+   ],
+   "concepts": [
+    "short_lived_certs",
+    "acme"
+   ],
+   "status": "closed",
+   "headline": "CA/B Forum SC-081v3: TLS max validity 200d (Mar 2026), 100d (Mar 2027), 47d (Mar 2029); DCV reuse to 10d by 2028",
+   "detail": "Ballot approved Apr 2025. Public TLS only; vendor guides push ACME/EAB and platform attestation over shared enrolment secrets for workloads (advice, not a BR requirement). Source is secondary; check ballot text and BR 6.3.2/4.2.1.",
+   "url": "https://infisical.com/blog/47-day-certificate-lifetimes",
+   "pki_relevance": "high",
+   "logged_at": "2026-11-13"
+  }
+ ]
+}

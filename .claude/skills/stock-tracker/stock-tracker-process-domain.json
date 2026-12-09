@@ -3,8 +3,8 @@
     "note": "Process graph for the stock-tracker skill's run sequence -- the ordered steps a run walks, which MCP tool (if any) mechanically covers each one, what gates a step (skip conditions), what each step writes, and which domain-ontology term (stock-tracker-domain.json) it reasons about. This is deliberately NOT a replacement for docs/methodology/*.md: worked precedents, hard-rule caveats, judgment calls ('read X alongside Y'), and the actual code/API snippets stay prose-only there, pointed to here via doc_ref. This file only carries what graphs cleanly -- order, gating, tool bindings, write targets. SKILL.md's run sequence is a thin walk of this graph plus 'read doc_ref for the step you're on'.",
     "repo": "stock-tracker-mcp",
     "created_at": "2026-09-05",
-    "consumed_by": "skills/stock-tracker/SKILL.md's run sequence -- walk nodes in edge order, honor gated_by, call mcp_tool where set (skipping duplicate calls within the same same_call_as group), read doc_ref for the manual/judgment part of each step.",
-    "companion": "skills/stock-tracker/stock-tracker-domain.json holds the vocabulary + signal relations (corroborates/contradicts/calibrates) each step reasons about; refers_to_term edges below point into it rather than restating a definition here.",
+    "consumed_by": ".claude/skills/stock-tracker/SKILL.md's run sequence -- walk nodes in edge order, honor gated_by, call mcp_tool where set (skipping duplicate calls within the same same_call_as group), read doc_ref for the manual/judgment part of each step.",
+    "companion": ".claude/skills/stock-tracker/stock-tracker-domain.json holds the vocabulary + signal relations (corroborates/contradicts/calibrates) each step reasons about; refers_to_term edges below point into it rather than restating a definition here.",
     "node_types": {
       "step": "A unit of work performed once per run, in order.",
       "gate": "A boolean check that determines whether one or more steps run at all this pass -- not itself a unit of work."
@@ -35,7 +35,7 @@
       "label": "Weekend / holiday / pre-open run",
       "condition": "trading_calendar.should_skip() is True for the wall-clock day",
       "effect": "Annotation only: a run is keyed to the trading date it analyses, not the day it is run, so the run resolves to the last real session (effective_trading_date) and gate_already_covered stops a duplicate. Nothing is skipped.",
-      "doc_ref": "skills/stock-tracker/SKILL.md#invocation"
+      "doc_ref": ".claude/skills/stock-tracker/SKILL.md#invocation"
     },
     "gate_already_covered": {
       "type": "gate",

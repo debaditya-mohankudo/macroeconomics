@@ -3,7 +3,7 @@
     "note": "Ubiquitous-language ontology for the FINANCIAL domain the stock-tracker skill reasons in: the Wyckoff / price-structure / ownership / fundamentals vocabulary the skill and its analyzer embody, and the explicit typed relations between those concepts (what precedes what in a schematic, which signal corroborates or contradicts another, which are context-only calibrators, which feed the confidence score). Deliberately NOT a map of the software plumbing -- MCP tools, DB tables, date-gate helpers and the run's control flow are out of scope here; they live in the code and (per-module) belong in concept_store/concepts.json. This file answers 'what is this financial concept, and what is it to the others'. Modelled on task-framework/ontology/task-domain.json, with a finance-fitted `form` set and a wider `predicate` set (see below) because the whole point is to state relationships like 'delivery % corroborates a Wyckoff accumulation read'. Ground truth is still the skill file and the analyzer; this is a durable human- and skill-readable map, not a checked claim -- there is no test enforcing the evidence pointers this pass.",
     "repo": "stock-tracker-mcp",
     "created_at": "2026-08-29",
-    "consumed_by": "The stock-tracker skill and its methodology docs (skills/stock-tracker/SKILL.md, docs/methodology/*.md) can load this file to ground their vocabulary and the signal relationships, rather than re-deriving them from prose each run. Each docs/methodology/*.md file links back here in its header.",
+    "consumed_by": "The stock-tracker skill and its methodology docs (.claude/skills/stock-tracker/SKILL.md, docs/methodology/*.md) can load this file to ground their vocabulary and the signal relationships, rather than re-deriving them from prose each run. Each docs/methodology/*.md file links back here in its header.",
     "forms": {
       "event": "A discrete, dated occurrence on the chart -- a climax, a shakeout, a crossover, a volume spike. Happens at a price on a volume signature; not a standing state.",
       "phase": "An extended structural state that persists over many bars -- a Wyckoff phase letter, a trading range, a schematic as a whole.",
@@ -234,7 +234,7 @@
       "bounded_context": "Volume & Ownership Evidence",
       "form": "artifact",
       "definition": "The quarterly disclosed ownership split -- promoter %, FII %, DII %, retail % -- filed with the exchange. A third data domain distinct from price action and delivery, and inherently a quarter stale relative to the day's technical reads, so it always carries its filing quarter in output.",
-      "evidence": "skills/stock-tracker/SKILL.md:shareholding"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:shareholding"
     },
     "InstitutionalHolding": {
       "bounded_context": "Volume & Ownership Evidence",
@@ -345,7 +345,7 @@
       "bounded_context": "Thesis & Confidence",
       "form": "framing",
       "definition": "The single directional claim the tracker maintains about a stock, fixed per config as thesis_mode. Every signal is read as evidence for or against it; it is never a standalone buy or sell call.",
-      "evidence": "skills/stock-tracker/SKILL.md:thesis_mode"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:thesis_mode"
     },
     "AccumulationWatch": {
       "bounded_context": "Thesis & Confidence",
@@ -375,13 +375,13 @@
       "bounded_context": "Thesis & Confidence",
       "form": "framing",
       "definition": "On a distribution_watch config, the opposite-direction accumulation sequence -- floor -> range -> ST -> Spring -> SOS -> LPS -- whose completion would mean the distribution thesis is wrong and an entry is forming instead. Advanced at most one step per run, only on what has actually printed; a confirmed LPS is raised to the user as a possible thesis_mode flip, never flipped automatically.",
-      "evidence": "skills/stock-tracker/SKILL.md:accumulation_trigger"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:accumulation_trigger"
     },
     "ContextOnlySignal": {
       "bounded_context": "Thesis & Confidence",
       "form": "framing",
       "definition": "The house rule that several signals -- management/governance, sector relative strength, sector forecast, fib/DMA/VPOC with no Wyckoff confluence, delivery % with no nearby structural level -- exist only to calibrate confidence in another signal. They get no dedicated table, no standalone ALERT/WATCH row, and no independent effect on bull_case_intact.",
-      "evidence": "skills/stock-tracker/SKILL.md:context-only"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:context-only"
     },
     "Corroboration": {
       "bounded_context": "Thesis & Confidence",
@@ -417,31 +417,31 @@
       "bounded_context": "Thesis & Confidence",
       "form": "measure",
       "definition": "A 0-100 qualitative weighted synthesis of every signal a run touched, expressing how well-corroborated the current thesis is -- not a buy/sell signal. Bands: 80-100 multi-domain aligned, 60-79 price and fundamentals only, 40-59 mixed, 20-39 actively contradicted, 0-19 near-total disconfirmation. A signal with no data this run is omitted, never averaged in as neutral 50.",
-      "evidence": "skills/stock-tracker/SKILL.md:confidence_score"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:confidence_score"
     },
     "ConfidenceBreakdown": {
       "bounded_context": "Thesis & Confidence",
       "form": "framing",
       "definition": "The one-line rationale stored with the score, stating why it is not higher and not lower -- e.g. 'strong price/fundamental catalyst offset by delivery % running below avg on the two biggest rally days'.",
-      "evidence": "skills/stock-tracker/SKILL.md:confidence_breakdown"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:confidence_breakdown"
     },
     "ThesisCheckpoint": {
       "bounded_context": "Thesis & Confidence",
       "form": "artifact",
       "definition": "The one daily row synthesising a run -- bull_case_intact, watch_items, invalidation_trigger, confidence_score, confidence_breakdown. The tracker's memory of what it concluded each day; a re-run for a day already checkpointed shows the stored row rather than recomputing.",
-      "evidence": "skills/stock-tracker/SKILL.md:thesis_checkpoints"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:thesis_checkpoints"
     },
     "BullCaseIntact": {
       "bounded_context": "Thesis & Confidence",
       "form": "classification",
       "definition": "The daily 0/1 flag on the checkpoint -- 1 while no invalidation trigger is hit, no adverse promoter news, and the mode-specific structural condition holds. For a distribution_watch config 'bull case' means the distribution thesis; a confirmed accumulation LPS does not flip it, it goes to watch_items as a mode-reassessment.",
-      "evidence": "skills/stock-tracker/SKILL.md:bull_case_intact"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:bull_case_intact"
     },
     "WatchItems": {
       "bounded_context": "Thesis & Confidence",
       "form": "framing",
       "definition": "The next concrete thing to monitor, recorded on each checkpoint -- where a context-only headwind, a stale-data gap, or a pending mode-reassessment is named rather than forced into a flag.",
-      "evidence": "skills/stock-tracker/SKILL.md:watch_items"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:watch_items"
     },
     "Flag": {
       "bounded_context": "Thesis & Confidence",
@@ -453,7 +453,7 @@
       "bounded_context": "Thesis & Confidence",
       "form": "framing",
       "definition": "A dated worked case kept as a reasoning template -- P1 TCS vs Infosys (a sector-wide delivery-% trend that looked stock-specific until the peer check), P2 HDFC Bank (an InstDelta that matched a market-wide rotation), P3 Coforge (a technicals-only confidence score corrected down once delivery % was folded in).",
-      "evidence": "skills/stock-tracker/SKILL.md:Precedents"
+      "evidence": ".claude/skills/stock-tracker/SKILL.md:Precedents"
     }
   },
 

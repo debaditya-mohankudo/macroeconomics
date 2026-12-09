@@ -1,0 +1,255 @@
+graph LR
+  subgraph network["Network & edge"]
+    ngfw(["Network firewall / NGFW"])
+    sase_sse(["SASE / SSE / Zero-Trust network access"])
+    waf_ddos_cdn(["WAF, DDoS & edge/CDN security"])
+    dns_security(["DNS security & DDI"])
+  end
+  subgraph endpoint_ops["Endpoint & security operations"]
+    endpoint_xdr(["Endpoint protection / EDR / XDR"])
+    siem_soar(["SIEM / SOAR / security analytics"])
+    mdr_services(["MDR & managed security services"])
+    threat_intel(["Threat intelligence & incident response"])
+    exposure_mgmt(["Vulnerability / exposure management"])
+  end
+  subgraph identity_trust["Identity, PKI & trust"]
+    iam(["Identity & access management (workforce/customer)"])
+    pam(["Privileged access management"])
+    pki_ca(["Public/private CA, certificate lifecycle & machine identity"])
+    secrets_keys(["Secrets, HSM & key management"])
+  end
+  subgraph cloud_app_data["Cloud, application & data"]
+    cnapp(["Cloud security (CNAPP / CSPM / CWPP)"])
+    appsec_supply_chain(["AppSec & software supply chain"])
+    api_security(["API security"])
+    data_security(["Data security / DSPM / DLP / backup resilience"])
+    email_security(["Email & collaboration security"])
+  end
+  subgraph specialized["Specialized & emerging"]
+    ot_iot(["OT / IoT / cyber-physical security"])
+    ai_security(["AI security (securing AI & AI agents)"])
+    browser_security(["Enterprise browser security"])
+  end
+  subgraph emerging["Emerging & frontier tech"]
+    pqc(["Post-quantum cryptography & crypto-agility"])
+    quantum_threat(["Quantum computing hardware & CRQC threat clock"])
+    qkd_quantum_networking(["QKD & quantum networking"])
+    confidential_computing(["Confidential computing (TEEs, attestation)"])
+    privacy_enhancing(["Privacy-enhancing tech (FHE, MPC, ZK proofs)"])
+  end
+  palo_alto["Palo Alto Networks"]
+  palo_alto --> ngfw
+  palo_alto --> sase_sse
+  palo_alto --> cnapp
+  palo_alto --> siem_soar
+  palo_alto --> pam
+  fortinet["Fortinet"]
+  fortinet --> ngfw
+  fortinet --> sase_sse
+  cisco["Cisco (incl. Splunk)"]
+  cisco --> ngfw
+  cisco --> siem_soar
+  cisco --> sase_sse
+  check_point["Check Point"]
+  check_point --> ngfw
+  juniper_hpe["HPE Juniper Networking"]
+  juniper_hpe --> ngfw
+  zscaler["Zscaler"]
+  zscaler --> sase_sse
+  netskope["Netskope"]
+  netskope --> sase_sse
+  netskope --> data_security
+  cato["Cato Networks"]
+  cato --> sase_sse
+  cloudflare["Cloudflare"]
+  cloudflare --> waf_ddos_cdn
+  cloudflare --> sase_sse
+  cloudflare --> dns_security
+  akamai["Akamai"]
+  akamai --> waf_ddos_cdn
+  akamai --> api_security
+  f5["F5"]
+  f5 --> waf_ddos_cdn
+  f5 --> api_security
+  infoblox["Infoblox"]
+  infoblox --> dns_security
+  crowdstrike["CrowdStrike"]
+  crowdstrike --> endpoint_xdr
+  crowdstrike --> siem_soar
+  crowdstrike --> threat_intel
+  sentinelone["SentinelOne"]
+  sentinelone --> endpoint_xdr
+  microsoft["Microsoft Security"]
+  microsoft --> endpoint_xdr
+  microsoft --> iam
+  microsoft --> siem_soar
+  google["Google Cloud Security (incl. Mandiant, Wiz)"]
+  google --> cnapp
+  google --> threat_intel
+  google --> siem_soar
+  trend_micro["Trend Micro"]
+  trend_micro --> endpoint_xdr
+  sophos["Sophos (incl. Secureworks)"]
+  sophos --> endpoint_xdr
+  sophos --> mdr_services
+  arctic_wolf["Arctic Wolf"]
+  arctic_wolf --> mdr_services
+  rapid7["Rapid7"]
+  rapid7 --> exposure_mgmt
+  rapid7 --> siem_soar
+  tenable["Tenable"]
+  tenable --> exposure_mgmt
+  qualys["Qualys"]
+  qualys --> exposure_mgmt
+  darktrace["Darktrace"]
+  darktrace --> endpoint_xdr
+  vectra["Vectra AI"]
+  vectra --> siem_soar
+  okta["Okta"]
+  okta --> iam
+  cyberark["CyberArk (incl. Venafi)"]
+  cyberark --> pam
+  cyberark --> pki_ca
+  cyberark --> secrets_keys
+  ping_identity["Ping Identity"]
+  ping_identity --> iam
+  sailpoint["SailPoint"]
+  sailpoint --> iam
+  digicert["DigiCert"]
+  digicert --> pki_ca
+  sectigo["Sectigo (incl. Entrust public CA)"]
+  sectigo --> pki_ca
+  globalsign["GlobalSign (GMO)"]
+  globalsign --> pki_ca
+  lets_encrypt["Let's Encrypt (ISRG)"]
+  lets_encrypt --> pki_ca
+  keyfactor["Keyfactor"]
+  keyfactor --> pki_ca
+  appviewx["AppViewX"]
+  appviewx --> pki_ca
+  entrust["Entrust"]
+  entrust --> secrets_keys
+  entrust --> iam
+  thales["Thales (incl. Imperva)"]
+  thales --> secrets_keys
+  thales --> waf_ddos_cdn
+  thales --> data_security
+  hashicorp_ibm["IBM (incl. HashiCorp Vault, IBM Quantum)"]
+  hashicorp_ibm --> secrets_keys
+  sandboxaq["SandboxAQ"]
+  sandboxaq --> pqc
+  wiz["Wiz"]
+  wiz --> cnapp
+  snyk["Snyk"]
+  snyk --> appsec_supply_chain
+  varonis["Varonis"]
+  varonis --> data_security
+  cyera["Cyera"]
+  cyera --> data_security
+  rubrik["Rubrik"]
+  rubrik --> data_security
+  proofpoint["Proofpoint"]
+  proofpoint --> email_security
+  proofpoint --> data_security
+  mimecast["Mimecast"]
+  mimecast --> email_security
+  abnormal["Abnormal AI"]
+  abnormal --> email_security
+  armis["Armis"]
+  armis --> ot_iot
+  armis --> exposure_mgmt
+  claroty["Claroty"]
+  claroty --> ot_iot
+  dragos["Dragos"]
+  dragos --> ot_iot
+  nozomi["Nozomi Networks"]
+  nozomi --> ot_iot
+  island["Island"]
+  island --> browser_security
+  accenture["Accenture Security"]
+  accenture --> mdr_services
+  quantinuum["Quantinuum"]
+  quantinuum --> quantum_threat
+  ionq["IonQ"]
+  ionq --> quantum_threat
+  ionq --> qkd_quantum_networking
+  psiquantum["PsiQuantum"]
+  psiquantum --> quantum_threat
+  id_quantique["ID Quantique"]
+  id_quantique --> qkd_quantum_networking
+  toshiba["Toshiba (QKD)"]
+  toshiba --> qkd_quantum_networking
+  qci["Quantum Computing Inc."]
+  qci --> qkd_quantum_networking
+  pqshield["PQShield"]
+  pqshield --> pqc
+  qusecure["QuSecure"]
+  qusecure --> pqc
+  sealsq["SEALSQ"]
+  sealsq --> pqc
+  zama["Zama"]
+  zama --> privacy_enhancing
+  duality["Duality Technologies"]
+  duality --> privacy_enhancing
+  fortanix["Fortanix"]
+  fortanix --> confidential_computing
+  fortanix --> secrets_keys
+  anjuna["Anjuna"]
+  anjuna --> confidential_computing
+  elisity["Elisity"]
+  elisity --> sase_sse
+  cofide["Cofide"]
+  cofide --> iam
+  permiso["Permiso Security"]
+  permiso --> iam
+  oasis_security["Oasis Security"]
+  oasis_security --> iam
+  virtue_ai["Virtue AI"]
+  virtue_ai --> ai_security
+  console["Console"]
+  console --> siem_soar
+  runzero["runZero"]
+  runzero --> exposure_mgmt
+  netrise["NetRise"]
+  netrise --> appsec_supply_chain
+  cab_forum["CA/Browser Forum"]
+  cab_forum --> pki_ca
+  aitf["AI Identity and Trust Foundation (AITF)"]
+  aitf --> pqc
+  applied_compute["Applied Compute"]
+  applied_compute --> ai_security
+  emudhra["eMudhra"]
+  emudhra --> pki_ca
+  dreadnode["Dreadnode"]
+  dreadnode --> ai_security
+  fiddler_ai["Fiddler AI"]
+  fiddler_ai --> ai_security
+  aisle["AISLE (Cohere Cyber)"]
+  aisle --> ai_security
+  cohere["Cohere"]
+  cohere --> ai_security
+  quantum_emotion["Quantum eMotion"]
+  quantum_emotion --> pqc
+  plurilock["Plurilock Security"]
+  plurilock --> data_security
+  wiz == "acq closed" ==> google
+  cyberark == "acq closed" ==> palo_alto
+  armis == "acq closed" ==> servicenow
+  dragos == "acq closed" ==> accenture
+  nozomi == "acq closed" ==> mitsubishi_electric
+  elisity == "acq closed" ==> ionq
+  id_quantique == "acq closed" ==> ionq
+  cofide == "acq closed" ==> keyfactor
+  permiso == "acq closed" ==> okta
+  oasis_security == "acq closed" ==> cyera
+  virtue_ai == "acq closed" ==> fortinet
+  console == "acq closed" ==> palo_alto
+  runzero == "acq closed" ==> dragos
+  netrise == "acq closed" ==> dragos
+  varonis == "acq announced" ==> proofpoint
+  zscaler == "acq announced" ==> crowdstrike
+  applied_compute == "acq announced" ==> palo_alto
+  dreadnode == "acq announced" ==> crowdstrike
+  fiddler_ai == "acq announced" ==> crowdstrike
+  aisle == "acq closed" ==> cohere
+  plurilock == "acq closed" ==> quantum_emotion

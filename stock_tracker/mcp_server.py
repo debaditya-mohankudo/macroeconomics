@@ -295,7 +295,7 @@ def db_init_state(slug: str) -> dict:
 def next_step(slug: str, done: list[str] | None = None) -> dict:
     """
     Walk the stock-tracker process graph
-    (skills/stock-tracker/stock-tracker-process-domain.json) for a run and
+    (.claude/skills/stock-tracker/stock-tracker-process-domain.json) for a run and
     return the next step to do. Gates (weekend/holiday, already covered,
     sector, F&O, knowledge graph, distribution trigger, forecast age, ...) are
     evaluated against the config + prior DB state; steps one MCP call covers

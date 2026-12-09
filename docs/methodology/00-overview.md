@@ -1,7 +1,7 @@
 # Stock Tracker — Overview, Config & Prior State
 
 > Part of the stock-tracker methodology. Vocabulary: `~/workspace/stock-tracker-mcp/skills/stock-tracker/stock-tracker-domain.json`.
-> Invocation, skip rules and the run-sequence skeleton stay in `skills/stock-tracker/SKILL.md`.
+> Invocation, skip rules and the run-sequence skeleton stay in `.claude/skills/stock-tracker/SKILL.md`.
 > Step references below (`Step 3b`, `Step 6b`, `Precedent P1`, ...) are indexed by the run sequence in SKILL.md, which maps every step to its methodology doc.
 
 

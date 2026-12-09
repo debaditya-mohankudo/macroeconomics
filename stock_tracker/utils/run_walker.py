@@ -1,4 +1,4 @@
-"""Walk skills/stock-tracker/stock-tracker-process-domain.json for one run.
+"""Walk .claude/skills/stock-tracker/stock-tracker-process-domain.json for one run.
 
 The process graph already encodes the run sequence (`precedes` edges), which
 steps are skipped when (`gated_by` edges + gate `condition`s), which MCP tool
@@ -26,11 +26,11 @@ from stock_tracker.utils.update_run import US_EXCHANGES
 
 REPO_ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 PROCESS_GRAPH = os.path.join(
-    REPO_ROOT, "skills", "stock-tracker", "stock-tracker-process-domain.json"
+    REPO_ROOT, ".claude", "skills", "stock-tracker", "stock-tracker-process-domain.json"
 )
 
 DOMAIN_GRAPH = os.path.join(
-    REPO_ROOT, "skills", "stock-tracker", "stock-tracker-domain.json"
+    REPO_ROOT, ".claude", "skills", "stock-tracker", "stock-tracker-domain.json"
 )
 
 # What a gate's condition being true means lives in the graph (`polarity` on

@@ -23,7 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SKILLS = sorted(p.parent.name for p in (REPO / "skills").glob("*/SKILL.md"))
+SKILLS = sorted(p.parent.name for p in (REPO / ".claude" / "skills").glob("*/SKILL.md"))
 
 # Bucket name -> regex matched against a Read path or a Bash command.
 DOCS = {
