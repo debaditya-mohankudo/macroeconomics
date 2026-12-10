@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Cross-graph backbone ontology graph",
-    "as_of": "2026-11-24",
-    "frame": "Standalone map that picks three nodes from each ontology/ and stock_knowledge_graphs/ graph (85 graphs, 255 nodes) and links them across graphs, so one graph gives a quick idea of all the graphs. Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an external_plug pointing at the graph that owns it. Edges carry an origin: derived (a 1-3 hop path that already exists in the source graphs), curated (hand-authored, with confidence) or overlap (a graph links to its two most-overlapping peers by shared-term count, relation shares_drivers_with, low confidence). Sparsity rule: any two graphs are linked by at most 3 edges. Rebuild with scripts/build_backbone.py. Reference material only, tracked in git; an update needs its own commit.",
+    "as_of": "2026-12-10",
+    "frame": "Standalone map that picks three nodes from each ontology/ and stock_knowledge_graphs/ graph (87 graphs, 261 nodes) and links them across graphs, so one graph gives a quick idea of all the graphs. Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an external_plug pointing at the graph that owns it. Edges carry an origin: derived (a 1-3 hop path that already exists in the source graphs), curated (hand-authored, with confidence) or overlap (a graph links to its two most-overlapping peers by shared-term count, relation shares_drivers_with, low confidence). Sparsity rule: any two graphs are linked by at most 3 edges. Rebuild with scripts/build_backbone.py. Reference material only, tracked in git; an update needs its own commit.",
     "how_to_read": {
       "convention": "An edge says how an increase in the source moves the target, except origin=overlap edges, which are undirected overlap links between two graphs' representative nodes and make no causal claim. Read origin=derived edges as compressed paths (the mechanism names the path); read origin=curated edges as judgement calls with their confidence.",
       "caveat": "Node picks trade prominence for connectedness, so some are structural bridges rather than headline nodes. Company graphs mostly connect through overlap links, because their shared ids are blocked from derived paths (merging fuses those ids across unrelated companies)."
@@ -163,11 +163,11 @@
       "external_plug": "capital-outflow-destination-domain.json"
     },
     {
-      "id": "precious_metals_liquidation",
-      "label": "Precious-metals liquidation",
+      "id": "us_cash_yield",
+      "label": "US cash yield",
       "category": "external_plug",
-      "proxy": "gold/silver ETF outflows, COMEX long cuts",
-      "definition": "External plug (capital-outflow-destination-domain.json). Precious-metals liquidation.",
+      "proxy": "3m T-bill / MMF 7-day yield",
+      "definition": "External plug (capital-outflow-destination-domain.json). US cash yield.",
       "external_plug": "capital-outflow-destination-domain.json"
     },
     {
@@ -664,10 +664,10 @@
       "external_plug": "risk-cycle-phase-map-domain.json"
     },
     {
-      "id": "markdown",
-      "label": "Markdown",
+      "id": "early_recovery",
+      "label": "Early recovery",
       "category": "external_plug",
-      "definition": "External plug (risk-cycle-phase-map-domain.json). Markdown.",
+      "definition": "External plug (risk-cycle-phase-map-domain.json). Early recovery.",
       "external_plug": "risk-cycle-phase-map-domain.json"
     },
     {
@@ -719,6 +719,30 @@
       "external_plug": "sif-domain.json"
     },
     {
+      "id": "silver_downside_state",
+      "label": "Silver price-action state",
+      "category": "external_plug",
+      "proxy": "verdict: trend, driver, downside risk",
+      "definition": "External plug (silver-price-action-domain.json). Silver price-action state.",
+      "external_plug": "silver-price-action-domain.json"
+    },
+    {
+      "id": "monetary_leg",
+      "label": "Monetary leg",
+      "category": "external_plug",
+      "proxy": "gold, real yield, dollar together",
+      "definition": "External plug (silver-price-action-domain.json). Monetary leg.",
+      "external_plug": "silver-price-action-domain.json"
+    },
+    {
+      "id": "market_balance",
+      "label": "Annual market balance",
+      "category": "external_plug",
+      "proxy": "Silver Institute surplus or deficit, Moz, excluding and including ETPs",
+      "definition": "External plug (silver-price-action-domain.json). Annual market balance.",
+      "external_plug": "silver-price-action-domain.json"
+    },
+    {
       "id": "mdr_policy",
       "label": "UPI / RuPay-debit MDR policy (current regime)",
       "category": "external_plug",
@@ -760,6 +784,30 @@
       "category": "external_plug",
       "definition": "External plug (us-frontier-ai-labs-domain.json). US frontier-lab competitive landscape.",
       "external_plug": "us-frontier-ai-labs-domain.json"
+    },
+    {
+      "id": "us_housing_construction",
+      "label": "US housing construction",
+      "category": "external_plug",
+      "proxy": "Housing starts (HOUST), building permits (PERMIT)",
+      "definition": "External plug (us-housing-domain.json). US housing construction.",
+      "external_plug": "us-housing-domain.json"
+    },
+    {
+      "id": "us_housing_affordability",
+      "label": "US housing affordability",
+      "category": "external_plug",
+      "proxy": "NAR/Atlanta Fed FIXHAI (100 = median family just qualifies)",
+      "definition": "External plug (us-housing-domain.json). US housing affordability.",
+      "external_plug": "us-housing-domain.json"
+    },
+    {
+      "id": "us_existing_home_sales",
+      "label": "US existing-home sales",
+      "category": "external_plug",
+      "proxy": "NAR existing-home sales, SAAR (EXHOSLUSM495S)",
+      "definition": "External plug (us-housing-domain.json). US existing-home sales.",
+      "external_plug": "us-housing-domain.json"
     },
     {
       "id": "inr_strength",
@@ -842,19 +890,19 @@
       "external_plug": "weekly-india-signal-domain.json"
     },
     {
+      "id": "ai_hardware_weekly_move",
+      "label": "AI-hardware weekly move",
+      "category": "external_plug",
+      "proxy": "SOX weekly % change; KOSPI and Taiwan weekly % change",
+      "definition": "External plug (weekly-india-signal-domain.json). AI-hardware weekly move.",
+      "external_plug": "weekly-india-signal-domain.json"
+    },
+    {
       "id": "fii_weekly_cash_net",
       "label": "FII weekly net cash",
       "category": "external_plug",
       "proxy": "Sum of daily FII net cash, Rs crore (fii_dii.db fii_dii_daily, NSE)",
       "definition": "External plug (weekly-india-signal-domain.json). FII weekly net cash.",
-      "external_plug": "weekly-india-signal-domain.json"
-    },
-    {
-      "id": "nifty_bank_weekly_return",
-      "label": "Nifty Bank weekly return",
-      "category": "external_plug",
-      "proxy": "Nifty Bank weekly % change, and vs Nifty 50",
-      "definition": "External plug (weekly-india-signal-domain.json). Nifty Bank weekly return.",
       "external_plug": "weekly-india-signal-domain.json"
     },
     {
@@ -2403,24 +2451,34 @@
       "mechanism": "Existing-graph path: steady_compounder_total_return -> inr_net_investor_return"
     },
     {
-      "from": "precious_metals_liquidation",
+      "from": "us_cash_yield",
       "to": "gold_price",
       "relation": "transmits_to",
       "sign": "-",
-      "confidence": "high",
+      "confidence": "medium",
       "origin": "derived",
       "hops": 1,
-      "mechanism": "Existing-graph path: precious_metals_liquidation -> gold_price"
+      "mechanism": "Existing-graph path: us_cash_yield -> gold_price"
     },
     {
-      "from": "precious_metals_liquidation",
+      "from": "us_cash_yield",
+      "to": "fii_equity_flows",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: us_cash_yield -> cash_hurdle_gap -> fii_equity_flows"
+    },
+    {
+      "from": "india_equity_valuation",
       "to": "usd_cash_parking",
       "relation": "transmits_to",
       "sign": "+",
       "confidence": "medium",
       "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: precious_metals_liquidation -> usd_cash_parking"
+      "hops": 3,
+      "mechanism": "Existing-graph path: india_equity_valuation -> expected_usd_return -> cash_hurdle_gap -> usd_cash_parking"
     },
     {
       "from": "usd_cash_parking",
@@ -2454,13 +2512,13 @@
     },
     {
       "from": "us_dollar_index",
-      "to": "gold_price",
+      "to": "monetary_leg",
       "relation": "transmits_to",
       "sign": "-",
-      "confidence": "medium",
+      "confidence": "high",
       "origin": "derived",
       "hops": 1,
-      "mechanism": "Existing-graph path: us_dollar_index -> gold_price"
+      "mechanism": "Existing-graph path: us_dollar_index -> monetary_leg"
     },
     {
       "from": "us_dollar_index",
@@ -2554,16 +2612,6 @@
     },
     {
       "from": "forced_deleveraging",
-      "to": "precious_metals_liquidation",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: forced_deleveraging -> precious_metals_liquidation"
-    },
-    {
-      "from": "forced_deleveraging",
       "to": "fii_equity_flows",
       "relation": "transmits_to",
       "sign": "-",
@@ -2571,6 +2619,16 @@
       "origin": "derived",
       "hops": 1,
       "mechanism": "Existing-graph path: forced_deleveraging -> fii_equity_flows"
+    },
+    {
+      "from": "forced_deleveraging",
+      "to": "forced_selling_pressure",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: forced_deleveraging -> forced_selling_pressure"
     },
     {
       "from": "forced_deleveraging",
@@ -2604,6 +2662,16 @@
     },
     {
       "from": "fed_hike_probability",
+      "to": "us_dollar_index",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: fed_hike_probability -> market_policy_path -> us_dollar_index"
+    },
+    {
+      "from": "fed_hike_probability",
       "to": "rates_driven_selloff",
       "relation": "transmits_to",
       "sign": "+",
@@ -2611,6 +2679,16 @@
       "origin": "derived",
       "hops": 1,
       "mechanism": "Existing-graph path: fed_hike_probability -> rates_driven_selloff"
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "funding_cost_stress",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_treasury_yields -> funding_cost_stress"
     },
     {
       "from": "us_treasury_yields",
@@ -2623,16 +2701,6 @@
       "mechanism": "Existing-graph path: us_treasury_yields -> india_equity_valuation"
     },
     {
-      "from": "fed_hike_probability",
-      "to": "fii_equity_flows",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: fed_hike_probability -> us_real_interest_rate -> fii_equity_flows"
-    },
-    {
       "from": "us_inflation",
       "to": "fii_equity_flows",
       "relation": "transmits_to",
@@ -2641,16 +2709,6 @@
       "origin": "derived",
       "hops": 2,
       "mechanism": "Existing-graph path: us_inflation -> us_real_interest_rate -> fii_equity_flows"
-    },
-    {
-      "from": "us_treasury_yields",
-      "to": "funding_cost_stress",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: us_treasury_yields -> funding_cost_stress"
     },
     {
       "from": "us_treasury_yields",
@@ -2810,16 +2868,6 @@
       "mechanism": "Existing-graph path: global_liquidity -> global_risk_sentiment -> eurozone_financial_conditions"
     },
     {
-      "from": "india_equity_valuation",
-      "to": "usd_cash_parking",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: india_equity_valuation -> expected_usd_return -> cash_hurdle_gap -> usd_cash_parking"
-    },
-    {
       "from": "french_bond_stress",
       "to": "ecb_policy_decision",
       "relation": "transmits_to",
@@ -2870,6 +2918,26 @@
       "mechanism": "Existing-graph path: oat_bund_spread -> french_bond_stress"
     },
     {
+      "from": "quantitative_easing",
+      "to": "us_housing_affordability",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: quantitative_easing -> us_house_prices -> us_housing_affordability"
+    },
+    {
+      "from": "great_recession",
+      "to": "us_housing_affordability",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 3,
+      "mechanism": "Existing-graph path: great_recession -> mortgage_delinquencies -> us_house_prices -> us_housing_affordability"
+    },
+    {
       "from": "great_recession",
       "to": "ai_investor_sentiment",
       "relation": "transmits_to",
@@ -2890,6 +2958,16 @@
       "mechanism": "Existing-graph path: quantitative_easing -> us_treasury_yields"
     },
     {
+      "from": "quantitative_easing",
+      "to": "us_inflation",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 3,
+      "mechanism": "Existing-graph path: quantitative_easing -> us_house_prices -> shelter_inflation -> us_inflation"
+    },
+    {
       "from": "great_recession",
       "to": "fed_hike_probability",
       "relation": "transmits_to",
@@ -2898,26 +2976,6 @@
       "origin": "derived",
       "hops": 3,
       "mechanism": "Existing-graph path: great_recession -> mortgage_delinquencies -> us_financial_conditions -> fed_hike_probability"
-    },
-    {
-      "from": "quantitative_easing",
-      "to": "us_inflation",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: quantitative_easing -> us_house_prices -> us_shelter_inflation -> us_inflation"
-    },
-    {
-      "from": "quantitative_easing",
-      "to": "us_services_activity",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: quantitative_easing -> us_house_prices -> us_consumer_spending -> us_services_activity"
     },
     {
       "from": "systemic_banking_crisis",
@@ -2948,6 +3006,16 @@
       "origin": "derived",
       "hops": 2,
       "mechanism": "Existing-graph path: systemic_banking_crisis -> corporate_credit_spreads -> funding_cost_stress"
+    },
+    {
+      "from": "gold_trend_state",
+      "to": "silver_downside_state",
+      "relation": "transmits_to",
+      "sign": "±",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: gold_trend_state -> silver_downside_state"
     },
     {
       "from": "rates_driven_selloff",
@@ -3029,13 +3097,13 @@
     },
     {
       "from": "gold_price",
-      "to": "fii_equity_flows",
+      "to": "monetary_leg",
       "relation": "transmits_to",
       "sign": "+",
-      "confidence": "medium",
+      "confidence": "high",
       "origin": "derived",
       "hops": 1,
-      "mechanism": "Existing-graph path: gold_price -> fii_equity_flows"
+      "mechanism": "Existing-graph path: gold_price -> monetary_leg"
     },
     {
       "from": "gold_price",
@@ -3448,16 +3516,6 @@
       "mechanism": "Existing-graph path: heated -> rolling_over"
     },
     {
-      "from": "rolling_over",
-      "to": "markdown",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: rolling_over -> markdown"
-    },
-    {
       "from": "sif_flows",
       "to": "sectoral_thematic_fund_flows",
       "relation": "transmits_to",
@@ -3496,6 +3554,16 @@
       "origin": "derived",
       "hops": 1,
       "mechanism": "Existing-graph path: sif_vs_multi_asset_fund -> sif_scheme_leadership"
+    },
+    {
+      "from": "market_balance",
+      "to": "silver_downside_state",
+      "relation": "transmits_to",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: market_balance -> silver_downside_state"
     },
     {
       "from": "mdr_policy",
@@ -3584,6 +3652,66 @@
       "origin": "derived",
       "hops": 2,
       "mechanism": "Existing-graph path: openai_compute_commitments -> counterparty_creditworthiness -> bubble_fragility"
+    },
+    {
+      "from": "us_housing_construction",
+      "to": "fed_hike_probability",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: us_housing_construction -> us_jobs_data -> fed_hike_probability"
+    },
+    {
+      "from": "us_housing_affordability",
+      "to": "fed_hike_probability",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 3,
+      "mechanism": "Existing-graph path: us_housing_affordability -> us_housing_bubble_risk -> us_financial_conditions -> fed_hike_probability"
+    },
+    {
+      "from": "us_housing_construction",
+      "to": "ai_capex_bubble_risk",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 3,
+      "mechanism": "Existing-graph path: us_housing_construction -> us_jobs_data -> fed_funds_rate -> ai_capex_bubble_risk"
+    },
+    {
+      "from": "us_housing_construction",
+      "to": "ai_investor_sentiment",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 3,
+      "mechanism": "Existing-graph path: us_housing_construction -> us_jobs_data -> fed_funds_rate -> ai_investor_sentiment"
+    },
+    {
+      "from": "us_housing_affordability",
+      "to": "ai_investor_sentiment",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 3,
+      "mechanism": "Existing-graph path: us_housing_affordability -> us_housing_bubble_risk -> us_financial_conditions -> ai_investor_sentiment"
+    },
+    {
+      "from": "us_housing_affordability",
+      "to": "us_existing_home_sales",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_housing_affordability -> us_existing_home_sales"
     },
     {
       "from": "inr_strength",
@@ -3766,6 +3894,36 @@
       "mechanism": "Existing-graph path: dem_congressional_control -> congressional_oversight_investigations -> ai_regulation_headline_risk -> ai_capex_bubble_risk"
     },
     {
+      "from": "ai_hardware_weekly_move",
+      "to": "boj_hike_probability",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: ai_hardware_weekly_move -> global_risk_sentiment -> boj_hike_probability"
+    },
+    {
+      "from": "ai_hardware_weekly_move",
+      "to": "eurozone_financial_conditions",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: ai_hardware_weekly_move -> global_risk_sentiment -> eurozone_financial_conditions"
+    },
+    {
+      "from": "ai_hardware_weekly_move",
+      "to": "fii_dii_flows_it",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: ai_hardware_weekly_move -> global_risk_sentiment -> fii_dii_flows_it"
+    },
+    {
       "from": "fii_weekly_cash_net",
       "to": "inr_strength",
       "relation": "transmits_to",
@@ -3784,16 +3942,6 @@
       "origin": "derived",
       "hops": 2,
       "mechanism": "Existing-graph path: fii_weekly_cash_net -> ai_trade_rotation -> fii_equity_flows"
-    },
-    {
-      "from": "fii_weekly_cash_net",
-      "to": "nifty_bank_weekly_return",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: fii_weekly_cash_net -> nifty_bank_weekly_return"
     },
     {
       "from": "fundamental_accounting_value",
@@ -4640,30 +4788,12 @@
       "origin": "curated"
     },
     {
-      "from": "forced_selling_pressure",
-      "to": "markdown",
-      "relation": "signals",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "Persistent forced selling that domestic absorption fails to hold is the tell of a markdown phase.",
-      "origin": "curated"
-    },
-    {
       "from": "bubble_fragility",
       "to": "rolling_over",
       "relation": "signals",
       "sign": "+",
       "confidence": "low",
       "mechanism": "A fragile AI-capex base turning while the broad index holds is the rolling-over tell for AI hardware.",
-      "origin": "curated"
-    },
-    {
-      "from": "markdown",
-      "to": "sif_vs_multi_asset_fund",
-      "relation": "signals",
-      "sign": "+",
-      "confidence": "low",
-      "mechanism": "A markdown phase is the test where a long-short allocator's short leg and low beta should out-earn a long-only multi-asset fund.",
       "origin": "curated"
     },
     {
@@ -5063,6 +5193,15 @@
       "mechanism": "anupam-rasayan-growth-prospects and deepak-nitrite-growth-prospects define 9 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
+      "from": "great_recession",
+      "to": "inr_strength",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "global-financial-crisis-2008 and us-macro define 9 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
       "from": "nifty_opening_gap",
       "to": "inr_strength",
       "relation": "shares_drivers_with",
@@ -5117,15 +5256,6 @@
       "mechanism": "deepak-nitrite-growth-prospects and tata-motors-pv-jlr-value define 8 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
-      "from": "overlay_response",
-      "to": "best_sector_tier_route",
-      "relation": "shares_drivers_with",
-      "sign": "±",
-      "confidence": "low",
-      "origin": "overlap",
-      "mechanism": "equity-drawdown-classifier and risk-regime-tier-allocation define 8 of the same terms (shared-id count), so they are exposed to a common set of drivers."
-    },
-    {
       "from": "fincables_stock_price",
       "to": "hindcopper_stock_price",
       "relation": "shares_drivers_with",
@@ -5142,6 +5272,15 @@
       "confidence": "low",
       "origin": "overlap",
       "mechanism": "gold-price and risk-regime-tier-allocation define 8 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
+      "from": "outflow_destination_mix",
+      "to": "overlay_response",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "capital-outflow-destination and equity-drawdown-classifier define 7 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "outflow_destination_mix",
@@ -5178,6 +5317,15 @@
       "confidence": "low",
       "origin": "overlap",
       "mechanism": "accounting-fundamentals and boschltd-growth-prospects define 6 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
+      "from": "outflow_destination_mix",
+      "to": "silver_downside_state",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "capital-outflow-destination and silver-price-action define 6 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "dxy_rise_probability",
@@ -5250,6 +5398,15 @@
       "confidence": "low",
       "origin": "overlap",
       "mechanism": "indian-chemical-sector-signal and indian-metal-sector-signal define 5 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
+      "from": "us_housing_construction",
+      "to": "inr_strength",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "us-housing and us-macro define 5 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "fii_equity_flows",
