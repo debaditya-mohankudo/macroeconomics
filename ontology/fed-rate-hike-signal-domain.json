@@ -2,7 +2,7 @@
   "meta": {
     "title": "US Fed rate-hike signal — ontology graph",
     "as_of": "2026-09-25",
-    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), of the terms that set the odds of a rate HIKE at the next FOMC meeting. Derived from us-macro-domain.json but re-centred on the policy decision itself: the India / rupee branch (inr_strength, india_current_account_deficit, em_capital_flows) is dropped as out of scope, and a US household-transmission block is added — us_mortgage_rate, housing_activity, home_prices, shelter_inflation — because the 30-year mortgage rate is the main channel by which a rate move reaches the real economy and, via shelter, the largest single component of core inflation. Every term is defined only in terms of other terms in this graph; bridge terms were added where the seed concepts could not be connected without an undefined one. Nothing in the codebase consumes this file — it is reference material for reading the rate-decision regime, tracked in git, and an update needs its own commit.",
+    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), of the terms that set the odds of a rate HIKE at the next FOMC meeting. Derived from us-macro-domain.json but re-centred on the policy decision itself: the India / rupee branch (inr_strength, india_current_account_deficit, em_capital_flows) is dropped as out of scope, and a US household-transmission block is added — us_mortgage_rate, housing_activity, us_house_prices, shelter_inflation — because the 30-year mortgage rate is the main channel by which a rate move reaches the real economy and, via shelter, the largest single component of core inflation. Every term is defined only in terms of other terms in this graph; bridge terms were added where the seed concepts could not be connected without an undefined one. Nothing in the codebase consumes this file — it is reference material for reading the rate-decision regime, tracked in git, and an update needs its own commit.",
     "seed_terms": [
       "fed_funds_rate",
       "fed_dual_mandate",
@@ -116,7 +116,7 @@
       "label": "Shelter inflation",
       "category": "macro_data",
       "proxy": "owners-equivalent rent + rent of primary residence, CPI weights",
-      "definition": "The housing component of consumer prices — roughly a third of core CPI. Tracks home_prices and new-lease market rents with a 12-18 month lag, so it is the slow, mechanical reason core us_inflation is late to fall; nudged up near-term when a high us_mortgage_rate pushes marginal households from buying into renting."
+      "definition": "The housing component of consumer prices — roughly a third of core CPI. Tracks us_house_prices and new-lease market rents with a 12-18 month lag, so it is the slow, mechanical reason core us_inflation is late to fall; nudged up near-term when a high us_mortgage_rate pushes marginal households from buying into renting."
     },
     {
       "id": "us_wage_growth",
@@ -151,7 +151,7 @@
       "label": "Consumer spending",
       "category": "macro_data",
       "proxy": "real personal consumption expenditures, retail sales, card-spend trackers",
-      "definition": "Household outlays — roughly 70% of GDP. Raised by us_jobs_data income and by the home_prices wealth effect; dragged by a high us_mortgage_rate (debt service and the lock-in effect) and by a crude_oil_price spike. Feeds gdp_nowcast and demand-pull us_inflation."
+      "definition": "Household outlays — roughly 70% of GDP. Raised by us_jobs_data income and by the us_house_prices wealth effect; dragged by a high us_mortgage_rate (debt service and the lock-in effect) and by a crude_oil_price spike. Feeds gdp_nowcast and demand-pull us_inflation."
     },
     {
       "id": "inflation_expectations",
@@ -207,7 +207,7 @@
       "label": "US 30-year mortgage rate",
       "category": "price",
       "proxy": "Freddie Mac PMMS 30-year fixed; MBS current-coupon yield",
-      "definition": "The rate on a 30-year fixed mortgage = us_treasury_yields (the 10y) plus the primary-secondary (MBS) spread, which widens with fed_balance_sheet_runoff and rate volatility. The main channel by which policy reaches households: a higher rate lowers housing_activity and consumer_spending, cools home_prices, and is itself a standard us_financial_conditions input."
+      "definition": "The rate on a 30-year fixed mortgage = us_treasury_yields (the 10y) plus the primary-secondary (MBS) spread, which widens with fed_balance_sheet_runoff and rate volatility. The main channel by which policy reaches households: a higher rate lowers housing_activity and consumer_spending, cools us_house_prices, and is itself a standard us_financial_conditions input."
     },
     {
       "id": "housing_activity",
@@ -217,11 +217,12 @@
       "definition": "The rate-sensitive real housing variable. Lowered by a higher us_mortgage_rate through affordability; residential construction and related trades are a swing category that leads us_jobs_data, and residential investment is a small, volatile, cycle-leading part of gdp_nowcast."
     },
     {
-      "id": "home_prices",
-      "label": "US home prices",
-      "category": "macro_data",
+      "id": "us_house_prices",
+      "label": "US house prices",
+      "category": "external_plug",
       "proxy": "Case-Shiller, FHFA, Zillow / Redfin repeat-sales indices",
-      "definition": "The level of US house prices. Set by us_mortgage_rate-driven affordability and by housing_activity supply; sticky downward. Feeds shelter_inflation with a 12-18 month lag and supports consumer_spending through the housing-wealth effect."
+      "definition": "The level of US house prices. Set by us_mortgage_rate-driven affordability and by housing_activity supply; sticky downward. Feeds shelter_inflation with a 12-18 month lag and supports consumer_spending through the housing-wealth effect.",
+      "external_plug": "us-housing-domain.json"
     },
     {
       "id": "crude_oil_price",
@@ -803,7 +804,7 @@
     },
     {
       "from": "us_mortgage_rate",
-      "to": "home_prices",
+      "to": "us_house_prices",
       "relation": "lowers",
       "sign": "-",
       "confidence": "medium",
@@ -835,14 +836,14 @@
     },
     {
       "from": "housing_activity",
-      "to": "home_prices",
+      "to": "us_house_prices",
       "relation": "lowers",
       "sign": "-",
       "confidence": "low",
       "mechanism": "More completed supply eventually caps price growth, with a long lag."
     },
     {
-      "from": "home_prices",
+      "from": "us_house_prices",
       "to": "shelter_inflation",
       "relation": "raises",
       "sign": "+",
@@ -850,7 +851,7 @@
       "mechanism": "Market rents and owners-equivalent rent track home-price and new-lease trends with a 12-18 month lag."
     },
     {
-      "from": "home_prices",
+      "from": "us_house_prices",
       "to": "consumer_spending",
       "relation": "raises",
       "sign": "+",

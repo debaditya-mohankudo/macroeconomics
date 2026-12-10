@@ -282,51 +282,34 @@
     {
       "id": "us_house_prices",
       "label": "US house prices",
-      "category": "price",
+      "category": "external_plug",
       "proxy": "Case-Shiller national index (CSUSHPINSA), YoY and real vs CPI; 3-month lag",
-      "definition": "National US residential prices; lifted by scarce us_housing_inventory, lowered by a falling us_housing_affordability and by forced supply from mortgage_delinquencies. Shared id with global-financial-crisis-2008-domain.json."
-    },
-    {
-      "id": "us_housing_affordability",
-      "label": "US housing affordability",
-      "category": "state",
-      "proxy": "NAR/Atlanta Fed FIXHAI (100 = median family just qualifies)",
-      "definition": "Whether a median-income household can finance the median home; set by us_mortgage_rate and us_house_prices against income. Below 100 means the market is priced out."
-    },
-    {
-      "id": "us_existing_home_sales",
-      "label": "US existing-home sales",
-      "category": "flow",
-      "proxy": "NAR existing-home sales, SAAR (EXHOSLUSM495S)",
-      "definition": "Turnover of existing homes; cut by us_mortgage_rate lock-in (owners hold sub-market mortgages) and by weak us_housing_affordability."
-    },
-    {
-      "id": "us_housing_inventory",
-      "label": "US housing inventory",
-      "category": "state",
-      "proxy": "Months' supply of new homes (MSACSR); existing-home listings",
-      "definition": "Homes for sale relative to sales pace; rises when us_existing_home_sales stall, and pushes down us_house_prices once it passes about 6 months."
+      "definition": "National US residential prices.",
+      "external_plug": "us-housing-domain.json"
     },
     {
       "id": "us_housing_construction",
       "label": "US housing construction",
-      "category": "macro_data",
+      "category": "external_plug",
       "proxy": "Housing starts (HOUST), building permits (PERMIT)",
-      "definition": "New-home building; throttled by high us_housing_inventory and builder price cuts; feeds us_jobs_data."
+      "definition": "New-home building.",
+      "external_plug": "us-housing-domain.json"
     },
     {
       "id": "mortgage_delinquencies",
       "label": "US mortgage delinquencies",
-      "category": "credit",
+      "category": "external_plug",
       "proxy": "Fed single-family mortgage delinquency rate (DRSFRMACBS), quarterly",
-      "definition": "Share of bank-held single-family mortgages 30+ days past due or in nonaccrual; rises when us_jobs_data weakens; the source of forced supply that turns a price drift into a crash. Shared id with global-financial-crisis-2008-domain.json."
+      "definition": "Share of bank-held single-family mortgages 30+ days past due or in nonaccrual.",
+      "external_plug": "us-housing-domain.json"
     },
     {
       "id": "us_housing_bubble_risk",
       "label": "US housing bubble risk",
-      "category": "state",
+      "category": "external_plug",
       "proxy": "Real Case-Shiller vs 2020 base, affordability, inventory, delinquencies read together",
-      "definition": "Whether US housing is a fragile base awaiting a trigger: needs stretched us_house_prices AND leverage (mortgage_delinquencies rising); stretched prices with low delinquencies read as a slow real-terms drift, not a burst."
+      "definition": "Whether US housing is a fragile base awaiting a trigger: needs stretched us_house_prices AND leverage (mortgage_delinquencies rising).",
+      "external_plug": "us-housing-domain.json"
     }
   ],
   "edges": [
@@ -1035,62 +1018,6 @@
       "mechanism": "The 30y mortgage rate is the 10y UST yield plus the primary-secondary spread."
     },
     {
-      "from": "us_mortgage_rate",
-      "to": "us_housing_affordability",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "high",
-      "mechanism": "A higher rate raises the monthly payment on the same loan, pricing out the median buyer."
-    },
-    {
-      "from": "us_house_prices",
-      "to": "us_housing_affordability",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "high",
-      "mechanism": "Higher prices raise the loan size needed against unchanged income."
-    },
-    {
-      "from": "us_mortgage_rate",
-      "to": "us_existing_home_sales",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "high",
-      "mechanism": "Lock-in: owners holding low-rate mortgages will not sell into a 7% market, and buyers are priced out, so turnover collapses."
-    },
-    {
-      "from": "us_housing_affordability",
-      "to": "us_existing_home_sales",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "Better affordability brings sidelined buyers back."
-    },
-    {
-      "from": "us_existing_home_sales",
-      "to": "us_housing_inventory",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "medium",
-      "mechanism": "Slow sales leave listings unsold, lifting months' supply (the sign is inverse because sales falling raises inventory)."
-    },
-    {
-      "from": "us_housing_inventory",
-      "to": "us_house_prices",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "medium",
-      "mechanism": "Months' supply above about 6 shifts bargaining power to buyers and forces price cuts, led by builders on new homes."
-    },
-    {
-      "from": "us_housing_inventory",
-      "to": "us_housing_construction",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "medium",
-      "mechanism": "Builders sitting on unsold homes cut starts and permits."
-    },
-    {
       "from": "us_housing_construction",
       "to": "us_jobs_data",
       "relation": "signals",
@@ -1132,43 +1059,11 @@
     },
     {
       "from": "mortgage_delinquencies",
-      "to": "us_house_prices",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "medium",
-      "mechanism": "Delinquencies become foreclosures and forced listings, adding supply into a weak market."
-    },
-    {
-      "from": "mortgage_delinquencies",
       "to": "us_financial_conditions",
       "relation": "raises",
       "sign": "+",
       "confidence": "low",
       "mechanism": "Rising mortgage losses tighten bank and MBS-market lending (higher = tighter)."
-    },
-    {
-      "from": "us_house_prices",
-      "to": "us_housing_bubble_risk",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "Prices stretched against income and real history raise the base risk."
-    },
-    {
-      "from": "us_housing_affordability",
-      "to": "us_housing_bubble_risk",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "medium",
-      "mechanism": "Poor affordability means prices sit above what incomes can support."
-    },
-    {
-      "from": "mortgage_delinquencies",
-      "to": "us_housing_bubble_risk",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Leverage stress is the trigger: without rising delinquencies a stretched market grinds, not bursts."
     },
     {
       "from": "us_housing_bubble_risk",

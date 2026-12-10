@@ -118,7 +118,8 @@ agree with the edge signs. End with the verdict and the falsifier.
   State the prescription *and* the gap to EFFR; a wide positive gap is the
   hawkish column's strongest row.
 - `us_mortgage_rate` — Freddie Mac **PMMS** weekly release (primary);
-  30y fixed ≈ 10y UST + MBS spread. Then `housing_activity` / `home_prices`
+  30y fixed ≈ 10y UST + MBS spread. Then `housing_activity` / `us_house_prices` (owned by
+  `us-housing-domain.json`)
   → `shelter_inflation`, the slow feed that decides when core falls.
 - `gdp_nowcast`, `consumer_spending`, jobs — Atlanta Fed GDPNow, BEA, BLS /
   ADP.

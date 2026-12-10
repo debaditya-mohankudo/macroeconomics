@@ -47,19 +47,29 @@ own schema (`meta` / `relation_types` / `nodes` / `edges`, not `terms` /
 (Fed / BoJ policy rates, real rates, Treasury yields, the dollar, gold,
 crude, US inflation / jobs / manufacturing, AI-capex borrowing, INR) with
 typed, signed, confidence-tagged causal edges. Reference material for
-macro-regime calls; nothing in the codebase consumes it. Adds a housing
-cluster (2026-11-20): `us_house_prices`, `us_housing_affordability`,
-`us_existing_home_sales`, `us_housing_inventory`, `us_housing_construction`,
-`mortgage_delinquencies` and terminal `us_housing_bubble_risk` (stretched
-prices need rising delinquencies to burst), with `us_mortgage_rate` plugged
-from the Fed graph; `us_house_prices` / `mortgage_delinquencies` share ids
-with the 2008 GFC graph. Adds
+macro-regime calls; nothing in the codebase consumes it. The housing
+cluster lives in `us-housing-domain.json` (below); this graph imports
+`us_house_prices`, `us_housing_construction`, `mortgage_delinquencies` and
+`us_housing_bubble_risk` as `external_plug` and keeps the edges into its own
+nodes. Adds
 `us_consumer_spending` (2026-09-25) -- `us_treasury_yields lowers
 us_consumer_spending` is the mortgage-rate channel (30y rates price off
 the 10y UST) into household discretionary cash flow, distinct from the
 corporate cost-of-capital channel already feeding `ai_borrowing`;
 `us_consumer_spending` also `raises us_services_activity`. Same rule:
 tracked in git, an update needs its own commit.
+
+## us-housing-domain.json
+
+The **owner of the US housing nodes**: `us_house_prices`,
+`us_housing_affordability`, `us_existing_home_sales`, `us_housing_inventory`,
+`us_housing_construction`, `mortgage_delinquencies` and terminal
+`us_housing_bubble_risk` (stretched prices need rising delinquencies to
+burst), with the edges among them. `us_mortgage_rate` is plugged from the Fed
+graph, which in turn imports `us_house_prices` from here. Merge it with
+`us-macro-domain.json` for the effects on spending, jobs, shelter inflation
+and financial conditions. `us_house_prices` / `mortgage_delinquencies` share
+ids with the 2008 GFC graph.
 
 ## fii-flows-domain.json
 
