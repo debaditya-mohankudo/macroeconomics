@@ -32,8 +32,8 @@
   },
 
   "nodes": [
-    { "id": "us_real_interest_rate", "label": "US real rate (imported)", "category": "external_plug", "proxy": "imported from us-macro-domain.json", "definition": "Already drives gold_price directly there; here it also feeds the ETF-specific demand channel via gold_etf_flows.",
-    "external_plug": "us-macro-domain.json" },
+    { "id": "us_real_interest_rate", "label": "US real rate (imported)", "category": "external_plug", "proxy": "imported from us-rates-fiscal-domain.json", "definition": "Already drives gold_price directly there; here it also feeds the ETF-specific demand channel via gold_etf_flows.",
+    "external_plug": "us-rates-fiscal-domain.json" },
     { "id": "global_risk_sentiment", "label": "Global risk sentiment (imported)", "category": "external_plug", "proxy": "imported from us-macro-domain.json", "definition": "Risk-off conditions drive safe-haven gold_etf_flows independent of the real-rate channel.",
     "external_plug": "us-macro-domain.json" },
     { "id": "geopolitical_risk", "label": "Geopolitical risk (imported)", "category": "external_plug", "proxy": "imported from us-macro-domain.json", "definition": "Already raises gold_price directly there; here it is also the trigger for de_dollarization_trend via the sanctions/reserve-freeze channel.",

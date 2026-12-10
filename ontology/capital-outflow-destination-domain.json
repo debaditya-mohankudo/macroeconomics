@@ -86,7 +86,7 @@
       "category": "external_plug",
       "proxy": "UST 10y / 30y",
       "definition": "Yields on US government bonds.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_dollar_index",

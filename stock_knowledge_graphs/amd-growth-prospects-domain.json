@@ -456,7 +456,7 @@
       "category": "external_plug",
       "proxy": "10y UST yield",
       "definition": "The risk-free USD term rate = expected fed_funds_rate path + term premium. The risk-free component of the discount rate applied to AMD's long-dated growth; a higher 10y compresses valuation_multiple.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     }
   ],
   "edges": [

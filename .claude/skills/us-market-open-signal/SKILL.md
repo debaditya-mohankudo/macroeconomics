@@ -99,7 +99,8 @@ mac graph_metrics load_us_open      # Nikkei/HSI/Kospi, DAX/Stoxx/FTSE, ES/NQ se
   over CNBC/Yahoo snippet figures; if only secondary, flag it.
 - `us_treasury_yields`, `fed_funds_rate`, `us_dollar_index`,
   `crude_oil_price`, `gold_price` — `external_plug` from
-  `ontology/us-macro-domain.json`; **read its `watch_next` first**, and
+  `ontology/us-macro-domain.json` (`us_treasury_yields` from
+  `ontology/us-rates-fiscal-domain.json`); **read us-macro's `watch_next` first**, and
   `ontology/fed-rate-hike-signal-domain.json`'s for the hike odds, before
   spending a search on them. FRED / home.treasury.gov are the primaries.
   **Yahoo's `^TNX` / `^TYX` are stale-at-prior-close during the US

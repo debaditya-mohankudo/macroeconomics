@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "title": "US rates and fiscal — ontology graph",
+    "as_of": "2026-12-10",
+    "frame": "US Treasury yields, the curve, the term premium, the real rate, the deficit and auction demand. Owns these nodes and the edges among them; other graphs import what they use as external_plug and hold the edges to their own nodes. Merge with us-macro-domain.json or fed-rate-hike-signal-domain.json for the drivers (policy path, inflation, BoJ, balance-sheet runoff) and the effects on dollar, gold, credit and spending. Stored series for these ids stay filed under us-macro-domain.json in graph_metrics."
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value"
+  },
+  "nodes": [
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "price",
+      "proxy": "10y UST yield",
+      "definition": "Risk-free USD term rate = expected fed_funds_rate path + us_term_premium; the term premium rises with us_fiscal_deficit supply, weak us_treasury_auction_demand, Fed balance-sheet runoff and boj_policy_rate normalisation. The base rate for mortgages, corporate credit and ai_borrowing."
+    },
+    {
+      "id": "us_2y_yield",
+      "label": "US 2y Treasury yield",
+      "category": "price",
+      "proxy": "2y UST yield (FRED DGS2)",
+      "definition": "The market's expected average fed_funds_rate over the next two years plus a small term premium; moves ahead of the FOMC."
+    },
+    {
+      "id": "us_2s10s_spread",
+      "label": "US 2s10s curve spread",
+      "category": "price",
+      "proxy": "10y minus 2y UST yield (FRED T10Y2Y)",
+      "definition": "us_treasury_yields minus us_2y_yield. Below zero (inverted) is an early recession warning with a lag of roughly 6-24 months; un-inversion led by a falling 2y is the riskier phase. Read the move, named for bond prices: bull steepener (both fall, 2y faster; cuts into weakness), bear steepener (both rise, 10y faster; inflation, supply or us_term_premium, sometimes growth), bull flattener (both fall, 10y faster; growth fear or haven bid), bear flattener (both rise, 2y faster; hiking)."
+    },
+    {
+      "id": "us_term_premium",
+      "label": "US term premium",
+      "category": "price",
+      "proxy": "NY Fed ACM 10y term premium; cross-check 10y nominal minus (DFII10 + T10YIE) moves",
+      "definition": "The part of us_treasury_yields not explained by the expected fed_funds_rate path -- compensation for duration and supply risk. It can push yields to new highs while the expected path reprices lower, so the two yield channels can decouple."
+    },
+    {
+      "id": "us_real_interest_rate",
+      "label": "US real rate",
+      "category": "price",
+      "proxy": "10y TIPS yield / policy rate minus expected inflation",
+      "definition": "fed_funds_rate and us_treasury_yields minus expected us_inflation. The measure of whether policy is actually restrictive, and the opportunity cost that drives gold_price."
+    },
+    {
+      "id": "us_fiscal_deficit",
+      "label": "US fiscal deficit",
+      "category": "macro_data",
+      "proxy": "federal deficit / GDP, net UST issuance",
+      "definition": "US government net borrowing; the Treasury supply that raises us_term_premium and us_treasury_yields and, at the margin, weighs on the dollar."
+    },
+    {
+      "id": "us_treasury_auction_demand",
+      "label": "US Treasury auction demand",
+      "category": "signal",
+      "proxy": "bid-to-cover, tail / stop-through versus when-issued, indirect and dealer take-down at 10y and 30y auctions",
+      "definition": "How readily the market absorbs new Treasury supply. A weak auction (large tail, high dealer take-down) says buyers want more us_term_premium to hold duration."
+    }
+  ],
+  "edges": [
+    {
+      "from": "us_treasury_yields",
+      "to": "us_2s10s_spread",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Long leg of the spread (10y minus 2y); a term-premium rise reaches the spread through this edge."
+    },
+    {
+      "from": "us_2y_yield",
+      "to": "us_2s10s_spread",
+      "relation": "determines",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Short leg of the spread: a faster fall in the 2y steepens the curve, a faster rise flattens or inverts it."
+    },
+    {
+      "from": "us_term_premium",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The yield is the expected policy path plus the term premium; a term-premium rise lifts yields even when the expected path falls (the 2026-10-01 decoupling: Oct-hike odds halved while the 10y made a cycle high)."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_term_premium",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Larger net Treasury issuance raises the compensation price-sensitive buyers demand for duration."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_treasury_yields",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Larger net Treasury issuance lifts the term premium demanded by price-sensitive buyers."
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "us_real_interest_rate",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The term real rate is the nominal Treasury yield minus expected inflation (the TIPS yield)."
+    },
+    {
+      "from": "us_treasury_auction_demand",
+      "to": "us_term_premium",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Strong bidding means duration is absorbed without a concession; a weak auction forces a higher term premium."
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_treasury_auction_demand",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Larger auction sizes have to be absorbed by the same pool of buyers, leaving more with dealers."
+    }
+  ]
+}

@@ -55,33 +55,33 @@
       "id": "us_fiscal_deficit",
       "label": "US fiscal deficit (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-rates-fiscal-domain.json",
       "definition": "Federal deficit, about 6% of GDP; new deficit-expanding legislation raises it.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_term_premium",
       "label": "US term premium (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-rates-fiscal-domain.json",
       "definition": "Extra yield demanded to hold long Treasuries; rises on deficit and debt-ceiling risk.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_treasury_yields",
       "label": "US Treasury yields (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-rates-fiscal-domain.json",
       "definition": "Nominal Treasury yields; the 10y near 5% was the 10-28 to 10-30 gold pressure.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_real_interest_rate",
       "label": "US real rate (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-rates-fiscal-domain.json",
       "definition": "Opportunity cost of holding gold; its sign on a break day separates rates from deleveraging.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_dollar_index",

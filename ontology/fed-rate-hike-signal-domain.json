@@ -170,24 +170,27 @@
     },
     {
       "id": "us_real_interest_rate",
-      "label": "US real rate",
-      "category": "price",
-      "proxy": "10y TIPS yield; policy rate minus expected inflation",
-      "definition": "fed_funds_rate and us_treasury_yields minus expected us_inflation (inflation_expectations). The measure of whether policy is actually restrictive: a low or negative real rate says policy is too loose and raises fed_hike_probability; a clearly high real rate is a dovish offset and reduces the need to hike."
+      "label": "US real rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "Whether policy is actually restrictive: a low or negative real rate raises fed_hike_probability, a clearly high one is a dovish offset.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_treasury_yields",
-      "label": "US Treasury yields",
-      "category": "price",
-      "proxy": "10y UST yield, 2y yield, term-premium estimates",
-      "definition": "The risk-free USD term rate = market_policy_path plus term premium. Term premium rises with us_fiscal_deficit issuance, fed_balance_sheet_runoff and boj_policy_rate normalisation. The base rate for us_mortgage_rate, corporate_credit_spreads and ai_borrowing, and a direct us_financial_conditions input."
+      "label": "US Treasury yields (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "The risk-free USD term rate, benchmarked on the 10y.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_fiscal_deficit",
-      "label": "US fiscal deficit",
-      "category": "macro_data",
-      "proxy": "federal deficit / GDP, net UST issuance",
-      "definition": "US government net borrowing. Larger net Treasury issuance raises the term premium in us_treasury_yields and, at the margin, weighs on us_dollar_index via long-run confidence."
+      "label": "US fiscal deficit (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "US net borrowing; the Treasury supply leg of long yields.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "corporate_credit_spreads",
@@ -841,22 +844,6 @@
       "sign": "-",
       "confidence": "high",
       "mechanism": "The real rate is the nominal rate minus expected inflation by construction."
-    },
-    {
-      "from": "us_treasury_yields",
-      "to": "us_real_interest_rate",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "The term real rate is the nominal Treasury yield minus expected inflation (the TIPS yield)."
-    },
-    {
-      "from": "us_fiscal_deficit",
-      "to": "us_treasury_yields",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "Larger net Treasury issuance lifts the term premium demanded by price-sensitive buyers."
     },
     {
       "from": "us_fiscal_deficit",

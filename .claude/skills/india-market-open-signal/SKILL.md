@@ -79,6 +79,8 @@ which are carried.
 - `us_overnight_equity_close`, `us_treasury_yields`, `us_dollar_index`,
   `crude_oil_price`, `gold_price`, `global_risk_sentiment`,
   `em_capital_flows` — `external_plug` from `ontology/us-macro-domain.json`
+  (`us_treasury_yields` and `us_term_premium` from
+  `ontology/us-rates-fiscal-domain.json`)
   (plus `boj_policy_rate` from `ontology/boj-policy-domain.json`, the yen /
   carry channel): **read their `watch_next` first**, and
   `/us-market-open-signal`'s if that ran.

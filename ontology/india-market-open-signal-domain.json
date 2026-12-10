@@ -63,7 +63,7 @@
       "category": "external_plug",
       "proxy": "10y UST yield",
       "definition": "The 10y UST yield as of the prior US close and through Asia hours; a rise tightens financial conditions and drives us_overnight_equity_close. Live level in watch_next.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_term_premium",
@@ -71,7 +71,7 @@
       "category": "external_plug",
       "proxy": "NY Fed ACM 10y term premium",
       "definition": "The part of us_treasury_yields not explained by the expected Fed path. When it, not the policy path, drives a yield rise, a dovish repricing of fed_funds_rate does not ease the yield channel into the open.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_dollar_index",

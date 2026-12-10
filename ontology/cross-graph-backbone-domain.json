@@ -2,7 +2,7 @@
   "meta": {
     "title": "Cross-graph backbone ontology graph",
     "as_of": "2026-12-10",
-    "frame": "Standalone map that picks three nodes from each ontology/ and stock_knowledge_graphs/ graph (90 graphs, 270 nodes) and links them across graphs, so one graph gives a quick idea of all the graphs. Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an external_plug pointing at the graph that owns it. Edges carry an origin: derived (a 1-3 hop path that already exists in the source graphs), curated (hand-authored, with confidence) or overlap (a graph links to its two most-overlapping peers by shared-term count, relation shares_drivers_with, low confidence). Sparsity rule: any two graphs are linked by at most 3 edges. Rebuild with scripts/build_backbone.py. Reference material only, tracked in git; an update needs its own commit.",
+    "frame": "Standalone map that picks three nodes from each ontology/ and stock_knowledge_graphs/ graph (91 graphs, 273 nodes) and links them across graphs, so one graph gives a quick idea of all the graphs. Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an external_plug pointing at the graph that owns it. Edges carry an origin: derived (a 1-3 hop path that already exists in the source graphs), curated (hand-authored, with confidence) or overlap (a graph links to its two most-overlapping peers by shared-term count, relation shares_drivers_with, low confidence). Sparsity rule: any two graphs are linked by at most 3 edges. Rebuild with scripts/build_backbone.py. Reference material only, tracked in git; an update needs its own commit.",
     "how_to_read": {
       "convention": "An edge says how an increase in the source moves the target, except origin=overlap edges, which are undirected overlap links between two graphs' representative nodes and make no causal claim. Read origin=derived edges as compressed paths (the mechanism names the path); read origin=curated edges as judgement calls with their confidence.",
       "caveat": "Node picks trade prominence for connectedness, so some are structural bridges rather than headline nodes. Company graphs mostly connect through overlap links, because their shared ids are blocked from derived paths (merging fuses those ids across unrelated companies)."
@@ -259,19 +259,19 @@
       "external_plug": "fed-rate-hike-signal-domain.json"
     },
     {
-      "id": "us_treasury_yields",
-      "label": "US Treasury yields",
-      "category": "external_plug",
-      "proxy": "10y UST yield, 2y yield, term-premium estimates",
-      "definition": "External plug (fed-rate-hike-signal-domain.json). US Treasury yields.",
-      "external_plug": "fed-rate-hike-signal-domain.json"
-    },
-    {
       "id": "fed_funds_rate",
       "label": "Fed policy rate (current level)",
       "category": "external_plug",
       "proxy": "FOMC target range / effective fed funds rate",
       "definition": "External plug (fed-rate-hike-signal-domain.json). Fed policy rate (current level).",
+      "external_plug": "fed-rate-hike-signal-domain.json"
+    },
+    {
+      "id": "us_financial_conditions",
+      "label": "US financial conditions",
+      "category": "external_plug",
+      "proxy": "GS FCI / Chicago Fed NFCI (convention: higher = tighter)",
+      "definition": "External plug (fed-rate-hike-signal-domain.json). US financial conditions.",
       "external_plug": "fed-rate-hike-signal-domain.json"
     },
     {
@@ -610,19 +610,19 @@
       "external_plug": "nri-deposit-reserve-route-domain.json"
     },
     {
+      "id": "global_usd_rates",
+      "label": "Global USD interest rates (Fed path)",
+      "category": "external_plug",
+      "proxy": "US fed funds target / SOFR; OIS-implied path over the ~3-year deposit tenor; USD risk-free vs the FCNR(B) coupon",
+      "definition": "External plug (nri-deposit-reserve-route-domain.json). Global USD interest rates (Fed path).",
+      "external_plug": "nri-deposit-reserve-route-domain.json"
+    },
+    {
       "id": "inr_depreciation_pressure",
       "label": "INR depreciation pressure",
       "category": "external_plug",
       "proxy": "USD/INR spot trend, RBI spot intervention, forward-book drawdown, 1m implied vol",
       "definition": "External plug (nri-deposit-reserve-route-domain.json). INR depreciation pressure.",
-      "external_plug": "nri-deposit-reserve-route-domain.json"
-    },
-    {
-      "id": "fcnr_b_deposit",
-      "label": "FCNR(B) deposit inflow",
-      "category": "external_plug",
-      "proxy": "cumulative fresh FCNR(B) inflow into the window, USD bn; new-money vs rollover split",
-      "definition": "External plug (nri-deposit-reserve-route-domain.json). FCNR(B) deposit inflow.",
       "external_plug": "nri-deposit-reserve-route-domain.json"
     },
     {
@@ -952,6 +952,30 @@
       "proxy": "House called for Democrats 11-03; Senate count pending",
       "definition": "External plug (us-midterm-gold-ai-domain.json). Democratic control of Congress.",
       "external_plug": "us-midterm-gold-ai-domain.json"
+    },
+    {
+      "id": "us_treasury_yields",
+      "label": "US Treasury yields",
+      "category": "external_plug",
+      "proxy": "10y UST yield",
+      "definition": "External plug (us-rates-fiscal-domain.json). US Treasury yields.",
+      "external_plug": "us-rates-fiscal-domain.json"
+    },
+    {
+      "id": "us_term_premium",
+      "label": "US term premium",
+      "category": "external_plug",
+      "proxy": "NY Fed ACM 10y term premium; cross-check 10y nominal minus (DFII10 + T10YIE) moves",
+      "definition": "External plug (us-rates-fiscal-domain.json). US term premium.",
+      "external_plug": "us-rates-fiscal-domain.json"
+    },
+    {
+      "id": "us_fiscal_deficit",
+      "label": "US fiscal deficit",
+      "category": "external_plug",
+      "proxy": "federal deficit / GDP, net UST issuance",
+      "definition": "External plug (us-rates-fiscal-domain.json). US fiscal deficit.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "india_weekly_signal",
@@ -2453,16 +2477,6 @@
       "mechanism": "Existing-graph path: boj_policy_rate -> us_treasury_yields"
     },
     {
-      "from": "usd_jpy",
-      "to": "us_treasury_yields",
-      "relation": "transmits_to",
-      "sign": "±",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: usd_jpy -> yen_carry_trade -> us_treasury_yields"
-    },
-    {
       "from": "boj_policy_rate",
       "to": "eurozone_financial_conditions",
       "relation": "transmits_to",
@@ -2503,14 +2517,14 @@
       "mechanism": "Existing-graph path: usd_jpy -> us_fx_intervention"
     },
     {
-      "from": "us_fx_intervention",
-      "to": "boj_hike_probability",
+      "from": "usd_jpy",
+      "to": "us_financial_conditions",
       "relation": "transmits_to",
-      "sign": "+",
+      "sign": "±",
       "confidence": "medium",
       "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: us_fx_intervention -> yen_carry_trade -> global_risk_sentiment -> boj_hike_probability"
+      "hops": 2,
+      "mechanism": "Existing-graph path: usd_jpy -> yen_carry_trade -> us_financial_conditions"
     },
     {
       "from": "us_cash_yield",
@@ -2753,45 +2767,6 @@
       "mechanism": "Existing-graph path: fed_hike_probability -> rates_driven_selloff"
     },
     {
-      "from": "us_treasury_yields",
-      "to": "funding_cost_stress",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: us_treasury_yields -> funding_cost_stress"
-    },
-    {
-      "from": "us_treasury_yields",
-      "to": "india_equity_valuation",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: us_treasury_yields -> india_equity_valuation"
-    },
-    {
-      "from": "us_treasury_yields",
-      "to": "fico_stock_value",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "low",
-      "mechanism": "Higher mortgage rates cut origination volume and score demand.",
-      "origin": "curated"
-    },
-    {
-      "from": "us_treasury_yields",
-      "to": "mortgage_origination_volume",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: us_treasury_yields -> mortgage_origination_volume"
-    },
-    {
       "from": "fed_funds_rate",
       "to": "eur_usd",
       "relation": "transmits_to",
@@ -2813,13 +2788,33 @@
     },
     {
       "from": "fed_funds_rate",
-      "to": "us_treasury_yields",
+      "to": "us_financial_conditions",
       "relation": "transmits_to",
       "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: fed_funds_rate -> us_financial_conditions"
+    },
+    {
+      "from": "us_financial_conditions",
+      "to": "fed_hike_probability",
+      "relation": "transmits_to",
+      "sign": "-",
       "confidence": "medium",
       "origin": "derived",
       "hops": 1,
-      "mechanism": "Existing-graph path: fed_funds_rate -> us_treasury_yields"
+      "mechanism": "Existing-graph path: us_financial_conditions -> fed_hike_probability"
+    },
+    {
+      "from": "us_financial_conditions",
+      "to": "ai_investor_sentiment",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_financial_conditions -> ai_investor_sentiment"
     },
     {
       "from": "india_equity_valuation",
@@ -2980,6 +2975,26 @@
       "mechanism": "Existing-graph path: oat_bund_spread -> french_bond_stress"
     },
     {
+      "from": "systemic_banking_crisis",
+      "to": "us_financial_conditions",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: systemic_banking_crisis -> us_financial_conditions"
+    },
+    {
+      "from": "great_recession",
+      "to": "us_financial_conditions",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: great_recession -> mortgage_delinquencies -> us_financial_conditions"
+    },
+    {
       "from": "quantitative_easing",
       "to": "us_housing_affordability",
       "relation": "transmits_to",
@@ -2998,36 +3013,6 @@
       "origin": "derived",
       "hops": 3,
       "mechanism": "Existing-graph path: great_recession -> mortgage_delinquencies -> us_house_prices -> us_housing_affordability"
-    },
-    {
-      "from": "great_recession",
-      "to": "ai_investor_sentiment",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: great_recession -> mortgage_delinquencies -> us_financial_conditions -> ai_investor_sentiment"
-    },
-    {
-      "from": "quantitative_easing",
-      "to": "us_treasury_yields",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: quantitative_easing -> us_treasury_yields"
-    },
-    {
-      "from": "great_recession",
-      "to": "fed_hike_probability",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: great_recession -> mortgage_delinquencies -> us_financial_conditions -> fed_hike_probability"
     },
     {
       "from": "us_consumer_spending",
@@ -3050,6 +3035,26 @@
       "mechanism": "Existing-graph path: quantitative_easing -> us_house_prices -> us_consumer_spending"
     },
     {
+      "from": "great_recession",
+      "to": "us_consumer_spending",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 3,
+      "mechanism": "Existing-graph path: great_recession -> mortgage_delinquencies -> us_house_prices -> us_consumer_spending"
+    },
+    {
+      "from": "quantitative_easing",
+      "to": "us_treasury_yields",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: quantitative_easing -> us_treasury_yields"
+    },
+    {
       "from": "systemic_banking_crisis",
       "to": "boj_hike_probability",
       "relation": "transmits_to",
@@ -3068,16 +3073,6 @@
       "origin": "derived",
       "hops": 2,
       "mechanism": "Existing-graph path: systemic_banking_crisis -> global_risk_sentiment -> fii_equity_flows"
-    },
-    {
-      "from": "systemic_banking_crisis",
-      "to": "funding_cost_stress",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: systemic_banking_crisis -> corporate_credit_spreads -> funding_cost_stress"
     },
     {
       "from": "gold_trend_state",
@@ -3498,36 +3493,6 @@
       "mechanism": "Existing-graph path: inr_depreciation_pressure -> inr_strength"
     },
     {
-      "from": "fcnr_b_deposit",
-      "to": "inr_strength",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: fcnr_b_deposit -> forex_reserves_gross -> inr_strength"
-    },
-    {
-      "from": "fcnr_b_deposit",
-      "to": "rbi_policy_rate",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: fcnr_b_deposit -> forex_reserves_gross -> rbi_policy_rate"
-    },
-    {
-      "from": "fcnr_b_deposit",
-      "to": "inr_depreciation_pressure",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: fcnr_b_deposit -> inr_depreciation_pressure"
-    },
-    {
       "from": "rbi_policy_rate",
       "to": "index_pe_multiple",
       "relation": "transmits_to",
@@ -3817,23 +3782,13 @@
     },
     {
       "from": "us_housing_affordability",
-      "to": "ai_investor_sentiment",
+      "to": "us_financial_conditions",
       "relation": "transmits_to",
-      "sign": "+",
+      "sign": "-",
       "confidence": "low",
       "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: us_housing_affordability -> us_housing_bubble_risk -> us_financial_conditions -> ai_investor_sentiment"
-    },
-    {
-      "from": "us_housing_affordability",
-      "to": "fed_hike_probability",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: us_housing_affordability -> us_housing_bubble_risk -> us_financial_conditions -> fed_hike_probability"
+      "hops": 2,
+      "mechanism": "Existing-graph path: us_housing_affordability -> us_housing_bubble_risk -> us_financial_conditions"
     },
     {
       "from": "us_housing_affordability",
@@ -4026,6 +3981,16 @@
       "mechanism": "Existing-graph path: fima_repo_facility -> us_fx_intervention"
     },
     {
+      "from": "us_fx_intervention",
+      "to": "us_financial_conditions",
+      "relation": "transmits_to",
+      "sign": "±",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: us_fx_intervention -> yen_carry_trade -> us_financial_conditions"
+    },
+    {
       "from": "overnight_fed_speak",
       "to": "us_treasury_yields",
       "relation": "transmits_to",
@@ -4057,33 +4022,43 @@
     },
     {
       "from": "divided_government_gridlock",
-      "to": "gold_price",
+      "to": "us_fiscal_deficit",
       "relation": "transmits_to",
       "sign": "-",
       "confidence": "medium",
       "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: divided_government_gridlock -> us_fiscal_deficit -> gold_price"
+      "hops": 1,
+      "mechanism": "Existing-graph path: divided_government_gridlock -> us_fiscal_deficit"
     },
     {
       "from": "divided_government_gridlock",
-      "to": "us_treasury_yields",
+      "to": "us_term_premium",
       "relation": "transmits_to",
-      "sign": "-",
+      "sign": "+",
       "confidence": "medium",
       "origin": "derived",
       "hops": 2,
-      "mechanism": "Existing-graph path: divided_government_gridlock -> us_fiscal_deficit -> us_treasury_yields"
+      "mechanism": "Existing-graph path: divided_government_gridlock -> debt_ceiling_budget_showdown -> us_term_premium"
+    },
+    {
+      "from": "dem_congressional_control",
+      "to": "us_inflation",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: dem_congressional_control -> tariff_policy_softening -> us_inflation"
     },
     {
       "from": "divided_government_gridlock",
-      "to": "us_dollar_index",
+      "to": "us_inflation",
       "relation": "transmits_to",
       "sign": "+",
       "confidence": "low",
       "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: divided_government_gridlock -> us_fiscal_deficit -> us_dollar_index"
+      "hops": 3,
+      "mechanism": "Existing-graph path: divided_government_gridlock -> executive_action_substitution -> tariff_policy_softening -> us_inflation"
     },
     {
       "from": "divided_government_gridlock",
@@ -4107,16 +4082,6 @@
     },
     {
       "from": "dem_congressional_control",
-      "to": "us_inflation",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: dem_congressional_control -> tariff_policy_softening -> us_inflation"
-    },
-    {
-      "from": "dem_congressional_control",
       "to": "ai_investor_sentiment",
       "relation": "transmits_to",
       "sign": "-",
@@ -4134,6 +4099,96 @@
       "origin": "derived",
       "hops": 3,
       "mechanism": "Existing-graph path: dem_congressional_control -> congressional_oversight_investigations -> ai_regulation_headline_risk -> ai_capex_bubble_risk"
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "funding_cost_stress",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_treasury_yields -> funding_cost_stress"
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "global_usd_rates",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_treasury_yields -> global_usd_rates"
+    },
+    {
+      "from": "us_treasury_yields",
+      "to": "india_equity_valuation",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_treasury_yields -> india_equity_valuation"
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "fii_equity_flows",
+      "relation": "transmits_to",
+      "sign": "±",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_fiscal_deficit -> fii_equity_flows"
+    },
+    {
+      "from": "us_term_premium",
+      "to": "us_treasury_yields",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_term_premium -> us_treasury_yields"
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_treasury_yields",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_fiscal_deficit -> us_treasury_yields"
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_term_premium",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_fiscal_deficit -> us_term_premium"
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "gold_price",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_fiscal_deficit -> gold_price"
+    },
+    {
+      "from": "us_fiscal_deficit",
+      "to": "us_dollar_index",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_fiscal_deficit -> us_dollar_index"
     },
     {
       "from": "ai_hardware_weekly_move",
@@ -4967,6 +5022,15 @@
       "origin": "curated"
     },
     {
+      "from": "us_treasury_yields",
+      "to": "fico_stock_value",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Higher mortgage rates cut origination volume and score demand.",
+      "origin": "curated"
+    },
+    {
       "from": "americas_comps",
       "to": "core_turnaround",
       "relation": "corroborates",
@@ -5426,6 +5490,15 @@
       "mechanism": "anupam-rasayan-growth-prospects and deepak-nitrite-growth-prospects define 9 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
+      "from": "dxy_rise_probability",
+      "to": "midterm_gold_ai_state",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "dxy-rise-signal and us-midterm-gold-ai define 9 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
       "from": "great_recession",
       "to": "inr_strength",
       "relation": "shares_drivers_with",
@@ -5541,6 +5614,15 @@
       "confidence": "low",
       "origin": "overlap",
       "mechanism": "indian-chemical-sector-signal and indian-fmcg-sector-signal define 7 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
+      "from": "nri_debt_reserve_fragility",
+      "to": "financial_system_and_monetary_conditions",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "nri-deposit-reserve-route and rbi-functions define 7 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "fundamental_accounting_value",

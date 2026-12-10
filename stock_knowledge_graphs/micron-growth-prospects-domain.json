@@ -386,8 +386,8 @@
       "label": "US Treasury yields",
       "category": "external_plug",
       "signal": "context",
-      "external_plug": "us-macro-domain.json",
-      "definition": "From ontology/us-macro-domain.json. The 10y is ~5.11% on 2026-09-24 and feeds cost_of_capital."
+      "external_plug": "us-rates-fiscal-domain.json",
+      "definition": "From ontology/us-rates-fiscal-domain.json. The 10y is ~5.11% on 2026-09-24 and feeds cost_of_capital."
     }
   ],
   "edges": [

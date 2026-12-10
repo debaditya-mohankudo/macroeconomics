@@ -52,7 +52,7 @@ mac graph_metrics get hbm_supply mu_close
 mac graph_metrics get us_treasury_yields
 ```
 
-`us_treasury_yields` is a us-macro plug, stored once under
+`us_treasury_yields` is a plug (owner `us-rates-fiscal-domain.json`), stored once under
 `ontology/us-macro-domain.json` (not under this graph) -- pass that
 `--graph-file`, or `series` returns every graph's rows.
 
@@ -149,8 +149,8 @@ name which lens moved.
 
 ## Cross-graph housekeeping (this is where staleness hides)
 
-- `fed_funds_rate` / `us_treasury_yields` plug from
-  `ontology/us-macro-domain.json`; `ai_borrowing` is a **shared id** with
+- `fed_funds_rate` plugs from `ontology/us-macro-domain.json` and
+  `us_treasury_yields` from `ontology/us-rates-fiscal-domain.json`; `ai_borrowing` is a **shared id** with
   that graph (both files' edges union onto it) — don't redefine it.
   `ai-capex-bubble` additionally imports 34 ids from the cycle graph, 11
   company-level ids from

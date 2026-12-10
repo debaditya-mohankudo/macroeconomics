@@ -225,8 +225,8 @@
       "label": "US Treasury yields",
       "category": "external_plug",
       "proxy": "10y UST yield",
-      "definition": "External plug (us-macro-domain.json). Weekly reading in watch_next.",
-      "external_plug": "us-macro-domain.json"
+      "definition": "External plug (us-rates-fiscal-domain.json). Weekly reading in watch_next.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "global_risk_sentiment",

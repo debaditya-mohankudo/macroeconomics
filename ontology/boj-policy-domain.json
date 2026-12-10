@@ -297,7 +297,7 @@
       "category": "external_plug",
       "proxy": "10y UST yield",
       "definition": "The risk-free USD term rate; here it feeds us_japan_rate_differential and spills global term premium and volatility onto the JGB super-long sector and jgb_market_functioning.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "global_risk_sentiment",

@@ -106,7 +106,7 @@
     { "id": "fed_funds_rate", "label": "Fed policy rate (imported)", "category": "external_plug", "signal": "context", "definition": "The US federal funds target rate. Higher-for-longer or rising rates raise the cost of capital for the US enterprise clients that fund discretionary IT transformation budgets.",
     "external_plug": "us-macro-domain.json" },
     { "id": "us_treasury_yields", "label": "US Treasury yields (imported)", "category": "external_plug", "signal": "context", "definition": "The long-end US discount rate applied to long-duration equity cash flows, including the Indian IT majors' when priced by global investors.",
-    "external_plug": "us-macro-domain.json" },
+    "external_plug": "us-rates-fiscal-domain.json" },
     { "id": "inr_strength", "label": "Indian rupee strength (imported)", "category": "external_plug", "signal": "context", "definition": "The trade-weighted / USD level of the rupee. A stronger rupee is the inverse of this graph's rupee_depreciation tailwind.",
     "external_plug": "us-macro-domain.json" },
     { "id": "global_risk_sentiment", "label": "Global risk sentiment (imported)", "category": "external_plug", "signal": "context", "definition": "Aggregate risk-on / risk-off appetite in global markets -- the swing factor behind both foreign flow direction and the multiple paid for cyclical, foreign-owned Indian equity (a shared id also defined in fii-flows-domain.json).",

@@ -512,7 +512,7 @@
       "label": "US Treasury yields",
       "category": "external_plug",
       "definition": "The US government yield curve, especially the long end. the risk-free base for discounting long-dated AI-infra cash flows and pricing new debt.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "ai_borrowing",

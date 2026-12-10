@@ -187,7 +187,7 @@
       "label": "US Treasury yields",
       "category": "external_plug",
       "definition": "US 10y/30y yields; the global discount-rate anchor.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "inr_strength",

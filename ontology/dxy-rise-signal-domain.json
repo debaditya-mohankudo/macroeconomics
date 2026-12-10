@@ -150,17 +150,17 @@
       "id": "us_treasury_yields",
       "label": "US Treasury yields (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-rates-fiscal-domain.json",
       "definition": "The 2y / 10y yields that carry the rate_differential_vs_g10 and the us_real_interest_rate.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_real_interest_rate",
       "label": "US real interest rate (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-rates-fiscal-domain.json",
       "definition": "Real yield; a higher real yield raises the us_dollar_index.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_inflation",
@@ -182,9 +182,9 @@
       "id": "us_fiscal_deficit",
       "label": "US fiscal deficit (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-rates-fiscal-domain.json",
       "definition": "Supply of Treasuries; pressures the dollar through us_dollar_demand_for_treasuries.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "crude_oil_price",

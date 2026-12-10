@@ -54,7 +54,8 @@ cluster lives in `us-housing-domain.json` (below); this graph imports
 nodes. `us_inflation` and `us_shelter_inflation` are imported the same way
 from `us-inflation-domain.json` (below), and `us_manufacturing_data`,
 `us_services_activity` and `us_consumer_spending` from
-`us-activity-domain.json` (below). `us_treasury_yields lowers
+`us-activity-domain.json` (below), and the yields, curve, term premium, real
+rate and deficit from `us-rates-fiscal-domain.json` (below). `us_treasury_yields lowers
 us_consumer_spending` is the mortgage-rate channel (30y rates price off
 the 10y UST) into household discretionary cash flow, distinct from the
 corporate cost-of-capital channel already feeding `ai_borrowing`. Same rule:
@@ -94,6 +95,18 @@ they use as `external_plug` and keep the edges to their own nodes;
 `silver-price-action`, `india-macro`, `ai-capex-bubble` and
 `global-financial-crisis-2008` import single nodes. Stored series stay on
 `us_services_activity` and `gdp_nowcast`; the two new nodes carry none yet.
+
+## us-rates-fiscal-domain.json
+
+The **owner of the US rates and fiscal nodes**: `us_treasury_yields`,
+`us_2y_yield`, `us_2s10s_spread`, `us_term_premium`,
+`us_real_interest_rate`, `us_fiscal_deficit` and
+`us_treasury_auction_demand`, with the edges among them. Every graph that uses
+one of these ids imports it from here as `external_plug` and keeps the edges
+to its own nodes (`fii-flows` also keeps two mirrored internal edges). Merge
+it with `us-macro-domain.json` or the Fed graph to trace the policy path
+through the curve. Stored series stay filed under `us-macro-domain.json` in
+`graph_metrics`; auction demand carries none yet.
 
 ## us-housing-domain.json
 
@@ -463,7 +476,8 @@ memory cluster: `hbm_demand`, `hbm_content_per_accelerator`, `hbm_price`,
 `gpu_rental_price`, `datacenter_utilization_rate`,
 `ai_infra_return_on_capital`, `depreciation_earnings_drag`,
 `compute_cost_per_useful_output`). Imports `fed_funds_rate` /
-`us_treasury_yields` from `us-macro-domain.json` as `external_plug`, and
+`us_treasury_yields` (from `us-macro-domain.json` and
+`us-rates-fiscal-domain.json`) as `external_plug`, and
 reuses `us-macro-domain.json`'s `ai_borrowing` node id directly (adds the
 micro debt-issuance drivers underneath the macro aggregate, so
 `merge_graphs.py` unions both files' edges onto it). Adds two
@@ -581,7 +595,8 @@ power spend that earns nothing until energised; edges into
 `../stock_knowledge_graphs/accounting-fundamentals-domain.json`
 (`free_cash_flow`, `operating_cash_flow`, `interest_coverage_ratio`,
 `impairment_risk`, `related_party_transactions`, …) and `fed_funds_rate` /
-`us_treasury_yields` from `us-macro-domain.json` as `external_plug`. Added
+`us_treasury_yields` (from `us-macro-domain.json` and
+`us-rates-fiscal-domain.json`) as `external_plug`. Added
 `us_consumer_spending` from `us-activity-domain.json` (2026-09-25, the
 mortgage-rate channel: `us_treasury_yields lowers us_consumer_spending`
 raises `ai_end_user_revenue` low-confidence -- consumer AI products like
@@ -725,7 +740,7 @@ A **standalone theme graph** on the same schema, with a small living `watch_next
 
 ## cross-graph-backbone-domain.json
 
-A **standalone meta graph** on the same schema (no `watch_next`) whose purpose is one graph that gives a quick idea of all the others. It picks three nodes from each of the 90 `ontology/` and `stock_knowledge_graphs/` graphs (270 nodes) and links them across graphs (387 edges, rebuilt 2026-12-10 by `scripts/build_backbone.py`). Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an `external_plug` naming its owner file. Edges carry an `origin`: `derived` (247; a 1-3 hop path that already exists in the source graphs, relation `transmits_to`, mechanism names the path, never routed through ids that several company graphs define separately, because merging fuses those ids across unrelated companies), `curated` (58; hand-authored judgement links, confidence tagged) or `overlap` (82; each graph links to its two most-overlapping peers by shared node-id count, relation `shares_drivers_with`, low confidence, no causal claim). Sparsity rule: any two graphs are linked by at most 3 edges. Every graph is reachable from every other except `market-signals-dashboard-domain.json`, which has no link (two components); 42 nodes carry no link, kept because they are one of a graph's three picks. Twelve curated links are unused because an endpoint is not in the current pick; they stay in `scripts/backbone_curated_edges.json` and return if the pick changes. Read it with `uv run python scripts/graph_explore.py backbone <node id | graph name | label>` (add `--depth 2` for a second causal hop, `--why` for each edge's mechanism), which lists the graphs to open and separates causal links from overlap-only ones; `graph_explore.py` leaves the backbone out of its default file set because its shortcut and overlap edges would corrupt `paths` / `blast` / `neighbors`. Reference material only.
+A **standalone meta graph** on the same schema (no `watch_next`) whose purpose is one graph that gives a quick idea of all the others. It picks three nodes from each of the 91 `ontology/` and `stock_knowledge_graphs/` graphs (273 nodes) and links them across graphs (393 edges, rebuilt 2026-12-10 by `scripts/build_backbone.py`). Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an `external_plug` naming its owner file. Edges carry an `origin`: `derived` (251; a 1-3 hop path that already exists in the source graphs, relation `transmits_to`, mechanism names the path, never routed through ids that several company graphs define separately, because merging fuses those ids across unrelated companies), `curated` (58; hand-authored judgement links, confidence tagged) or `overlap` (84; each graph links to its two most-overlapping peers by shared node-id count, relation `shares_drivers_with`, low confidence, no causal claim). Sparsity rule: any two graphs are linked by at most 3 edges. Every graph is reachable from every other except `market-signals-dashboard-domain.json`, which has no link (two components); 43 nodes carry no link, kept because they are one of a graph's three picks. Twelve curated links are unused because an endpoint is not in the current pick; they stay in `scripts/backbone_curated_edges.json` and return if the pick changes. Read it with `uv run python scripts/graph_explore.py backbone <node id | graph name | label>` (add `--depth 2` for a second causal hop, `--why` for each edge's mechanism), which lists the graphs to open and separates causal links from overlap-only ones; `graph_explore.py` leaves the backbone out of its default file set because its shortcut and overlap edges would corrupt `paths` / `blast` / `neighbors`. Reference material only.
 
 ## risk-regime-tier-allocation-domain.json
 

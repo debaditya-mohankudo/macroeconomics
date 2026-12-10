@@ -55,17 +55,17 @@
       "id": "us_real_interest_rate",
       "label": "US real rate (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-rates-fiscal-domain.json",
       "definition": "The cost of holding a zero-yield asset; its rise is the main channel by which a hawkish Fed pushes gold lower.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_treasury_yields",
       "label": "US Treasury yields (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-rates-fiscal-domain.json",
       "definition": "The 10-year near 5% sets the carry gold must beat.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_dollar_index",

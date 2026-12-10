@@ -458,8 +458,8 @@
       "id": "us_treasury_yields",
       "label": "US Treasury yields",
       "category": "external_plug",
-      "definition": "Imported from ontology/us-macro-domain.json: the term-rate base of cost_of_capital.",
-      "external_plug": "us-macro-domain.json"
+      "definition": "Imported from ontology/us-rates-fiscal-domain.json: the term-rate base of cost_of_capital.",
+      "external_plug": "us-rates-fiscal-domain.json"
     }
   ],
   "edges": [

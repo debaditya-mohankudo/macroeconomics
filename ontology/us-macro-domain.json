@@ -97,45 +97,51 @@
     },
     {
       "id": "us_real_interest_rate",
-      "label": "US real rate",
-      "category": "price",
-      "proxy": "10y TIPS yield / policy rate minus expected inflation",
-      "definition": "fed_funds_rate (and us_treasury_yields) minus expected us_inflation; the opportunity cost that drives gold_price."
+      "label": "US real rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "The inflation-adjusted rate; whether policy is restrictive, and the opportunity cost of gold.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_2y_yield",
-      "label": "US 2y Treasury yield",
-      "category": "price",
-      "proxy": "2y UST yield (FRED DGS2)",
-      "definition": "The market's expected average fed_funds_rate over the next two years plus a small term premium; moves ahead of the FOMC."
+      "label": "US 2y Treasury yield (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "The front-end read of the expected policy path.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_2s10s_spread",
-      "label": "US 2s10s curve spread",
-      "category": "price",
-      "proxy": "10y minus 2y UST yield (FRED T10Y2Y)",
-      "definition": "us_treasury_yields minus us_2y_yield. Below zero (inverted) is an early recession warning with a lag of roughly 6-24 months; un-inversion led by a falling 2y is the riskier phase. Read the move, named for bond prices: bull steepener (both fall, 2y faster; cuts into weakness), bear steepener (both rise, 10y faster; inflation, supply or us_term_premium, sometimes growth), bull flattener (both fall, 10y faster; growth fear or haven bid), bear flattener (both rise, 2y faster; hiking)."
+      "label": "US 2s10s curve spread (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "The curve slope; an early recession warning when it inverts and then un-inverts.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_treasury_yields",
-      "label": "US Treasury yields",
-      "category": "price",
-      "proxy": "10y UST yield",
-      "definition": "Risk-free USD term rate = expected fed_funds_rate path + term premium; term premium rises with us_fiscal_deficit supply and boj_policy_rate normalisation; the base rate for ai_borrowing."
+      "label": "US Treasury yields (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "The risk-free USD term rate, benchmarked on the 10y.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_term_premium",
-      "label": "US term premium",
-      "category": "price",
-      "proxy": "NY Fed ACM 10y term premium; cross-check 10y nominal minus (DFII10 + T10YIE) moves",
-      "definition": "The part of us_treasury_yields not explained by the expected fed_funds_rate path -- compensation for duration and supply risk. It can push yields to new highs while the expected path reprices lower, so the two yield channels can decouple."
+      "label": "US term premium (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "The part of the long yield not explained by the expected policy path.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_fiscal_deficit",
-      "label": "US fiscal deficit",
-      "category": "macro_data",
-      "proxy": "federal deficit / GDP, net UST issuance",
-      "definition": "US government net borrowing; raises us_treasury_yields via supply/term premium and feeds the structural bid in gold_price and central_bank_gold_buying."
+      "label": "US fiscal deficit (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "US net borrowing; the Treasury supply leg of long yields.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "corporate_credit_spreads",
@@ -322,44 +328,12 @@
       "mechanism": "The 2y prices the expected policy path, so it moves on expected FOMC decisions before they happen."
     },
     {
-      "from": "us_treasury_yields",
-      "to": "us_2s10s_spread",
-      "relation": "determines",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Long leg of the spread (10y minus 2y); a term-premium rise reaches the spread through this edge."
-    },
-    {
-      "from": "us_2y_yield",
-      "to": "us_2s10s_spread",
-      "relation": "determines",
-      "sign": "-",
-      "confidence": "high",
-      "mechanism": "Short leg of the spread: a faster fall in the 2y steepens the curve, a faster rise flattens or inverts it."
-    },
-    {
       "from": "us_2s10s_spread",
       "to": "global_risk_sentiment",
       "relation": "signals",
       "sign": "±",
       "confidence": "low",
       "mechanism": "Inversion, then un-inversion on a falling 2y, has tended to precede recessions, with a long and variable lag; the sign depends on which leg moves. Confirm with corporate_credit_spreads and us_jobs_data."
-    },
-    {
-      "from": "us_term_premium",
-      "to": "us_treasury_yields",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "The yield is the expected policy path plus the term premium; a term-premium rise lifts yields even when the expected path falls (the 2026-10-01 decoupling: Oct-hike odds halved while the 10y made a cycle high)."
-    },
-    {
-      "from": "us_fiscal_deficit",
-      "to": "us_term_premium",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "Larger net Treasury issuance raises the compensation price-sensitive buyers demand for duration."
     },
     {
       "from": "fed_dual_mandate",
@@ -504,14 +478,6 @@
       "sign": "+",
       "confidence": "high",
       "mechanism": "The expected policy path anchors the curve; the term premium sits on top."
-    },
-    {
-      "from": "us_fiscal_deficit",
-      "to": "us_treasury_yields",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "Larger net Treasury issuance lifts the term premium demanded by price-sensitive buyers."
     },
     {
       "from": "boj_policy_rate",

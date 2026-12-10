@@ -160,7 +160,7 @@
     { "id": "india_current_account_deficit", "label": "India current-account deficit (imported)", "category": "external_plug", "proxy": "RBI quarterly BoP, CAD % of GDP", "definition": "India's net external deficit on goods and services.",
     "external_plug": "fii-flows-domain.json" },
     { "id": "us_treasury_yields", "label": "US Treasury yields (imported)", "category": "external_plug", "proxy": "1-5y UST yields", "definition": "The risk-free USD term rate.",
-    "external_plug": "us-macro-domain.json" }
+    "external_plug": "us-rates-fiscal-domain.json" }
   ],
 
   "edges": [

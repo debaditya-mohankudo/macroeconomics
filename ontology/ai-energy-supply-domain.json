@@ -379,7 +379,7 @@
    "label": "US Treasury yields",
    "category": "external_plug",
    "definition": "Risk-free USD term rate = expected fed_funds_rate path + term premium; term premium rises with us_fiscal_deficit supply and boj_policy_rate normalisation; the base rate for ai_borrowing.",
-   "external_plug": "us-macro-domain.json"
+   "external_plug": "us-rates-fiscal-domain.json"
   },
   {
    "id": "geopolitical_risk",

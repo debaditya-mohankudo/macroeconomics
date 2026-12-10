@@ -94,7 +94,7 @@
   {"id": "ai_capex_cycle_trajectory", "label": "AI-infrastructure capex cycle trajectory", "category": "external_plug", "signal": "context", "external_plug": "ai-capex-cycle-domain.json", "definition": "Terminal node of the AI-capex cycle graph; the funding and supplier backdrop for every lab."},
   {"id": "ai_capex_bubble_risk", "label": "AI capex bubble risk", "category": "external_plug", "signal": "context", "external_plug": "ai-capex-cycle-domain.json", "definition": "Probability the buildout is fragile; a disorderly repricing compresses the multiple on every AI equity."},
   {"id": "circular_ai_financing", "label": "Circular AI financing", "category": "external_plug", "signal": "context", "external_plug": "ai-capex-cycle-domain.json", "definition": "Vendors investing in labs that buy their chips and cloud; round-trip revenue inflates reported demand."},
-  {"id": "us_treasury_yields", "label": "US Treasury yields", "category": "external_plug", "signal": "context", "external_plug": "us-macro-domain.json", "definition": "Discount rate for long-duration growth equities."}
+  {"id": "us_treasury_yields", "label": "US Treasury yields", "category": "external_plug", "signal": "context", "external_plug": "us-rates-fiscal-domain.json", "definition": "Discount rate for long-duration growth equities."}
  ],
  "edges": [
   {"from": "earnings_power", "to": "ant_stock_value", "relation": "determines", "sign": "+", "confidence": "high", "mechanism": "Cash-flow half of value, newly positive."},

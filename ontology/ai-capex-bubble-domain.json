@@ -654,8 +654,8 @@
       "id": "us_treasury_yields",
       "label": "US Treasury yields",
       "category": "external_plug",
-      "definition": "External plug (us-macro-domain.json). Risk-free USD term rate = expected fed_funds_rate path + term premium; term premium rises with us_fiscal_deficit supply and boj_policy_rate normalisation; the base rate for ai_borrowing.",
-      "external_plug": "us-macro-domain.json"
+      "definition": "External plug (us-rates-fiscal-domain.json). Risk-free USD term rate = expected fed_funds_rate path + term premium; term premium rises with us_fiscal_deficit supply and boj_policy_rate normalisation; the base rate for ai_borrowing.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_consumer_spending",

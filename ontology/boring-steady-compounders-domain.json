@@ -320,8 +320,8 @@
       "label": "US Treasury yields",
       "category": "external_plug",
       "proxy": "10y UST yield",
-      "definition": "External plug (us-macro-domain.json). nominal US government bond yields",
-      "external_plug": "us-macro-domain.json"
+      "definition": "External plug (us-rates-fiscal-domain.json). nominal US government bond yields",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "quality_factor_crowding",

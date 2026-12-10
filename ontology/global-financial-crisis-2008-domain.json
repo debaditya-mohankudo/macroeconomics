@@ -42,7 +42,7 @@
       "label": "US Treasury yields",
       "category": "external_plug",
       "definition": "US government bond yields; the flight-to-quality destination in 2008.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "corporate_credit_spreads",

@@ -125,8 +125,8 @@
       "id": "us_treasury_yields",
       "label": "US Treasury yields",
       "category": "external_plug",
-      "definition": "Long-end yields from us-macro-domain.json (same id); set mortgage rates, hence refinancing and purchase volumes, and the discount rate for the multiple.",
-      "external_plug": "us-macro-domain.json"
+      "definition": "Long-end yields from us-rates-fiscal-domain.json (same id); set mortgage rates, hence refinancing and purchase volumes, and the discount rate for the multiple.",
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "scores_franchise",

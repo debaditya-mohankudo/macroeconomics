@@ -48,7 +48,7 @@
       "category": "external_plug",
       "proxy": "10y UST yield",
       "definition": "The 10y UST yield through the Asia/Europe overnight session and into pre-market -- here it's a live, still-moving input into today's US open, not (as in the India graph) a fixed prior-session print. Live level in watch_next.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_dollar_index",

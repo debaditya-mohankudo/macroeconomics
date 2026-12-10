@@ -94,7 +94,7 @@
       "category": "external_plug",
       "proxy": "10y UST yield",
       "definition": "The 10y UST yield at the prior US close; the discount-rate channel into growth and chip valuations.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "us_dollar_index",

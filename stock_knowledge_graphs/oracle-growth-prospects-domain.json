@@ -507,7 +507,7 @@
       "category": "external_plug",
       "proxy": "10y UST yield",
       "definition": "The risk-free USD term rate = expected fed_funds_rate path + term premium. The base rate Oracle's bond issuance prices off and the risk-free component of the discount rate applied to its long-dated OCI cash flows.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-rates-fiscal-domain.json"
     },
     {
       "id": "corporate_credit_spreads",
