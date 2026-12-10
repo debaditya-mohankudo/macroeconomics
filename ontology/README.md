@@ -52,12 +52,12 @@ cluster lives in `us-housing-domain.json` (below); this graph imports
 `us_house_prices`, `us_housing_construction`, `mortgage_delinquencies` and
 `us_housing_bubble_risk` as `external_plug` and keeps the edges into its own
 nodes. `us_inflation` and `us_shelter_inflation` are imported the same way
-from `us-inflation-domain.json` (below). Adds
-`us_consumer_spending` (2026-09-25) -- `us_treasury_yields lowers
+from `us-inflation-domain.json` (below), and `us_manufacturing_data`,
+`us_services_activity` and `us_consumer_spending` from
+`us-activity-domain.json` (below). `us_treasury_yields lowers
 us_consumer_spending` is the mortgage-rate channel (30y rates price off
 the 10y UST) into household discretionary cash flow, distinct from the
-corporate cost-of-capital channel already feeding `ai_borrowing`;
-`us_consumer_spending` also `raises us_services_activity`. Same rule:
+corporate cost-of-capital channel already feeding `ai_borrowing`. Same rule:
 tracked in git, an update needs its own commit.
 
 ## us-inflation-domain.json
@@ -83,6 +83,17 @@ The **owner of the US labour nodes**: `us_jobs_data`, `us_wage_growth`,
 `us_jobs_data`) and keep the edges to their own nodes. Merge with those to
 trace a driver through to policy. Stored labour series stay on
 `us_jobs_data` and `us_jobless_claims`; the new nodes carry no series yet.
+
+## us-activity-domain.json
+
+The **owner of the US activity nodes**: `us_manufacturing_data`,
+`us_services_activity`, `us_consumer_spending`, `gdp_nowcast`,
+`us_retail_sales` and `us_industrial_production`, with the edges among them.
+`us-macro-domain.json` and `fed-rate-hike-signal-domain.json` import what
+they use as `external_plug` and keep the edges to their own nodes;
+`silver-price-action`, `india-macro`, `ai-capex-bubble` and
+`global-financial-crisis-2008` import single nodes. Stored series stay on
+`us_services_activity` and `gdp_nowcast`; the two new nodes carry none yet.
 
 ## us-housing-domain.json
 
@@ -139,8 +150,9 @@ external channel (exports/imports). Imports `india_gdp_growth`,
 `india_cpi_inflation`, `india_current_account_deficit`,
 `india_fiscal_deficit` and `political_policy_stability` from
 `fii-flows-domain.json`, `rbi_policy_rate` from `rbi-functions-domain.json`,
-`crude_oil_price` / `us_manufacturing_data` / `inr_strength` from
-`us-macro-domain.json`, and `gsec_yield_level` (the 10y G-sec, added
+`crude_oil_price` / `inr_strength` from
+`us-macro-domain.json`, `us_manufacturing_data` from
+`us-activity-domain.json`, and `gsec_yield_level` (the 10y G-sec, added
 2026-11-01: repo / CPI / fiscal / rupee in, `bank_credit_growth` out) from
 `large-cap-bank-domain.json`, plus its two market legs added 2026-11-05 --
 `open_market_operations` (RBI net G-sec sales, from `rbi-functions-domain.json`)
@@ -189,7 +201,8 @@ decision-signal nodes the parent graph folds away: `fed_hike_probability`
 `taylor_rule_prescription` (the quantitative benchmark, via a
 `calibrates` relation borrowed from `large-cap-bank-domain.json`),
 `market_policy_path` (OIS curve; its near-meeting slice *is* the hike
-odds), `gdp_nowcast`, `consumer_spending` and
+odds), `gdp_nowcast` and `us_consumer_spending` (both imported from
+`us-activity-domain.json`), and
 `fed_balance_sheet_runoff` (QT as the second lever). `meta.how_to_read`
 splits drivers into `hawkish_signals` vs `dovish_offsets` and names the
 self-damping loop `fed_hike_probability → market_policy_path →
@@ -569,7 +582,7 @@ power spend that earns nothing until energised; edges into
 (`free_cash_flow`, `operating_cash_flow`, `interest_coverage_ratio`,
 `impairment_risk`, `related_party_transactions`, …) and `fed_funds_rate` /
 `us_treasury_yields` from `us-macro-domain.json` as `external_plug`. Added
-`us_consumer_spending` from `us-macro-domain.json` (2026-09-25, the
+`us_consumer_spending` from `us-activity-domain.json` (2026-09-25, the
 mortgage-rate channel: `us_treasury_yields lowers us_consumer_spending`
 raises `ai_end_user_revenue` low-confidence -- consumer AI products like
 Meta's Muse paid agent draw on discretionary household spending, not just
@@ -712,7 +725,7 @@ A **standalone theme graph** on the same schema, with a small living `watch_next
 
 ## cross-graph-backbone-domain.json
 
-A **standalone meta graph** on the same schema (no `watch_next`) whose purpose is one graph that gives a quick idea of all the others. It picks three nodes from each of the 89 `ontology/` and `stock_knowledge_graphs/` graphs (267 nodes) and links them across graphs (375 edges, rebuilt 2026-12-10 by `scripts/build_backbone.py`). Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an `external_plug` naming its owner file. Edges carry an `origin`: `derived` (238; a 1-3 hop path that already exists in the source graphs, relation `transmits_to`, mechanism names the path, never routed through ids that several company graphs define separately, because merging fuses those ids across unrelated companies), `curated` (59; hand-authored judgement links, confidence tagged) or `overlap` (78; each graph links to its two most-overlapping peers by shared node-id count, relation `shares_drivers_with`, low confidence, no causal claim). Sparsity rule: any two graphs are linked by at most 3 edges. Every graph is reachable from every other except `market-signals-dashboard-domain.json`, which has no link (two components); 42 nodes carry no link, kept because they are one of a graph's three picks. Eleven curated links are unused because an endpoint is not in the current pick; they stay in `scripts/backbone_curated_edges.json` and return if the pick changes. Read it with `uv run python scripts/graph_explore.py backbone <node id | graph name | label>` (add `--depth 2` for a second causal hop, `--why` for each edge's mechanism), which lists the graphs to open and separates causal links from overlap-only ones; `graph_explore.py` leaves the backbone out of its default file set because its shortcut and overlap edges would corrupt `paths` / `blast` / `neighbors`. Reference material only.
+A **standalone meta graph** on the same schema (no `watch_next`) whose purpose is one graph that gives a quick idea of all the others. It picks three nodes from each of the 90 `ontology/` and `stock_knowledge_graphs/` graphs (270 nodes) and links them across graphs (387 edges, rebuilt 2026-12-10 by `scripts/build_backbone.py`). Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an `external_plug` naming its owner file. Edges carry an `origin`: `derived` (247; a 1-3 hop path that already exists in the source graphs, relation `transmits_to`, mechanism names the path, never routed through ids that several company graphs define separately, because merging fuses those ids across unrelated companies), `curated` (58; hand-authored judgement links, confidence tagged) or `overlap` (82; each graph links to its two most-overlapping peers by shared node-id count, relation `shares_drivers_with`, low confidence, no causal claim). Sparsity rule: any two graphs are linked by at most 3 edges. Every graph is reachable from every other except `market-signals-dashboard-domain.json`, which has no link (two components); 42 nodes carry no link, kept because they are one of a graph's three picks. Twelve curated links are unused because an endpoint is not in the current pick; they stay in `scripts/backbone_curated_edges.json` and return if the pick changes. Read it with `uv run python scripts/graph_explore.py backbone <node id | graph name | label>` (add `--depth 2` for a second causal hop, `--why` for each edge's mechanism), which lists the graphs to open and separates causal links from overlap-only ones; `graph_explore.py` leaves the backbone out of its default file set because its shortcut and overlap edges would corrupt `paths` / `blast` / `neighbors`. Reference material only.
 
 ## risk-regime-tier-allocation-domain.json
 

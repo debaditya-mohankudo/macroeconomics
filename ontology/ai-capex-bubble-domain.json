@@ -661,8 +661,8 @@
       "id": "us_consumer_spending",
       "label": "US consumer spending",
       "category": "external_plug",
-      "definition": "External plug (us-macro-domain.json). Household discretionary and durable-goods spending; squeezed when us_treasury_yields pull mortgage and consumer-credit rates up -- the mortgage-rate channel into this graph, distinct from the corporate-debt cost-of-capital channel fed_funds_rate/us_treasury_yields already model.",
-      "external_plug": "us-macro-domain.json"
+      "definition": "External plug (us-activity-domain.json). Household discretionary and durable-goods spending; squeezed when us_treasury_yields pull mortgage and consumer-credit rates up -- the mortgage-rate channel into this graph, distinct from the corporate-debt cost-of-capital channel fed_funds_rate/us_treasury_yields already model.",
+      "external_plug": "us-activity-domain.json"
     },
     {
       "id": "datacenter_power_demand",

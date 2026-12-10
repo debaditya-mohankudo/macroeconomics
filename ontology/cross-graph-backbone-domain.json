@@ -2,7 +2,7 @@
   "meta": {
     "title": "Cross-graph backbone ontology graph",
     "as_of": "2026-12-10",
-    "frame": "Standalone map that picks three nodes from each ontology/ and stock_knowledge_graphs/ graph (89 graphs, 267 nodes) and links them across graphs, so one graph gives a quick idea of all the graphs. Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an external_plug pointing at the graph that owns it. Edges carry an origin: derived (a 1-3 hop path that already exists in the source graphs), curated (hand-authored, with confidence) or overlap (a graph links to its two most-overlapping peers by shared-term count, relation shares_drivers_with, low confidence). Sparsity rule: any two graphs are linked by at most 3 edges. Rebuild with scripts/build_backbone.py. Reference material only, tracked in git; an update needs its own commit.",
+    "frame": "Standalone map that picks three nodes from each ontology/ and stock_knowledge_graphs/ graph (90 graphs, 270 nodes) and links them across graphs, so one graph gives a quick idea of all the graphs. Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an external_plug pointing at the graph that owns it. Edges carry an origin: derived (a 1-3 hop path that already exists in the source graphs), curated (hand-authored, with confidence) or overlap (a graph links to its two most-overlapping peers by shared-term count, relation shares_drivers_with, low confidence). Sparsity rule: any two graphs are linked by at most 3 edges. Rebuild with scripts/build_backbone.py. Reference material only, tracked in git; an update needs its own commit.",
     "how_to_read": {
       "convention": "An edge says how an increase in the source moves the target, except origin=overlap edges, which are undirected overlap links between two graphs' representative nodes and make no causal claim. Read origin=derived edges as compressed paths (the mechanism names the path); read origin=curated edges as judgement calls with their confidence.",
       "caveat": "Node picks trade prominence for connectedness, so some are structural bridges rather than headline nodes. Company graphs mostly connect through overlap links, because their shared ids are blocked from derived paths (merging fuses those ids across unrelated companies)."
@@ -764,6 +764,30 @@
       "external_plug": "upi-mdr-policy-domain.json"
     },
     {
+      "id": "us_manufacturing_data",
+      "label": "US manufacturing activity",
+      "category": "external_plug",
+      "proxy": "ISM manufacturing PMI, new orders, S&P Global manufacturing PMI",
+      "definition": "External plug (us-activity-domain.json). US manufacturing activity.",
+      "external_plug": "us-activity-domain.json"
+    },
+    {
+      "id": "gdp_nowcast",
+      "label": "Real GDP nowcast",
+      "category": "external_plug",
+      "proxy": "Atlanta Fed GDPNow, NY Fed Nowcast, tracking estimates",
+      "definition": "External plug (us-activity-domain.json). Real GDP nowcast.",
+      "external_plug": "us-activity-domain.json"
+    },
+    {
+      "id": "us_consumer_spending",
+      "label": "US consumer spending",
+      "category": "external_plug",
+      "proxy": "real personal consumption expenditures, retail sales, card-spend trackers",
+      "definition": "External plug (us-activity-domain.json). US consumer spending.",
+      "external_plug": "us-activity-domain.json"
+    },
+    {
       "id": "google_ai_competitive_position",
       "label": "Google AI competitive position",
       "category": "external_plug",
@@ -866,11 +890,11 @@
       "external_plug": "us-macro-domain.json"
     },
     {
-      "id": "us_services_activity",
-      "label": "US services activity",
+      "id": "fima_repo_facility",
+      "label": "Fed FIMA Repo Facility",
       "category": "external_plug",
-      "proxy": "ISM services PMI, S&P Global services PMI (incl. prices-charged sub-index)",
-      "definition": "External plug (us-macro-domain.json). US services activity.",
+      "proxy": "standing swap size / usage under the Foreign and International Monetary Authorities repo facility",
+      "definition": "External plug (us-macro-domain.json). Fed FIMA Repo Facility.",
       "external_plug": "us-macro-domain.json"
     },
     {
@@ -3006,14 +3030,24 @@
       "mechanism": "Existing-graph path: great_recession -> mortgage_delinquencies -> us_financial_conditions -> fed_hike_probability"
     },
     {
+      "from": "us_consumer_spending",
+      "to": "great_recession",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_consumer_spending -> great_recession"
+    },
+    {
       "from": "quantitative_easing",
-      "to": "us_services_activity",
+      "to": "us_consumer_spending",
       "relation": "transmits_to",
       "sign": "+",
-      "confidence": "medium",
+      "confidence": "low",
       "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: quantitative_easing -> us_house_prices -> us_consumer_spending -> us_services_activity"
+      "hops": 2,
+      "mechanism": "Existing-graph path: quantitative_easing -> us_house_prices -> us_consumer_spending"
     },
     {
       "from": "systemic_banking_crisis",
@@ -3642,6 +3676,96 @@
       "mechanism": "Existing-graph path: upi_mdr_notification_2026 -> mdr_policy"
     },
     {
+      "from": "us_manufacturing_data",
+      "to": "fed_funds_rate",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_manufacturing_data -> fed_funds_rate"
+    },
+    {
+      "from": "gdp_nowcast",
+      "to": "fed_hike_probability",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: gdp_nowcast -> fed_hike_probability"
+    },
+    {
+      "from": "gdp_nowcast",
+      "to": "fed_funds_rate",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: gdp_nowcast -> fed_dual_mandate -> fed_funds_rate"
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "us_inflation",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_manufacturing_data -> us_inflation"
+    },
+    {
+      "from": "us_consumer_spending",
+      "to": "us_inflation",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_consumer_spending -> us_inflation"
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "us_consumer_spending",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_jobs_data -> us_consumer_spending"
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "us_jobs_data",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_manufacturing_data -> us_jobs_data"
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "gdp_nowcast",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_manufacturing_data -> gdp_nowcast"
+    },
+    {
+      "from": "us_consumer_spending",
+      "to": "gdp_nowcast",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_consumer_spending -> gdp_nowcast"
+    },
+    {
       "from": "google_ai_competitive_position",
       "to": "us_frontier_lab_landscape",
       "relation": "transmits_to",
@@ -3720,6 +3844,16 @@
       "origin": "derived",
       "hops": 1,
       "mechanism": "Existing-graph path: us_housing_affordability -> us_existing_home_sales"
+    },
+    {
+      "from": "us_existing_home_sales",
+      "to": "us_consumer_spending",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 3,
+      "mechanism": "Existing-graph path: us_existing_home_sales -> us_housing_inventory -> us_house_prices -> us_consumer_spending"
     },
     {
       "from": "us_inflation",
@@ -3803,16 +3937,6 @@
     },
     {
       "from": "us_jobs_data",
-      "to": "us_dollar_index",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: us_jobs_data -> us_growth_exceptionalism -> us_dollar_index"
-    },
-    {
-      "from": "us_jobs_data",
       "to": "us_wage_growth",
       "relation": "transmits_to",
       "sign": "+",
@@ -3872,14 +3996,14 @@
       "mechanism": "Existing-graph path: inr_strength -> fii_equity_flows"
     },
     {
-      "from": "us_services_activity",
-      "to": "fed_funds_rate",
+      "from": "fima_repo_facility",
+      "to": "us_treasury_yields",
       "relation": "transmits_to",
-      "sign": "+",
+      "sign": "-",
       "confidence": "medium",
       "origin": "derived",
       "hops": 1,
-      "mechanism": "Existing-graph path: us_services_activity -> fed_funds_rate"
+      "mechanism": "Existing-graph path: fima_repo_facility -> us_treasury_yields"
     },
     {
       "from": "us_fx_intervention",
@@ -3892,24 +4016,14 @@
       "mechanism": "Existing-graph path: us_fx_intervention -> yen_carry_trade -> us_treasury_yields"
     },
     {
-      "from": "us_services_activity",
-      "to": "us_inflation",
+      "from": "fima_repo_facility",
+      "to": "us_fx_intervention",
       "relation": "transmits_to",
       "sign": "+",
-      "confidence": "medium",
+      "confidence": "low",
       "origin": "derived",
       "hops": 1,
-      "mechanism": "Existing-graph path: us_services_activity -> us_inflation"
-    },
-    {
-      "from": "us_services_activity",
-      "to": "us_jobs_data",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: us_services_activity -> us_jobs_data"
+      "mechanism": "Existing-graph path: fima_repo_facility -> us_fx_intervention"
     },
     {
       "from": "overnight_fed_speak",
@@ -4853,15 +4967,6 @@
       "origin": "curated"
     },
     {
-      "from": "us_services_activity",
-      "to": "americas_comps",
-      "relation": "drives",
-      "sign": "+",
-      "confidence": "low",
-      "mechanism": "US consumer activity supports North America comparable sales.",
-      "origin": "curated"
-    },
-    {
       "from": "americas_comps",
       "to": "core_turnaround",
       "relation": "corroborates",
@@ -5321,6 +5426,15 @@
       "mechanism": "anupam-rasayan-growth-prospects and deepak-nitrite-growth-prospects define 9 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
+      "from": "great_recession",
+      "to": "inr_strength",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "global-financial-crisis-2008 and us-macro define 9 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
       "from": "nifty_opening_gap",
       "to": "inr_strength",
       "relation": "shares_drivers_with",
@@ -5609,6 +5723,15 @@
       "mechanism": "indian-fmcg-sector-signal and indian-realty-sector-signal define 3 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
+      "from": "us_manufacturing_data",
+      "to": "inr_strength",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "us-activity and us-macro define 3 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
       "from": "dxy_rise_probability",
       "to": "french_bond_stress",
       "relation": "shares_drivers_with",
@@ -5634,6 +5757,24 @@
       "confidence": "low",
       "origin": "overlap",
       "mechanism": "indian-auto-ancillary-sector-signal and indian-banking-sector-signal define 2 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
+      "from": "us_inflation",
+      "to": "inr_strength",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "us-inflation and us-macro define 2 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "inr_strength",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "us-labor and us-macro define 2 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     }
   ]
 }

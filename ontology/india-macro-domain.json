@@ -104,9 +104,9 @@
       "id": "us_manufacturing_data",
       "label": "US manufacturing activity (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-activity-domain.json",
       "definition": "Stands in for global goods demand, the proximate driver of India's exports order book.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-activity-domain.json"
     },
     {
       "id": "inr_strength",

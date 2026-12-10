@@ -124,7 +124,9 @@ agree with the edge signs. End with the verdict and the falsifier.
   30y fixed ≈ 10y UST + MBS spread. Then `housing_activity` / `us_house_prices` (owned by
   `us-housing-domain.json`)
   → `us_shelter_inflation`, the slow feed that decides when core falls.
-- `gdp_nowcast`, `consumer_spending` — Atlanta Fed GDPNow, BEA.
+- `gdp_nowcast`, `us_consumer_spending` (owned by `us-activity-domain.json`,
+  with `us_manufacturing_data`, retail sales and industrial production; read it
+  merged with the Fed graph) — Atlanta Fed GDPNow, BEA.
 - `us_jobs_data`, `us_wage_growth` (owned by `us-labor-domain.json`, which
   holds the jobs → wage edge and the payrolls / unemployment / participation /
   JOLTS / ECI / productivity nodes; read it merged with the Fed graph) — BLS /

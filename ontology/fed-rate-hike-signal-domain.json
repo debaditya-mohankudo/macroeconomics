@@ -30,7 +30,7 @@
         "rising inflation_expectations or any sign of de-anchoring",
         "a taylor_rule_prescription far above the current fed_funds_rate",
         "a low or negative us_real_interest_rate — policy is not actually restrictive",
-        "tight us_jobs_data, firm us_wage_growth, gdp_nowcast above potential, strong consumer_spending",
+        "tight us_jobs_data, firm us_wage_growth, gdp_nowcast above potential, strong us_consumer_spending",
         "loose us_financial_conditions — equities up, tight corporate_credit_spreads, soft us_dollar_index",
         "hawkish fed_communication (the Chair / minutes / dots)",
         "a crude_oil_price spike that lifts inflation_expectations; a weak us_dollar_index adding imported inflation"
@@ -60,7 +60,7 @@
       "label": "Rate-hike probability (next FOMC)",
       "category": "outcome",
       "proxy": "market-implied P(hike >=25bp) at the next meeting — Kalshi KXFED, CME FedWatch, OIS",
-      "definition": "The outcome node. The odds the FOMC raises the fed_funds_rate target range at its next scheduled meeting, versus hold or cut. Raised by an above-target or re-accelerating us_inflation, rising inflation_expectations, a taylor_rule_prescription well above the current rate, a low us_real_interest_rate, tight us_jobs_data and firm us_wage_growth, strong gdp_nowcast and consumer_spending, loose us_financial_conditions and hawkish fed_communication; lowered by a sharp tightening in us_financial_conditions, a growth / labour deterioration and dovish fed_communication."
+      "definition": "The outcome node. The odds the FOMC raises the fed_funds_rate target range at its next scheduled meeting, versus hold or cut. Raised by an above-target or re-accelerating us_inflation, rising inflation_expectations, a taylor_rule_prescription well above the current rate, a low us_real_interest_rate, tight us_jobs_data and firm us_wage_growth, strong gdp_nowcast and us_consumer_spending, loose us_financial_conditions and hawkish fed_communication; lowered by a sharp tightening in us_financial_conditions, a growth / labour deterioration and dovish fed_communication."
     },
     {
       "id": "fed_dual_mandate",
@@ -138,24 +138,27 @@
     },
     {
       "id": "us_manufacturing_data",
-      "label": "US manufacturing activity",
-      "category": "macro_data",
-      "proxy": "ISM manufacturing PMI, new orders, S&P Global PMI",
-      "definition": "The expansion / contraction of US goods production. Leads us_jobs_data and gdp_nowcast by roughly a quarter; squeezed by crude_oil_price, lifted by ai_borrowing equipment orders. ISM below 50 leans fed_dual_mandate dovish and lowers fed_hike_probability."
+      "label": "US manufacturing activity (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-activity-domain.json",
+      "definition": "The goods-production read of US growth; squeezed by oil, lifted by AI equipment orders.",
+      "external_plug": "us-activity-domain.json"
     },
     {
       "id": "gdp_nowcast",
-      "label": "Real GDP nowcast",
-      "category": "macro_data",
-      "proxy": "Atlanta Fed GDPNow, NY Fed Nowcast, tracking estimates",
-      "definition": "The running estimate of current-quarter real growth versus potential — the output-gap input to taylor_rule_prescription and the growth side of fed_dual_mandate. Driven by consumer_spending, housing_activity residential investment and us_manufacturing_data; growth above potential means a positive output gap and no slack, which raises fed_hike_probability."
+      "label": "Real GDP nowcast (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-activity-domain.json",
+      "definition": "Current-quarter real growth against potential; the output-gap input to policy.",
+      "external_plug": "us-activity-domain.json"
     },
     {
-      "id": "consumer_spending",
-      "label": "Consumer spending",
-      "category": "macro_data",
-      "proxy": "real personal consumption expenditures, retail sales, card-spend trackers",
-      "definition": "Household outlays — roughly 70% of GDP. Raised by us_jobs_data income and by the us_house_prices wealth effect; dragged by a high us_mortgage_rate (debt service and the lock-in effect) and by a crude_oil_price spike. Feeds gdp_nowcast and demand-pull us_inflation."
+      "id": "us_consumer_spending",
+      "label": "US consumer spending (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-activity-domain.json",
+      "definition": "Household demand; the largest share of GDP, squeezed by borrowing costs and oil.",
+      "external_plug": "us-activity-domain.json"
     },
     {
       "id": "inflation_expectations",
@@ -212,7 +215,7 @@
       "label": "US 30-year mortgage rate",
       "category": "price",
       "proxy": "Freddie Mac PMMS 30-year fixed; MBS current-coupon yield",
-      "definition": "The rate on a 30-year fixed mortgage = us_treasury_yields (the 10y) plus the primary-secondary (MBS) spread, which widens with fed_balance_sheet_runoff and rate volatility. The main channel by which policy reaches households: a higher rate lowers housing_activity and consumer_spending, cools us_house_prices, and is itself a standard us_financial_conditions input."
+      "definition": "The rate on a 30-year fixed mortgage = us_treasury_yields (the 10y) plus the primary-secondary (MBS) spread, which widens with fed_balance_sheet_runoff and rate volatility. The main channel by which policy reaches households: a higher rate lowers housing_activity and us_consumer_spending, cools us_house_prices, and is itself a standard us_financial_conditions input."
     },
     {
       "id": "housing_activity",
@@ -226,7 +229,7 @@
       "label": "US house prices",
       "category": "external_plug",
       "proxy": "Case-Shiller, FHFA, Zillow / Redfin repeat-sales indices",
-      "definition": "The level of US house prices. Set by us_mortgage_rate-driven affordability and by housing_activity supply; sticky downward. Feeds us_shelter_inflation with a 12-18 month lag and supports consumer_spending through the housing-wealth effect.",
+      "definition": "The level of US house prices. Set by us_mortgage_rate-driven affordability and by housing_activity supply; sticky downward. Feeds us_shelter_inflation with a 12-18 month lag and supports us_consumer_spending through the housing-wealth effect.",
       "external_plug": "us-housing-domain.json"
     },
     {
@@ -234,7 +237,7 @@
       "label": "Crude oil price",
       "category": "price",
       "proxy": "Brent / WTI USD per barrel",
-      "definition": "The USD price of crude. Lowered by us_dollar_index strength; raised by geopolitical_risk and, at the margin, electricity_demand. Passes into headline us_inflation and inflation_expectations directly, drags consumer_spending and us_manufacturing_data via input costs."
+      "definition": "The USD price of crude. Lowered by us_dollar_index strength; raised by geopolitical_risk and, at the margin, electricity_demand. Passes into headline us_inflation and inflation_expectations directly, drags us_consumer_spending and us_manufacturing_data via input costs."
     },
     {
       "id": "ai_borrowing",
@@ -608,7 +611,7 @@
       "mechanism": "Rising unit labour costs pass into services / core inflation."
     },
     {
-      "from": "consumer_spending",
+      "from": "us_consumer_spending",
       "to": "us_inflation",
       "relation": "pressures",
       "sign": "+",
@@ -664,14 +667,6 @@
       "mechanism": "ISM new-orders and the employment sub-index lead nonfarm payrolls by 1-2 months."
     },
     {
-      "from": "us_manufacturing_data",
-      "to": "gdp_nowcast",
-      "relation": "signals",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "The manufacturing PMI is a standard nowcast input and leads GDP by about a quarter."
-    },
-    {
       "from": "crude_oil_price",
       "to": "us_manufacturing_data",
       "relation": "pressures",
@@ -697,19 +692,11 @@
     },
     {
       "from": "us_jobs_data",
-      "to": "consumer_spending",
+      "to": "us_consumer_spending",
       "relation": "raises",
       "sign": "+",
       "confidence": "high",
       "mechanism": "Employment and wage income are the primary funding of household outlays."
-    },
-    {
-      "from": "consumer_spending",
-      "to": "gdp_nowcast",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Personal consumption is about 70% of GDP and the largest nowcast component."
     },
     {
       "from": "housing_activity",
@@ -729,7 +716,7 @@
     },
     {
       "from": "crude_oil_price",
-      "to": "consumer_spending",
+      "to": "us_consumer_spending",
       "relation": "lowers",
       "sign": "-",
       "confidence": "low",
@@ -793,7 +780,7 @@
     },
     {
       "from": "us_mortgage_rate",
-      "to": "consumer_spending",
+      "to": "us_consumer_spending",
       "relation": "lowers",
       "sign": "-",
       "confidence": "medium",
@@ -833,7 +820,7 @@
     },
     {
       "from": "us_house_prices",
-      "to": "consumer_spending",
+      "to": "us_consumer_spending",
       "relation": "raises",
       "sign": "+",
       "confidence": "low",

@@ -155,7 +155,7 @@ name which lens moved.
   `ai-capex-bubble` additionally imports 34 ids from the cycle graph, 11
   company-level ids from
   `stock_knowledge_graphs/accounting-fundamentals-domain.json`, and
-  `us_consumer_spending`.
+  `us_consumer_spending` from `ontology/us-activity-domain.json`.
 - `stock_knowledge_graphs/oracle-growth-prospects-domain.json` consumes
   `ai_capex_cycle_trajectory` / `ai_capex_bubble_risk` /
   `circular_ai_financing`. After this run, `watch_next_status.py --plugs-only`

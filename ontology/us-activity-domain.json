@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "title": "US activity — ontology graph",
+    "as_of": "2026-12-10",
+    "frame": "US output and demand: surveys, spending and the growth nowcast. Owns these nodes and the edges among them; us-macro-domain.json and fed-rate-hike-signal-domain.json import what they use as external_plug and hold the edges to their own nodes, and silver-price-action, india-macro, ai-capex-bubble and global-financial-crisis-2008 import single nodes. Merge with those files for the drivers (jobs, rates, oil, house prices, AI build-out) and the effects on inflation and policy."
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "us_manufacturing_data",
+      "label": "US manufacturing activity",
+      "category": "macro_data",
+      "proxy": "ISM manufacturing PMI, new orders, S&P Global manufacturing PMI",
+      "definition": "Expansion / contraction of US goods production as surveyed; leads us_industrial_production and gdp_nowcast."
+    },
+    {
+      "id": "us_services_activity",
+      "label": "US services activity",
+      "category": "macro_data",
+      "proxy": "ISM services PMI, S&P Global services PMI (incl. prices-charged sub-index)",
+      "definition": "Expansion / contraction of US services output, the larger share of GDP; driven by us_consumer_spending."
+    },
+    {
+      "id": "us_consumer_spending",
+      "label": "US consumer spending",
+      "category": "macro_data",
+      "proxy": "real personal consumption expenditures, retail sales, card-spend trackers",
+      "definition": "Household outlays, roughly 70% of GDP; read early from us_retail_sales, feeds us_services_activity and gdp_nowcast."
+    },
+    {
+      "id": "gdp_nowcast",
+      "label": "Real GDP nowcast",
+      "category": "macro_data",
+      "proxy": "Atlanta Fed GDPNow, NY Fed Nowcast, tracking estimates",
+      "definition": "The running estimate of current-quarter real growth versus potential, built from us_consumer_spending, us_manufacturing_data, us_retail_sales and us_industrial_production."
+    },
+    {
+      "id": "us_retail_sales",
+      "label": "US retail sales",
+      "category": "macro_data",
+      "proxy": "Census advance monthly retail sales, headline and control group, m/m",
+      "definition": "Monthly nominal sales at retailers and restaurants; the earliest hard read on us_consumer_spending, goods-heavy and not adjusted for prices."
+    },
+    {
+      "id": "us_industrial_production",
+      "label": "US industrial production",
+      "category": "macro_data",
+      "proxy": "Federal Reserve G.17 industrial production index and capacity utilisation, monthly",
+      "definition": "Real output of factories, mines and utilities; the hard-data check on the us_manufacturing_data surveys."
+    }
+  ],
+  "edges": [
+    {
+      "from": "us_consumer_spending",
+      "to": "us_services_activity",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Consumer spending is the demand-side driver of services output."
+    },
+    {
+      "from": "us_consumer_spending",
+      "to": "gdp_nowcast",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Personal consumption is about 70% of GDP and the largest nowcast component."
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "gdp_nowcast",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The manufacturing PMI is a standard nowcast input and leads GDP by about a quarter."
+    },
+    {
+      "from": "us_retail_sales",
+      "to": "us_consumer_spending",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Retail sales are the first monthly print of goods and restaurant spending."
+    },
+    {
+      "from": "us_retail_sales",
+      "to": "gdp_nowcast",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The control group feeds directly into nowcast estimates of goods consumption."
+    },
+    {
+      "from": "us_manufacturing_data",
+      "to": "us_industrial_production",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "New-orders and output surveys tend to turn before measured production."
+    },
+    {
+      "from": "us_industrial_production",
+      "to": "gdp_nowcast",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Production data are an input to nowcast estimates of goods output and investment."
+    }
+  ]
+}

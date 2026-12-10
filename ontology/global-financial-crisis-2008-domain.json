@@ -77,7 +77,7 @@
       "label": "US consumer spending",
       "category": "external_plug",
       "definition": "US household consumption.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-activity-domain.json"
     },
     {
       "id": "equity_drawdown",

@@ -65,17 +65,19 @@
     },
     {
       "id": "us_manufacturing_data",
-      "label": "US manufacturing activity",
-      "category": "macro_data",
-      "proxy": "ISM manufacturing PMI, new orders",
-      "definition": "Expansion/contraction of US goods production; leads us_jobs_data, squeezed by crude_oil_price, lifted by ai_borrowing equipment orders; a growth read for fed_dual_mandate."
+      "label": "US manufacturing activity (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-activity-domain.json",
+      "definition": "The goods-production read of US growth; squeezed by oil, lifted by AI equipment orders.",
+      "external_plug": "us-activity-domain.json"
     },
     {
       "id": "us_services_activity",
-      "label": "US services activity",
-      "category": "macro_data",
-      "proxy": "ISM services PMI, S&P Global services PMI (incl. prices-charged sub-index)",
-      "definition": "Expansion/contraction of US services output, the larger share of GDP; the demand-side read of us_inflation (services is where wage-driven price pressure sits) and a growth read for fed_dual_mandate alongside us_manufacturing_data."
+      "label": "US services activity (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-activity-domain.json",
+      "definition": "The larger share of US output; where wage-driven price pressure sits.",
+      "external_plug": "us-activity-domain.json"
     },
     {
       "id": "us_shelter_inflation",
@@ -87,10 +89,11 @@
     },
     {
       "id": "us_consumer_spending",
-      "label": "US consumer spending",
-      "category": "macro_data",
-      "proxy": "real personal consumption expenditure (PCE), retail sales",
-      "definition": "Household discretionary and durable-goods spending; squeezed when us_treasury_yields pull mortgage and consumer-credit rates up (the household-borrowing-cost channel, distinct from the corporate-debt channel that feeds ai_borrowing), and by us_jobs_data softening; a demand-side input to us_services_activity and, downstream in graphs that import it, to consumer-facing revenue lines such as ai-capex-cycle-domain.json's ai_end_user_revenue."
+      "label": "US consumer spending (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-activity-domain.json",
+      "definition": "Household demand; the largest share of GDP, squeezed by borrowing costs and oil.",
+      "external_plug": "us-activity-domain.json"
     },
     {
       "id": "us_real_interest_rate",
@@ -853,14 +856,6 @@
       "sign": "-",
       "confidence": "medium",
       "mechanism": "30y mortgage rates price off the 10y UST plus a spread; higher long-end yields raise mortgage and consumer-credit costs, squeezing household discretionary cash flow -- the mortgage-rate channel, distinct from the corporate-debt channel this graph already models into ai_borrowing."
-    },
-    {
-      "from": "us_consumer_spending",
-      "to": "us_services_activity",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "Consumer spending is the demand-side driver of services output."
     },
     {
       "from": "corporate_credit_spreads",
