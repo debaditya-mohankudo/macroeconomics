@@ -41,10 +41,11 @@
     },
     {
       "id": "us_inflation",
-      "label": "US inflation",
-      "category": "macro_data",
-      "proxy": "CPI / core PCE year-on-year",
-      "definition": "Rate of change of the US consumer price level; fed by crude_oil_price, us_wage_growth and ai_borrowing; an input to fed_dual_mandate and us_real_interest_rate."
+      "label": "US inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-inflation-domain.json",
+      "definition": "The Fed's target variable; fed by oil, wages, shelter, demand and the dollar.",
+      "external_plug": "us-inflation-domain.json"
     },
     {
       "id": "us_wage_growth",
@@ -83,10 +84,11 @@
     },
     {
       "id": "us_shelter_inflation",
-      "label": "US shelter / housing inflation",
-      "category": "macro_data",
-      "proxy": "CPI shelter YoY (owners' equivalent rent + rent of primary residence)",
-      "definition": "The shelter component of us_inflation -- the single largest CPI category weight; reprices existing leases with a 6-12 month lag behind private-market rent trackers (Zillow, Apartment List) on the way down, and is held above its pre-pandemic pace by a structural housing-supply shortfall; a mortgage-rate lock-in effect from elevated us_treasury_yields keeps existing-home turnover low and reinforces that floor."
+      "label": "US shelter inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-inflation-domain.json",
+      "definition": "The housing component of consumer prices; slow to turn.",
+      "external_plug": "us-inflation-domain.json"
     },
     {
       "id": "us_consumer_spending",
@@ -472,14 +474,6 @@
       "sign": "+",
       "confidence": "medium",
       "mechanism": "Rising unit labour costs pass into services / core inflation."
-    },
-    {
-      "from": "us_shelter_inflation",
-      "to": "us_inflation",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Shelter is the largest single CPI/core-PCE category weight; its YoY pace is the dominant remaining drag on core inflation returning to target (Sep 2026, BLS release 10-14: shelter 3.2% YoY, +0.4% m/m after +0.3% in Aug, vs. core CPI 2.6% YoY, up from 3.0% and 2.4% in Aug -- shelter is re-accelerating, not drifting down, and alone accounts for a large share of the gap to 2%)."
     },
     {
       "from": "us_treasury_yields",

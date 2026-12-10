@@ -2,7 +2,7 @@
   "meta": {
     "title": "US Fed rate-hike signal — ontology graph",
     "as_of": "2026-09-25",
-    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), of the terms that set the odds of a rate HIKE at the next FOMC meeting. Derived from us-macro-domain.json but re-centred on the policy decision itself: the India / rupee branch (inr_strength, india_current_account_deficit, em_capital_flows) is dropped as out of scope, and a US household-transmission block is added — us_mortgage_rate, housing_activity, us_house_prices, shelter_inflation — because the 30-year mortgage rate is the main channel by which a rate move reaches the real economy and, via shelter, the largest single component of core inflation. Every term is defined only in terms of other terms in this graph; bridge terms were added where the seed concepts could not be connected without an undefined one. Nothing in the codebase consumes this file — it is reference material for reading the rate-decision regime, tracked in git, and an update needs its own commit.",
+    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), of the terms that set the odds of a rate HIKE at the next FOMC meeting. Derived from us-macro-domain.json but re-centred on the policy decision itself: the India / rupee branch (inr_strength, india_current_account_deficit, em_capital_flows) is dropped as out of scope, and a US household-transmission block is added — us_mortgage_rate, housing_activity, us_house_prices, us_shelter_inflation — because the 30-year mortgage rate is the main channel by which a rate move reaches the real economy and, via shelter, the largest single component of core inflation. us_inflation, us_shelter_inflation and inflation_expectations are imported from us-inflation-domain.json, which holds the edges among them (shelter into inflation, inflation into expectations); read the two files merged to trace those paths. Every term is defined only in terms of other terms in this graph; bridge terms were added where the seed concepts could not be connected without an undefined one. Nothing in the codebase consumes this file — it is reference material for reading the rate-decision regime, tracked in git, and an update needs its own commit.",
     "seed_terms": [
       "fed_funds_rate",
       "fed_dual_mandate",
@@ -26,7 +26,7 @@
     "how_to_read": {
       "convention": "An edge says how an INCREASE in the source moves the target. Trace every path into fed_hike_probability: the net of the hawkish signals (which raise it) and the dovish offsets (which lower it, toward hold or cut) is the rate-hike-signal reading. A cut is the mirror image — it needs the hawkish signals absent AND a clear growth / labour deterioration.",
       "hawkish_signals": [
-        "core us_inflation above target or re-accelerating; shelter_inflation slow to roll over",
+        "core us_inflation above target or re-accelerating; us_shelter_inflation slow to roll over",
         "rising inflation_expectations or any sign of de-anchoring",
         "a taylor_rule_prescription far above the current fed_funds_rate",
         "a low or negative us_real_interest_rate — policy is not actually restrictive",
@@ -106,17 +106,19 @@
     },
     {
       "id": "us_inflation",
-      "label": "US inflation",
-      "category": "macro_data",
-      "proxy": "core PCE / core CPI year-on-year, plus trimmed-mean and sticky measures",
-      "definition": "The rate of change of the US consumer price level and the Fed's target variable. Fed by crude_oil_price, us_wage_growth, shelter_inflation, consumer_spending demand-pull and ai_borrowing near-term; lowered by us_dollar_index strength (imported disinflation). An input to fed_dual_mandate, taylor_rule_prescription, inflation_expectations and us_real_interest_rate."
+      "label": "US inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-inflation-domain.json",
+      "definition": "The Fed's target variable; fed by oil, wages, shelter, demand and the dollar.",
+      "external_plug": "us-inflation-domain.json"
     },
     {
-      "id": "shelter_inflation",
-      "label": "Shelter inflation",
-      "category": "macro_data",
-      "proxy": "owners-equivalent rent + rent of primary residence, CPI weights",
-      "definition": "The housing component of consumer prices — roughly a third of core CPI. Tracks us_house_prices and new-lease market rents with a 12-18 month lag, so it is the slow, mechanical reason core us_inflation is late to fall; nudged up near-term when a high us_mortgage_rate pushes marginal households from buying into renting."
+      "id": "us_shelter_inflation",
+      "label": "US shelter inflation (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-inflation-domain.json",
+      "definition": "The housing component of consumer prices; slow to turn.",
+      "external_plug": "us-inflation-domain.json"
     },
     {
       "id": "us_wage_growth",
@@ -155,10 +157,11 @@
     },
     {
       "id": "inflation_expectations",
-      "label": "Inflation expectations",
-      "category": "price",
-      "proxy": "5y and 5y5y breakevens, Michigan 1y / 5-10y, Cleveland Fed, SPF",
-      "definition": "The expected future path of us_inflation held by markets and households. Rises with realised us_inflation and with crude_oil_price (gasoline moves the Michigan 1y sharply). An independent input to fed_dual_mandate and taylor_rule_prescription: any de-anchoring raises fed_hike_probability on its own, because the Fed hikes to defend credibility even when realised inflation is flat. Lowers us_real_interest_rate as it rises."
+      "label": "Inflation expectations (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-inflation-domain.json",
+      "definition": "The expected path of inflation held by markets and households.",
+      "external_plug": "us-inflation-domain.json"
     },
     {
       "id": "us_real_interest_rate",
@@ -221,7 +224,7 @@
       "label": "US house prices",
       "category": "external_plug",
       "proxy": "Case-Shiller, FHFA, Zillow / Redfin repeat-sales indices",
-      "definition": "The level of US house prices. Set by us_mortgage_rate-driven affordability and by housing_activity supply; sticky downward. Feeds shelter_inflation with a 12-18 month lag and supports consumer_spending through the housing-wealth effect.",
+      "definition": "The level of US house prices. Set by us_mortgage_rate-driven affordability and by housing_activity supply; sticky downward. Feeds us_shelter_inflation with a 12-18 month lag and supports consumer_spending through the housing-wealth effect.",
       "external_plug": "us-housing-domain.json"
     },
     {
@@ -603,14 +606,6 @@
       "mechanism": "Rising unit labour costs pass into services / core inflation."
     },
     {
-      "from": "shelter_inflation",
-      "to": "us_inflation",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Shelter is roughly a third of core CPI; its lagged path largely determines when core inflation returns to target."
-    },
-    {
       "from": "consumer_spending",
       "to": "us_inflation",
       "relation": "pressures",
@@ -657,14 +652,6 @@
       "sign": "+",
       "confidence": "medium",
       "mechanism": "Households and unions bargain over real pay, so expected inflation feeds nominal wage demands."
-    },
-    {
-      "from": "us_inflation",
-      "to": "inflation_expectations",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "Realised inflation drifts into survey and market-implied expectations."
     },
     {
       "from": "crude_oil_price",
@@ -828,7 +815,7 @@
     },
     {
       "from": "us_mortgage_rate",
-      "to": "shelter_inflation",
+      "to": "us_shelter_inflation",
       "relation": "raises",
       "sign": "+",
       "confidence": "low",
@@ -844,7 +831,7 @@
     },
     {
       "from": "us_house_prices",
-      "to": "shelter_inflation",
+      "to": "us_shelter_inflation",
       "relation": "raises",
       "sign": "+",
       "confidence": "medium",

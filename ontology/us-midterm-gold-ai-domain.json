@@ -95,9 +95,9 @@
       "id": "us_inflation",
       "label": "US inflation (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-inflation-domain.json",
       "definition": "Consumer price inflation; tariffs feed it.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-inflation-domain.json"
     },
     {
       "id": "geopolitical_risk",

@@ -110,7 +110,10 @@ agree with the edge signs. End with the verdict and the falsifier.
   has run 10-20pp and collapsing
   them into one number destroys the signal. Never carry a stale venue figure
   forward as current.
-- `us_inflation`, `shelter_inflation`, `inflation_expectations` — BLS CPI,
+- `us_inflation`, `us_shelter_inflation`, `inflation_expectations` (owned by
+  `us-inflation-domain.json`, which also holds the shelter → inflation →
+  expectations edges and the CPI / PCE / PPI / import-price component nodes;
+  read it merged with the Fed graph) — BLS CPI,
   BEA PCE. **Name the measure.** A "core 3.0%" and a "core 2.4%" in the same
   file are usually different definitions or vintages, not a contradiction;
   reconcile before relying on either (this has sat open as a flag).
@@ -120,7 +123,7 @@ agree with the edge signs. End with the verdict and the falsifier.
 - `us_mortgage_rate` — Freddie Mac **PMMS** weekly release (primary);
   30y fixed ≈ 10y UST + MBS spread. Then `housing_activity` / `us_house_prices` (owned by
   `us-housing-domain.json`)
-  → `shelter_inflation`, the slow feed that decides when core falls.
+  → `us_shelter_inflation`, the slow feed that decides when core falls.
 - `gdp_nowcast`, `consumer_spending`, jobs — Atlanta Fed GDPNow, BEA, BLS /
   ADP.
 - `fed_balance_sheet_runoff` — QT as the second lever; don't let it drop out

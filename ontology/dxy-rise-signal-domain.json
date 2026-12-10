@@ -166,9 +166,9 @@
       "id": "us_inflation",
       "label": "US inflation (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-inflation-domain.json",
       "definition": "The print that moves fed_hike_probability.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-inflation-domain.json"
     },
     {
       "id": "us_jobs_data",

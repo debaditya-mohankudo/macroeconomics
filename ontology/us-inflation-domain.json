@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "title": "US inflation — ontology graph",
+    "as_of": "2026-12-10",
+    "frame": "US consumer, producer and import prices and the expectations that follow them. Owns these nodes and the edges among them; us-macro-domain.json and fed-rate-hike-signal-domain.json import what they use as external_plug and hold the edges to their own nodes. Merge with those files for the drivers (oil, wages, the dollar, house prices) and the policy effects."
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value"
+  },
+  "nodes": [
+    {
+      "id": "us_inflation",
+      "label": "US inflation",
+      "category": "macro_data",
+      "proxy": "core PCE / core CPI year-on-year, plus trimmed-mean and sticky measures",
+      "definition": "The rate of change of the US consumer price level and the Fed's target variable; read from us_core_pce first, with us_core_cpi and us_headline_cpi as earlier prints. Drives inflation_expectations."
+    },
+    {
+      "id": "us_headline_cpi",
+      "label": "US headline CPI",
+      "category": "macro_data",
+      "proxy": "BLS CPI-U all items, YoY and m/m",
+      "definition": "The all-items consumer price index, including food and energy; us_core_cpi plus the volatile part that moves with fuel prices. The first widely watched print of the month for us_inflation."
+    },
+    {
+      "id": "us_core_cpi",
+      "label": "US core CPI",
+      "category": "macro_data",
+      "proxy": "BLS CPI-U less food and energy, YoY and m/m",
+      "definition": "Consumer prices excluding food and energy; us_shelter_inflation is its largest part and us_core_services_ex_housing the part most tied to labour costs."
+    },
+    {
+      "id": "us_core_pce",
+      "label": "US core PCE",
+      "category": "macro_data",
+      "proxy": "BEA PCE price index less food and energy, YoY and m/m",
+      "definition": "The Fed's preferred underlying gauge of us_inflation; gives less weight to us_shelter_inflation than us_core_cpi does and takes several of its prices from us_ppi."
+    },
+    {
+      "id": "us_shelter_inflation",
+      "label": "US shelter / housing inflation",
+      "category": "macro_data",
+      "proxy": "CPI shelter YoY (owners' equivalent rent + rent of primary residence)",
+      "definition": "The housing component of consumer prices, roughly a third of us_core_cpi and its single largest weight. Reprices existing leases 6-18 months behind house prices and new-lease market rents, so it is the slow, mechanical reason core us_inflation is late to fall; a structural housing-supply shortfall and mortgage-rate lock-in hold a floor under it."
+    },
+    {
+      "id": "us_core_services_ex_housing",
+      "label": "US core services ex housing",
+      "category": "macro_data",
+      "proxy": "CPI / PCE services less energy and housing ('supercore'), YoY and 3-month annualised",
+      "definition": "Service prices outside energy and shelter; the most labour-intensive and persistent part of us_core_cpi and us_core_pce."
+    },
+    {
+      "id": "us_ppi",
+      "label": "US producer prices",
+      "category": "macro_data",
+      "proxy": "BLS PPI final demand and final demand less foods, energy and trade, YoY",
+      "definition": "Prices received by domestic producers; a pipeline read on us_core_cpi and a direct source of some us_core_pce components."
+    },
+    {
+      "id": "us_import_prices",
+      "label": "US import prices",
+      "category": "macro_data",
+      "proxy": "BLS import price index, all imports and nonfuel, YoY (excludes tariffs)",
+      "definition": "Prices of goods bought from abroad, before tariffs; passes into us_ppi input costs and goods prices in us_core_cpi."
+    },
+    {
+      "id": "inflation_expectations",
+      "label": "Inflation expectations",
+      "category": "price",
+      "proxy": "5y and 5y5y breakevens, Michigan 1y / 5-10y, Cleveland Fed, SPF",
+      "definition": "The expected future path of us_inflation held by markets and households; follows realised us_inflation. Any de-anchoring is a policy problem in its own right, even when us_inflation is flat."
+    }
+  ],
+  "edges": [
+    {
+      "from": "us_shelter_inflation",
+      "to": "us_inflation",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Shelter is roughly a third of core CPI; its lagged path largely determines when core inflation returns to target."
+    },
+    {
+      "from": "us_inflation",
+      "to": "inflation_expectations",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Realised inflation drifts into survey and market-implied expectations."
+    },
+    {
+      "from": "us_core_pce",
+      "to": "us_inflation",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Core PCE is the underlying measure the Fed judges its target against."
+    },
+    {
+      "from": "us_core_cpi",
+      "to": "us_inflation",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Core CPI prints about two weeks before PCE and is the first read on underlying inflation."
+    },
+    {
+      "from": "us_headline_cpi",
+      "to": "us_inflation",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Headline CPI shows the price change households feel, including food and energy swings."
+    },
+    {
+      "from": "us_core_cpi",
+      "to": "us_headline_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The core basket is about four fifths of the all-items index."
+    },
+    {
+      "from": "us_shelter_inflation",
+      "to": "us_core_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Shelter is the largest single core CPI weight."
+    },
+    {
+      "from": "us_shelter_inflation",
+      "to": "us_core_pce",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Housing is also in core PCE, at about half its core CPI weight."
+    },
+    {
+      "from": "us_core_services_ex_housing",
+      "to": "us_core_cpi",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Non-housing services are a large, slow-moving block of core CPI."
+    },
+    {
+      "from": "us_core_services_ex_housing",
+      "to": "us_core_pce",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Non-housing services are the largest block of core PCE."
+    },
+    {
+      "from": "us_ppi",
+      "to": "us_core_pce",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "BEA builds several PCE prices (medical care, airfares, portfolio management) from PPI series."
+    },
+    {
+      "from": "us_ppi",
+      "to": "us_core_cpi",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Producer cost increases pass partly and with a lag into consumer goods prices."
+    },
+    {
+      "from": "us_import_prices",
+      "to": "us_ppi",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Dearer imported inputs raise domestic producers' costs and prices."
+    },
+    {
+      "from": "us_import_prices",
+      "to": "us_core_cpi",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Imported consumer goods pass into core goods prices with a lag; retailer margins absorb part."
+    }
+  ]
+}
