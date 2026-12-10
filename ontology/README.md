@@ -153,7 +153,8 @@ Another **standalone graph** on the same schema, with a living
 policy decision itself: the odds of a rate HIKE at the next FOMC meeting.
 The India / rupee branch is dropped as out of scope, and a US
 household-transmission block is added — `us_mortgage_rate` (30y fixed =
-10y UST + MBS spread), `housing_activity`, `home_prices`,
+10y UST + MBS spread), `housing_activity`, `us_house_prices` (imported
+from `us-housing-domain.json`),
 `shelter_inflation` (~a third of core CPI, the slow feed that decides
 when core inflation falls) — because the mortgage rate is the main
 channel by which a rate move reaches the real economy. It also adds the
