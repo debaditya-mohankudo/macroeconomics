@@ -230,9 +230,9 @@
       "id": "usd_jpy",
       "label": "USD/JPY (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from boj-policy-domain.json",
       "definition": "Yen leg of the basket (13.6%); also the carry-trade tell.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "boj-policy-domain.json"
     },
     {
       "id": "eur_usd",

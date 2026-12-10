@@ -106,11 +106,11 @@
     },
     {
       "id": "usd_jpy",
-      "label": "USD/JPY",
+      "label": "USD/JPY (imported)",
       "category": "external_plug",
-      "proxy": "USD/JPY spot",
+      "proxy": "imported from boj-policy-domain.json",
       "definition": "The yen cross. The won and the yen trade as one Asia FX bloc in a dollar move, and a sharp yen rally (carry unwind) is an Asia-wide risk-off tell.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "boj-policy-domain.json"
     },
     {
       "id": "global_risk_sentiment",

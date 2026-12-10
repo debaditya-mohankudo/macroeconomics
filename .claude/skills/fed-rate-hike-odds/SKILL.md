@@ -47,6 +47,8 @@ mac graph_metrics load_treasury_par # par curve, a day ahead of FRED's DGS* copy
 - `load-fed` stores this graph's own FRED series (`inflation_expectations`,
   `us_mortgage_rate`, `gdp_nowcast`). FRED is its only source, so an outage
   means searching them.
+- `usd_jpy`, `boj_policy_rate` and `carry_trade_positioning` are owned by
+  `boj-policy-domain.json`; read it merged with the Fed graph.
 - `us_real_interest_rate` is owned by `us-rates-fiscal-domain.json` (with the
   yields, term premium, deficit and auction demand; read it merged with the Fed
   graph), but its series is stored under us-macro: it is the decomposition leg of `us_term_premium` (nominal = real +

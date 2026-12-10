@@ -19,7 +19,7 @@
       "ai_borrowing",
       "usd_jpy",
       "boj_policy_rate",
-      "yen_carry_trade",
+      "carry_trade_positioning",
       "global_risk_sentiment",
       "geopolitical_risk"
     ],
@@ -38,7 +38,7 @@
       "dovish_offsets": [
         "a sharp tightening in us_financial_conditions — wider corporate_credit_spreads, stronger us_dollar_index, higher us_treasury_yields and us_mortgage_rate — that substitutes for a policy hike",
         "falling housing_activity feeding weaker us_jobs_data and gdp_nowcast",
-        "a yen_carry_trade unwind or risk-off global_risk_sentiment shock",
+        "a carry_trade_positioning unwind or risk-off global_risk_sentiment shock",
         "an already-high, clearly restrictive us_real_interest_rate",
         "us_manufacturing_data (ISM) below 50; dovish fed_communication"
       ],
@@ -88,7 +88,7 @@
       "label": "Fed policy rate (current level)",
       "category": "policy",
       "proxy": "FOMC target range / effective fed funds rate",
-      "definition": "The current US overnight policy rate — the starting point the next decision moves from. The front-end anchor for us_treasury_yields, us_real_interest_rate, us_dollar_index, us_mortgage_rate, corporate_credit_spreads, usd_jpy and the yen_carry_trade; a higher current level tightens us_financial_conditions."
+      "definition": "The current US overnight policy rate — the starting point the next decision moves from. The front-end anchor for us_treasury_yields, us_real_interest_rate, us_dollar_index, us_mortgage_rate, corporate_credit_spreads, usd_jpy and the carry_trade_positioning; a higher current level tightens us_financial_conditions."
     },
     {
       "id": "fed_balance_sheet_runoff",
@@ -204,7 +204,7 @@
       "label": "US financial conditions",
       "category": "state",
       "proxy": "GS FCI / Chicago Fed NFCI (convention: higher = tighter)",
-      "definition": "The composite of equity valuations, corporate_credit_spreads, us_dollar_index, us_treasury_yields, us_mortgage_rate and volatility that the FOMC treats as policy transmission. A sharp tightening — from a yen_carry_trade unwind, a risk-off global_risk_sentiment shock or a bond sell-off — substitutes for a policy hike and leans fed_dual_mandate and fed_hike_probability toward hold/cut; loose conditions raise the odds the Fed must act."
+      "definition": "The composite of equity valuations, corporate_credit_spreads, us_dollar_index, us_treasury_yields, us_mortgage_rate and volatility that the FOMC treats as policy transmission. A sharp tightening — from a carry_trade_positioning unwind, a risk-off global_risk_sentiment shock or a bond sell-off — substitutes for a policy hike and leans fed_dual_mandate and fed_hike_probability toward hold/cut; loose conditions raise the odds the Fed must act."
     },
     {
       "id": "us_dollar_index",
@@ -258,31 +258,34 @@
     },
     {
       "id": "usd_jpy",
-      "label": "USD/JPY exchange rate",
-      "category": "price",
-      "proxy": "USD/JPY spot (yen per dollar; higher = weaker yen)",
-      "definition": "The dollar price of the yen. Rises (yen weakens) as the fed_funds_rate minus boj_policy_rate gap and the us_treasury_yields minus JGB-yield gap widen; its level is the FX leg of the yen_carry_trade P&L, so a sharp fall (yen rally) is the proximate carry-unwind trigger. A weaker yen also lifts us_dollar_index mechanically."
+      "label": "USD/JPY exchange rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from boj-policy-domain.json",
+      "definition": "The dollar price of the yen. Rises (yen weakens) as the fed_funds_rate minus boj_policy_rate gap and the us_treasury_yields minus JGB-yield gap widen; its level is the FX leg of the carry_trade_positioning P&L, so a sharp fall (yen rally) is the proximate carry-unwind trigger. A weaker yen also lifts us_dollar_index mechanically.",
+      "external_plug": "boj-policy-domain.json"
     },
     {
       "id": "boj_policy_rate",
-      "label": "BoJ policy rate",
-      "category": "policy",
-      "proxy": "BoJ short rate, 10y JGB yield",
-      "definition": "Japan's policy rate. Nudged up when a wide fed_funds_rate gap weakens the yen (higher usd_jpy) and imports inflation; its level sets the funding leg of the yen_carry_trade and, via JGB yields, adds term premium to us_treasury_yields."
+      "label": "BoJ policy rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from boj-policy-domain.json",
+      "definition": "Japan's policy rate. Nudged up when a wide fed_funds_rate gap weakens the yen (higher usd_jpy) and imports inflation; its level sets the funding leg of the carry_trade_positioning and, via JGB yields, adds term premium to us_treasury_yields.",
+      "external_plug": "boj-policy-domain.json"
     },
     {
-      "id": "yen_carry_trade",
-      "label": "Yen carry trade",
-      "category": "flow",
-      "proxy": "JPY-funded positioning, USD/JPY, CFTC yen shorts",
-      "definition": "Borrowing low-rate yen to hold higher-yielding assets; profitable as the fed_funds_rate minus boj_policy_rate gap widens and a weak usd_jpy holds. Its build-up adds leverage to global_risk_sentiment and loosens us_financial_conditions; its unwind is a risk-off shock that tightens conditions sharply (Aug 2024) and is the cleanest single way fed_hike_probability falls."
+      "id": "carry_trade_positioning",
+      "label": "Yen carry trade (imported)",
+      "category": "external_plug",
+      "proxy": "imported from boj-policy-domain.json",
+      "definition": "Borrowing low-rate yen to hold higher-yielding assets; profitable as the fed_funds_rate minus boj_policy_rate gap widens and a weak usd_jpy holds. Its build-up adds leverage to global_risk_sentiment and loosens us_financial_conditions; its unwind is a risk-off shock that tightens conditions sharply (Aug 2024) and is the cleanest single way fed_hike_probability falls.",
+      "external_plug": "boj-policy-domain.json"
     },
     {
       "id": "global_risk_sentiment",
       "label": "Global risk sentiment",
       "category": "state",
       "proxy": "VIX, credit spreads, equity breadth",
-      "definition": "The risk-on / risk-off state of global markets. Amplified by the yen_carry_trade cycle, knocked by geopolitical_risk. Risk-off tightens us_financial_conditions (equity drawdown, wider spreads, higher vol) and lowers fed_hike_probability; risk-on does the reverse."
+      "definition": "The risk-on / risk-off state of global markets. Amplified by the carry_trade_positioning cycle, knocked by geopolitical_risk. Risk-off tightens us_financial_conditions (equity drawdown, wider spreads, higher vol) and lowers fed_hike_probability; risk-on does the reverse."
     },
     {
       "id": "geopolitical_risk",
@@ -551,7 +554,7 @@
     },
     {
       "from": "fed_funds_rate",
-      "to": "yen_carry_trade",
+      "to": "carry_trade_positioning",
       "relation": "raises",
       "sign": "+",
       "confidence": "high",
@@ -950,14 +953,6 @@
       "mechanism": "Conflict and policy shocks push markets risk-off."
     },
     {
-      "from": "boj_policy_rate",
-      "to": "usd_jpy",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "high",
-      "mechanism": "BoJ hikes / higher JGB yields narrow the differential and repatriate Japanese capital, strengthening the yen (lower USD/JPY)."
-    },
-    {
       "from": "us_treasury_yields",
       "to": "usd_jpy",
       "relation": "raises",
@@ -974,23 +969,7 @@
       "mechanism": "The yen is ~13% of the DXY basket, so a weaker yen (higher USD/JPY) mechanically lifts the broad dollar."
     },
     {
-      "from": "usd_jpy",
-      "to": "yen_carry_trade",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "A weak, stable-to-weaker yen adds an FX gain on top of the rate carry; a sharp yen rally inverts the FX leg and forces an unwind."
-    },
-    {
-      "from": "boj_policy_rate",
-      "to": "yen_carry_trade",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "high",
-      "mechanism": "BoJ hikes / higher JGB yields shrink the differential that funds the carry and can force an unwind."
-    },
-    {
-      "from": "yen_carry_trade",
+      "from": "carry_trade_positioning",
       "to": "global_risk_sentiment",
       "relation": "raises",
       "sign": "+",
@@ -998,7 +977,7 @@
       "mechanism": "An active carry adds leverage and liquidity to risk assets; a rapid unwind is a risk-off shock."
     },
     {
-      "from": "yen_carry_trade",
+      "from": "carry_trade_positioning",
       "to": "us_financial_conditions",
       "relation": "pressures",
       "sign": "±",
@@ -1006,7 +985,7 @@
       "mechanism": "An active carry loosens conditions; a rapid unwind forces deleveraging and tightens them sharply (Aug 2024)."
     },
     {
-      "from": "yen_carry_trade",
+      "from": "carry_trade_positioning",
       "to": "us_treasury_yields",
       "relation": "pressures",
       "sign": "±",

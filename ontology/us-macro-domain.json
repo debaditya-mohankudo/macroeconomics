@@ -194,31 +194,34 @@
     },
     {
       "id": "usd_jpy",
-      "label": "USD/JPY exchange rate",
-      "category": "price",
-      "proxy": "USD/JPY spot (yen per dollar; a higher print = weaker yen)",
-      "definition": "The dollar price of the yen; rises (yen weakens) as the fed_funds_rate minus boj_policy_rate gap and the us_treasury_yields minus JGB-yield gap widen; its level and expected path are the FX leg of the yen_carry_trade P&L, sitting on top of the rate differential, so a sharp fall (yen rally) is the proximate carry-unwind trigger."
+      "label": "USD/JPY exchange rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from boj-policy-domain.json",
+      "definition": "The dollar price of the yen; rises (yen weakens) as the fed_funds_rate minus boj_policy_rate gap and the us_treasury_yields minus JGB-yield gap widen; its level and expected path are the FX leg of the carry_trade_positioning P&L, sitting on top of the rate differential, so a sharp fall (yen rally) is the proximate carry-unwind trigger.",
+      "external_plug": "boj-policy-domain.json"
     },
     {
       "id": "boj_policy_rate",
-      "label": "BoJ policy rate",
-      "category": "policy",
-      "proxy": "BoJ short rate, 10y JGB yield",
-      "definition": "Japan's policy rate; nudged up when a wide fed_funds_rate gap lifts usd_jpy (a weak yen) and imports inflation; its level sets the funding leg of the yen_carry_trade and, via JGB yields, pressures us_treasury_yields."
+      "label": "BoJ policy rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from boj-policy-domain.json",
+      "definition": "Japan's policy rate; nudged up when a wide fed_funds_rate gap lifts usd_jpy (a weak yen) and imports inflation; its level sets the funding leg of the carry_trade_positioning and, via JGB yields, pressures us_treasury_yields.",
+      "external_plug": "boj-policy-domain.json"
     },
     {
-      "id": "yen_carry_trade",
-      "label": "Yen carry trade",
-      "category": "flow",
-      "proxy": "JPY-funded positioning, USD/JPY, CFTC yen shorts",
-      "definition": "Borrowing low-rate yen to hold higher-yielding assets; profitable as the fed_funds_rate minus boj_policy_rate gap widens and as a weak usd_jpy holds or extends; its build-up adds leverage to global_risk_sentiment and its unwind is a risk-off shock."
+      "id": "carry_trade_positioning",
+      "label": "Yen carry trade (imported)",
+      "category": "external_plug",
+      "proxy": "imported from boj-policy-domain.json",
+      "definition": "Borrowing low-rate yen to hold higher-yielding assets; profitable as the fed_funds_rate minus boj_policy_rate gap widens and as a weak usd_jpy holds or extends; its build-up adds leverage to global_risk_sentiment and its unwind is a risk-off shock.",
+      "external_plug": "boj-policy-domain.json"
     },
     {
       "id": "global_risk_sentiment",
       "label": "Global risk sentiment",
       "category": "state",
       "proxy": "VIX, credit spreads, equity/EM breadth",
-      "definition": "Risk-on / risk-off state of global markets; amplified by the yen_carry_trade cycle and geopolitical_risk; routes em_capital_flows and drives a safe-haven bid or forced selling in gold_price."
+      "definition": "Risk-on / risk-off state of global markets; amplified by the carry_trade_positioning cycle and geopolitical_risk; routes em_capital_flows and drives a safe-haven bid or forced selling in gold_price."
     },
     {
       "id": "em_capital_flows",
@@ -254,21 +257,21 @@
       "label": "US financial conditions",
       "category": "state",
       "proxy": "GS FCI / Chicago Fed NFCI (convention: higher = tighter)",
-      "definition": "Composite of equity valuations, corporate_credit_spreads, us_dollar_index, us_treasury_yields and volatility; the transmission belt the FOMC watches because a market shock — e.g. a yen_carry_trade unwind — tightens it and substitutes for policy tightening, leaning fed_dual_mandate toward hold/cut."
+      "definition": "Composite of equity valuations, corporate_credit_spreads, us_dollar_index, us_treasury_yields and volatility; the transmission belt the FOMC watches because a market shock — e.g. a carry_trade_positioning unwind — tightens it and substitutes for policy tightening, leaning fed_dual_mandate toward hold/cut."
     },
     {
       "id": "asia_fx_contagion_risk",
       "label": "Asia FX contagion risk",
       "category": "state",
       "proxy": "co-movement of Asian EM currencies with usd_jpy, cross-currency correlation spikes",
-      "definition": "The risk that a disorderly usd_jpy move pressures other Asian currencies into competitive devaluation. Raised by a fast-weakening usd_jpy and by a yen_carry_trade unwind; a driver of us_fx_intervention distinct from the yen level alone."
+      "definition": "The risk that a disorderly usd_jpy move pressures other Asian currencies into competitive devaluation. Raised by a fast-weakening usd_jpy and by a carry_trade_positioning unwind; a driver of us_fx_intervention distinct from the yen level alone."
     },
     {
       "id": "us_fx_intervention",
       "label": "US Treasury / Fed FX intervention",
       "category": "policy_action",
       "proxy": "NY Fed FX operations executed on Treasury's (ESF's) behalf; reported intervention size",
-      "definition": "Treasury's discretionary foreign-currency purchase or sale, executed by the NY Fed trading desk, to counter a disorderly move — a distinct policy lever from the rate-setting fed_funds_rate/fed_dual_mandate. Triggered by the speed and disorderliness of a usd_jpy move and by asia_fx_contagion_risk, not by the currency's level alone (per Treasury's stated rationale for the July 2026 US-Japan joint yen intervention); once undertaken, it pushes usd_jpy back down and forces a yen_carry_trade unwind."
+      "definition": "Treasury's discretionary foreign-currency purchase or sale, executed by the NY Fed trading desk, to counter a disorderly move — a distinct policy lever from the rate-setting fed_funds_rate/fed_dual_mandate. Triggered by the speed and disorderliness of a usd_jpy move and by asia_fx_contagion_risk, not by the currency's level alone (per Treasury's stated rationale for the July 2026 US-Japan joint yen intervention); once undertaken, it pushes usd_jpy back down and forces a carry_trade_positioning unwind."
     },
     {
       "id": "fima_repo_facility",
@@ -657,22 +660,14 @@
     },
     {
       "from": "fed_funds_rate",
-      "to": "yen_carry_trade",
+      "to": "carry_trade_positioning",
       "relation": "raises",
       "sign": "+",
       "confidence": "high",
       "mechanism": "A higher target rate widens the differential that makes borrowing yen to hold USD assets profitable."
     },
     {
-      "from": "boj_policy_rate",
-      "to": "yen_carry_trade",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "high",
-      "mechanism": "BoJ hikes / higher JGB yields shrink the differential that funds the carry and can force an unwind."
-    },
-    {
-      "from": "yen_carry_trade",
+      "from": "carry_trade_positioning",
       "to": "global_risk_sentiment",
       "relation": "raises",
       "sign": "+",
@@ -696,22 +691,6 @@
       "mechanism": "The 10y UST minus JGB yield gap is the classic driver of USD/JPY; a wider gap weakens the yen."
     },
     {
-      "from": "boj_policy_rate",
-      "to": "usd_jpy",
-      "relation": "lowers",
-      "sign": "-",
-      "confidence": "high",
-      "mechanism": "BoJ hikes / higher JGB yields narrow the differential and repatriate Japanese capital, strengthening the yen (lower USD/JPY)."
-    },
-    {
-      "from": "usd_jpy",
-      "to": "yen_carry_trade",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "medium",
-      "mechanism": "A weak, stable-to-weaker yen adds an FX gain on top of the rate carry and encourages position build-up; a sharp yen rally (falling USD/JPY) inverts the FX leg and forces an unwind."
-    },
-    {
       "from": "usd_jpy",
       "to": "asia_fx_contagion_risk",
       "relation": "raises",
@@ -720,7 +699,7 @@
       "mechanism": "A fast-weakening yen pressures other Asian currencies to devalue competitively to protect export competitiveness."
     },
     {
-      "from": "yen_carry_trade",
+      "from": "carry_trade_positioning",
       "to": "asia_fx_contagion_risk",
       "relation": "raises",
       "sign": "+",
@@ -753,7 +732,7 @@
     },
     {
       "from": "us_fx_intervention",
-      "to": "yen_carry_trade",
+      "to": "carry_trade_positioning",
       "relation": "lowers",
       "sign": "-",
       "confidence": "medium",
@@ -896,7 +875,7 @@
       "mechanism": "Channel A: a stronger dollar cuts imported goods and commodity prices in USD terms — the imported-disinflation link that feeds the existing us_inflation -> fed_funds_rate signal."
     },
     {
-      "from": "yen_carry_trade",
+      "from": "carry_trade_positioning",
       "to": "us_financial_conditions",
       "relation": "pressures",
       "sign": "±",
@@ -933,10 +912,10 @@
       "relation": "pressures",
       "sign": "-",
       "confidence": "medium",
-      "mechanism": "Channel B: a sharp tightening in financial conditions does part of the FOMC's work for it and leans the reaction function toward hold/cut; excessive easing argues for more restraint. Closes the feedback loop fed_funds_rate -> usd_jpy -> yen_carry_trade -> us_financial_conditions -> fed_dual_mandate -> fed_funds_rate (stabilising / negative)."
+      "mechanism": "Channel B: a sharp tightening in financial conditions does part of the FOMC's work for it and leans the reaction function toward hold/cut; excessive easing argues for more restraint. Closes the feedback loop fed_funds_rate -> usd_jpy -> carry_trade_positioning -> us_financial_conditions -> fed_dual_mandate -> fed_funds_rate (stabilising / negative)."
     },
     {
-      "from": "yen_carry_trade",
+      "from": "carry_trade_positioning",
       "to": "us_treasury_yields",
       "relation": "pressures",
       "sign": "±",

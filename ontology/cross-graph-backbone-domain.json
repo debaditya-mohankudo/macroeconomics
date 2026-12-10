@@ -117,11 +117,11 @@
       "external_plug": "boj-policy-domain.json"
     },
     {
-      "id": "boj_policy_rate",
-      "label": "BoJ policy rate (current level)",
+      "id": "carry_trade_positioning",
+      "label": "Yen carry-trade positioning",
       "category": "external_plug",
-      "proxy": "uncollateralised overnight call rate target",
-      "definition": "External plug (boj-policy-domain.json). BoJ policy rate (current level).",
+      "proxy": "CFTC non-commercial yen shorts, JPY-funded cross-border lending, leveraged-fund positioning",
+      "definition": "External plug (boj-policy-domain.json). Yen carry-trade positioning.",
       "external_plug": "boj-policy-domain.json"
     },
     {
@@ -2447,14 +2447,24 @@
       "mechanism": "Existing-graph path: boj_hike_probability -> usd_jpy"
     },
     {
-      "from": "boj_policy_rate",
-      "to": "usd_jpy",
+      "from": "carry_trade_positioning",
+      "to": "boj_hike_probability",
       "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "high",
+      "sign": "±",
+      "confidence": "medium",
       "origin": "derived",
       "hops": 1,
-      "mechanism": "Existing-graph path: boj_policy_rate -> usd_jpy"
+      "mechanism": "Existing-graph path: carry_trade_positioning -> boj_hike_probability"
+    },
+    {
+      "from": "carry_trade_positioning",
+      "to": "usd_jpy",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: carry_trade_positioning -> usd_jpy"
     },
     {
       "from": "usd_jpy",
@@ -2467,34 +2477,44 @@
       "mechanism": "Existing-graph path: usd_jpy -> boj_hike_probability"
     },
     {
-      "from": "boj_policy_rate",
-      "to": "us_treasury_yields",
+      "from": "usd_jpy",
+      "to": "carry_trade_positioning",
       "relation": "transmits_to",
       "sign": "+",
       "confidence": "medium",
       "origin": "derived",
       "hops": 1,
-      "mechanism": "Existing-graph path: boj_policy_rate -> us_treasury_yields"
+      "mechanism": "Existing-graph path: usd_jpy -> carry_trade_positioning"
     },
     {
-      "from": "boj_policy_rate",
-      "to": "eurozone_financial_conditions",
+      "from": "fed_funds_rate",
+      "to": "carry_trade_positioning",
       "relation": "transmits_to",
       "sign": "+",
-      "confidence": "low",
+      "confidence": "high",
       "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: boj_policy_rate -> global_risk_sentiment -> eurozone_financial_conditions"
+      "hops": 1,
+      "mechanism": "Existing-graph path: fed_funds_rate -> carry_trade_positioning"
     },
     {
-      "from": "boj_policy_rate",
-      "to": "fii_dii_flows_it",
+      "from": "carry_trade_positioning",
+      "to": "us_financial_conditions",
       "relation": "transmits_to",
-      "sign": "-",
+      "sign": "±",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: carry_trade_positioning -> us_financial_conditions"
+    },
+    {
+      "from": "carry_trade_positioning",
+      "to": "us_treasury_yields",
+      "relation": "transmits_to",
+      "sign": "±",
       "confidence": "low",
       "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: boj_policy_rate -> global_risk_sentiment -> fii_dii_flows_it"
+      "hops": 1,
+      "mechanism": "Existing-graph path: carry_trade_positioning -> us_treasury_yields"
     },
     {
       "from": "us_fx_intervention",
@@ -2517,14 +2537,24 @@
       "mechanism": "Existing-graph path: usd_jpy -> us_fx_intervention"
     },
     {
+      "from": "us_fx_intervention",
+      "to": "carry_trade_positioning",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_fx_intervention -> carry_trade_positioning"
+    },
+    {
       "from": "usd_jpy",
-      "to": "us_financial_conditions",
+      "to": "kospi200_night_futures",
       "relation": "transmits_to",
       "sign": "±",
       "confidence": "medium",
       "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: usd_jpy -> yen_carry_trade -> us_financial_conditions"
+      "hops": 3,
+      "mechanism": "Existing-graph path: usd_jpy -> usd_krw_spot -> ewy_overnight_residual -> kospi200_night_futures"
     },
     {
       "from": "us_cash_yield",
@@ -2778,16 +2808,6 @@
     },
     {
       "from": "fed_funds_rate",
-      "to": "us_cash_yield",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: fed_funds_rate -> us_cash_yield"
-    },
-    {
-      "from": "fed_funds_rate",
       "to": "us_financial_conditions",
       "relation": "transmits_to",
       "sign": "+",
@@ -2875,16 +2895,6 @@
       "mechanism": "Existing-graph path: fii_equity_flows -> fii_dii_flows_it"
     },
     {
-      "from": "global_liquidity",
-      "to": "fii_dii_flows_it",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: global_liquidity -> global_risk_sentiment -> fii_dii_flows_it"
-    },
-    {
       "from": "fii_equity_flows",
       "to": "india_equity_valuation",
       "relation": "transmits_to",
@@ -2913,6 +2923,16 @@
       "origin": "derived",
       "hops": 2,
       "mechanism": "Existing-graph path: global_liquidity -> global_risk_sentiment -> boj_hike_probability"
+    },
+    {
+      "from": "global_liquidity",
+      "to": "carry_trade_positioning",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: global_liquidity -> global_risk_sentiment -> carry_trade_positioning"
     },
     {
       "from": "global_liquidity",
@@ -3961,16 +3981,6 @@
       "mechanism": "Existing-graph path: fima_repo_facility -> us_treasury_yields"
     },
     {
-      "from": "us_fx_intervention",
-      "to": "us_treasury_yields",
-      "relation": "transmits_to",
-      "sign": "±",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: us_fx_intervention -> yen_carry_trade -> us_treasury_yields"
-    },
-    {
       "from": "fima_repo_facility",
       "to": "us_fx_intervention",
       "relation": "transmits_to",
@@ -3979,16 +3989,6 @@
       "origin": "derived",
       "hops": 1,
       "mechanism": "Existing-graph path: fima_repo_facility -> us_fx_intervention"
-    },
-    {
-      "from": "us_fx_intervention",
-      "to": "us_financial_conditions",
-      "relation": "transmits_to",
-      "sign": "±",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: us_fx_intervention -> yen_carry_trade -> us_financial_conditions"
     },
     {
       "from": "overnight_fed_speak",
@@ -4202,6 +4202,16 @@
     },
     {
       "from": "ai_hardware_weekly_move",
+      "to": "carry_trade_positioning",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: ai_hardware_weekly_move -> global_risk_sentiment -> carry_trade_positioning"
+    },
+    {
+      "from": "ai_hardware_weekly_move",
       "to": "eurozone_financial_conditions",
       "relation": "transmits_to",
       "sign": "-",
@@ -4209,16 +4219,6 @@
       "origin": "derived",
       "hops": 2,
       "mechanism": "Existing-graph path: ai_hardware_weekly_move -> global_risk_sentiment -> eurozone_financial_conditions"
-    },
-    {
-      "from": "ai_hardware_weekly_move",
-      "to": "fii_dii_flows_it",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: ai_hardware_weekly_move -> global_risk_sentiment -> fii_dii_flows_it"
     },
     {
       "from": "fii_weekly_cash_net",
@@ -5146,6 +5146,15 @@
       "confidence": "low",
       "origin": "overlap",
       "mechanism": "broadcom-growth-prospects and nvidia-growth-prospects define 26 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+    },
+    {
+      "from": "fed_hike_probability",
+      "to": "inr_strength",
+      "relation": "shares_drivers_with",
+      "sign": "±",
+      "confidence": "low",
+      "origin": "overlap",
+      "mechanism": "fed-rate-hike-signal and us-macro define 24 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "msft_stock_value",
