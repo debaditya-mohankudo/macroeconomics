@@ -72,6 +72,18 @@ dollar, house prices) and into them (policy, real rates, gold). Merge with
 those to trace a driver through to policy. Stored CPI / PCE series stay on
 `us_inflation`; the component nodes carry no series yet.
 
+## us-labor-domain.json
+
+The **owner of the US labour nodes**: `us_jobs_data`, `us_wage_growth`,
+`us_jobless_claims`, `us_payrolls`, `us_unemployment_rate`,
+`us_participation_rate`, `us_job_openings`, `us_quits_rate`, `us_eci` and
+`us_productivity`, with the edges among them. `us-macro-domain.json` and
+`fed-rate-hike-signal-domain.json` import `us_jobs_data` and
+`us_wage_growth` as `external_plug` (`dxy-rise-signal-domain.json` only
+`us_jobs_data`) and keep the edges to their own nodes. Merge with those to
+trace a driver through to policy. Stored labour series stay on
+`us_jobs_data` and `us_jobless_claims`; the new nodes carry no series yet.
+
 ## us-housing-domain.json
 
 The **owner of the US housing nodes**: `us_house_prices`,
@@ -700,7 +712,7 @@ A **standalone theme graph** on the same schema, with a small living `watch_next
 
 ## cross-graph-backbone-domain.json
 
-A **standalone meta graph** on the same schema (no `watch_next`) whose purpose is one graph that gives a quick idea of all the others. It picks three nodes from each of the 88 `ontology/` and `stock_knowledge_graphs/` graphs (264 nodes) and links them across graphs (371 edges, rebuilt 2026-12-10 by `scripts/build_backbone.py`). Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an `external_plug` naming its owner file. Edges carry an `origin`: `derived` (234; a 1-3 hop path that already exists in the source graphs, relation `transmits_to`, mechanism names the path, never routed through ids that several company graphs define separately, because merging fuses those ids across unrelated companies), `curated` (59; hand-authored judgement links, confidence tagged) or `overlap` (78; each graph links to its two most-overlapping peers by shared node-id count, relation `shares_drivers_with`, low confidence, no causal claim). Sparsity rule: any two graphs are linked by at most 3 edges. Every graph is reachable from every other except `market-signals-dashboard-domain.json`, which has no link (two components); 41 nodes carry no link, kept because they are one of a graph's three picks. Eleven curated links are unused because an endpoint is not in the current pick; they stay in `scripts/backbone_curated_edges.json` and return if the pick changes. Read it with `uv run python scripts/graph_explore.py backbone <node id | graph name | label>` (add `--depth 2` for a second causal hop, `--why` for each edge's mechanism), which lists the graphs to open and separates causal links from overlap-only ones; `graph_explore.py` leaves the backbone out of its default file set because its shortcut and overlap edges would corrupt `paths` / `blast` / `neighbors`. Reference material only.
+A **standalone meta graph** on the same schema (no `watch_next`) whose purpose is one graph that gives a quick idea of all the others. It picks three nodes from each of the 89 `ontology/` and `stock_knowledge_graphs/` graphs (267 nodes) and links them across graphs (375 edges, rebuilt 2026-12-10 by `scripts/build_backbone.py`). Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an `external_plug` naming its owner file. Edges carry an `origin`: `derived` (238; a 1-3 hop path that already exists in the source graphs, relation `transmits_to`, mechanism names the path, never routed through ids that several company graphs define separately, because merging fuses those ids across unrelated companies), `curated` (59; hand-authored judgement links, confidence tagged) or `overlap` (78; each graph links to its two most-overlapping peers by shared node-id count, relation `shares_drivers_with`, low confidence, no causal claim). Sparsity rule: any two graphs are linked by at most 3 edges. Every graph is reachable from every other except `market-signals-dashboard-domain.json`, which has no link (two components); 42 nodes carry no link, kept because they are one of a graph's three picks. Eleven curated links are unused because an endpoint is not in the current pick; they stay in `scripts/backbone_curated_edges.json` and return if the pick changes. Read it with `uv run python scripts/graph_explore.py backbone <node id | graph name | label>` (add `--depth 2` for a second causal hop, `--why` for each edge's mechanism), which lists the graphs to open and separates causal links from overlap-only ones; `graph_explore.py` leaves the backbone out of its default file set because its shortcut and overlap edges would corrupt `paths` / `blast` / `neighbors`. Reference material only.
 
 ## risk-regime-tier-allocation-domain.json
 

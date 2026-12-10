@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "title": "US labour market — ontology graph",
+    "as_of": "2026-12-10",
+    "frame": "US employment, labour demand and pay. Owns these nodes and the edges among them; us-macro-domain.json, fed-rate-hike-signal-domain.json and dxy-rise-signal-domain.json import what they use as external_plug and hold the edges to their own nodes. Merge with those files for the drivers (activity, housing, AI build-out, inflation expectations) and the effects on inflation, spending and policy."
+  },
+  "relation_types": {
+    "raises": "an increase in the source pushes the target up",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism"
+  },
+  "nodes": [
+    {
+      "id": "us_jobs_data",
+      "label": "US labour market",
+      "category": "macro_data",
+      "proxy": "nonfarm payrolls, ADP private payrolls (monthly, two days before NFP; hand-recorded as adp_private_payrolls), unemployment rate, jobless claims, JOLTS",
+      "definition": "The state of US employment, from tight to slack; read from us_payrolls and us_unemployment_rate, with us_jobless_claims as the earliest turn and us_job_openings as the demand side. Tightness lifts us_wage_growth."
+    },
+    {
+      "id": "us_wage_growth",
+      "label": "US wage growth",
+      "category": "macro_data",
+      "proxy": "average hourly earnings, employment cost index, Atlanta Fed wage tracker",
+      "definition": "Growth in US labour compensation. Rises with us_jobs_data tightness, shows first in job switching (us_quits_rate) and is measured most cleanly by us_eci; us_productivity sets how much of it is not a cost increase."
+    },
+    {
+      "id": "us_jobless_claims",
+      "label": "US jobless claims",
+      "category": "macro_data",
+      "proxy": "DOL initial claims (ICSA) + continuing claims, weekly, seasonally adjusted",
+      "definition": "Weekly count of new (initial) and ongoing (continuing) unemployment-insurance filings; the highest-frequency, least-lagged read of us_jobs_data, so the first place an inflection shows up between us_payrolls prints."
+    },
+    {
+      "id": "us_payrolls",
+      "label": "US nonfarm payrolls",
+      "category": "macro_data",
+      "proxy": "BLS establishment survey, monthly change and 3-month average; ADP private payrolls as the early read",
+      "definition": "Net jobs added each month; the headline hiring read on us_jobs_data and subject to large revisions."
+    },
+    {
+      "id": "us_unemployment_rate",
+      "label": "US unemployment rate",
+      "category": "macro_data",
+      "proxy": "BLS household survey U-3, with U-6",
+      "definition": "Share of the labour force without work and looking; the slack measure in us_jobs_data, moved by hiring (us_payrolls) and by us_participation_rate."
+    },
+    {
+      "id": "us_participation_rate",
+      "label": "US labour force participation",
+      "category": "macro_data",
+      "proxy": "BLS labour force participation rate, total and prime-age (25-54)",
+      "definition": "Share of the population working or looking; the supply side that can move us_unemployment_rate without any change in hiring."
+    },
+    {
+      "id": "us_job_openings",
+      "label": "US job openings",
+      "category": "macro_data",
+      "proxy": "BLS JOLTS openings, level and per unemployed person",
+      "definition": "Unfilled positions; employer demand for labour, which leads us_quits_rate and us_jobs_data."
+    },
+    {
+      "id": "us_quits_rate",
+      "label": "US quits rate",
+      "category": "macro_data",
+      "proxy": "BLS JOLTS quits rate",
+      "definition": "Share of workers leaving voluntarily; confidence in finding a better-paid job, and a lead on us_wage_growth."
+    },
+    {
+      "id": "us_eci",
+      "label": "US employment cost index",
+      "category": "macro_data",
+      "proxy": "BLS ECI, wages and total compensation, quarterly q/q and YoY",
+      "definition": "Compensation cost with the job mix held fixed; the quarterly benchmark for us_wage_growth."
+    },
+    {
+      "id": "us_productivity",
+      "label": "US labour productivity",
+      "category": "macro_data",
+      "proxy": "BLS nonfarm business output per hour and unit labour costs, quarterly",
+      "definition": "Output per hour worked; faster productivity lets us_wage_growth run higher without raising unit labour costs."
+    }
+  ],
+  "edges": [
+    {
+      "from": "us_jobs_data",
+      "to": "us_wage_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Labour-market tightness lifts average hourly earnings and the employment cost index."
+    },
+    {
+      "from": "us_jobless_claims",
+      "to": "us_jobs_data",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Rising initial/continuing claims signal labour-market softening (and falling claims signal tightening) weeks before the monthly payrolls print confirms it."
+    },
+    {
+      "from": "us_jobless_claims",
+      "to": "us_unemployment_rate",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sustained rises in claims tend to show up in the unemployment rate."
+    },
+    {
+      "from": "us_payrolls",
+      "to": "us_jobs_data",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Strong net hiring is the headline evidence of a tight market."
+    },
+    {
+      "from": "us_payrolls",
+      "to": "us_unemployment_rate",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Hiring above labour-force growth reduces the unemployment rate."
+    },
+    {
+      "from": "us_unemployment_rate",
+      "to": "us_jobs_data",
+      "relation": "signals",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Higher unemployment means more slack."
+    },
+    {
+      "from": "us_participation_rate",
+      "to": "us_unemployment_rate",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "New entrants count as unemployed until hired, so rising participation can lift the rate at unchanged hiring."
+    },
+    {
+      "from": "us_job_openings",
+      "to": "us_jobs_data",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "More openings per jobseeker means unmet labour demand."
+    },
+    {
+      "from": "us_job_openings",
+      "to": "us_quits_rate",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Plentiful openings make workers more willing to quit for another job."
+    },
+    {
+      "from": "us_quits_rate",
+      "to": "us_wage_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Job switchers get larger raises and force employers to pay to retain staff."
+    },
+    {
+      "from": "us_eci",
+      "to": "us_wage_growth",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "ECI is free of the job-mix shifts that distort average hourly earnings."
+    },
+    {
+      "from": "us_productivity",
+      "to": "us_wage_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "Higher output per hour gives employers room to raise real pay, with a long and loose lag."
+    }
+  ]
+}

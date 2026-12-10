@@ -2,7 +2,7 @@
   "meta": {
     "title": "US Fed rate-hike signal — ontology graph",
     "as_of": "2026-09-25",
-    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), of the terms that set the odds of a rate HIKE at the next FOMC meeting. Derived from us-macro-domain.json but re-centred on the policy decision itself: the India / rupee branch (inr_strength, india_current_account_deficit, em_capital_flows) is dropped as out of scope, and a US household-transmission block is added — us_mortgage_rate, housing_activity, us_house_prices, us_shelter_inflation — because the 30-year mortgage rate is the main channel by which a rate move reaches the real economy and, via shelter, the largest single component of core inflation. us_inflation, us_shelter_inflation and inflation_expectations are imported from us-inflation-domain.json, which holds the edges among them (shelter into inflation, inflation into expectations); read the two files merged to trace those paths. Every term is defined only in terms of other terms in this graph; bridge terms were added where the seed concepts could not be connected without an undefined one. Nothing in the codebase consumes this file — it is reference material for reading the rate-decision regime, tracked in git, and an update needs its own commit.",
+    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), of the terms that set the odds of a rate HIKE at the next FOMC meeting. Derived from us-macro-domain.json but re-centred on the policy decision itself: the India / rupee branch (inr_strength, india_current_account_deficit, em_capital_flows) is dropped as out of scope, and a US household-transmission block is added — us_mortgage_rate, housing_activity, us_house_prices, us_shelter_inflation — because the 30-year mortgage rate is the main channel by which a rate move reaches the real economy and, via shelter, the largest single component of core inflation. us_inflation, us_shelter_inflation and inflation_expectations are imported from us-inflation-domain.json, which holds the edges among them (shelter into inflation, inflation into expectations); read the two files merged to trace those paths. us_jobs_data and us_wage_growth are likewise imported from us-labor-domain.json, which holds the edge between them and the payroll, unemployment, JOLTS and ECI detail. Every term is defined only in terms of other terms in this graph; bridge terms were added where the seed concepts could not be connected without an undefined one. Nothing in the codebase consumes this file — it is reference material for reading the rate-decision regime, tracked in git, and an update needs its own commit.",
     "seed_terms": [
       "fed_funds_rate",
       "fed_dual_mandate",
@@ -122,17 +122,19 @@
     },
     {
       "id": "us_wage_growth",
-      "label": "US wage growth",
-      "category": "macro_data",
-      "proxy": "average hourly earnings, employment cost index, Atlanta Fed wage tracker",
-      "definition": "Growth in US labour compensation. Rises with us_jobs_data tightness and with inflation_expectations feeding into wage bargaining; passes into core / services us_inflation via unit labour costs."
+      "label": "US wage growth (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-labor-domain.json",
+      "definition": "Growth in labour compensation; passes into services inflation.",
+      "external_plug": "us-labor-domain.json"
     },
     {
       "id": "us_jobs_data",
-      "label": "US labour market",
-      "category": "macro_data",
-      "proxy": "nonfarm payrolls, unemployment rate, jobless claims, quits, JOLTS",
-      "definition": "The state of US employment and the max-employment side of fed_dual_mandate. Led by us_manufacturing_data and housing_activity; lifted by ai_borrowing construction demand. A tight reading (low unemployment vs NAIRU, strong payrolls) raises fed_hike_probability and removes the cut option; a sharp deterioration flips the decision toward cuts."
+      "label": "US labour market (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-labor-domain.json",
+      "definition": "The employment side of the Fed's mandate; tight is hawkish, a sharp deterioration points to cuts.",
+      "external_plug": "us-labor-domain.json"
     },
     {
       "id": "us_manufacturing_data",
@@ -636,14 +638,6 @@
       "sign": "+",
       "confidence": "low",
       "mechanism": "Supply-chain and commodity disruption adds a cost-push impulse."
-    },
-    {
-      "from": "us_jobs_data",
-      "to": "us_wage_growth",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Labour-market tightness lifts average hourly earnings and the employment cost index."
     },
     {
       "from": "inflation_expectations",

@@ -124,7 +124,10 @@ agree with the edge signs. End with the verdict and the falsifier.
   30y fixed ≈ 10y UST + MBS spread. Then `housing_activity` / `us_house_prices` (owned by
   `us-housing-domain.json`)
   → `us_shelter_inflation`, the slow feed that decides when core falls.
-- `gdp_nowcast`, `consumer_spending`, jobs — Atlanta Fed GDPNow, BEA, BLS /
+- `gdp_nowcast`, `consumer_spending` — Atlanta Fed GDPNow, BEA.
+- `us_jobs_data`, `us_wage_growth` (owned by `us-labor-domain.json`, which
+  holds the jobs → wage edge and the payrolls / unemployment / participation /
+  JOLTS / ECI / productivity nodes; read it merged with the Fed graph) — BLS /
   ADP.
 - `fed_balance_sheet_runoff` — QT as the second lever; don't let it drop out
   of the read just because the rate decision dominates coverage.

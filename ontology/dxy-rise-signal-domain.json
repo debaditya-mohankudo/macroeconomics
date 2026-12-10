@@ -174,9 +174,9 @@
       "id": "us_jobs_data",
       "label": "US jobs data (imported)",
       "category": "external_plug",
-      "proxy": "imported from us-macro-domain.json",
+      "proxy": "imported from us-labor-domain.json",
       "definition": "NFP / wages: moves fed_hike_probability and us_growth_exceptionalism.",
-      "external_plug": "us-macro-domain.json"
+      "external_plug": "us-labor-domain.json"
     },
     {
       "id": "us_fiscal_deficit",

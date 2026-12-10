@@ -49,24 +49,19 @@
     },
     {
       "id": "us_wage_growth",
-      "label": "US wage growth",
-      "category": "macro_data",
-      "proxy": "average hourly earnings / ECI",
-      "definition": "Growth in US labour compensation; rises with us_jobs_data tightness and passes into us_inflation via unit labour costs."
+      "label": "US wage growth (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-labor-domain.json",
+      "definition": "Growth in labour compensation; passes into services inflation.",
+      "external_plug": "us-labor-domain.json"
     },
     {
       "id": "us_jobs_data",
-      "label": "US labour market",
-      "category": "macro_data",
-      "proxy": "nonfarm payrolls, ADP private payrolls (monthly, two days before NFP; hand-recorded as adp_private_payrolls), unemployment rate, claims",
-      "definition": "State of US employment; the employment side of fed_dual_mandate; led by us_manufacturing_data and lifted by ai_borrowing construction demand; its highest-frequency read is us_jobless_claims."
-    },
-    {
-      "id": "us_jobless_claims",
-      "label": "US jobless claims",
-      "category": "macro_data",
-      "proxy": "DOL initial claims (ICSA) + continuing claims, weekly, seasonally adjusted",
-      "definition": "Weekly count of new (initial) and ongoing (continuing) unemployment-insurance filings; the highest-frequency, least-lagged read of us_jobs_data -- available weekly vs. payrolls' monthly cadence -- so it is the first place a labour-market inflection shows up between payroll prints."
+      "label": "US labour market (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-labor-domain.json",
+      "definition": "The employment side of the Fed's mandate; tight is hawkish, a sharp deterioration points to cuts.",
+      "external_plug": "us-labor-domain.json"
     },
     {
       "id": "us_manufacturing_data",
@@ -450,22 +445,6 @@
       "sign": "+",
       "confidence": "medium",
       "mechanism": "ISM new-orders and the employment sub-index lead nonfarm payrolls by 1-2 months."
-    },
-    {
-      "from": "us_jobless_claims",
-      "to": "us_jobs_data",
-      "relation": "signals",
-      "sign": "-",
-      "confidence": "high",
-      "mechanism": "Rising initial/continuing claims signal labour-market softening (and falling claims signal tightening) weeks before the monthly payrolls print confirms it."
-    },
-    {
-      "from": "us_jobs_data",
-      "to": "us_wage_growth",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Labour-market tightness lifts average hourly earnings and the employment cost index."
     },
     {
       "from": "us_wage_growth",

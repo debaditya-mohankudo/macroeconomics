@@ -2,7 +2,7 @@
   "meta": {
     "title": "Cross-graph backbone ontology graph",
     "as_of": "2026-12-10",
-    "frame": "Standalone map that picks three nodes from each ontology/ and stock_knowledge_graphs/ graph (88 graphs, 264 nodes) and links them across graphs, so one graph gives a quick idea of all the graphs. Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an external_plug pointing at the graph that owns it. Edges carry an origin: derived (a 1-3 hop path that already exists in the source graphs), curated (hand-authored, with confidence) or overlap (a graph links to its two most-overlapping peers by shared-term count, relation shares_drivers_with, low confidence). Sparsity rule: any two graphs are linked by at most 3 edges. Rebuild with scripts/build_backbone.py. Reference material only, tracked in git; an update needs its own commit.",
+    "frame": "Standalone map that picks three nodes from each ontology/ and stock_knowledge_graphs/ graph (89 graphs, 267 nodes) and links them across graphs, so one graph gives a quick idea of all the graphs. Node pick per graph: the terminal outcome, the native node that reaches the most other graphs, and the most-connected native node, skipping ids that several company graphs define separately. Every node is an external_plug pointing at the graph that owns it. Edges carry an origin: derived (a 1-3 hop path that already exists in the source graphs), curated (hand-authored, with confidence) or overlap (a graph links to its two most-overlapping peers by shared-term count, relation shares_drivers_with, low confidence). Sparsity rule: any two graphs are linked by at most 3 edges. Rebuild with scripts/build_backbone.py. Reference material only, tracked in git; an update needs its own commit.",
     "how_to_read": {
       "convention": "An edge says how an increase in the source moves the target, except origin=overlap edges, which are undirected overlap links between two graphs' representative nodes and make no causal claim. Read origin=derived edges as compressed paths (the mechanism names the path); read origin=curated edges as judgement calls with their confidence.",
       "caveat": "Node picks trade prominence for connectedness, so some are structural bridges rather than headline nodes. Company graphs mostly connect through overlap links, because their shared ids are blocked from derived paths (merging fuses those ids across unrelated companies)."
@@ -141,10 +141,10 @@
       "external_plug": "boring-steady-compounders-domain.json"
     },
     {
-      "id": "inr_net_investor_return",
-      "label": "After-friction INR return to an Indian resident",
+      "id": "bond_proxy_sensitivity",
+      "label": "Bond-proxy rate sensitivity",
       "category": "external_plug",
-      "definition": "External plug (boring-steady-compounders-domain.json). After-friction INR return to an Indian resident.",
+      "definition": "External plug (boring-steady-compounders-domain.json). Bond-proxy rate sensitivity.",
       "external_plug": "boring-steady-compounders-domain.json"
     },
     {
@@ -832,6 +832,30 @@
       "proxy": "BEA PCE price index less food and energy, YoY and m/m",
       "definition": "External plug (us-inflation-domain.json). US core PCE.",
       "external_plug": "us-inflation-domain.json"
+    },
+    {
+      "id": "us_jobs_data",
+      "label": "US labour market",
+      "category": "external_plug",
+      "proxy": "nonfarm payrolls, ADP private payrolls (monthly, two days before NFP; hand-recorded as adp_private_payrolls), unemployment rate, jobless claims, JOLTS",
+      "definition": "External plug (us-labor-domain.json). US labour market.",
+      "external_plug": "us-labor-domain.json"
+    },
+    {
+      "id": "us_wage_growth",
+      "label": "US wage growth",
+      "category": "external_plug",
+      "proxy": "average hourly earnings, employment cost index, Atlanta Fed wage tracker",
+      "definition": "External plug (us-labor-domain.json). US wage growth.",
+      "external_plug": "us-labor-domain.json"
+    },
+    {
+      "id": "us_unemployment_rate",
+      "label": "US unemployment rate",
+      "category": "external_plug",
+      "proxy": "BLS household survey U-3, with U-6",
+      "definition": "External plug (us-labor-domain.json). US unemployment rate.",
+      "external_plug": "us-labor-domain.json"
     },
     {
       "id": "inr_strength",
@@ -2465,16 +2489,6 @@
       "mechanism": "Existing-graph path: us_fx_intervention -> yen_carry_trade -> global_risk_sentiment -> boj_hike_probability"
     },
     {
-      "from": "steady_compounder_total_return",
-      "to": "inr_net_investor_return",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: steady_compounder_total_return -> inr_net_investor_return"
-    },
-    {
       "from": "us_cash_yield",
       "to": "gold_price",
       "relation": "transmits_to",
@@ -3669,43 +3683,13 @@
     },
     {
       "from": "us_housing_construction",
-      "to": "fed_funds_rate",
+      "to": "us_jobs_data",
       "relation": "transmits_to",
       "sign": "+",
       "confidence": "low",
       "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: us_housing_construction -> us_jobs_data -> fed_funds_rate"
-    },
-    {
-      "from": "us_housing_construction",
-      "to": "fed_hike_probability",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 2,
-      "mechanism": "Existing-graph path: us_housing_construction -> us_jobs_data -> fed_hike_probability"
-    },
-    {
-      "from": "us_housing_affordability",
-      "to": "fed_hike_probability",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: us_housing_affordability -> us_housing_bubble_risk -> us_financial_conditions -> fed_hike_probability"
-    },
-    {
-      "from": "us_housing_construction",
-      "to": "us_dollar_index",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "low",
-      "origin": "derived",
-      "hops": 3,
-      "mechanism": "Existing-graph path: us_housing_construction -> us_jobs_data -> us_growth_exceptionalism -> us_dollar_index"
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_housing_construction -> us_jobs_data"
     },
     {
       "from": "us_housing_affordability",
@@ -3716,6 +3700,16 @@
       "origin": "derived",
       "hops": 3,
       "mechanism": "Existing-graph path: us_housing_affordability -> us_housing_bubble_risk -> us_financial_conditions -> ai_investor_sentiment"
+    },
+    {
+      "from": "us_housing_affordability",
+      "to": "fed_hike_probability",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "low",
+      "origin": "derived",
+      "hops": 3,
+      "mechanism": "Existing-graph path: us_housing_affordability -> us_housing_bubble_risk -> us_financial_conditions -> fed_hike_probability"
     },
     {
       "from": "us_housing_affordability",
@@ -3778,6 +3772,76 @@
       "mechanism": "Existing-graph path: us_core_pce -> us_inflation"
     },
     {
+      "from": "us_jobs_data",
+      "to": "fed_funds_rate",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_jobs_data -> fed_funds_rate"
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "fed_hike_probability",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_jobs_data -> fed_hike_probability"
+    },
+    {
+      "from": "us_wage_growth",
+      "to": "fed_hike_probability",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_wage_growth -> fed_hike_probability"
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "us_dollar_index",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 2,
+      "mechanism": "Existing-graph path: us_jobs_data -> us_growth_exceptionalism -> us_dollar_index"
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "us_wage_growth",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_jobs_data -> us_wage_growth"
+    },
+    {
+      "from": "us_unemployment_rate",
+      "to": "us_jobs_data",
+      "relation": "transmits_to",
+      "sign": "-",
+      "confidence": "high",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_unemployment_rate -> us_jobs_data"
+    },
+    {
+      "from": "us_wage_growth",
+      "to": "us_inflation",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_wage_growth -> us_inflation"
+    },
+    {
       "from": "inr_strength",
       "to": "domestic_gold_price_inr",
       "relation": "transmits_to",
@@ -3786,16 +3850,6 @@
       "origin": "derived",
       "hops": 1,
       "mechanism": "Existing-graph path: inr_strength -> domestic_gold_price_inr"
-    },
-    {
-      "from": "inr_strength",
-      "to": "inr_net_investor_return",
-      "relation": "transmits_to",
-      "sign": "-",
-      "confidence": "high",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: inr_strength -> inr_net_investor_return"
     },
     {
       "from": "inr_strength",
@@ -3808,6 +3862,16 @@
       "mechanism": "Existing-graph path: inr_strength -> energy_utility_cost"
     },
     {
+      "from": "inr_strength",
+      "to": "fii_equity_flows",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: inr_strength -> fii_equity_flows"
+    },
+    {
       "from": "us_services_activity",
       "to": "fed_funds_rate",
       "relation": "transmits_to",
@@ -3816,16 +3880,6 @@
       "origin": "derived",
       "hops": 1,
       "mechanism": "Existing-graph path: us_services_activity -> fed_funds_rate"
-    },
-    {
-      "from": "us_services_activity",
-      "to": "us_treasury_yields",
-      "relation": "transmits_to",
-      "sign": "+",
-      "confidence": "medium",
-      "origin": "derived",
-      "hops": 1,
-      "mechanism": "Existing-graph path: us_services_activity -> us_treasury_yields"
     },
     {
       "from": "us_fx_intervention",
@@ -3846,6 +3900,16 @@
       "origin": "derived",
       "hops": 1,
       "mechanism": "Existing-graph path: us_services_activity -> us_inflation"
+    },
+    {
+      "from": "us_services_activity",
+      "to": "us_jobs_data",
+      "relation": "transmits_to",
+      "sign": "+",
+      "confidence": "medium",
+      "origin": "derived",
+      "hops": 1,
+      "mechanism": "Existing-graph path: us_services_activity -> us_jobs_data"
     },
     {
       "from": "overnight_fed_speak",
