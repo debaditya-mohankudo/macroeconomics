@@ -319,7 +319,7 @@
       "label": "US mortgage delinquencies",
       "category": "credit",
       "proxy": "Fed single-family mortgage delinquency rate (DRSFRMACBS), quarterly",
-      "definition": "Share of mortgages 90+ days late; rises when us_jobs_data weakens; the source of forced supply that turns a price drift into a crash. Shared id with global-financial-crisis-2008-domain.json."
+      "definition": "Share of bank-held single-family mortgages 30+ days past due or in nonaccrual; rises when us_jobs_data weakens; the source of forced supply that turns a price drift into a crash. Shared id with global-financial-crisis-2008-domain.json."
     },
     {
       "id": "us_housing_bubble_risk",
