@@ -8,6 +8,12 @@ updated: 2026-11-03
 
 # Index inflows
 
+**Check the dashboard before running:**
+<https://claude.ai/artifact/WdrMevcvnpMSAaRC5rNpJe> (monthly flows, Aug-Nov
+2026). If no AMFI month or NSDL fortnight newer than the prior row's `as_of`
+is out, point the user to it and stop: no run. After a run that adds a full
+month, add that month to the dashboard's data file.
+
 One graph, `ontology/index-inflows-domain.json`: capital sources (SIP, lump
 sum and NFO, retail direct, passive, EPFO, foreign) routed through channels
 (SEBI category, benchmark mapping, flexi-cap discretion, FPI sector tilt)
