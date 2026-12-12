@@ -124,3 +124,22 @@ Validate, then log the run to the vault, not memory: write
 `Market/weekly-india-signal/<Mon date> to <Fri date> India Weekly Signal.md`
 with `mac vault write` (card §4 step 4), with frontmatter tags. Put dated catalysts for the coming week on the
 `market-watch` calendar. Commit only if nodes, edges or meta changed.
+
+## Update the dashboard artifact (every run)
+
+Artifact "India weekly signal": slug `773eb665-13ce-4b54-92b2-b691942030fc`,
+<https://claude.ai/artifact/Fj3VGXvWb6t2JmWEYFonR9>. After the `put` and the vault note:
+
+1. Add the week's row to `dashboards/weekly-india/runs.csv`
+   (`week` = Monday, `end`, `verdict` = Constructive / Mixed / Defensive, `summary` = one line, no commas).
+2. `uv run python scripts/weekly_india_dashboard.py <scratch dir> <Fri date>:<USD/INR close>`
+   writes `weekly.csv` and `triggers.csv`; copy `runs.csv` beside them. A blank cell in the
+   newest week is a missing feed: fix it before uploading. FRED lags the rupee, so pass the
+   close for every week it has not posted.
+3. Upload the three CSVs with `upload_asset`, then `db_get` and `db_write` `update` each
+   `datasets/{weekly,runs,triggers}`: new `source.url` and `updated.at` (`ifVersion` required).
+4. Page changes only: edit `dashboards/weekly-india/index.html` and write it to `files/index.html`
+   in the artifact. The flows chart's block-deal note is static text: drop or update it.
+
+Tell the user the dashboard was updated, with the link. If the artifact tools are not available,
+say the dashboard was not updated.
