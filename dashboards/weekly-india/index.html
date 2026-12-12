@@ -1,0 +1,216 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.wi{display:flex;flex-direction:column;gap:var(--cds-gap-xl);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.wi h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.wi h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.wi p{margin:var(--cds-gap-sm) 0 0}
+.wi-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.wi-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.wi-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.wi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.wi-big{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.wi-chart{position:relative;min-height:220px}
+.wi-chart svg{display:block;width:100%}
+.wi-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.wi-scroll{overflow-x:auto}
+.wi table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.wi th,.wi td{text-align:left;padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.wi .num{text-align:right;white-space:nowrap}
+.wi-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:pre;z-index:2}
+.wi-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption)}
+.wi-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+</style>
+<div class="wi">
+<header>
+<h1>India weekly signal</h1>
+<p>Week ending <b data-draw="end">—</b>: the call is <b data-draw="verdict">—</b>, with Nifty <b data-draw="nchg">—</b> and FII cash <b data-draw="fiiw">—</b>.</p>
+<p data-draw="summary">—</p>
+</header>
+<div class="wi-tiles">
+<div class="wi-card"><div>Nifty 50</div><div class="wi-big" data-draw="t-nifty">—</div><div class="wi-note" data-draw="d-nifty">—</div></div>
+<div class="wi-card"><div>FII cash, week</div><div class="wi-big" data-draw="t-fii">—</div><div class="wi-note">₹ crore, net</div></div>
+<div class="wi-card"><div>DII cash, week</div><div class="wi-big" data-draw="t-dii">—</div><div class="wi-note">₹ crore, net</div></div>
+<div class="wi-card"><div>India VIX</div><div class="wi-big" data-draw="t-vix">—</div><div class="wi-note" data-draw="d-vix">—</div></div>
+<div class="wi-card"><div>Brent</div><div class="wi-big" data-draw="t-brent">—</div><div class="wi-note" data-draw="d-brent">—</div></div>
+<div class="wi-card"><div>US high-yield spread</div><div class="wi-big" data-draw="t-hy">—</div><div class="wi-note" data-draw="d-hy">—</div></div>
+</div>
+<section class="wi-card" id="flows">
+<h2>Who bought: weekly net cash, ₹ crore</h2>
+<div class="wi-legend"><span><i data-swatch="0"></i>FII (foreign)</span><span><i data-swatch="1"></i>DII (domestic)</span></div>
+<div class="wi-chart" data-draw="flows" data-source="weekly"></div>
+<p class="wi-note">The 7–11 Dec figures include large block deals on the FII and DII sides.</p>
+</section>
+<section class="wi-card" id="indices">
+<h2>Indices, rebased to 100 at the first week shown</h2>
+<div class="wi-legend"><span><i data-swatch="0"></i>Nifty 50</span><span><i data-swatch="1"></i>Bank</span><span><i data-swatch="2"></i>IT</span><span><i data-swatch="3"></i>Midcap 100</span><span><i data-swatch="4"></i>Smallcap 100</span></div>
+<div class="wi-chart" data-draw="indices" data-source="weekly"></div>
+</section>
+<div class="wi-grid">
+<section class="wi-card" id="nifty"><h2>Nifty 50 close</h2><div class="wi-chart" data-draw="c-nifty" data-source="weekly"></div></section>
+<section class="wi-card" id="futures"><h2>FII index futures, net contracts</h2><div class="wi-chart" data-draw="c-fut_net" data-source="weekly"></div></section>
+<section class="wi-card" id="vix"><h2>India VIX</h2><div class="wi-chart" data-draw="c-vix" data-source="weekly"></div></section>
+<section class="wi-card" id="brent"><h2>Brent, $ a barrel</h2><div class="wi-chart" data-draw="c-brent" data-source="weekly"></div></section>
+<section class="wi-card" id="rupee"><h2>Rupees per US dollar (lower is a firmer rupee)</h2><div class="wi-chart" data-draw="c-usdinr" data-source="weekly"></div></section>
+<section class="wi-card" id="credit"><h2>US high-yield spread, %</h2><div class="wi-chart" data-draw="c-hy" data-source="weekly"></div></section>
+<section class="wi-card" id="yields"><h2>US 10-year yield, %</h2><div class="wi-chart" data-draw="c-us10y" data-source="weekly"></div></section>
+<section class="wi-card" id="spx"><h2>S&amp;P 500</h2><div class="wi-chart" data-draw="c-spx" data-source="weekly"></div></section>
+<section class="wi-card" id="sox"><h2>US chip index (SOX)</h2><div class="wi-chart" data-draw="c-sox" data-source="weekly"></div></section>
+<section class="wi-card" id="kospi"><h2>KOSPI (Korea)</h2><div class="wi-chart" data-draw="c-kospi" data-source="weekly"></div></section>
+</div>
+<section class="wi-card" id="calls">
+<h2>Every weekly call so far</h2>
+<div class="wi-scroll"><table><thead><tr><th>Week ending</th><th>Call</th><th class="num">Nifty that week</th><th class="num">Next week</th><th>Why</th></tr></thead><tbody data-draw="calls" data-source="runs weekly"></tbody></table></div>
+<p class="wi-note">“Next week” is the Nifty change after the call, the test of whether it was useful.</p>
+</section>
+<section class="wi-card" id="tests">
+<h2>What to watch next week</h2>
+<div class="wi-scroll"><table><thead><tr><th>Check</th><th>Watch</th><th>What it would mean</th></tr></thead><tbody data-draw="tests" data-source="triggers"></tbody></table></div>
+</section>
+<p class="wi-note">Index closes and VIX: NSE daily file. Cash flows and futures: NSE. Brent, US and Korean indices, 10-year yield: Yahoo Finance. High-yield spread and rupee: FRED, with the newest rupee close from press reports. Refreshed weekly after each run, not live.</p>
+</div>
+<script>
+const C = dash.colors;
+document.querySelectorAll('[data-swatch]').forEach((e) => { e.style.background = C[+e.getAttribute('data-swatch')]; });
+const num = (v) => (v === '' || v == null ? null : +v);
+const ok = (id) => dash.data(id).status === 'ok';
+const weeks = () => (ok('weekly') ? dash.data('weekly').data : []);
+const day = (s) => d3.utcFormat('%d %b')(new Date(s));
+const f0 = d3.format(',.0f');
+const signed = d3.format('+,.0f');
+const pct = (a, b) => d3.format('+.2%')(a / b - 1);
+function draw(name, fn) {
+  dash.draw(name, (el) => {
+    const w = weeks();
+    if (w.length < 2) { el.textContent = dash.data('weekly').status === 'error' ? 'Could not load the data.' : '—'; return; }
+    fn(el, w[w.length - 1], w[w.length - 2], w);
+  });
+}
+const text = (name, fn) => draw(name, (el, a, b) => { el.textContent = fn(a, b); });
+text('end', (a) => day(a.end));
+text('nchg', (a, b) => pct(+a.nifty, +b.nifty));
+text('fiiw', (a) => '₹' + signed(+a.fii) + ' cr');
+text('t-nifty', (a) => f0(+a.nifty));
+text('d-nifty', (a, b) => pct(+a.nifty, +b.nifty) + ' on the week');
+text('t-fii', (a) => signed(+a.fii));
+text('t-dii', (a) => signed(+a.dii));
+text('t-vix', (a) => (+a.vix).toFixed(2));
+text('d-vix', (a, b) => d3.format('+.2f')(a.vix - b.vix) + ' on the week');
+text('t-brent', (a) => '$' + (+a.brent).toFixed(2));
+text('d-brent', (a, b) => pct(+a.brent, +b.brent) + ' on the week');
+text('t-hy', (a) => (+a.hy).toFixed(2) + '%');
+text('d-hy', (a, b) => d3.format('+.2f')(a.hy - b.hy) + ' points on the week');
+const lastRun = () => (ok('runs') ? dash.data('runs').data.at(-1) : null);
+dash.draw('verdict', (el) => { const r = lastRun(); el.textContent = r ? r.verdict.toLowerCase() : '—'; });
+dash.draw('summary', (el) => { const r = lastRun(); el.textContent = r ? r.summary + '.' : '—'; });
+
+function frame(el, h, m) {
+  const W = el.clientWidth || 320;
+  d3.select(el).selectAll('*').remove();
+  el.textContent = '';
+  const svg = d3.select(el).append('svg').attr('height', h).attr('viewBox', `0 0 ${W} ${h}`).attr('role', 'img');
+  const tip = d3.select(el).append('div').attr('class', 'wi-tip').attr('hidden', true);
+  return { svg, tip, W, h, m };
+}
+function axes(f, x, y, w, fmt) {
+  const n = Math.max(1, Math.ceil(w.length / Math.max(2, Math.floor((f.W - f.m.l) / 60))));
+  f.svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', f.m.l).attr('x2', f.W - f.m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  f.svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', f.m.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(fmt);
+  f.svg.append('g').selectAll('text').data(w.filter((d, i) => (w.length - 1 - i) % n === 0)).join('text').attr('x', (d) => x(d)).attr('y', f.h - 4).attr('text-anchor', 'middle').text((d) => day(d.end));
+}
+function hover(f, w, x, words) {
+  f.svg.append('rect').attr('x', f.m.l).attr('width', Math.max(0, f.W - f.m.l - f.m.r)).attr('height', f.h).style('fill', 'transparent')
+    .on('pointermove pointerdown', (e) => {
+      const px = d3.pointer(e)[0];
+      const d = d3.least(w, (r) => Math.abs(x(r) - px));
+      f.tip.attr('hidden', null).text(words(d));
+      f.tip.style('top', '4px').style('left', Math.max(0, Math.min(x(d) + 10, f.W - f.tip.node().offsetWidth)) + 'px');
+    })
+    .on('pointerleave', () => f.tip.attr('hidden', true));
+}
+function line(name, col, label, fmt) {
+  draw('c-' + name, (el, a, b, all) => {
+    const w = all.filter((r) => num(r[col]) !== null);
+    const f = frame(el, 220, { l: 58, r: 14, t: 10, b: 22 });
+    const x0 = d3.scalePoint(w.map((r) => r.end), [f.m.l + 16, f.W - f.m.r - 10]);
+    const x = (d) => x0(d.end);
+    const y = d3.scaleLinear(d3.extent(w, (r) => +r[col]), [f.h - f.m.b - 6, f.m.t]).nice();
+    f.svg.attr('aria-label', `${label}: ${fmt(+w[0][col])} on ${day(w[0].end)} to ${fmt(+w.at(-1)[col])} on ${day(w.at(-1).end)}`);
+    axes(f, x, y, w, fmt);
+    f.svg.append('path').attr('d', d3.line().x(x).y((r) => y(+r[col]))(w)).style('fill', 'none').style('stroke', C[0]).style('stroke-width', 2);
+    f.svg.append('circle').attr('cx', x(w.at(-1))).attr('cy', y(+w.at(-1)[col])).attr('r', 4).style('fill', C[0]);
+    hover(f, w, x, (d) => `${day(d.end)}\n${label} ${fmt(+d[col])}`);
+  });
+}
+line('nifty', 'nifty', 'Nifty', f0);
+line('fut_net', 'fut_net', 'Net', d3.format(',.0f'));
+line('vix', 'vix', 'VIX', d3.format('.2f'));
+line('brent', 'brent', 'Brent', d3.format('.1f'));
+line('usdinr', 'usdinr', 'USD/INR', d3.format('.2f'));
+line('hy', 'hy', 'Spread', d3.format('.2f'));
+line('us10y', 'us10y', '10-year', d3.format('.2f'));
+line('spx', 'spx', 'S&P', f0);
+line('sox', 'sox', 'SOX', f0);
+line('kospi', 'kospi', 'KOSPI', f0);
+
+draw('flows', (el, a, b, all) => {
+  const w = all.filter((r) => num(r.fii) !== null);
+  const f = frame(el, 260, { l: 58, r: 8, t: 10, b: 22 });
+  const s = d3.scaleBand(w.map((r) => r.end), [f.m.l, f.W - f.m.r]).padding(0.2);
+  const x = (d) => s(d.end) + s.bandwidth() / 2;
+  const y = d3.scaleLinear(d3.extent(w.flatMap((r) => [+r.fii, +r.dii, 0])), [f.h - f.m.b, f.m.t]).nice();
+  f.svg.attr('aria-label', 'Weekly FII and DII net cash in rupees crore');
+  axes(f, x, y, w, d3.format(',.0f'));
+  const bw = Math.max(1, s.bandwidth() / 2 - 1);
+  ['fii', 'dii'].forEach((k, i) => f.svg.append('g').selectAll('rect').data(w).join('rect')
+    .attr('x', (r) => s(r.end) + i * (bw + 2)).attr('width', bw)
+    .attr('y', (r) => y(Math.max(0, +r[k]))).attr('height', (r) => Math.abs(y(+r[k]) - y(0))).attr('rx', Math.min(3, bw / 3)).style('fill', C[i]));
+  f.svg.append('line').attr('x1', f.m.l).attr('x2', f.W - f.m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+  hover(f, w, x, (d) => `Week to ${day(d.end)}\nFII ${signed(+d.fii)} cr\nDII ${signed(+d.dii)} cr`);
+});
+
+draw('indices', (el, a, b, w) => {
+  const keys = ['nifty', 'bank', 'it', 'midcap', 'smallcap'];
+  const names = ['Nifty', 'Bank', 'IT', 'Midcap', 'Smallcap'];
+  const f = frame(el, 280, { l: 40, r: 14, t: 10, b: 22 });
+  const x0 = d3.scalePoint(w.map((r) => r.end), [f.m.l + 16, f.W - f.m.r - 8]);
+  const x = (d) => x0(d.end);
+  const v = (r, k) => (100 * r[k]) / w[0][k];
+  const y = d3.scaleLinear(d3.extent(w.flatMap((r) => keys.map((k) => v(r, k)))), [f.h - f.m.b - 6, f.m.t]).nice();
+  f.svg.attr('aria-label', 'Nifty, Bank, IT, Midcap and Smallcap indices rebased to 100');
+  axes(f, x, y, w, d3.format('.0f'));
+  keys.forEach((k, i) => f.svg.append('path').attr('d', d3.line().x(x).y((r) => y(v(r, k)))(w)).style('fill', 'none').style('stroke', C[i]).style('stroke-width', 2));
+  hover(f, w, x, (d) => `${day(d.end)}\n` + keys.map((k, i) => `${names[i]} ${v(d, k).toFixed(1)}`).join('\n'));
+});
+
+const cell = (tr, t, cls) => { const td = document.createElement('td'); td.textContent = t; if (cls) td.className = cls; tr.append(td); return td; };
+dash.draw('calls', (el) => {
+  el.replaceChildren();
+  if (!ok('runs') || !ok('weekly')) return;
+  const w = weeks();
+  const tone = { Constructive: 'var(--color-ok)', Mixed: 'var(--color-warn)', Defensive: 'var(--color-bad)' };
+  const mark = { Constructive: '▲ ', Mixed: '◆ ', Defensive: '▼ ' };
+  [...dash.data('runs').data].reverse().forEach((r) => {
+    const i = w.findIndex((k) => k.week === r.week);
+    const tr = document.createElement('tr');
+    cell(tr, day(r.end));
+    cell(tr, (mark[r.verdict] || '') + r.verdict).style.color = tone[r.verdict] || '';
+    cell(tr, i > 0 ? pct(+w[i].nifty, +w[i - 1].nifty) : '—', 'num');
+    cell(tr, i >= 0 && w[i + 1] ? pct(+w[i + 1].nifty, +w[i].nifty) : 'pending', 'num');
+    cell(tr, r.summary);
+    el.append(tr);
+  });
+});
+dash.draw('tests', (el) => {
+  el.replaceChildren();
+  if (!ok('triggers')) return;
+  const nice = { fii_weekly_cash_net: 'FII cash', nifty_bank_weekly_return: 'Bank Nifty', ai_funding_stress_weekly: 'AI funding stress', nifty_it_weekly_return: 'Nifty IT', fii_weekly_futures_net_change: 'FII futures', india_vix: 'India VIX', brent_weekly_move: 'Brent', usd_inr_weekly_move: 'Rupee' };
+  dash.data('triggers').data.forEach((r) => {
+    const tr = document.createElement('tr');
+    cell(tr, nice[r.node] || r.node.replace(/_/g, ' '));
+    cell(tr, r.watch);
+    cell(tr, r.trigger);
+    el.append(tr);
+  });
+});
+</script>

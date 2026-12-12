@@ -58,6 +58,7 @@ claude_cache_data/
 *.html
 # hand-written artifact source (not generated output)
 !scripts/fii_decay_lab.html
+!dashboards/weekly-india/index.html
 
 # Generated chart (gold-silver-correlation skill)
 gold_silver_analysis.png
