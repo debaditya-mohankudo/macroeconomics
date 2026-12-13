@@ -88,6 +88,7 @@ standing overhang) and `news_sentiment` (telling a fresh catalyst from one
 the graph already frames) — it is not a separate scored row.""", ""),
     (DOMAIN, "against the vault's market-wide", "against the market-wide"),
     (DOMAIN, "tracks the vault's market-wide", "tracks the market-wide"),
+    (PROCESS, "read the knowledge graph's external_plug owner watch_next first; ", ""),
     (PROCESS, "DuckDuckGo via Safari (Pass 1 web, Pass 2 news vertical)", "WebSearch (Passes 1 and 2)"),
     ("stock_tracker/mcp_server.py", """Does NOT drive the NSE Safari live-quote fallback or the Security-wise
     Archives backfill UI (Step 2b's manual paths -- use those directly if
@@ -108,6 +109,9 @@ the graph already frames) — it is not a separate scored row.""", ""),
      "When the stock is"),
     (SIGNALS, "Read the owner graph's\n`watch_next` for the plug first (`merge_graphs.py --plug-status`); it dates\nthe last print. ", ""),
     (SIGNALS, "Step 3d/6b", "Step 6b"),
+    (SIGNALS, "whereas the graph store calibrates", "whereas an automated series calibrates"),
+    (SIGNALS, " If you need the real near-month on an expiry day, read it\nfrom the graph store's `*_near_month_*` metrics rather than from\n`update_fno`.", ""),
+    ("stock_tracker/mcp_server.py", "sector, F&O, knowledge graph, distribution", "sector, F&O, distribution"),
 ]
 
 PATTERNS = [

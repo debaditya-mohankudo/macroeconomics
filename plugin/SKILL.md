@@ -55,6 +55,12 @@ Its fields: `as_of`, `wyckoff_phase`, `wyckoff_score`, `bull_case_intact`,
 `confidence_score`, `confidence_summary`, `next_watch`. Write it when you write
 `thesis_checkpoints` (Step 7).
 
+## Invocation
+
+```
+/stock-tracker:stock-tracker <slug>
+```
+
 A run is keyed to the trading date it analyses, so a weekend or pre-open run
 belongs to the last session.
 

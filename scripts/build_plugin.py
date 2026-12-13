@@ -54,7 +54,7 @@ DEPENDENCIES = {
 }
 FORBIDDEN = re.compile(
     r"\bmac [a-z_]+|(?i:\bvault\b|obsidian|\breminders?\b|calendar (?:add|list|--)|market.calendar)|[Ss]afari|claude_for_mac|cli-graph|market-watch|osascript|/Users/|~/workspace|"
-    r"project-companion|knowledge_graph|merge_graphs|nse_navigation")
+    r"project-companion|knowledge_graph|(?i:knowledge[- ]graph|graph store)|merge_graphs|nse_navigation")
 
 # Comments in code no user or model reads are held to this narrower check.
 PERSONAL = re.compile(r"/Users/|~/workspace|claude_for_mac")
