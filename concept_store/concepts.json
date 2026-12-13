@@ -94,9 +94,10 @@
       "invariants": [
         "A graph with meta.built_by must give source and as_of on every node, the outcome included",
         "The graph adds no score",
-        "The check shows that sources are recorded, not that they support the claim, and it does not look at claims written in an edge's mechanism"
+        "The check shows that sources are recorded, not that they support the claim, and it does not look at claims written in an edge's mechanism",
+        "source and as_of are only tested for being non-blank: a placeholder such as \"n/a\", or an as_of that is not a date or is in the future, passes"
       ],
-      "last_validated": "2026-12-13T14:43:43.517358+00:00",
+      "last_validated": "2026-12-13T14:47:04.975215+00:00",
       "module": "stock_tracker/utils/company_graph.py",
       "name": "company-graph-check-and-brief",
       "related": []
@@ -526,7 +527,9 @@
       "confidence": 0.8,
       "contracts": [
         "The output folder is overwritten; only .git, .venv and uv.lock are kept, and uv.lock is then updated",
-        "The build fails if an overlay anchor is missing or a reference to the owner's own tooling survives"
+        "The build fails if an overlay anchor is missing or a reference to the owner's own tooling survives",
+        "The only argument is the output folder and no options are parsed, so --help builds a plugin into a folder named --help",
+        "A non-empty output folder whose README does not carry the generated marker is refused and left untouched"
       ],
       "created_at": "2026-12-13T14:37:32.553729+00:00",
       "description": "Generates the self-contained stock-tracker plugin repo from this repo plus plugin/ overlays.",
@@ -539,7 +542,7 @@
         "Plugin files are never edited by hand: the next build replaces them",
         "PYTHON is pinned to a version with prebuilt numpy, pandas and matplotlib, because a source build outlasts Claude Code's 30s MCP start limit"
       ],
-      "last_validated": "2026-12-13T14:37:32.553742+00:00",
+      "last_validated": "2026-12-13T14:47:06.562680+00:00",
       "module": "scripts/build_plugin.py",
       "name": "plugin-build",
       "related": []
@@ -902,6 +905,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-13T14:43:43.517460+00:00"
+    "updated_at": "2026-12-13T14:47:06.562754+00:00"
   }
 }
