@@ -26,6 +26,7 @@ print(json.dumps(r,separators=(",",":")))' "$SLUG"
 
 step "Prior state (steps 0-1)" uv run --quiet python -m stock_tracker.utils.db_init "$SLUG" --brief
 step "next_step after 0-1" walk
+step "Company graph (Step 3d)" uv run --quiet python -m stock_tracker.utils.company_graph status "$SLUG"
 echo; echo "### Live block"
 uv run --quiet python -m stock_tracker.utils.live_store show "$SLUG" 2>/dev/null || echo "(none yet: first run for this stock)"
 exit 0

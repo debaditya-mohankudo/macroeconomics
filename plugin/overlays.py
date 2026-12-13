@@ -54,33 +54,61 @@ announcements. Only then record "no catalyst found despite a targeted search".
 
 """),
     (SIGNALS, "## Step 3d — Knowledge-graph", "## Step 4a — Fibonacci",
-     """## Step 3d — Knowledge-graph check (skip if `cfg` has no `knowledge_graph`)
+     """## Step 3d — Company graph check (every run)
 
-Context only, never scored. `cfg["knowledge_graph"]` names a company growth
-graph shipped with the plugin, e.g.
-`stock_knowledge_graphs/tcs-growth-prospects-domain.json`, relative to the
-plugin folder. The graph is the fundamentals vocabulary (what drives earnings
-power and the multiple); the config and DB are the technical read. Read the two
-together and do not mix them.
+`cfg["knowledge_graph"]` names this company's graph: a shipped one
+(`stock_knowledge_graphs/<file>`, relative to the plugin folder) or one built on
+this machine (`~/.stock-tracker/knowledge_graphs/<slug>.json`). The graph is the
+fundamentals vocabulary (what drives earnings power and the multiple); the config
+and DB are the technical read. Read the two together and do not mix them. The
+graph is never scored.
 
-- Read the file: `meta.title` and `meta.as_of`, then the `nodes` this run
-  touches (the outcome node, and any driver that today's news or price move
-  bears on) with their edges.
+```bash
+cd "<plugin>" && uv run python -m stock_tracker.utils.company_graph brief <knowledge_graph>   # drivers within two links of the outcome
+cd "<plugin>" && uv run python -m stock_tracker.utils.company_graph check <knowledge_graph>
+```
+
+- Take each driver in the brief to this run's news, results and price data, and
+  open the file for the nodes the evidence bears on.
 - Its figures are a snapshot as of `meta.as_of`. Quote that date with any of
-  them, and prefer this run's fresh data where the two disagree.
+  them, and prefer this run's fresh data where the two disagree. A brief marked
+  STALE means re-check any figure before using it.
 - A catalyst the graph already frames is not new news.
 - A graph may name other graphs that the plugin does not ship. Skip those.
 
-Then record this run's view, and diff against the last one:
+### Building a graph for a company that has none
+
+Write `~/.stock-tracker/knowledge_graphs/<slug>.json`, then set the config's
+`knowledge_graph` to that path. Read a shipped graph of a comparable company for
+the shape, but take no figure or claim from it.
+
+- Sources are the company's own filings, results, presentations and calls, and
+  exchange announcements, read in this session. Never write a figure from memory.
+- `meta`: `title`, `as_of` (today), `built_by: "stock-tracker"`.
+- `nodes`: `id`, `label`, `category`, `definition`; optional `signal`
+  (`growth_driver`, `tailwind`, `headwind`, `overhang`, `context`). Every node
+  that states a number also has `metric`, `source` (URL or filing) and `as_of`.
+- Exactly the share price or market cap has `category: "outcome"`.
+- `edges`: `from`, `to`, `relation` (`raises`, `lowers`, `determines`, `gates`,
+  `pressures`), `mechanism`.
+- Cover what this company's earnings and multiple depend on, including what
+  would break the thesis. Leave out what you could not source.
+- Run `check` and fix what it reports. Do not set the config to a graph that
+  fails it. Tell the user the graph is new and unreviewed.
+
+To refresh a built graph after new results, edit its file and re-run `check`.
+Never edit a shipped graph: a plugin update replaces it. Copy it into
+`~/.stock-tracker/knowledge_graphs/` first.
+
+Then diff this run's view against the last one, which the pre-flight prints under
+the company graph, and record it if it changed:
 
 ```bash
-cd "<plugin>" && uv run python -m stock_tracker.utils.watch_next_store show <graph file name>   # "no ... row" or "DB not found" on the first run
 cd "<plugin>" && uv run python -m stock_tracker.utils.watch_next_store put <graph file name> -   # JSON on stdin
 ```
 
 Fields: `updated`, `regime`, `growth_tailwind_now`, `overhang_overheat_now`,
-`flags`. `put` only when something changed. Never edit the graph file: an
-update of the plugin replaces it.
+`flags`. `put` only when something changed.
 
 ---
 
@@ -96,9 +124,9 @@ market figure cannot be found, say the check was not made. See Precedent P2.
 """),
     (RULES, "Write `~/workspace/stock-tracker-mcp/stock_tracker/configs/<slug>.json`", "Do the actual price/Wyckoff read first",
      """Write `~/.stock-tracker/configs/<slug>.json` with the fields shown in
-`example.json` in the same folder. No code changes are needed. If
-`<plugin>/stock_knowledge_graphs/` has a graph for this company, set
-`knowledge_graph` to `stock_knowledge_graphs/<file>` (Step 3d).
+`example.json` in the same folder. No code changes are needed. Then give it its company
+graph: set `knowledge_graph` to a shipped graph for this company, or build one
+(Step 3d).
 
 """),
     (RULES, "- Do not treat a `knowledge_graph`'s `watch_next`", None,
@@ -117,9 +145,12 @@ REPLACE = [
      "News (Step"),
     (DOMAIN, "against the vault's market-wide", "against the market-wide"),
     (DOMAIN, "tracks the vault's market-wide", "tracks the market-wide"),
+    (PROCESS, '"gated_by": "gate_has_knowledge_graph",', ""),
+    (PROCESS, "Knowledge-graph watch_next check", "Company graph check"),
+    (PROCESS, '{"from": "gate_has_knowledge_graph", "type": "gated_by", "to": "step_3d"},', ""),
     (PROCESS, "read the knowledge graph's external_plug owner watch_next first; ", ""),
     (PROCESS, "read cfg.knowledge_graph's watch_next (regime / tailwind / overhang / relative_strength / flags)",
-     "read the cfg.knowledge_graph file and its stored watch_next"),
+     "build the company graph if there is none, then judge the run through its drivers and read its stored watch_next"),
     (PROCESS, "refresh watch_next as its own git commit if this run's findings materially diverge",
      "record a new watch_next if this run's findings changed it"),
     (PROCESS, "knowledge-graph file (watch_next section only), own commit -- conditional",

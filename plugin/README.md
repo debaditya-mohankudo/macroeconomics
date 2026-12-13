@@ -1,16 +1,28 @@
 # stock-tracker
 
-A Claude Code plugin that monitors a thesis on a stock: Wyckoff phase, delivery
-%, sector relative strength, shareholding and news, logged to SQLite on your
-machine. It is diagnostic only and is not investment advice.
+A Claude Code plugin that monitors a thesis on a stock. Each stock is judged
+through its own company knowledge graph: what drives its earnings and multiple,
+what threatens them, and what this run's news and results say about each driver.
+Beside that it reads the price: Wyckoff phase, delivery %, sector relative
+strength and shareholding. Everything is logged to SQLite on your machine. It is
+diagnostic only and is not investment advice.
 
-It ships dated company growth graphs (`stock_knowledge_graphs/`) that a run
-reads as fundamental context for a stock it has one for.
+## Company graphs
+
+32 dated company graphs ship in `stock_knowledge_graphs/`. For any other
+company the first run builds one from its filings and results, with a source and
+date on each figure, under `~/.stock-tracker/knowledge_graphs/`. A built graph
+is written by Claude and nobody has reviewed it, so read it before relying on
+it. The check verifies that sources are recorded, not that they are correct.
+Shipped graphs are snapshots: a run prints their age and re-checks old figures.
+The graph adds no score and no price target.
 
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/)
-- Network access to Yahoo Finance, NSE archives (and FINRA for US stocks).
+- Network access. A run fetches from Yahoo Finance, the NSE archives, DuckDuckGo
+  (news) and, for US stocks, FINRA and Nasdaq. Claude also uses web search and
+  fetch for filings and news. Your configs and databases are not uploaded.
 
 ## Install
 
@@ -24,6 +36,9 @@ reads as fundamental context for a stock it has one for.
 ```
 /stock-tracker:stock-tracker <slug>
 ```
+
+Claude reports each main step as it finishes. The first run for a company without
+a shipped graph takes several minutes, because it reads filings to build one.
 
 A first run creates `~/.stock-tracker/configs/example.json`. Ask Claude to set
 up a new stock from it. Set `STOCK_TRACKER_HOME` to keep configs and data

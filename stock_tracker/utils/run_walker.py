@@ -147,7 +147,7 @@ def evaluate_gates(cfg: dict, state: dict, now: datetime | None) -> dict[str, di
             "detail": f"prior_sector_forecast.quarter={sf_q!r}; compare to the current quarter (labels vary across DBs, e.g. '2026-Q3' vs 'FY27-Q2')",
         },
         "gate_has_knowledge_graph": {
-            "holds": bool(kg) and os.path.exists(os.path.join(REPO_ROOT, kg)),
+            "holds": bool(kg) and os.path.exists(os.path.join(REPO_ROOT, os.path.expanduser(kg))),
             "detail": f"cfg.knowledge_graph={kg!r}",
         },
         "gate_distribution_with_trigger": {

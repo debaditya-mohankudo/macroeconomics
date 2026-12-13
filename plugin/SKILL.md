@@ -55,12 +55,46 @@ Its fields: `as_of`, `wyckoff_phase`, `wyckoff_score`, `bull_case_intact`,
 `confidence_score`, `confidence_summary`, `next_watch`. Write it when you write
 `thesis_checkpoints` (Step 7).
 
-A config may name a company growth graph in `knowledge_graph`: read it at
-Step 3d as context, never as a score. The shipped graphs are in
-`${CLAUDE_PLUGIN_ROOT}/stock_knowledge_graphs/`. If the config has no
-`knowledge_graph` and one of them is this company's (check `meta.title`), add
-`"knowledge_graph": "stock_knowledge_graphs/<file>"` to the config, say so, and
-do Step 3d.
+## Judge the stock through its own graph
+
+Wyckoff says what the price is doing. What the company is worth watching for
+comes from its own knowledge graph: what drives its earnings and multiple, and
+what threatens them. Every run has one (the pre-flight prints it, `NONE` or
+`INVALID`). Without it, do Step 3d before judging anything: take a shipped graph
+from `${CLAUDE_PLUGIN_ROOT}/stock_knowledge_graphs/` if `meta.title` is this
+company, else build one from cited sources. Under the graph the pre-flight prints
+its last `watch_next`, the view recorded by an earlier run: read the two together,
+and do not call something missing or new if `watch_next` already has it.
+
+In the report and in `confidence_summary` and `bull_case_intact`:
+
+- Go through the drivers this run has evidence on, as a table: driver, what it
+  moves, this run's evidence with date and source, and whether it holds, is
+  weakened or has no new evidence.
+- State the thesis in those drivers' terms. "Wyckoff is in Phase B" alone is not
+  a verdict on the company.
+- The graph adds no score and no price target. A driver with no evidence this run
+  says so.
+- If a graph could not be built (no web access, no primary source), say
+  "fundamentals not assessed: no company graph" and report the price read only.
+
+## Tell the user as you go
+
+A run can take minutes. Say at the start what this one involves: a routine check,
+or a first run that must also set up the config or build the company graph (much
+slower, because it reads filings). Then write one plain line when each of these
+finishes, with its result, before starting the next:
+
+1. Setup: config created, graph found or built (number of drivers, as-of date).
+2. Price read: last settled close and date, Wyckoff phase.
+3. Data updates: what was written (delivery, F&O, sector strength) and what was
+   unavailable.
+4. News and filings: how many new items, and the one that matters most.
+5. Recorded: the checkpoint and `live` block are saved.
+
+Skip a line whose step did not run. Say so at once when a source fails or a step
+is waiting on slow web reads. These lines are progress only: no step ids or tool
+names, and no verdict before the report.
 
 ## Invocation
 
@@ -84,5 +118,5 @@ Read `docs/methodology/50-hard-rules.md` before writing anything. The load-beari
 ## Adding a stock
 
 Copy `~/.stock-tracker/configs/example.json` to `<slug>.json` and follow
-"Adding a new tracked stock" in `50-hard-rules.md`, including its
-`knowledge_graph` line.
+"Adding a new tracked stock" in `50-hard-rules.md`, including its company
+graph (Step 3d).
