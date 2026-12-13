@@ -6,6 +6,7 @@
   "bse_scrip_code": "000000",
   "db_path": "~/project-companion/data/template_stock.db",
   "wyckoff_period": "1y",
+  "fno": null,
   "thesis_mode": "accumulation_watch",
   "sector": {
     "name": "IT Services",
@@ -34,7 +35,7 @@
   ],
   "watch_level": null,
   "watch_level_label": null,
-  "invalidation_trigger": "Weekly close below the current Wyckoff SC/support level (dynamic -- re-derived each run from wyckoff_state.support_level) on volume > 2x avg",
+  "invalidation_trigger": "Hard: any weekly close below the current Wyckoff SC/support level (re-derived each run from wyckoff_state.support_level). Soft: two consecutive weekly closes below watch_level. Volume is evidence of the break's character, never a condition.",
   "fib_confluence": {
     "fib_distance_pct": 1.0,
     "wyckoff_alignment_pct": 1.0,
