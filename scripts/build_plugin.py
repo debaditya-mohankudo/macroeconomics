@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "plugin"
 NAME = "stock-tracker"
-VERSION = "0.2.5"
+VERSION = "0.2.6"
 DESCRIPTION = ("Thesis monitor for NSE/BSE and US stocks that judges each one through its own company knowledge "
                "graph, beside its Wyckoff price structure. Logged to local SQLite. Diagnostic only.")
 AUTHOR = {"name": "debaditya-mohankudo"}

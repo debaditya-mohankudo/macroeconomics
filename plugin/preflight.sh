@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.." || exit 0
 PY() { python3 scripts/run.py "$@"; }
 
 read -r SLUG _ <<<"$1"
+# First, alone: what setup needs from the user must reach this output.
+PY -c 1 2>&1 || { echo "FAILED: could not set up the Python environment"; exit 0; }
 CFG_DIR=$(PY -m stock_tracker.utils.home) || { echo "FAILED: could not set up the Python environment"; exit 0; }
 if ! [[ "$SLUG" =~ ^[A-Za-z0-9_-]+$ && -f "$CFG_DIR/$SLUG.json" ]]; then
   echo "No config for slug '$SLUG'. Configs in $CFG_DIR:"

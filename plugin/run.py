@@ -3,7 +3,8 @@
 
 The first run creates a virtual environment under the tracker's home directory
 and installs requirements.txt into it. A changed requirements.txt gets a new
-one. Needs Python 3.12-3.14 on the machine; `python3` itself may be any 3.x.
+one. Needs Python 3.12-3.14, or uv to fetch 3.13; `python3` itself may be any
+3.x.
 
 stdout belongs to the program being run (the MCP server speaks JSON-RPC on it),
 so everything printed here goes to stderr. Keep the syntax old enough for the
@@ -24,9 +25,11 @@ REQUIREMENTS = ROOT / "requirements.txt"
 SUPPORTED = ((3, 13), (3, 14), (3, 12))
 # An app started from the desktop may not have these on PATH.
 EXTRA_DIRS = ("/opt/homebrew/bin", "/usr/local/bin", "~/.local/bin")
-# $1 base python, $2 venv, $3 requirements
+# $1 base python or empty, $2 venv, $3 requirements, $4 uv when $1 is empty
 INSTALL = """\
-"$1" -m venv --clear "$2" &&
+if [ -n "$1" ]; then "$1" -m venv --clear "$2"
+else "$4" venv --no-project --clear --seed --python 3.13 "$2"
+fi &&
 "$2/bin/python" -m pip install --quiet --disable-pip-version-check --only-binary=:all: --require-hashes -r "$3" &&
 : > "$2/.installed"
 """
@@ -36,8 +39,13 @@ def fail(message):
     sys.exit("stock-tracker: " + message)
 
 
+def search_path():
+    return os.pathsep.join([os.environ.get("PATH", ""), *map(os.path.expanduser, EXTRA_DIRS)])
+
+
 def find_python():
-    path = os.pathsep.join([os.environ.get("PATH", ""), *map(os.path.expanduser, EXTRA_DIRS)])
+    """A supported interpreter on this machine, or None."""
+    path = search_path()
     names = ["python%d.%d" % v for v in SUPPORTED] + ["python3"]
     for found in [shutil.which(n, path=path) for n in names] + [sys.executable]:
         if not found:
@@ -46,15 +54,7 @@ def find_python():
                                capture_output=True, text=True)
         if probe.returncode == 0 and tuple(map(int, probe.stdout.split())) in SUPPORTED:
             return found
-    # Not required, but if uv is here it may manage a suitable Python that is not on PATH.
-    uv = shutil.which("uv", path=path)
-    for version in SUPPORTED if uv else ():
-        probe = subprocess.run([uv, "python", "find", "--system", "%d.%d" % version],
-                               capture_output=True, text=True)
-        if probe.returncode == 0:
-            return probe.stdout.strip()
-    fail("Python 3.12, 3.13 or 3.14 is required and none was found. "
-         "Install one (https://www.python.org/downloads/, or `brew install python@3.13`).")
+    return None
 
 
 def environment():
@@ -70,14 +70,20 @@ def environment():
         fcntl.flock(lock, fcntl.LOCK_EX)  # the server and the pre-flight can start together
         if done.exists() and python.exists():
             return str(python)
-        base = find_python()
+        base, uv = find_python(), ""
+        if not base:
+            uv = shutil.which("uv", path=search_path())
+            if not uv:
+                fail("no Python 3.12, 3.13 or 3.14 found. Install uv, which fetches it "
+                     "(https://docs.astral.sh/uv/getting-started/installation/), or install "
+                     "Python 3.13 (https://www.python.org/downloads/), then retry.")
         print("stock-tracker: installing Python packages into %s (first run only)" % venv, file=sys.stderr)
         # Its own session and a log file, not our stderr: a start timeout can kill
         # this process, and the install must still finish and mark itself done.
         # It holds the lock until then, so the next start waits for it.
         log = home / "install.log"
         with open(log, "w") as out:
-            code = subprocess.run(["/bin/sh", "-c", INSTALL, "sh", base, str(venv), str(REQUIREMENTS)],
+            code = subprocess.run(["/bin/sh", "-c", INSTALL, "sh", base or "", str(venv), str(REQUIREMENTS), uv],
                                   stdout=out, stderr=out, pass_fds=[lock.fileno()],
                                   start_new_session=True).returncode
         if code:
