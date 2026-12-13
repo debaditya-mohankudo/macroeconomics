@@ -54,6 +54,13 @@ def find_python():
                                capture_output=True, text=True)
         if probe.returncode == 0 and tuple(map(int, probe.stdout.split())) in SUPPORTED:
             return found
+    # uv may manage one that is not on PATH; using it needs no download.
+    uv = shutil.which("uv", path=path)
+    for version in SUPPORTED if uv else ():
+        probe = subprocess.run([uv, "python", "find", "--system", "%d.%d" % version],
+                               capture_output=True, text=True)
+        if probe.returncode == 0:
+            return probe.stdout.strip()
     return None
 
 
