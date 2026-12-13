@@ -6,7 +6,7 @@
   "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=PAYTM",
   "bse_scrip_code": "543396",
   "db_path": "~/project-companion/data/paytm.db",
-  "knowledge_graph": "stock_knowledge_graphs/paytm-fintech-value-domain.json",
+  "knowledge_graph": "stock_knowledge_graphs/paytm-fintech-growth-prospects-domain.json",
   "wyckoff_period": "1y",
   "thesis_mode": "accumulation_watch",
   "fno": true,

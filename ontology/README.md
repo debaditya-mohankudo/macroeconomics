@@ -665,7 +665,7 @@ durability risks (`political_opposition` 'UPI tax' framing,
 pricing the ambiguity) to +7% (16 Sept, once confirmed permanent). First
 graph in this repo to be the declared **native owner** of an id another
 graph previously defined locally:
-`../stock_knowledge_graphs/paytm-fintech-value-domain.json`'s `mdr_policy`
+`../stock_knowledge_graphs/paytm-fintech-growth-prospects-domain.json`'s `mdr_policy`
 node was retrofit to an `external_plug` pointing here, per the
 ownership-precedence rule below ("an `ontology/` graph first ... then a
 sector graph"). Reference material only.
@@ -763,7 +763,7 @@ it below.)
 ## Cross-graph reuse
 
 Graphs increasingly reuse each other's nodes rather than redefining them —
-e.g. `stock_knowledge_graphs/paytm-fintech-value-domain.json`'s
+e.g. `stock_knowledge_graphs/paytm-fintech-growth-prospects-domain.json`'s
 `earnings_power` imports `stock_knowledge_graphs/accounting-fundamentals-domain.json`'s
 `fundamental_accounting_value` as an external plug node, and
 `nri-deposit-reserve-route-domain.json`'s `sterilisation_response` imports

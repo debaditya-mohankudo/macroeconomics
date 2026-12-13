@@ -1380,22 +1380,22 @@
       "id": "happstmnds_stock_price",
       "label": "HAPPSTMNDS.NS share price",
       "category": "external_plug",
-      "definition": "External plug (happiest-minds-value-domain.json). HAPPSTMNDS.NS share price.",
-      "external_plug": "happiest-minds-value-domain.json"
+      "definition": "External plug (happiest-minds-growth-prospects-domain.json). HAPPSTMNDS.NS share price.",
+      "external_plug": "happiest-minds-growth-prospects-domain.json"
     },
     {
       "id": "merged_entity_value",
       "label": "Merged-entity business value",
       "category": "external_plug",
-      "definition": "External plug (happiest-minds-value-domain.json). Merged-entity business value.",
-      "external_plug": "happiest-minds-value-domain.json"
+      "definition": "External plug (happiest-minds-growth-prospects-domain.json). Merged-entity business value.",
+      "external_plug": "happiest-minds-growth-prospects-domain.json"
     },
     {
       "id": "deal_completion_probability",
       "label": "Deal completion probability",
       "category": "external_plug",
-      "definition": "External plug (happiest-minds-value-domain.json). Deal completion probability.",
-      "external_plug": "happiest-minds-value-domain.json"
+      "definition": "External plug (happiest-minds-growth-prospects-domain.json). Deal completion probability.",
+      "external_plug": "happiest-minds-growth-prospects-domain.json"
     },
     {
       "id": "hdfcb_stock_price",
@@ -1857,45 +1857,45 @@
       "label": "Paytm share price / market cap",
       "category": "external_plug",
       "proxy": "PAYTM.NS share price, market capitalisation, enterprise value",
-      "definition": "External plug (paytm-fintech-value-domain.json). Paytm share price / market cap.",
-      "external_plug": "paytm-fintech-value-domain.json"
+      "definition": "External plug (paytm-fintech-growth-prospects-domain.json). Paytm share price / market cap.",
+      "external_plug": "paytm-fintech-growth-prospects-domain.json"
     },
     {
       "id": "contribution_margin",
       "label": "Contribution margin",
       "category": "external_plug",
       "proxy": "revenue minus direct / variable cost (processing, cashback, cloud, collection), as % of revenue",
-      "definition": "External plug (paytm-fintech-value-domain.json). Contribution margin.",
-      "external_plug": "paytm-fintech-value-domain.json"
+      "definition": "External plug (paytm-fintech-growth-prospects-domain.json). Contribution margin.",
+      "external_plug": "paytm-fintech-growth-prospects-domain.json"
     },
     {
       "id": "regulatory_standing",
       "label": "Regulatory standing (RBI / NPCI / SEBI)",
       "category": "external_plug",
       "proxy": "active directions / restrictions / approvals; licence status; supervisory tone",
-      "definition": "External plug (paytm-fintech-value-domain.json). Regulatory standing (RBI / NPCI / SEBI).",
-      "external_plug": "paytm-fintech-value-domain.json"
+      "definition": "External plug (paytm-fintech-growth-prospects-domain.json). Regulatory standing (RBI / NPCI / SEBI).",
+      "external_plug": "paytm-fintech-growth-prospects-domain.json"
     },
     {
       "id": "pine_labs_stock_value",
       "label": "Pine Labs share price / market cap",
       "category": "external_plug",
-      "definition": "External plug (pine-labs-value-domain.json). Pine Labs share price / market cap.",
-      "external_plug": "pine-labs-value-domain.json"
+      "definition": "External plug (pine-labs-growth-prospects-domain.json). Pine Labs share price / market cap.",
+      "external_plug": "pine-labs-growth-prospects-domain.json"
     },
     {
       "id": "digital_checkout_points_revenue",
       "label": "Digital Checkout Points (DCP) revenue",
       "category": "external_plug",
-      "definition": "External plug (pine-labs-value-domain.json). Digital Checkout Points (DCP) revenue.",
-      "external_plug": "pine-labs-value-domain.json"
+      "definition": "External plug (pine-labs-growth-prospects-domain.json). Digital Checkout Points (DCP) revenue.",
+      "external_plug": "pine-labs-growth-prospects-domain.json"
     },
     {
       "id": "strategic_investor_exit_risk",
       "label": "Strategic-investor exit risk",
       "category": "external_plug",
-      "definition": "External plug (pine-labs-value-domain.json). Strategic-investor exit risk.",
-      "external_plug": "pine-labs-value-domain.json"
+      "definition": "External plug (pine-labs-growth-prospects-domain.json). Strategic-investor exit risk.",
+      "external_plug": "pine-labs-growth-prospects-domain.json"
     },
     {
       "id": "railtel_stock_price",
@@ -1985,22 +1985,22 @@
       "id": "tmpv_stock_value",
       "label": "TMPV stock value",
       "category": "external_plug",
-      "definition": "External plug (tata-motors-pv-jlr-value-domain.json). TMPV stock value.",
-      "external_plug": "tata-motors-pv-jlr-value-domain.json"
+      "definition": "External plug (tata-motors-pv-jlr-growth-prospects-domain.json). TMPV stock value.",
+      "external_plug": "tata-motors-pv-jlr-growth-prospects-domain.json"
     },
     {
       "id": "jlr_ebit_margin_trajectory",
       "label": "JLR EBIT margin trajectory",
       "category": "external_plug",
-      "definition": "External plug (tata-motors-pv-jlr-value-domain.json). JLR EBIT margin trajectory.",
-      "external_plug": "tata-motors-pv-jlr-value-domain.json"
+      "definition": "External plug (tata-motors-pv-jlr-growth-prospects-domain.json). JLR EBIT margin trajectory.",
+      "external_plug": "tata-motors-pv-jlr-growth-prospects-domain.json"
     },
     {
       "id": "net_debt_position",
       "label": "Consolidated net debt position",
       "category": "external_plug",
-      "definition": "External plug (tata-motors-pv-jlr-value-domain.json). Consolidated net debt position.",
-      "external_plug": "tata-motors-pv-jlr-value-domain.json"
+      "definition": "External plug (tata-motors-pv-jlr-growth-prospects-domain.json). Consolidated net debt position.",
+      "external_plug": "tata-motors-pv-jlr-growth-prospects-domain.json"
     },
     {
       "id": "tcs_stock_price",
@@ -2027,22 +2027,22 @@
       "id": "thangamayl_stock_prospect",
       "label": "Thangamayil Jewellery forward stock prospect",
       "category": "external_plug",
-      "definition": "External plug (thangamayil-jewellery-value-domain.json). Thangamayil Jewellery forward stock prospect.",
-      "external_plug": "thangamayil-jewellery-value-domain.json"
+      "definition": "External plug (thangamayil-jewellery-growth-prospects-domain.json). Thangamayil Jewellery forward stock prospect.",
+      "external_plug": "thangamayil-jewellery-growth-prospects-domain.json"
     },
     {
       "id": "regional_brand_trust",
       "label": "Regional heritage-brand trust",
       "category": "external_plug",
-      "definition": "External plug (thangamayil-jewellery-value-domain.json). Regional heritage-brand trust.",
-      "external_plug": "thangamayil-jewellery-value-domain.json"
+      "definition": "External plug (thangamayil-jewellery-growth-prospects-domain.json). Regional heritage-brand trust.",
+      "external_plug": "thangamayil-jewellery-growth-prospects-domain.json"
     },
     {
       "id": "nri_remittance_gold_demand",
       "label": "NRI West-Asia remittance-funded gold demand",
       "category": "external_plug",
-      "definition": "External plug (thangamayil-jewellery-value-domain.json). NRI West-Asia remittance-funded gold demand.",
-      "external_plug": "thangamayil-jewellery-value-domain.json"
+      "definition": "External plug (thangamayil-jewellery-growth-prospects-domain.json). NRI West-Asia remittance-funded gold demand.",
+      "external_plug": "thangamayil-jewellery-growth-prospects-domain.json"
     },
     {
       "id": "vsxy_stock_value",
@@ -5118,7 +5118,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "paytm-fintech-value and pine-labs-value define 30 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "paytm-fintech-growth-prospects and pine-labs-growth-prospects define 30 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "icicibank_stock_price",
@@ -5343,7 +5343,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "cmg-growth-prospects and paytm-fintech-value define 12 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "cmg-growth-prospects and paytm-fintech-growth-prospects define 12 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "data_patterns_stock_price",
@@ -5451,7 +5451,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "cmg-growth-prospects and pine-labs-value define 10 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "cmg-growth-prospects and pine-labs-growth-prospects define 10 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "data_patterns_stock_price",
@@ -5568,7 +5568,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "deepak-nitrite-growth-prospects and tata-motors-pv-jlr-value define 8 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "deepak-nitrite-growth-prospects and tata-motors-pv-jlr-growth-prospects define 8 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "fincables_stock_price",
@@ -5676,7 +5676,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "happiest-minds-value and pine-labs-value define 6 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "happiest-minds-growth-prospects and pine-labs-growth-prospects define 6 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "auto_ancillary_sector_prospect",
@@ -5694,7 +5694,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "accounting-fundamentals and happiest-minds-value define 5 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "accounting-fundamentals and happiest-minds-growth-prospects define 5 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "outflow_destination_mix",
@@ -5757,7 +5757,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "anupam-rasayan-growth-prospects and thangamayil-jewellery-value define 3 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "anupam-rasayan-growth-prospects and thangamayil-jewellery-growth-prospects define 3 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "edelweiss_ncd_offer_quality",
@@ -5775,7 +5775,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "india-stock-fno and paytm-fintech-value define 3 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "india-stock-fno and paytm-fintech-growth-prospects define 3 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "derivatives_positioning_read",
@@ -5784,7 +5784,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "india-stock-fno and pine-labs-value define 3 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "india-stock-fno and pine-labs-growth-prospects define 3 of the same terms (shared-id count), so they are exposed to a common set of drivers."
     },
     {
       "from": "banking_sector_prospect",

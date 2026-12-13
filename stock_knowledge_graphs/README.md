@@ -4,14 +4,14 @@ Per-company value graphs and sector-level signal maps, all on the same
 `meta` / `relation_types` / `nodes` / `edges` schema as `../ontology/`.
 Two shapes:
 
-- **Company graphs** (e.g. `paytm-fintech-value-domain.json`,
+- **Company graphs** (e.g. `paytm-fintech-growth-prospects-domain.json`,
   `hdfc-bank-growth-sentiment-domain.json`, `icici-bank-growth-prospects-domain.json`,
   `apple-growth-prospects-domain.json`, `lululemon-growth-prospects-domain.json`,
-  `victorias-secret-growth-prospects-domain.json`, `happiest-minds-value-domain.json`,
+  `victorias-secret-growth-prospects-domain.json`, `happiest-minds-growth-prospects-domain.json`,
   `tcs-growth-prospects-domain.json`, `infosys-growth-prospects-domain.json`, `deepak-nitrite-growth-prospects-domain.json`,
   `anupam-rasayan-growth-prospects-domain.json`, `tata-chemicals-growth-prospects-domain.json`,
-  `tata-motors-cv-growth-prospects-domain.json`, `tata-motors-pv-jlr-value-domain.json`,
-  `boschltd-growth-prospects-domain.json`, `thangamayil-jewellery-value-domain.json`,
+  `tata-motors-cv-growth-prospects-domain.json`, `tata-motors-pv-jlr-growth-prospects-domain.json`,
+  `boschltd-growth-prospects-domain.json`, `thangamayil-jewellery-growth-prospects-domain.json`,
   `railtel-growth-prospects-domain.json`, `hindustan-copper-growth-prospects-domain.json`,
   `oracle-growth-prospects-domain.json`, `finolex-cables-growth-prospects-domain.json`,
   `siemens-energy-india-growth-prospects-domain.json`, `nvidia-growth-prospects-domain.json`,
@@ -83,7 +83,7 @@ the base graph and `scripts/find_similar_terms.py` for the concept under
 another name; reuse the existing id and keep the company's own wording in
 `label` / `definition`.
 
-## paytm-fintech-value-domain.json
+## paytm-fintech-growth-prospects-domain.json
 
 A **standalone graph** on the same schema as the `../ontology/` graphs,
 with a living `watch_next` section. It maps the financial terms, KPIs and
@@ -494,7 +494,7 @@ share gains, hallmarking/GST-driven) versus a gold-price-inflation revenue
 illusion a correction would expose. Terminal node
 `gold_jewellery_sector_prospect` = `jewellery_sector_earnings_growth` ×
 `jewellery_sector_pe_multiple`, net of `consensus_crowding_risk` and
-`gold_price_correction_risk`. `thangamayil-jewellery-value-domain.json`
+`gold_price_correction_risk`. `thangamayil-jewellery-growth-prospects-domain.json`
 specialises from it (see below). Living `watch_next`. Reference material
 only; tracked in git, an update needs its own commit.
 
@@ -581,7 +581,7 @@ graph. `consumer_discretionary_spending` is the single macro plug,
 standing in for a us-macro/fii-flows-style graph if one is ever wired in.
 Reference material only, tracked in git; an update needs its own commit.
 
-## happiest-minds-value-domain.json
+## happiest-minds-growth-prospects-domain.json
 
 A **standalone graph**, same schema as the other company graphs, for
 HAPPSTMNDS.NS. Terminal node `happstmnds_stock_price`. It spans two
@@ -696,7 +696,7 @@ is the sibling sector graph this specialises the demand side from
 `accounting-fundamentals-domain.json`. Living `watch_next`. Reference
 material only; tracked in git, an update needs its own commit.
 
-## tata-motors-pv-jlr-value-domain.json
+## tata-motors-pv-jlr-growth-prospects-domain.json
 
 A **standalone graph** specialised to Tata Motors Passenger Vehicles Ltd
 (NSE: TMPV, BSE: 500570) — the JLR-plus-India-PV-plus-EV entity that
@@ -753,7 +753,7 @@ graph's `overheat_lens`); `other_income`, `related_party_transactions`,
 `one_off_reliance` are reused from `accounting-fundamentals-domain.json`.
 Reference material only; tracked in git, an update needs its own commit.
 
-## thangamayil-jewellery-value-domain.json
+## thangamayil-jewellery-growth-prospects-domain.json
 
 A **standalone graph**, same schema as `../ontology/` graphs, specialised
 to Thangamayil Jewellery (THANGAMAYL.NS) — not the full sector story but
@@ -816,7 +816,7 @@ and the shared sentiment ids (`market_sentiment`, `price_momentum`,
 `promoter_holding`) by id. Reference material, not a live data feed;
 tracked in git, an update is its own commit.
 
-## pine-labs-value-domain.json
+## pine-labs-growth-prospects-domain.json
 
 A **standalone graph** mapping Pine Labs Ltd (PINELABS.NS/BSE 544606), a
 merchant-payments platform (POS/Digital Checkout Points, prepaid
@@ -846,7 +846,7 @@ into `earnings_power`, and reuses the shared cross-graph ids
 `dii_holding` / `take_rate` / `ebitda_margin` / `esop_cost` / `pat` /
 `analyst_consensus` / `price_momentum` / `fno_positioning` /
 `cost_of_capital` / `growth_quality` / `rule_of_40` /
-`competitive_intensity` with `paytm-fintech-value-domain.json` for
+`competitive_intensity` with `paytm-fintech-growth-prospects-domain.json` for
 cross-graph comparison. Living `watch_next`. Reference material only;
 tracked in git, an update is its own commit.
 
@@ -867,7 +867,7 @@ reference material the way the graphs are — regenerate rather than hand-edit.
 Same convention as `../ontology/README.md`: a node imported from another
 file gets `category: "external_plug"`, a definition that names the source
 file, and a `determines`/`calibrates`/`gates` edge into whatever local
-node needs it. Examples already in this directory: `paytm-fintech-value-domain.json`
+node needs it. Examples already in this directory: `paytm-fintech-growth-prospects-domain.json`
 imports `accounting-fundamentals-domain.json`'s `fundamental_accounting_value`;
 `hdfc-bank-growth-sentiment-domain.json` and `icici-bank-growth-prospects-domain.json`
 import `fcnr_b_deposit` / `nonparticipating_bank_spillover` from

@@ -32,7 +32,7 @@ Usage (from the repo root):
     python3 scripts/factor_graph.py backfill      # fill ret_1d/5d/20d for stored snapshots
     python3 scripts/factor_graph.py history [--slug S]
 Snapshots land in ~/project-companion/data/factor_snapshots.db (stock_tracker/utils/factor_snapshots.py).
-Default graph: stock_knowledge_graphs/paytm-fintech-value-domain.json
+Default graph: stock_knowledge_graphs/paytm-fintech-growth-prospects-domain.json
 (override with --file).
 """
 import argparse
@@ -44,7 +44,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # for stock_tracker.*
 
-DEFAULT = Path(__file__).resolve().parent.parent / "stock_knowledge_graphs/paytm-fintech-value-domain.json"
+DEFAULT = Path(__file__).resolve().parent.parent / "stock_knowledge_graphs/paytm-fintech-growth-prospects-domain.json"
 WEIGHT = {"high": 2.0, "medium": 1.2, "low": 0.6}
 
 

@@ -1,7 +1,7 @@
 {
-  "_note": "Snapshot mapping of happiest-minds-value-domain.json watch_next to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "_note": "Snapshot mapping of happiest-minds-growth-prospects-domain.json watch_next to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
   "as_of": "2026-10-05",
-  "source": "watch_next (updated 2026-10-05; node states re-checked, unchanged from 2026-09-24) of happiest-minds-value-domain.json",
+  "source": "watch_next (updated 2026-10-05; node states re-checked, unchanged from 2026-09-24) of happiest-minds-growth-prospects-domain.json",
   "evidence": {
     "merger_scheme": {
       "state": 1,

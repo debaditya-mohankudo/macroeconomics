@@ -233,7 +233,7 @@
       "label": "FII holding in EIHAHOTELS",
       "category": "positioning",
       "signal": "context",
-      "definition": "Reused id convention from other stock_knowledge_graphs/ company graphs (e.g. paytm-fintech-value-domain.json). Foreign institutional ownership of the residual non-promoter float.",
+      "definition": "Reused id convention from other stock_knowledge_graphs/ company graphs (e.g. paytm-fintech-growth-prospects-domain.json). Foreign institutional ownership of the residual non-promoter float.",
       "metric": "~13.65%"
     },
     {

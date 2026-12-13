@@ -1,7 +1,7 @@
 {
-  "_note": "Snapshot mapping of paytm-fintech-value-domain.json watch_next.net_read (nodes + events) to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "_note": "Snapshot mapping of paytm-fintech-growth-prospects-domain.json watch_next.net_read (nodes + events) to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
   "as_of": "2026-09-28",
-  "source": "watch_next.net_read (updated 2026-09-28) of paytm-fintech-value-domain.json",
+  "source": "watch_next.net_read (updated 2026-09-28) of paytm-fintech-growth-prospects-domain.json",
   "evidence": {
     "operating_revenue": {
       "state": 1,

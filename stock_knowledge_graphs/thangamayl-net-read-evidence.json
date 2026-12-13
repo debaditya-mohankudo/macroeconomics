@@ -1,7 +1,7 @@
 {
-  "_note": "Snapshot mapping of thangamayil-jewellery-value-domain.json watch_next/company_specific_now/risks_now to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
+  "_note": "Snapshot mapping of thangamayil-jewellery-growth-prospects-domain.json watch_next/company_specific_now/risks_now to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated, 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it.",
   "as_of": "2026-10-07",
-  "source": "watch_next (updated 2026-10-07) of thangamayil-jewellery-value-domain.json",
+  "source": "watch_next (updated 2026-10-07) of thangamayil-jewellery-growth-prospects-domain.json",
   "evidence": {
     "tamil_nadu_south_india_concentration": {
       "state": 1,
