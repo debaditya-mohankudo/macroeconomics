@@ -4,6 +4,9 @@ A Claude Code plugin that monitors a thesis on a stock: Wyckoff phase, delivery
 %, sector relative strength, shareholding and news, logged to SQLite on your
 machine. It is diagnostic only and is not investment advice.
 
+It ships dated company growth graphs (`stock_knowledge_graphs/`) that a run
+reads as fundamental context for a stock it has one for.
+
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/)

@@ -14,9 +14,6 @@ RULES = "docs/methodology/50-hard-rules.md"
 DOMAIN = "skills/stock-tracker/stock-tracker-domain.json"
 PROCESS = "skills/stock-tracker/stock-tracker-process-domain.json"
 
-# Removed from the process graph: the plugin ships no knowledge graphs.
-DROP_NODES = ["step_3d", "gate_has_knowledge_graph"]
-
 SECTIONS = [
     ("docs/methodology/00-overview.md", "```bash\nuv run python - <<'EOF'\nimport json, os", "Hold `cfg` in context",
      """```bash
@@ -56,7 +53,38 @@ Search again with deal, M&A, stake and block-deal keywords and re-check the
 announcements. Only then record "no catalyst found despite a targeted search".
 
 """),
-    (SIGNALS, "## Step 3d — Knowledge-graph", "## Step 4a — Fibonacci", ""),
+    (SIGNALS, "## Step 3d — Knowledge-graph", "## Step 4a — Fibonacci",
+     """## Step 3d — Knowledge-graph check (skip if `cfg` has no `knowledge_graph`)
+
+Context only, never scored. `cfg["knowledge_graph"]` names a company growth
+graph shipped with the plugin, e.g.
+`stock_knowledge_graphs/tcs-growth-prospects-domain.json`, relative to the
+plugin folder. The graph is the fundamentals vocabulary (what drives earnings
+power and the multiple); the config and DB are the technical read. Read the two
+together and do not mix them.
+
+- Read the file: `meta.title` and `meta.as_of`, then the `nodes` this run
+  touches (the outcome node, and any driver that today's news or price move
+  bears on) with their edges.
+- Its figures are a snapshot as of `meta.as_of`. Quote that date with any of
+  them, and prefer this run's fresh data where the two disagree.
+- A catalyst the graph already frames is not new news.
+- A graph may name other graphs that the plugin does not ship. Skip those.
+
+Then record this run's view, and diff against the last one:
+
+```bash
+cd "<plugin>" && uv run python -m stock_tracker.utils.watch_next_store show <graph file name>   # "no ... row" or "DB not found" on the first run
+cd "<plugin>" && uv run python -m stock_tracker.utils.watch_next_store put <graph file name> -   # JSON on stdin
+```
+
+Fields: `updated`, `regime`, `growth_tailwind_now`, `overhang_overheat_now`,
+`flags`. `put` only when something changed. Never edit the graph file: an
+update of the plugin replaces it.
+
+---
+
+"""),
     (SIGNALS, "**Macro-benchmark check — do this before applying", "This context is inherently",
      """**Macro-benchmark check — do this before applying the flag rules below.** A
 stock-level FII/DII delta can be market-wide rotation. Look up the market-wide
@@ -68,10 +96,16 @@ market figure cannot be found, say the check was not made. See Precedent P2.
 """),
     (RULES, "Write `~/workspace/stock-tracker-mcp/stock_tracker/configs/<slug>.json`", "Do the actual price/Wyckoff read first",
      """Write `~/.stock-tracker/configs/<slug>.json` with the fields shown in
-`example.json` in the same folder. No code changes are needed.
+`example.json` in the same folder. No code changes are needed. If
+`<plugin>/stock_knowledge_graphs/` has a graph for this company, set
+`knowledge_graph` to `stock_knowledge_graphs/<file>` (Step 3d).
 
 """),
-    (RULES, "- Do not treat a `knowledge_graph`'s `watch_next`", None, ""),
+    (RULES, "- Do not treat a `knowledge_graph`'s `watch_next`", None,
+     """- Do not treat a `knowledge_graph` or its `watch_next` as a scored signal or a
+  standalone trigger (Step 3d).
+- Do not edit a shipped graph file.
+"""),
 ]
 
 REPLACE = [
@@ -81,14 +115,15 @@ REPLACE = [
     ("stock_tracker/utils/watch_next_store.py", '"session", "vault", ', '"session", '),
     ("docs/methodology/00-overview.md", "Delivery %'s Safari fallback/backfill (Step 2b), news (Step",
      "News (Step"),
-    ("docs/methodology/30-confidence.md", """Where the config has a `knowledge_graph`, the
-Step 3d `watch_next` read calibrates these manual inputs — chiefly
-`price_extension` (a rich multiple / mostly-Hold sell-side listed as a
-standing overhang) and `news_sentiment` (telling a fresh catalyst from one
-the graph already frames) — it is not a separate scored row.""", ""),
     (DOMAIN, "against the vault's market-wide", "against the market-wide"),
     (DOMAIN, "tracks the vault's market-wide", "tracks the market-wide"),
     (PROCESS, "read the knowledge graph's external_plug owner watch_next first; ", ""),
+    (PROCESS, "read cfg.knowledge_graph's watch_next (regime / tailwind / overhang / relative_strength / flags)",
+     "read the cfg.knowledge_graph file and its stored watch_next"),
+    (PROCESS, "refresh watch_next as its own git commit if this run's findings materially diverge",
+     "record a new watch_next if this run's findings changed it"),
+    (PROCESS, "knowledge-graph file (watch_next section only), own commit -- conditional",
+     "watch_next store -- conditional"),
     (PROCESS, "DuckDuckGo via Safari (Pass 1 web, Pass 2 news vertical)", "WebSearch (Passes 1 and 2)"),
     ("stock_tracker/mcp_server.py", """Does NOT drive the NSE Safari live-quote fallback or the Security-wise
     Archives backfill UI (Step 2b's manual paths -- use those directly if
@@ -114,7 +149,6 @@ the graph already frames) — it is not a separate scored row.""", ""),
     (SIGNALS, "Step 3d/6b", "Step 6b"),
     (SIGNALS, "whereas the graph store calibrates", "whereas an automated series calibrates"),
     (SIGNALS, " If you need the real near-month on an expiry day, read it\nfrom the graph store's `*_near_month_*` metrics rather than from\n`update_fno`.", ""),
-    ("stock_tracker/mcp_server.py", "sector, F&O, knowledge graph, distribution", "sector, F&O, distribution"),
 ]
 
 PATTERNS = [

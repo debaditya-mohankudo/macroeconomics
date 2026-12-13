@@ -55,6 +55,13 @@ Its fields: `as_of`, `wyckoff_phase`, `wyckoff_score`, `bull_case_intact`,
 `confidence_score`, `confidence_summary`, `next_watch`. Write it when you write
 `thesis_checkpoints` (Step 7).
 
+A config may name a company growth graph in `knowledge_graph`: read it at
+Step 3d as context, never as a score. The shipped graphs are in
+`${CLAUDE_PLUGIN_ROOT}/stock_knowledge_graphs/`. If the config has no
+`knowledge_graph` and one of them is this company's (check `meta.title`), add
+`"knowledge_graph": "stock_knowledge_graphs/<file>"` to the config, say so, and
+do Step 3d.
+
 ## Invocation
 
 ```
@@ -77,4 +84,5 @@ Read `docs/methodology/50-hard-rules.md` before writing anything. The load-beari
 ## Adding a stock
 
 Copy `~/.stock-tracker/configs/example.json` to `<slug>.json` and follow
-"Adding a new tracked stock" in `50-hard-rules.md`.
+"Adding a new tracked stock" in `50-hard-rules.md`, including its
+`knowledge_graph` line.
