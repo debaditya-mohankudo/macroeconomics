@@ -547,6 +547,29 @@
       "name": "plugin-build",
       "related": []
     },
+    "plugin-python-launcher": {
+      "confidence": 0.8,
+      "contracts": [
+        "stdout belongs to the program run (MCP JSON-RPC); launcher output goes to stderr or install.log",
+        "requirements.txt is exported from the plugin's uv.lock by scripts/build_plugin.py main(), not by build()"
+      ],
+      "created_at": "2026-12-13T23:09:56.050921+00:00",
+      "description": "Starts the generated stock-tracker plugin's Python without uv: a hashed venv under the tracker home, installed by pip from requirements.txt.",
+      "evidence": [
+        "plugin/run.py",
+        "scripts/build_plugin.py",
+        "tests/test_build_plugin.py"
+      ],
+      "invariants": [
+        "The installer finishes and writes .installed even if the launcher is killed by a start timeout, and holds venv.lock until then",
+        "Supported Pythons 3.12-3.14 match requires-python in the generated pyproject.toml; widening needs pins with wheels",
+        "The launcher's syntax runs on Python 3.9"
+      ],
+      "last_validated": "2026-12-13T23:09:56.051317+00:00",
+      "module": "plugin/run.py",
+      "name": "plugin-python-launcher",
+      "related": []
+    },
     "price-tools-fetch-write-split": {
       "confidence": 0.75,
       "contracts": [
@@ -905,6 +928,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-13T14:47:06.562754+00:00"
+    "updated_at": "2026-12-13T23:09:56.051455+00:00"
   }
 }
