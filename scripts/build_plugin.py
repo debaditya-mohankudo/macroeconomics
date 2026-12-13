@@ -22,7 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "plugin"
 NAME = "stock-tracker"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
+PYTHON = "3.13"  # must have prebuilt numpy/pandas/matplotlib: a source build outlasts Claude Code's 30s MCP start limit
 DESCRIPTION = ("Thesis monitor for NSE/BSE and US stocks that judges each one through its own company knowledge "
                "graph, beside its Wyckoff price structure. Logged to local SQLite. Diagnostic only.")
 AUTHOR = {"name": "debaditya-mohankudo"}
@@ -144,6 +145,7 @@ def build(out: Path) -> None:
     texts["pyproject.toml"] = (
         f'[project]\nname = "{NAME}-plugin"\nversion = "{VERSION}"\nrequires-python = ">=3.12"\n'
         + "dependencies = [\n" + "".join(f'    "{d}",\n' for d in deps) + "]\n")
+    texts[".python-version"] = PYTHON + "\n"
     plugin = {"name": NAME, "version": VERSION, "description": DESCRIPTION, "author": AUTHOR, "license": "MIT"}
     market = {"name": f"{NAME}-marketplace", "owner": AUTHOR,
               "description": DESCRIPTION, "plugins": [{"name": NAME, "source": "./"}]}

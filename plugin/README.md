@@ -19,7 +19,7 @@ The graph adds no score and no price target.
 
 ## Requirements
 
-- [uv](https://docs.astral.sh/uv/)
+- [uv](https://docs.astral.sh/uv/). It fetches Python 3.13 if you do not have it.
 - Network access. A run fetches from Yahoo Finance, the NSE archives, DuckDuckGo
   (news) and, for US stocks, FINRA and Nasdaq. Claude also uses web search and
   fetch for filings and news. Your configs and databases are not uploaded.
@@ -30,6 +30,12 @@ The graph adds no score and no price target.
 /plugin marketplace add debaditya-mohankudo/stock-tracker-plugin
 /plugin install stock-tracker@stock-tracker-marketplace
 ```
+
+The first start downloads Python packages, which can take longer than the 30
+seconds Claude Code allows a server by default. If `/mcp` shows `stock-tracker`
+as failed, reconnect it there or restart Claude Code: the download resumes, and
+later starts take a few seconds. To avoid the failure, start Claude Code the first
+time with `MCP_TIMEOUT=120000 claude`.
 
 ## Use
 
