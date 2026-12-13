@@ -15,6 +15,21 @@ DOMAIN = "skills/stock-tracker/stock-tracker-domain.json"
 PROCESS = "skills/stock-tracker/stock-tracker-process-domain.json"
 
 SECTIONS = [
+    ("stock_tracker/utils/home.py", '"""Where the tracker keeps', "from __future__",
+     '''"""Where the tracker keeps its configs and data.
+
+Everything the tracker writes, and its configs, are under ~/.stock-tracker, or
+under STOCK_TRACKER_HOME when that is set (configs/, data/, backup/). A config's
+own `db_path` is mapped to data/<file name>.
+
+The modules that use this read it at import time, so set the variable before the
+process starts. Importing creates the directories and, if there is no config
+yet, copies example.json in.
+
+CLI: python3 scripts/run.py -m stock_tracker.utils.home  (prints the config directory)
+"""
+
+'''),
     ("docs/methodology/00-overview.md", "```bash\nuv run python - <<'EOF'\nimport json, os", "Hold `cfg` in context",
      """```bash
 cat ~/.stock-tracker/configs/<slug>.json
@@ -140,6 +155,8 @@ graph: set `knowledge_graph` to a shipped graph for this company, or build one
 ]
 
 REPLACE = [
+    *((f"stock_tracker/utils/{m}.py", "uv run python", "python3 scripts/run.py")
+      for m in ("news_seen", "news_tools", "price_tools")),
     ("docs/methodology/00-overview.md", "They read configs from this\nrepo's `stock_tracker/configs/<slug>.json`",
      "They read configs from\n`~/.stock-tracker/configs/<slug>.json`"),
     ("docs/methodology/40-precedents.md", "Vault shows market-wide", "Monthly data shows market-wide"),
@@ -186,6 +203,7 @@ REPLACE = [
 ]
 
 PATTERNS = [
+    (r"\buv run (?:--quiet )?python3?\b", "python3 scripts/run.py"),
     (r"`mac stock <verb>\n--help` gives the arguments", "each tool's description gives its arguments"),
     (r"`mac stock` verbs \(run through Bash; ", "MCP tools ("),
     (r"`mac stock ([a-z_]+)(?:\(slug\))?[^`]*`", r"`\1`"),

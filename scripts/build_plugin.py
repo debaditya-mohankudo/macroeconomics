@@ -2,7 +2,8 @@
 
     uv run python scripts/build_plugin.py [OUT]      # default ../stock-tracker-plugin
 
-OUT is overwritten (.git, .venv and uv.lock are kept; uv.lock is then updated). Sources: this repo's code, schema,
+OUT is overwritten (.git, .venv and uv.lock are kept; uv.lock is then updated and
+exported to requirements.txt, which the plugin installs with pip). Sources: this repo's code, schema,
 methodology and skill vocabulary, plus plugin/. Fails if an overlay anchor is
 missing or a reference to the owner's tooling survives.
 """
@@ -22,8 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "plugin"
 NAME = "stock-tracker"
-VERSION = "0.2.4"
-PYTHON = "3.13"  # must have prebuilt numpy/pandas/matplotlib: a source build outlasts Claude Code's 30s MCP start limit
+VERSION = "0.2.5"
 DESCRIPTION = ("Thesis monitor for NSE/BSE and US stocks that judges each one through its own company knowledge "
                "graph, beside its Wyckoff price structure. Logged to local SQLite. Diagnostic only.")
 AUTHOR = {"name": "debaditya-mohankudo"}
@@ -47,6 +47,7 @@ VERBATIM = {  # output path -> source path
     "stock_tracker/configs/example.json": ROOT / "stock_tracker/configs/example.json",
     f"{SKILL}/SKILL.md": SRC / "SKILL.md",
     "scripts/preflight.sh": SRC / "preflight.sh",
+    "scripts/run.py": SRC / "run.py",
     "README.md": SRC / "README.md",
     "LICENSE": SRC / "LICENSE",
     **{f"stock_knowledge_graphs/{p.name}": p
@@ -143,16 +144,15 @@ def build(out: Path) -> None:
     locked = {p["name"]: p["version"] for p in tomllib.loads((ROOT / "uv.lock").read_text())["package"]}
     deps = [f"{n}{extra}=={locked[n]}" for n, extra in DEPENDENCIES.items() if n in external]
     texts["pyproject.toml"] = (
-        f'[project]\nname = "{NAME}-plugin"\nversion = "{VERSION}"\nrequires-python = ">=3.12"\n'
+        f'[project]\nname = "{NAME}-plugin"\nversion = "{VERSION}"\nrequires-python = ">=3.12,<3.15"\n'
         + "dependencies = [\n" + "".join(f'    "{d}",\n' for d in deps) + "]\n")
-    texts[".python-version"] = PYTHON + "\n"
     plugin = {"name": NAME, "version": VERSION, "description": DESCRIPTION, "author": AUTHOR, "license": "MIT"}
     market = {"name": f"{NAME}-marketplace", "owner": AUTHOR,
               "description": DESCRIPTION, "plugins": [{"name": NAME, "source": "./"}]}
     # Declared here, not in a root .mcp.json: a session opened inside the plugin repo reads that as
     # project config, where ${CLAUDE_PLUGIN_ROOT} stays literal and the server fails to start.
-    plugin["mcpServers"] = {NAME: {"command": "uv", "args": [
-        "run", "--quiet", "--directory", "${CLAUDE_PLUGIN_ROOT}", "python", "stock_tracker/mcp_server.py"]}}
+    plugin["mcpServers"] = {NAME: {"command": "python3", "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/run.py", "stock_tracker/mcp_server.py"]}}
     for rel, data in ((".claude-plugin/plugin.json", plugin), (".claude-plugin/marketplace.json", market)):
         texts[rel] = json.dumps(data, indent=2) + "\n"
     texts[".gitignore"] = "__pycache__/\n*.pyc\n.venv/\n*.db\n.DS_Store\n"
@@ -183,3 +183,5 @@ if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "stock-tracker-plugin").resolve()
     build(out)
     subprocess.run(["uv", "lock", "--quiet", "--directory", str(out)], check=True)
+    subprocess.run(["uv", "export", "--quiet", "--frozen", "--no-emit-project", "--no-header", "--directory", str(out),
+                    "-o", "requirements.txt"], check=True, stdout=subprocess.DEVNULL)

@@ -19,7 +19,9 @@ The graph adds no score and no price target.
 
 ## Requirements
 
-- [uv](https://docs.astral.sh/uv/). It fetches Python 3.13 if you do not have it.
+- macOS or Linux, with Python 3.12, 3.13 or 3.14 installed. The plugin starts
+  with `python3`, which may be older as long as one of these is also present.
+  On Debian and Ubuntu, install the matching `python3-venv` package too.
 - Network access. A run fetches from Yahoo Finance, the NSE archives, DuckDuckGo
   (news) and, for US stocks, FINRA and Nasdaq. Claude also uses web search and
   fetch for filings and news. Your configs and databases are not uploaded.
@@ -31,11 +33,14 @@ The graph adds no score and no price target.
 /plugin install stock-tracker@stock-tracker-marketplace
 ```
 
-The first start downloads Python packages, which can take longer than the 30
-seconds Claude Code allows a server by default. If `/mcp` shows `stock-tracker`
-as failed, reconnect it there or restart Claude Code: the download resumes, and
-later starts take a few seconds. To avoid the failure, start Claude Code the first
-time with `MCP_TIMEOUT=120000 claude`.
+The first start creates `~/.stock-tracker/venv-<id>` and installs Python packages
+into it with pip, which can take longer than the 30 seconds Claude Code allows a
+server by default. The install carries on in the background, so if `/mcp` shows
+`stock-tracker` as failed, wait a minute, then reconnect it there or restart Claude Code. Later starts take a few seconds. To
+avoid the failure, start Claude Code the first time with `MCP_TIMEOUT=120000 claude`.
+
+An update that changes the packages makes a new `venv-<id>`; delete the old one to
+free space.
 
 ## Use
 
