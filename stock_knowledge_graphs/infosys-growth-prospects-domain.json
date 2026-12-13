@@ -1,0 +1,518 @@
+{
+  "meta": {
+    "title": "Infosys (INFY) growth prospects graph",
+    "as_of": "2026-12-13",
+    "built_by": "stock-tracker",
+    "sources_note": "Built from the Q2 FY27 results release, the Q2 FY27 earnings call and one news article on the US wage rule. infosys.com could not be read, so the call was read from two published transcripts, neither of them complete, and the release through a page reader's extract. Not read: the annual report (20-F), the fact sheet and the segment tables, so revenue share by vertical, region and client is missing. An edge's mechanism is reasoning, not a sourced fact."
+  },
+  "relation_types": {
+    "raises": {
+      "meaning": "More of the source lifts the target."
+    },
+    "lowers": {
+      "meaning": "More of the source reduces the target."
+    },
+    "determines": {
+      "meaning": "The source sets the target's value."
+    },
+    "gates": {
+      "meaning": "The target depends on the source being met."
+    },
+    "pressures": {
+      "meaning": "The source weighs on the target without a fixed size."
+    }
+  },
+  "nodes": [
+    {
+      "id": "infosys_stock_price",
+      "label": "Infosys (INFY.NS) share price / market cap",
+      "category": "outcome",
+      "signal": "context",
+      "definition": "The outcome: what the market pays for Infosys, its earnings per share times the multiple.",
+      "metric": "Close Rs1,204.0; market cap about Rs4.88 lakh crore.",
+      "source": "Yahoo Finance INFY.NS, settled close of 2026-12-11 as stored by the tracker",
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "infosys_pe_multiple",
+      "label": "Infosys P/E multiple",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "Price paid per rupee of trailing earnings.",
+      "metric": "P/E 15.94.",
+      "source": "Yahoo Finance INFY.NS, settled close of 2026-12-11 as stored by the tracker",
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "eps_growth",
+      "label": "Earnings per share growth",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "Growth in basic EPS. The rupee and dollar figures point different ways: up in rupees, slightly down in dollars.",
+      "metric": "Q2 FY27 basic EPS +8.7% YoY in rupees, -0.3% YoY in dollars.",
+      "source": "Infosys Q2 FY27 results release (PR Newswire): https://www.prnewswire.com/in/news-releases/infosys-differentiated-ai-strategy-and-a-sharp-focus-on-value-unlock-propels-29-sequential-growth-in-ai-revenues-302918095.html",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "cc_revenue_growth",
+      "label": "Constant-currency revenue growth",
+      "category": "growth",
+      "signal": "headwind",
+      "definition": "Revenue growth without currency effects. The CFO said Q2 growth was 'below our expectations', with softer volume and smaller price increases than anticipated.",
+      "metric": "Q2 FY27 $5,145M: +1.5% YoY, +1.2% QoQ. H1 FY27 +1.9% YoY.",
+      "source": "Infosys Q2 FY27 results release (PR Newswire): https://www.prnewswire.com/in/news-releases/infosys-differentiated-ai-strategy-and-a-sharp-focus-on-value-unlock-propels-29-sequential-growth-in-ai-revenues-302918095.html ; Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "fy27_revenue_guidance",
+      "label": "FY27 revenue guidance",
+      "category": "growth",
+      "signal": "headwind",
+      "definition": "Management's full-year constant-currency growth range, cut at the Q2 result. The low end assumes macro gets worse and the high end assumes it improves. Arithmetic, not a company figure: with H1 at +1.9%, the range implies roughly 0% to 2% YoY growth in H2.",
+      "metric": "1%-2%, cut from 1.5%-3%.",
+      "source": "Infosys Q2 FY27 results release (PR Newswire): https://www.prnewswire.com/in/news-releases/infosys-differentiated-ai-strategy-and-a-sharp-focus-on-value-unlock-propels-29-sequential-growth-in-ai-revenues-302918095.html ; Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/ ; prior range: https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "operating_margin",
+      "label": "Operating margin",
+      "category": "profitability",
+      "signal": "context",
+      "definition": "Operating profit as a share of revenue. Guidance was kept while revenue guidance was cut.",
+      "metric": "21.0% in Q2 FY27; FY27 guidance 20%-22%.",
+      "source": "Infosys Q2 FY27 results release (PR Newswire): https://www.prnewswire.com/in/news-releases/infosys-differentiated-ai-strategy-and-a-sharp-focus-on-value-unlock-propels-29-sequential-growth-in-ai-revenues-302918095.html ; Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "ai_revenue",
+      "label": "AI revenue",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "Revenue Infosys classes as AI. In the parts of the call that could be read, management gave the share and growth but no AI margin.",
+      "metric": "10.5% of Q2 revenue, up from 8.2% in Q1; +29% QoQ.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/ ; prior share: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "ai_compression",
+      "label": "AI compression of existing services",
+      "category": "competition",
+      "signal": "headwind",
+      "definition": "The other side of AI: the CEO said AI is 'giving us the growth' and 'also seeing the compression', and tied competitive intensity to it. Clients want AI productivity gains passed on to them. No size was given in the parts of the call that could be read.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "pricing_competition",
+      "label": "Pricing and competitive intensity",
+      "category": "competition",
+      "signal": "headwind",
+      "definition": "The CFO cited pricing pressure from competitive intensity that 'has increased in last couple of quarters', particularly around AI-led productivity commitments, and said it lowered realization in Q2.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "discretionary_spend",
+      "label": "Client discretionary spend",
+      "category": "demand",
+      "signal": "headwind",
+      "definition": "Retail and hi-tech clients are spending less on discretionary work than management expected; the CFO named this as a reason for the guidance cut.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/ ; https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "macro_backdrop",
+      "label": "Macro backdrop for client budgets",
+      "category": "macro",
+      "signal": "context",
+      "definition": "The macro assumption decides which end of the guidance range applies. The CEO said the backdrop is reflected in the guidance.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/ ; https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "offshoring_and_declined_deal",
+      "label": "Offshore shift and the declined European deal",
+      "category": "growth",
+      "signal": "headwind",
+      "definition": "Two items the CFO put together as a full-year drag on growth guidance: lower revenue from work moving offshore, and a large European manufacturing deal Infosys did not pursue because it did not meet its return expectations. Not all of it is new: about 1% from offshoring was already assumed at the start of the year.",
+      "metric": "About 1.8%-2% combined effect on FY27 growth.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/ ; https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "large_deal_tcv",
+      "label": "Large deal wins (TCV)",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "Contract value signed in large deals. It is signed value, not revenue; it becomes revenue as the deals ramp up.",
+      "metric": "$5.2bn across 19 deals in Q2 FY27, 62% net new; second-highest quarter in five years.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/ ; Infosys Q2 FY27 results release (PR Newswire): https://www.prnewswire.com/in/news-releases/infosys-differentiated-ai-strategy-and-a-sharp-focus-on-value-unlock-propels-29-sequential-growth-in-ai-revenues-302918095.html",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "mega_deal_ramp",
+      "label": "$2bn+ financial services mega deal",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "An entirely net new seven-year deal with an unnamed financial services client. Management expects only a minuscule benefit in FY27, with the ramp-up from the later part of Q4.",
+      "metric": "Over $2bn in seven years; expected to add over 1% to FY28 growth.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/ ; https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "financial_services_demand",
+      "label": "Financial services demand",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "Management expects this vertical to grow faster than the company average. The stated exception is mortgage, where it expects a slowdown on rate-hike expectations.",
+      "metric": "Over $3.5bn of large deals signed in the vertical in Q2 FY27.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "energy_utilities_demand",
+      "label": "Energy, utilities, resources and services demand",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "Management describes demand here as stable and expects growth above the company average.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/ ; https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "manufacturing_client_decline",
+      "label": "Manufacturing: lower revenue from a large client",
+      "category": "demand",
+      "signal": "headwind",
+      "definition": "The CFO said manufacturing faces near-term pressure, including lower revenue from one large client.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "communications_demand",
+      "label": "Communications demand",
+      "category": "demand",
+      "signal": "headwind",
+      "definition": "The CFO called the demand environment in this vertical challenging.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "vendor_consolidation_gcc",
+      "label": "Vendor consolidation and GCC work",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "Clients are cutting the number of vendors, which management sees as an opportunity. The CEO also called clients' own India centres (GCCs) 'an incredible growth area'. No revenue figure was found for either.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/ ; https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "compensation_hikes",
+      "label": "Compensation hikes",
+      "category": "cost",
+      "signal": "headwind",
+      "definition": "Pay rises for most employees in two phases. The CFO said they will weigh on H2 margins, together with softer seasonal revenue. The size was not found in the parts of the call that could be read.",
+      "metric": "Effective October 2026 and January 2027.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "project_maximus",
+      "label": "Project Maximus",
+      "category": "cost",
+      "signal": "tailwind",
+      "definition": "Infosys's margin programme. The CFO expects it to offset part of the H2 margin headwinds.",
+      "metric": "+20 bps to Q2 FY27 margin, sequentially.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/ ; https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "acquisitions",
+      "label": "Acquisitions",
+      "category": "growth",
+      "signal": "context",
+      "definition": "Acquired companies added to revenue growth and diluted margin in Q2. Whether FY27 guidance includes further acquired revenue was not clear from the transcript.",
+      "metric": "About 0.4% of sequential growth and -20 bps of margin in Q2 FY27.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/ ; https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "rupee_dollar_rate",
+      "label": "Rupee-dollar rate",
+      "category": "macro",
+      "signal": "tailwind",
+      "definition": "Currency moves change reported rupee revenue and the margin. The CFO listed currency as a Q2 margin tailwind. One transcript words this as rupee 'appreciation', which would normally hurt an exporter's margin, so only the size is used here, not the direction.",
+      "metric": "+40 bps to Q2 FY27 margin, sequentially.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/ ; https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "h1b_wage_rule",
+      "label": "US H-1B prevailing wage rule",
+      "category": "regulation",
+      "signal": "overhang",
+      "definition": "A final US Labor Department rule of 10 December 2026 raises salary benchmarks at all four skill levels. It does not change wage determinations already approved. The article says it could raise the cost of staff at client sites for Indian IT companies; it gives no Infosys-specific cost.",
+      "metric": "Effective 9 February 2027. Estimated average entry-level wage $97,746, from $73,279 (+33.4%).",
+      "source": "https://www.kotakneo.com/news/stocks/infosys-share-price-falls-over-1-5-as-new-us-h-1b-visa-wage-rules-weigh-on-it-stocks/",
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "us_local_hiring",
+      "label": "US local hiring",
+      "category": "cost",
+      "signal": "context",
+      "definition": "The CEO said a majority of US employees are local hires and that he did not see the US visa changes altering retention or hiring costs. This was said before the December wage rule, and no visa-dependent headcount was given.",
+      "source": "Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://alphastreet.com/india/infosys-ltd-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "free_cash_flow",
+      "label": "Free cash flow and net cash",
+      "category": "capital",
+      "signal": "tailwind",
+      "definition": "Cash left after capital spending. It exceeded net profit in Q2 but fell from a year earlier. The CFO described the balance sheet as debt-free.",
+      "metric": "$928M in Q2 FY27, 113.3% of net profit, -15.7% YoY; $4.7bn cash and equivalents.",
+      "source": "Infosys Q2 FY27 results release (PR Newswire): https://www.prnewswire.com/in/news-releases/infosys-differentiated-ai-strategy-and-a-sharp-focus-on-value-unlock-propels-29-sequential-growth-in-ai-revenues-302918095.html ; Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    },
+    {
+      "id": "dividend",
+      "label": "Dividend",
+      "category": "capital",
+      "signal": "tailwind",
+      "definition": "Interim dividend announced with the Q2 result.",
+      "metric": "Rs26 per share, +13% YoY.",
+      "source": "Infosys Q2 FY27 results release (PR Newswire): https://www.prnewswire.com/in/news-releases/infosys-differentiated-ai-strategy-and-a-sharp-focus-on-value-unlock-propels-29-sequential-growth-in-ai-revenues-302918095.html ; Infosys Q2 FY27 earnings call, 23 Oct 2026, transcript: https://www.fool.com/earnings/call-transcripts/2026/10/26/infosys-infy-q2-2027-earnings-call-transcript/",
+      "as_of": "2026-10-23"
+    }
+  ],
+  "edges": [
+    {
+      "from": "eps_growth",
+      "to": "infosys_stock_price",
+      "relation": "determines",
+      "mechanism": "Price is earnings per share times the multiple."
+    },
+    {
+      "from": "infosys_pe_multiple",
+      "to": "infosys_stock_price",
+      "relation": "determines",
+      "mechanism": "Price is earnings per share times the multiple."
+    },
+    {
+      "from": "cc_revenue_growth",
+      "to": "eps_growth",
+      "relation": "raises",
+      "mechanism": "More revenue at a steady margin means more profit per share."
+    },
+    {
+      "from": "operating_margin",
+      "to": "eps_growth",
+      "relation": "raises",
+      "mechanism": "A higher margin keeps more of each rupee of revenue as profit."
+    },
+    {
+      "from": "rupee_dollar_rate",
+      "to": "eps_growth",
+      "relation": "raises",
+      "mechanism": "A weaker rupee turns the same dollar revenue into more rupees."
+    },
+    {
+      "from": "rupee_dollar_rate",
+      "to": "operating_margin",
+      "relation": "raises",
+      "mechanism": "A weaker rupee lifts revenue more than costs, since much of the cost is in rupees."
+    },
+    {
+      "from": "fy27_revenue_guidance",
+      "to": "infosys_pe_multiple",
+      "relation": "pressures",
+      "mechanism": "A lower growth range gives investors less reason to pay a higher multiple."
+    },
+    {
+      "from": "ai_compression",
+      "to": "infosys_pe_multiple",
+      "relation": "pressures",
+      "mechanism": "If AI shrinks existing work faster than it adds new work, long-run growth is worth less."
+    },
+    {
+      "from": "ai_revenue",
+      "to": "infosys_pe_multiple",
+      "relation": "raises",
+      "mechanism": "Evidence that AI adds work supports the long-run growth investors pay for."
+    },
+    {
+      "from": "h1b_wage_rule",
+      "to": "infosys_pe_multiple",
+      "relation": "pressures",
+      "mechanism": "Uncertainty over future US staffing costs is priced before any cost is reported."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "infosys_pe_multiple",
+      "relation": "raises",
+      "mechanism": "Profit that arrives as cash supports the multiple."
+    },
+    {
+      "from": "dividend",
+      "to": "infosys_pe_multiple",
+      "relation": "raises",
+      "mechanism": "A growing payout supports the return when growth is slow."
+    },
+    {
+      "from": "free_cash_flow",
+      "to": "dividend",
+      "relation": "gates",
+      "mechanism": "The payout is paid from cash generated."
+    },
+    {
+      "from": "cc_revenue_growth",
+      "to": "fy27_revenue_guidance",
+      "relation": "determines",
+      "mechanism": "Growth delivered so far sets what the full year can reach."
+    },
+    {
+      "from": "macro_backdrop",
+      "to": "fy27_revenue_guidance",
+      "relation": "gates",
+      "mechanism": "The macro assumption decides which end of the range applies."
+    },
+    {
+      "from": "macro_backdrop",
+      "to": "discretionary_spend",
+      "relation": "determines",
+      "mechanism": "Clients cut optional projects first when the outlook worsens."
+    },
+    {
+      "from": "discretionary_spend",
+      "to": "cc_revenue_growth",
+      "relation": "lowers",
+      "mechanism": "Weak optional spending cuts short-cycle project revenue."
+    },
+    {
+      "from": "offshoring_and_declined_deal",
+      "to": "cc_revenue_growth",
+      "relation": "lowers",
+      "mechanism": "Offshore work bills at lower rates, and a deal not pursued adds no revenue."
+    },
+    {
+      "from": "pricing_competition",
+      "to": "cc_revenue_growth",
+      "relation": "lowers",
+      "mechanism": "Lower prices reduce revenue for the same work."
+    },
+    {
+      "from": "pricing_competition",
+      "to": "operating_margin",
+      "relation": "lowers",
+      "mechanism": "Lower realization with the same cost base cuts margin."
+    },
+    {
+      "from": "ai_compression",
+      "to": "pricing_competition",
+      "relation": "raises",
+      "mechanism": "Vendors compete by promising clients the productivity gain."
+    },
+    {
+      "from": "ai_compression",
+      "to": "cc_revenue_growth",
+      "relation": "lowers",
+      "mechanism": "The same output needs fewer billed hours."
+    },
+    {
+      "from": "ai_revenue",
+      "to": "cc_revenue_growth",
+      "relation": "raises",
+      "mechanism": "New AI work adds to revenue, net of any existing work it replaces."
+    },
+    {
+      "from": "large_deal_tcv",
+      "to": "cc_revenue_growth",
+      "relation": "raises",
+      "mechanism": "Signed contracts turn into revenue as they ramp up."
+    },
+    {
+      "from": "mega_deal_ramp",
+      "to": "cc_revenue_growth",
+      "relation": "raises",
+      "mechanism": "A net new contract adds revenue once the transition is done."
+    },
+    {
+      "from": "mega_deal_ramp",
+      "to": "large_deal_tcv",
+      "relation": "raises",
+      "mechanism": "It is part of the signed total."
+    },
+    {
+      "from": "financial_services_demand",
+      "to": "large_deal_tcv",
+      "relation": "raises",
+      "mechanism": "Demand in the vertical shows up first as signings."
+    },
+    {
+      "from": "financial_services_demand",
+      "to": "cc_revenue_growth",
+      "relation": "raises",
+      "mechanism": "Growth above the company average lifts the average."
+    },
+    {
+      "from": "energy_utilities_demand",
+      "to": "cc_revenue_growth",
+      "relation": "raises",
+      "mechanism": "Growth above the company average lifts the average."
+    },
+    {
+      "from": "manufacturing_client_decline",
+      "to": "cc_revenue_growth",
+      "relation": "lowers",
+      "mechanism": "Less billing to one large client reduces the vertical's revenue."
+    },
+    {
+      "from": "communications_demand",
+      "to": "cc_revenue_growth",
+      "relation": "lowers",
+      "mechanism": "Weak demand in the vertical reduces its revenue."
+    },
+    {
+      "from": "vendor_consolidation_gcc",
+      "to": "large_deal_tcv",
+      "relation": "raises",
+      "mechanism": "Clients moving to fewer vendors sign larger contracts with those they keep."
+    },
+    {
+      "from": "acquisitions",
+      "to": "cc_revenue_growth",
+      "relation": "raises",
+      "mechanism": "Acquired revenue is counted from the date of consolidation."
+    },
+    {
+      "from": "acquisitions",
+      "to": "operating_margin",
+      "relation": "lowers",
+      "mechanism": "Consolidated costs and amortisation can dilute the margin."
+    },
+    {
+      "from": "compensation_hikes",
+      "to": "operating_margin",
+      "relation": "lowers",
+      "mechanism": "Pay is the main cost in IT services."
+    },
+    {
+      "from": "project_maximus",
+      "to": "operating_margin",
+      "relation": "raises",
+      "mechanism": "Cost and pricing discipline lifts the margin."
+    },
+    {
+      "from": "h1b_wage_rule",
+      "to": "operating_margin",
+      "relation": "lowers",
+      "mechanism": "Higher wage floors on new filings raise onsite staffing cost."
+    },
+    {
+      "from": "us_local_hiring",
+      "to": "h1b_wage_rule",
+      "relation": "lowers",
+      "mechanism": "Staff who need no visa are outside the rule."
+    }
+  ]
+}

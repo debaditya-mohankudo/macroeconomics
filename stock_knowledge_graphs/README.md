@@ -8,7 +8,7 @@ Two shapes:
   `hdfc-bank-growth-sentiment-domain.json`, `icici-bank-growth-prospects-domain.json`,
   `apple-growth-prospects-domain.json`, `lululemon-growth-prospects-domain.json`,
   `victorias-secret-growth-prospects-domain.json`, `happiest-minds-value-domain.json`,
-  `tcs-growth-prospects-domain.json`, `deepak-nitrite-growth-prospects-domain.json`,
+  `tcs-growth-prospects-domain.json`, `infosys-growth-prospects-domain.json`, `deepak-nitrite-growth-prospects-domain.json`,
   `anupam-rasayan-growth-prospects-domain.json`, `tata-chemicals-growth-prospects-domain.json`,
   `tata-motors-cv-growth-prospects-domain.json`, `tata-motors-pv-jlr-value-domain.json`,
   `boschltd-growth-prospects-domain.json`, `thangamayil-jewellery-value-domain.json`,
