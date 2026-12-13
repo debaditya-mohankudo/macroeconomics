@@ -80,6 +80,8 @@ DB_PATH             = str(OUTPUT_DIR / ".wyckoff_cache.db")  # SQLite cache for 
 CACHE_MAX_AGE_DAYS  = 1.0   # re-download a cache entry older than this. Callers with
                             # different tolerances (an unattended daily run vs. an
                             # offline session) pass their own via fetch_data.
+CACHE_VERSION       = 1     # bump when the meaning of cached rows changes; 1 = prices as
+                            # traded (split-adjusted only), 0 was dividend-adjusted
 BC_VOL_THRESH       = 2.0   # BC volume ≥ 2× average
 SOW_VOL_THRESH      = 1.5   # SOW volume ≥ 1.5× average
 UPTREND_WINDOW      = 80    # bars to assess the prior uptrend for distribution
@@ -92,7 +94,7 @@ UTAD_MAX_VOL_RATIO  = 2.0   # a UTAD is a failed breakout — genuine demand on 
 # SQLITE CACHE HELPERS
 # ══════════════════════════════════════════════════════════════
 def _init_db() -> None:
-    """Create the OHLCV cache table if it does not already exist."""
+    """Create the OHLCV cache table, and empty one written under an older CACHE_VERSION."""
     con = sqlite3.connect(DB_PATH)
     con.execute("""
         CREATE TABLE IF NOT EXISTS ohlcv_cache (
@@ -104,6 +106,9 @@ def _init_db() -> None:
             PRIMARY KEY (ticker, period, date)
         )
     """)
+    if con.execute("PRAGMA user_version").fetchone()[0] < CACHE_VERSION:
+        con.execute("DELETE FROM ohlcv_cache")
+        con.execute(f"PRAGMA user_version = {CACHE_VERSION}")
     con.commit()
     con.close()
 
@@ -180,6 +185,11 @@ def fetch_data(ticker: str, period: str = "2y", refresh: bool = False,
     Pass None to accept the cache at any age (useful offline); pass refresh=True to
     bypass it entirely.
 
+    Prices are as traded: adjusted for splits, not dividends. Levels from this
+    history are compared with the actual close, and dividend adjustment lowers every
+    bar before an ex-date (INFY 2026-12: AR high Rs1,223.78 vs Rs1,278.90 traded), so
+    price looked to be above resistance it had never reached.
+
     Raises WyckoffDataError rather than exiting, so batch and library callers can
     skip one bad ticker instead of losing the whole run.
     """
@@ -194,7 +204,7 @@ def fetch_data(ticker: str, period: str = "2y", refresh: bool = False,
             print(f"  ⚠ Cache is {age_days:.1f}d old "
                   f"(limit {max_age_days:.1f}d) — re-downloading")
     try:
-        raw = yf.download(ticker, period=period, auto_adjust=True, progress=False)
+        raw = yf.download(ticker, period=period, auto_adjust=False, progress=False)
     except Exception as exc:
         raise WyckoffDataError(f"yfinance download failed for '{ticker}': {exc}") from exc
 

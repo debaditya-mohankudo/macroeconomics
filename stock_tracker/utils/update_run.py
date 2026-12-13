@@ -228,7 +228,7 @@ def fetch_live_quote(ticker: str) -> dict:
     swing detection", so it gets its own small, cheap fetch instead of
     sharing a freshness policy with the much larger cached fetch.
     """
-    hist = yf.Ticker(ticker).history(period="5d")
+    hist = yf.Ticker(ticker).history(period="5d", auto_adjust=False)
     if hist.empty:
         raise ValueError(f"No live quote data for '{ticker}'")
     last = hist.iloc[-1]

@@ -4,9 +4,9 @@
 -- one shared DB across all of them, keyed by ticker.
 
 -- interval is part of the key (not just ticker/date) so daily vs weekly
--- bars for the same ticker never collide -- also lets fetch_weekly_ohlc
--- find the last cached bar for a given ticker+interval and only download
--- the incremental delta since then, instead of re-fetching the whole period.
+-- bars for the same ticker never collide. Holds the bars behind the latest
+-- analysis: each run replaces them and never reads them back. Prices are as
+-- traded (split-adjusted, not dividend-adjusted).
 CREATE TABLE IF NOT EXISTS index_price_history (
     ticker TEXT,
     interval TEXT,

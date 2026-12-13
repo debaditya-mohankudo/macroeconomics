@@ -7,62 +7,20 @@ Usage:
     python seed_cache.py TCS.NS --period 2y       # custom period
 """
 
-import sys
 import argparse
 import sqlite3
-from datetime import datetime
 
-import pandas as pd
-import yfinance as yf
-
-DB_PATH = ".wyckoff_cache.db"
+import wyckoff_accumulation_analyzer as W
 
 
-def init_db(con: sqlite3.Connection) -> None:
-    con.execute("""
-        CREATE TABLE IF NOT EXISTS ohlcv_cache (
-            ticker     TEXT NOT NULL,
-            period     TEXT NOT NULL,
-            date       TEXT NOT NULL,
-            open       REAL, high REAL, low REAL, close REAL, volume REAL,
-            fetched_at TEXT NOT NULL,
-            PRIMARY KEY (ticker, period, date)
-        )
-    """)
-    con.commit()
-
-
-def download_and_save(ticker: str, period: str, con: sqlite3.Connection) -> int:
+def download_and_save(ticker: str, period: str) -> int:
     print(f"\n  Downloading {ticker}  [{period}] ...", flush=True)
     try:
-        raw = yf.download(ticker, period=period, auto_adjust=True, progress=False)
-    except Exception as e:
+        df = W.fetch_data(ticker, period, refresh=True)
+    except W.WyckoffDataError as e:
         print(f"  [ERROR] {e}")
         return 0
-
-    if raw.empty:
-        print(f"  [WARN] No data returned for {ticker}. Check ticker suffix (.NS / .BO).")
-        return 0
-
-    if isinstance(raw.columns, pd.MultiIndex):
-        raw.columns = raw.columns.get_level_values(0)
-
-    df = raw[["Open", "High", "Low", "Close", "Volume"]].dropna()
-    df.index = pd.to_datetime(df.index)
-    df.sort_index(inplace=True)
-
-    now = datetime.now().isoformat()
-    con.executemany(
-        "INSERT OR REPLACE INTO ohlcv_cache VALUES (?,?,?,?,?,?,?,?,?)",
-        [
-            (ticker, period, str(idx.date()),
-             float(r["Open"]), float(r["High"]),
-             float(r["Low"]),  float(r["Close"]), float(r["Volume"]), now)
-            for idx, r in df.iterrows()
-        ],
-    )
-    con.commit()
-    print(f"  ✔ {len(df)} bars  ({df.index[0].date()} → {df.index[-1].date()})  saved to {DB_PATH}")
+    print(f"  ✔ {len(df)} bars  ({df.index[0].date()} → {df.index[-1].date()})  saved to {W.DB_PATH}")
     return len(df)
 
 
@@ -74,19 +32,18 @@ def main():
                         help="yfinance period: 1y, 2y, 3y, 5y  [default: 3y]")
     args = parser.parse_args()
 
-    con = sqlite3.connect(DB_PATH)
-    init_db(con)
-
     total = 0
     for ticker in args.tickers:
-        total += download_and_save(ticker.upper(), args.period, con)
+        total += download_and_save(ticker.upper(), args.period)
 
     # Summary
+    W._init_db()
+    con = sqlite3.connect(W.DB_PATH)
     rows = con.execute("SELECT ticker, period, COUNT(*) FROM ohlcv_cache GROUP BY ticker, period").fetchall()
     con.close()
 
     print(f"\n{'='*50}")
-    print(f"  Cache summary  ({DB_PATH})")
+    print(f"  Cache summary  ({W.DB_PATH})")
     print(f"{'='*50}")
     for t, p, c in rows:
         print(f"  {t:<20} {p:<6} {c:>4} bars")

@@ -174,3 +174,33 @@ def test_save_leaves_other_ticker_and_period_alone(tmp_db, sample):
     assert len(W._load_cache("A.NS", "1y")[0]) == 2
     assert len(W._load_cache("A.NS", "2y")[0]) == 5
     assert len(W._load_cache("B.NS", "1y")[0]) == 5
+
+
+# ══════════════════════════════════════════════════════════════
+# price basis
+# ══════════════════════════════════════════════════════════════
+def test_history_is_prices_as_traded(tmp_db, sample, monkeypatch):
+    """Levels are compared with the actual close, so dividends must not shift them."""
+    asked = []
+
+    def fake(ticker, **kw):
+        asked.append(kw.get("auto_adjust"))
+        return sample.assign(**{"Adj Close": 1.4})
+
+    monkeypatch.setattr(W.yf, "download", fake)
+    df = W.fetch_data("TEST.NS", "1y")
+    assert asked == [False]
+    assert df["Close"].tolist() == [1.5] * 5
+
+
+def test_cache_from_an_older_version_is_dropped_once(tmp_db, sample):
+    import sqlite3
+    W._save_cache("TEST.NS", "1y", sample)
+    con = sqlite3.connect(tmp_db)
+    con.execute("PRAGMA user_version = 0")  # every cache before CACHE_VERSION existed
+    con.commit()
+    con.close()
+
+    assert W._load_cache("TEST.NS", "1y") is None
+    W._save_cache("TEST.NS", "1y", sample)
+    assert W._load_cache("TEST.NS", "1y") is not None

@@ -18,7 +18,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import mplfinance as mpf
-import pandas as pd
 import plotext as plt
 import yfinance as yf
 
@@ -37,51 +36,22 @@ def init_chart_db(db_path: str = DEFAULT_DB_PATH) -> sqlite3.Connection:
     return db
 
 
-def _download_ohlc(ticker: str, interval: str, period: str | None = None, start: str | None = None):
-    df = yf.download(ticker, period=period, start=start, interval=interval, progress=False)
+def fetch_weekly_ohlc(ticker: str, period: str = "3y", interval: str = "1wk"):
+    """Download the whole period on every call.
+
+    Prices are as traded (adjusted for splits, not dividends), so levels compare
+    directly with the current close. Saved bars are not reused: a later split
+    changes the basis of every earlier bar, and topping up an old save leaves a gap.
+    """
+    df = yf.download(ticker, period=period, interval=interval, auto_adjust=False, progress=False)
     if df.empty:
-        return df
+        raise ValueError(f"No price data returned for {ticker}")
     df.columns = [c[0] if isinstance(c, tuple) else c for c in df.columns]
     df = df.reset_index()
     date_col = "Date" if "Date" in df.columns else "Datetime"
     df = df.rename(columns={date_col: "Date"})
     df["Date"] = df["Date"].dt.tz_localize(None) if df["Date"].dt.tz is not None else df["Date"]
     return df[["Date", "Open", "High", "Low", "Close", "Volume"]]
-
-
-# yfinance period strings, nearest-covering, keyed to how far back an
-# incremental top-up needs to reach -- a handful of bars past the last
-# cached date is always well inside "1mo" for weekly/monthly bars.
-_INCREMENTAL_PERIOD = {"1d": "5d", "1wk": "1mo", "1mo": "3mo"}
-
-
-def fetch_weekly_ohlc(ticker: str, period: str = "3y", interval: str = "1wk",
-                       db_path: str = DEFAULT_DB_PATH):
-    cached_df = None
-    expanded_db_path = os.path.expanduser(db_path)
-    if os.path.exists(expanded_db_path):
-        conn = sqlite3.connect(expanded_db_path)
-        try:
-            cached_df = pd.read_sql_query(
-                "SELECT date as Date, open as Open, high as High, low as Low, close as Close, volume as Volume "
-                "FROM index_price_history WHERE ticker = ? AND interval = ? ORDER BY date",
-                conn, params=(ticker, interval),
-            )
-        except (sqlite3.OperationalError, pd.errors.DatabaseError):
-            cached_df = None
-        conn.close()
-
-    if cached_df is not None and not cached_df.empty:
-        cached_df["Date"] = pd.to_datetime(cached_df["Date"])
-        top_up_period = _INCREMENTAL_PERIOD.get(interval, "1mo")
-        new_df = _download_ohlc(ticker, interval, period=top_up_period)
-        df = pd.concat([cached_df, new_df], ignore_index=True) if not new_df.empty else cached_df
-        return df.drop_duplicates(subset="Date", keep="last").sort_values("Date").reset_index(drop=True)
-
-    df = _download_ohlc(ticker, interval, period=period)
-    if df.empty:
-        raise ValueError(f"No price data returned for {ticker}")
-    return df
 
 
 def detect_swing_points(df, window: int = 3):
@@ -273,6 +243,7 @@ def persist_analysis(db, ticker: str, df, levels, current_price: float, period: 
         (ticker, interval, row["Date"].strftime("%Y-%m-%d"), row["Open"], row["High"], row["Low"], row["Close"], int(row["Volume"]))
         for _, row in df.iterrows()
     ]
+    db.execute("DELETE FROM index_price_history WHERE ticker = ? AND interval = ?", (ticker, interval))
     db.executemany(
         "INSERT OR REPLACE INTO index_price_history (ticker, interval, date, open, high, low, close, volume) "
         "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
@@ -303,7 +274,7 @@ def analyze_sr_chart(ticker: str, period: str = "3y", interval: str = "1wk",
     """Compute levels/phase/narrative and persist, without rendering or
     saving an image -- for callers (e.g. the TUI) that draw the chart
     themselves via draw_sr_chart onto their own plt-like target."""
-    df = fetch_weekly_ohlc(ticker, period, interval, db_path=db_path)
+    df = fetch_weekly_ohlc(ticker, period, interval)
     levels, current_price = build_levels(df)
     phase = classify_phase(df, current_price)
     narrative_md = build_narrative(ticker, df, levels, current_price, phase)
@@ -327,7 +298,7 @@ def analyze_sr_chart(ticker: str, period: str = "3y", interval: str = "1wk",
 
 def plot_sr_chart(ticker: str, period: str = "3y", interval: str = "1wk",
                    save_image: bool = True, db_path: str = DEFAULT_DB_PATH) -> dict:
-    df = fetch_weekly_ohlc(ticker, period, interval, db_path=db_path)
+    df = fetch_weekly_ohlc(ticker, period, interval)
     levels, current_price = build_levels(df)
     phase = classify_phase(df, current_price)
 

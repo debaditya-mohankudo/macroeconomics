@@ -97,7 +97,7 @@ The HTML report includes:
 
 ## Caching
 
-OHLCV data is cached locally in `.wyckoff_cache.db` (SQLite). Re-running the same ticker + period loads instantly without hitting yfinance.
+OHLCV data is cached locally in `.wyckoff_cache.db` (SQLite). Re-running the same ticker + period loads instantly without hitting yfinance. Prices are as traded (split-adjusted, not dividend-adjusted), so levels compare directly with the live close.
 
 ```bash
 # Inspect what is cached
