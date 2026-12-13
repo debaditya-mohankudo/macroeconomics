@@ -29,7 +29,9 @@ from datetime import date, timedelta
 
 import yfinance as yf
 
-DEFAULT_COMMODITY_DB = "~/project-companion/data/commodity_prices.db"
+from stock_tracker.utils import home
+
+DEFAULT_COMMODITY_DB = home.data_path("commodity_prices.db")
 DEFAULT_TICKERS = ("SI=F", "GC=F")
 _OVERLAP_DAYS = 5
 

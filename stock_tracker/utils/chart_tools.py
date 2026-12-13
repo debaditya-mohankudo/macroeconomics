@@ -22,8 +22,10 @@ import pandas as pd
 import plotext as plt
 import yfinance as yf
 
+from stock_tracker.utils import home
+
 SCHEMA_PATH = Path(__file__).resolve().parent.parent.parent / "schema" / "chart_analysis_schema.sql"
-DEFAULT_DB_PATH = "~/project-companion/data/chart_analysis.db"
+DEFAULT_DB_PATH = home.data_path("chart_analysis.db")
 
 
 def init_chart_db(db_path: str = DEFAULT_DB_PATH) -> sqlite3.Connection:
@@ -332,7 +334,7 @@ def plot_sr_chart(ticker: str, period: str = "3y", interval: str = "1wk",
     image_path = None
     if save_image:
         safe_ticker = ticker.replace("^", "").replace("/", "_")
-        image_path = os.path.expanduser(f"~/project-companion/data/charts/{safe_ticker}_sr_chart.png")
+        image_path = os.path.expanduser(home.data_path(f"charts/{safe_ticker}_sr_chart.png"))
         os.makedirs(os.path.dirname(image_path), exist_ok=True)
 
     render_terminal_chart(df, levels, ticker, image_path)

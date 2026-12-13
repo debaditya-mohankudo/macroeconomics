@@ -646,6 +646,26 @@
       "name": "skill-read-cost-scan",
       "related": []
     },
+    "tracker-home-directory": {
+      "confidence": 0.8,
+      "contracts": [
+        "When set, db_init.load_config maps a config's db_path to <home>/data/<file name>, so take db_path from load_config, not from the config file",
+        "Importing home.py with the variable set creates configs/, data/, backup/ and copies example.json into an empty configs/"
+      ],
+      "created_at": "2026-12-13T06:41:59.374459+00:00",
+      "description": "STOCK_TRACKER_HOME moves configs, DBs, charts, wyckoff cache/reports and the watch_next backup under one directory; unset, the repo's original locations apply.",
+      "evidence": [],
+      "invariants": [
+        "A new default path for tracker state goes through home.data_path and into tests/test_home.py",
+        "Paths are resolved at import time; set the variable before the process starts",
+        "wyckoff_accumulation_analyzer reads the variable itself because it also runs standalone",
+        "An explicit WATCH_NEXT_DB overrides the home location"
+      ],
+      "last_validated": "2026-12-13T06:41:59.374486+00:00",
+      "module": "stock_tracker/utils/home.py",
+      "name": "tracker-home-directory",
+      "related": []
+    },
     "trading-calendar-expiry-day-check": {
       "confidence": 0.75,
       "contracts": [
@@ -837,6 +857,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-04T22:11:30.328998+00:00"
+    "updated_at": "2026-12-13T06:41:59.374541+00:00"
   }
 }

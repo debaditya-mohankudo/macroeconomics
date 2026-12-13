@@ -40,8 +40,10 @@ from pathlib import Path
 if not __package__:  # run by file path: the package is not installed, so add the repo root
     sys.path.append(str(Path(__file__).resolve().parents[2]))
 
-DEFAULT_DB = Path.home() / "project-companion" / "data" / "graph_metrics.db"
-FII_DII_DB = Path.home() / "project-companion" / "data" / "fii_dii.db"
+from stock_tracker.utils import home
+
+DEFAULT_DB = Path(home.data_path("graph_metrics.db")).expanduser()
+FII_DII_DB = Path(home.data_path("fii_dii.db")).expanduser()
 
 INDIA_OPEN = "ontology/india-market-open-signal-domain.json"
 AI_CAPEX = "ontology/ai-capex-cycle-domain.json"

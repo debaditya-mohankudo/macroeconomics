@@ -70,7 +70,9 @@ from datetime import date, datetime, timedelta, timezone
 import pandas as pd
 import requests
 
-DEFAULT_FII_DII_DB = "~/project-companion/data/fii_dii.db"
+from stock_tracker.utils import home
+
+DEFAULT_FII_DII_DB = home.data_path("fii_dii.db")
 
 _API = "https://www.nseindia.in/api/fiidiiTradeReact"
 _HOME = "https://www.nseindia.in/"

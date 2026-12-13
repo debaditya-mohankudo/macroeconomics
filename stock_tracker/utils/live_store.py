@@ -28,9 +28,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from stock_tracker.utils import home
 from stock_tracker.utils import watch_next_store as wns
 
-CONFIG_DIR = wns.REPO_ROOT / "stock_tracker" / "configs"
+CONFIG_DIR = home.config_dir()
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS live (
@@ -106,7 +107,8 @@ def put(slug: str | Path, body: dict, *, backup: bool = True) -> int:
 def history(slug: str | Path, n: int = 5) -> list[dict]:
     """Newest-first list of {id, as_of, recorded_at, body}; raises if the slug has no row."""
     name = slug_of(slug)
-    con = _connect()
+    # A new home has no DB and no backup to restore; that is just "no row yet".
+    con = _connect(create=home.home() is not None)
     rows = con.execute(
         "SELECT id, as_of, recorded_at, body FROM live WHERE slug=? ORDER BY id DESC LIMIT ?",
         (name, n)).fetchall()

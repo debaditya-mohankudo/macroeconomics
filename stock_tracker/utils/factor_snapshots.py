@@ -14,7 +14,9 @@ import sqlite3
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-DEFAULT_DB = "~/project-companion/data/factor_snapshots.db"
+from stock_tracker.utils import home
+
+DEFAULT_DB = home.data_path("factor_snapshots.db")
 SCHEMA_PATH = Path(__file__).resolve().parent.parent.parent / "schema" / "factor_snapshots_schema.sql"
 HORIZONS = (1, 5, 20)
 

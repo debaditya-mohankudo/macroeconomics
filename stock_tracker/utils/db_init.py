@@ -18,7 +18,9 @@ import sqlite3
 import sys
 from pathlib import Path
 
-CONFIG_DIR = Path(__file__).resolve().parent.parent / "configs"
+from stock_tracker.utils import home
+
+CONFIG_DIR = home.config_dir()
 SCHEMA_PATH = Path(__file__).resolve().parent.parent.parent / "schema" / "schema.sql"
 
 
@@ -27,7 +29,10 @@ def load_config(slug: str) -> dict:
     if not cfg_path.exists():
         raise FileNotFoundError(f"No config at {cfg_path}")
     with open(cfg_path) as f:
-        return json.load(f)
+        cfg = json.load(f)
+    if cfg.get("db_path"):
+        cfg["db_path"] = home.db_path_for(cfg["db_path"])
+    return cfg
 
 
 def init_db(db_path: str) -> sqlite3.Connection:

@@ -12,7 +12,9 @@ import os
 import sqlite3
 from pathlib import Path
 
-DEFAULT_TOOL_LOG_DB = "~/project-companion/data/mcp_tool_log.db"
+from stock_tracker.utils import home
+
+DEFAULT_TOOL_LOG_DB = home.data_path("mcp_tool_log.db")
 TOOL_LOG_SCHEMA_PATH = Path(__file__).resolve().parent.parent.parent / "schema" / "mcp_tool_log_schema.sql"
 
 

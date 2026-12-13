@@ -35,10 +35,13 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from stock_tracker.utils import home
+
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 GRAPH_DIRS = [REPO_ROOT / "ontology", REPO_ROOT / "stock_knowledge_graphs"]
-DEFAULT_DB = Path.home() / "project-companion" / "data" / "watch_next.db"
-BACKUP_DIR = Path.home() / "Library" / "Mobile Documents" / "com~apple~CloudDocs" / "Databases"
+DEFAULT_DB = Path(home.data_path("watch_next.db")).expanduser()
+BACKUP_DIR = (home.home() / "backup" if home.home()
+              else Path.home() / "Library" / "Mobile Documents" / "com~apple~CloudDocs" / "Databases")
 BACKUP_NAME = "watch_next_backup.sqlite"
 
 SCHEMA = """

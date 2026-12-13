@@ -7,10 +7,11 @@ cd "$(dirname "$0")/.." || exit 0
 . scripts/preflight_lib.sh
 
 read -r SLUG _ <<<"$1"
-CFG="stock_tracker/configs/$SLUG.json"
+CFG_DIR=$(uv run --quiet python -m stock_tracker.utils.home) || CFG_DIR=stock_tracker/configs
+CFG="$CFG_DIR/$SLUG.json"
 if ! [[ "$SLUG" =~ ^[A-Za-z0-9_-]+$ && -f "$CFG" ]]; then
   echo "Pre-flight skipped: no config for slug '$SLUG'. Pick one of:"
-  ls stock_tracker/configs | sed 's/\.json$//' | tr '\n' ' '
+  ls "$CFG_DIR" | sed 's/\.json$//' | tr '\n' ' '
   echo; echo "Then run: scripts/stock_preflight.sh <slug>"
   exit 0
 fi

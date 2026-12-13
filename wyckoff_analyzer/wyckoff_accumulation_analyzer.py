@@ -23,6 +23,7 @@ Wyckoff Phases Detected:
 Reference: Wyckoff (1930), StockCharts ChartSchool, Wyckoff Analytics
 """
 
+import os
 import sys
 import argparse
 import warnings
@@ -42,6 +43,11 @@ import sqlite3
 # .wyckoff_cache.db and wyckoff_*.html files landed in task-framework and
 # stock-tracker-mcp itself depending on invocation cwd).
 SCRIPT_DIR = Path(__file__).resolve().parent
+# This script also runs on its own, so it reads the variable itself rather than
+# importing stock_tracker.utils.home.
+_HOME = os.environ.get("STOCK_TRACKER_HOME")
+OUTPUT_DIR = Path(_HOME).expanduser().resolve() / "data" if _HOME else SCRIPT_DIR
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 warnings.filterwarnings("ignore")
 
@@ -70,7 +76,7 @@ DOWNTREND_SLOPE_MIN_DECLINE = 8  # %, slope<0 alone still needs at least this mu
                              # slope over a noisy sideways window shouldn't award the
                              # downtrend point on its own (see detect_prior_downtrend)
 ST_MAX_VOL_RATIO    = 1.0   # ST volume must be ≤ SC volume
-DB_PATH             = str(SCRIPT_DIR / ".wyckoff_cache.db")  # SQLite cache for offline runs
+DB_PATH             = str(OUTPUT_DIR / ".wyckoff_cache.db")  # SQLite cache for offline runs
 CACHE_MAX_AGE_DAYS  = 1.0   # re-download a cache entry older than this. Callers with
                             # different tolerances (an unattended daily run vs. an
                             # offline session) pass their own via fetch_data.
@@ -1953,7 +1959,7 @@ def analyze(ticker: str, period: str = "2y",
 
     if output is None:
         safe = ticker.replace(".", "_").replace("/", "_")
-        output = str(SCRIPT_DIR / f"wyckoff_{safe}_"
+        output = str(OUTPUT_DIR / f"wyckoff_{safe}_"
                      f"{datetime.now():%Y%m%d_%H%M}.html")
 
     with open(output, "w", encoding="utf-8") as fh:

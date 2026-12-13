@@ -67,6 +67,10 @@ Checked on a fresh clone with no `mac` command and an empty home folder:
 `scripts/gold_silver_correlation.py` also runs without `mac`; it needs network access to Yahoo
 Finance. The skills themselves were not tested without cli-graph.
 
+Set `STOCK_TRACKER_HOME` to keep configs, databases, charts and backups under one
+directory instead (`configs/`, `data/`, `backup/`); a new one is seeded with
+`example.json`. See `stock_tracker/utils/home.py`.
+
 ## Stock tracker
 
 Each company has one config in `stock_tracker/configs/<slug>.json`; start from `example.json`.
