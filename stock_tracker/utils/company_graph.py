@@ -4,14 +4,14 @@
     python -m stock_tracker.utils.company_graph check <file>
     python -m stock_tracker.utils.company_graph brief <file>
 
-A graph built during a run (meta.built_by) is held to sourcing: every node whose
-definition or metric states a number carries `source` and `as_of`.
+A graph built during a run (meta.built_by) is held to sourcing: every node carries
+`source` and `as_of`. No node is exempt, because a check cannot tell a plain
+definition from a claim written without a number.
 """
 
 from __future__ import annotations
 
 import json
-import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -21,7 +21,6 @@ from stock_tracker.utils import watch_next_store as wns
 
 ROOT = Path(__file__).resolve().parents[2]
 MIN_DRIVERS = 5
-MIN_SOURCED = 3
 STALE_DAYS = 100  # a quarter and a filing lag
 TEXT_CHARS = 160
 
@@ -73,11 +72,9 @@ def check(graph: dict) -> list[str]:
         errors.append(f"fewer than {MIN_DRIVERS} nodes lead to the outcome")
     if meta.get("built_by"):
         for n in nodes:
-            states_number = n.get("metric") or re.search(r"\d", n["definition"])
-            if states_number and not (n.get("source") and n.get("as_of")):
-                errors.append(f"node {n['id']!r} states a number without `source` and `as_of`")
-        if sum(bool(n.get("source") and n.get("as_of")) for n in nodes) < MIN_SOURCED:
-            errors.append(f"fewer than {MIN_SOURCED} nodes carry `source` and `as_of`")
+            missing = [k for k in ("source", "as_of") if not str(n.get(k) or "").strip()]
+            if missing:
+                errors.append(f"node {n['id']!r} lacks {', '.join(missing)}: source it or leave it out")
     return errors
 
 

@@ -85,12 +85,15 @@ the shape, but take no figure or claim from it.
 - Sources are the company's own filings, results, presentations and calls, and
   exchange announcements, read in this session. Never write a figure from memory.
 - `meta`: `title`, `as_of` (today), `built_by: "stock-tracker"`.
-- `nodes`: `id`, `label`, `category`, `definition`; optional `signal`
-  (`growth_driver`, `tailwind`, `headwind`, `overhang`, `context`). Every node
-  that states a number also has `metric`, `source` (URL or filing) and `as_of`.
+- `nodes`: `id`, `label`, `category`, `definition`, `source` (URL or filing) and
+  `as_of`; `metric` when it states a number; optional `signal` (`growth_driver`,
+  `tailwind`, `headwind`, `overhang`, `context`). `check` refuses a node without
+  a source, numbers or not: "management sees no material impact" needs one too.
+  The source must be a page or filing read this session that supports what the
+  node says. For the price and the multiple, that is the quote or results used.
 - Exactly the share price or market cap has `category: "outcome"`.
 - `edges`: `from`, `to`, `relation` (`raises`, `lowers`, `determines`, `gates`,
-  `pressures`), `mechanism`.
+  `pressures`), `mechanism` (how the link works; facts belong in a sourced node).
 - Cover what this company's earnings and multiple depend on, including what
   would break the thesis. Leave out what you could not source.
 - Run `check` and fix what it reports. Do not set the config to a graph that

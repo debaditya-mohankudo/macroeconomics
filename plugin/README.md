@@ -11,7 +11,7 @@ diagnostic only and is not investment advice.
 
 32 dated company graphs ship in `stock_knowledge_graphs/`. For any other
 company the first run builds one from its filings and results, with a source and
-date on each figure, under `~/.stock-tracker/knowledge_graphs/`. A built graph
+date on every node, under `~/.stock-tracker/knowledge_graphs/`. A built graph
 is written by Claude and nobody has reviewed it, so read it before relying on
 it. The check verifies that sources are recorded, not that they are correct.
 Shipped graphs are snapshots: a run prints their age and re-checks old figures.

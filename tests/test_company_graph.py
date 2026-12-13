@@ -1,4 +1,4 @@
-"""Every shipped graph passes the check, and a built graph must source its numbers."""
+"""Every shipped graph passes the check, and a built graph must source every node."""
 
 import json
 from datetime import date
@@ -22,7 +22,7 @@ def test_shipped_graph_passes(path):
 def built():
     fact = {"category": "earnings", "definition": "A driver", "source": "Q2 filing", "as_of": "2026-09-30"}
     nodes = [{"id": f"d{i}", "label": "d", **fact} for i in range(5)]
-    nodes.append({"id": "price", "label": "Price", "category": "outcome", "definition": "Share price"})
+    nodes.append({**fact, "id": "price", "label": "Price", "category": "outcome", "definition": "Share price"})
     return {"meta": {"title": "Test Co", "as_of": "2026-10-01", "built_by": "stock-tracker"},
             "nodes": nodes, "edges": [{"from": f"d{i}", "to": "price", "relation": "raises"} for i in range(5)]}
 
@@ -31,10 +31,20 @@ def test_built_graph_with_sources_passes():
     assert check(built()) == []
 
 
-def test_built_graph_refuses_an_unsourced_number():
+@pytest.mark.parametrize("definition", ["Margin 24%", "Management reports no material impact so far."])
+def test_built_graph_refuses_an_unsourced_claim(definition):
     graph = built()
-    graph["nodes"][0] = {"id": "d0", "label": "d", "category": "earnings", "definition": "Margin 24%"}
-    assert check(graph) == ["node 'd0' states a number without `source` and `as_of`"]
+    graph["nodes"][0] = {"id": "d0", "label": "d", "category": "risk", "definition": definition}
+    assert check(graph) == ["node 'd0' lacks source, as_of: source it or leave it out"]
+    del graph["meta"]["built_by"]  # a shipped graph is not held to this
+    assert check(graph) == []
+
+
+@pytest.mark.parametrize("node, key", [(0, "source"), (0, "as_of"), (-1, "source")])
+def test_built_graph_refuses_a_blank_or_missing_field_on_any_node(node, key):
+    graph = built()
+    graph["nodes"][node][key] = " "
+    assert f"lacks {key}:" in check(graph)[0]
 
 
 def test_dangling_edge_and_thin_graph_are_refused():
