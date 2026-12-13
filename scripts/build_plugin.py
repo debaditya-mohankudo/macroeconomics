@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "plugin"
 NAME = "stock-tracker"
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 PYTHON = "3.13"  # must have prebuilt numpy/pandas/matplotlib: a source build outlasts Claude Code's 30s MCP start limit
 DESCRIPTION = ("Thesis monitor for NSE/BSE and US stocks that judges each one through its own company knowledge "
                "graph, beside its Wyckoff price structure. Logged to local SQLite. Diagnostic only.")

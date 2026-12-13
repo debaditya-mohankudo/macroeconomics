@@ -171,7 +171,7 @@ def get_support_resistance(ticker: str, period: str = "1y") -> dict:
             "support": {
                 "price": round(sc["price_low"], 2) if sc else None,
                 "date": sc["date"].isoformat() if sc else None,
-                "volume_multiple": round(sc["volume_multiple"], 1) if sc else None,
+                "volume_multiple": round(sc["vol_ratio"], 1) if sc else None,
                 "type": "Selling Climax"
             },
             "resistance": {
