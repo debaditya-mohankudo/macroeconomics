@@ -131,6 +131,22 @@ def overlay(texts: dict[str, str]) -> None:
                 texts[rel] = re.sub(pattern, new, texts[rel])
 
 
+def export_requirements(out: Path) -> None:
+    """Lock the plugin's dependencies and write the hashed list run.py installs.
+
+    uv writes both files itself, after the leak check on `texts`, so they are
+    checked here. The output and home folders are looked for by name: OUT need
+    not be under /Users.
+    """
+    subprocess.run(["uv", "lock", "--quiet", "--directory", str(out)], check=True)
+    subprocess.run(["uv", "export", "--quiet", "--frozen", "--no-emit-project", "--no-header", "--directory", str(out),
+                    "-o", "requirements.txt"], check=True, stdout=subprocess.DEVNULL)
+    for name in ("uv.lock", "requirements.txt"):
+        text = (out / name).read_text()
+        if PERSONAL.search(text) or str(out) in text or str(Path.home()) in text:
+            sys.exit(f"{name} carries a local path")
+
+
 def build(out: Path) -> None:
     files, external = closure()
     texts = {rel: path.read_text() for rel, path in {**files, **VERBATIM}.items()}
@@ -176,12 +192,10 @@ def build(out: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
     (out / "scripts/preflight.sh").chmod(0o755)
+    export_requirements(out)
     print(f"{len(texts)} files -> {out}\ndependencies: {', '.join(deps)}")
 
 
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "stock-tracker-plugin").resolve()
     build(out)
-    subprocess.run(["uv", "lock", "--quiet", "--directory", str(out)], check=True)
-    subprocess.run(["uv", "export", "--quiet", "--frozen", "--no-emit-project", "--no-header", "--directory", str(out),
-                    "-o", "requirements.txt"], check=True, stdout=subprocess.DEVNULL)
