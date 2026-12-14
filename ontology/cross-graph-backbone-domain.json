@@ -630,24 +630,24 @@
       "label": "Financial system and monetary conditions",
       "category": "external_plug",
       "proxy": "system liquidity, credit growth, bank soundness, currency stability, payment-system reliability, taken together",
-      "definition": "External plug (rbi-functions-domain.json). Financial system and monetary conditions.",
-      "external_plug": "rbi-functions-domain.json"
+      "definition": "External plug (india-macro-domain.json). Financial system and monetary conditions.",
+      "external_plug": "india-macro-domain.json"
     },
     {
       "id": "rbi_policy_rate",
       "label": "RBI policy (repo) rate",
       "category": "external_plug",
       "proxy": "the rate at which RBI lends short-term funds to banks against government securities",
-      "definition": "External plug (rbi-functions-domain.json). RBI policy (repo) rate.",
-      "external_plug": "rbi-functions-domain.json"
+      "definition": "External plug (india-macro-domain.json). RBI policy (repo) rate.",
+      "external_plug": "india-macro-domain.json"
     },
     {
       "id": "financial_stability_mandate",
       "label": "Financial stability mandate",
       "category": "external_plug",
       "proxy": "RBI's statutory objective to maintain the safety and soundness of banks, NBFCs and the wider financial system",
-      "definition": "External plug (rbi-functions-domain.json). Financial stability mandate.",
-      "external_plug": "rbi-functions-domain.json"
+      "definition": "External plug (india-macro-domain.json). Financial stability mandate.",
+      "external_plug": "india-macro-domain.json"
     },
     {
       "id": "heated",
@@ -5604,7 +5604,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "capital-outflow-destination and rbi-functions define 7 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "capital-outflow-destination and india-macro (which absorbed the RBI functions graph) share terms, so they are exposed to a common set of drivers."
     },
     {
       "from": "sector_inflow_leadership",
@@ -5631,7 +5631,7 @@
       "sign": "±",
       "confidence": "low",
       "origin": "overlap",
-      "mechanism": "nri-deposit-reserve-route and rbi-functions define 7 of the same terms (shared-id count), so they are exposed to a common set of drivers."
+      "mechanism": "nri-deposit-reserve-route and india-macro (which absorbed the RBI functions graph) share terms, so they are exposed to a common set of drivers."
     },
     {
       "from": "fundamental_accounting_value",

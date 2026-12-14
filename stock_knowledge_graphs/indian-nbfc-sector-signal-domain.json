@@ -2,7 +2,7 @@
   "meta": {
     "title": "Indian NBFC sector — segment-diversified growth/funding/re-rating signal graph",
     "as_of": "2026-09-06",
-    "frame": "Standalone sector-level graph, same schema as the other stock_knowledge_graphs/ files. Segment-first (gold loan / vehicle finance / housing finance / infra-PSU / microfinance), not mechanism-first like indian-banking-sector-signal-domain.json, because 'NBFC' is not one business. Core structural difference from banks: mostly non-deposit-funded -> alm_mismatch_risk has no banking-graph analogue. Regulatory nodes wired to ontology/rbi-functions-domain.json via external_plug imports (nbfc_regulation, scale_based_regulatory_framework, prompt_corrective_action_framework). Terminal node nbfc_sector_prospect = nbfc_earnings_growth x nbfc_valuation_multiple, net of consensus_crowding_risk.",
+    "frame": "Standalone sector-level graph, same schema as the other stock_knowledge_graphs/ files. Segment-first (gold loan / vehicle finance / housing finance / infra-PSU / microfinance), not mechanism-first like indian-banking-sector-signal-domain.json, because 'NBFC' is not one business. Core structural difference from banks: mostly non-deposit-funded -> alm_mismatch_risk has no banking-graph analogue. Regulatory nodes wired to ontology/india-macro-domain.json via external_plug imports (nbfc_regulation, scale_based_regulatory_framework, prompt_corrective_action_framework). Terminal node nbfc_sector_prospect = nbfc_earnings_growth x nbfc_valuation_multiple, net of consensus_crowding_risk.",
     "seed_terms": [
       "nbfc_sector_prospect", "nbfc_earnings_growth", "nbfc_valuation_multiple", "cost_of_funds_spread_over_banks",
       "alm_mismatch_risk", "scale_based_regulation_layering", "co_lending_model", "gold_loan_segment",
@@ -101,11 +101,11 @@
     { "id": "global_recession_risk_nbfc", "label": "Global recession / risk-off risk (NBFC)", "category": "macro", "signal": "headwind", "definition": "A global growth slowdown or risk-off episode -- hits NBFC debt-market access (higher-beta than bank deposits) and vehicle/housing demand simultaneously. This sector's macro tail-risk plug." },
 
     { "id": "nbfc_regulation", "label": "NBFC regulation (imported)", "category": "external_plug", "definition": "RBI's oversight of non-bank lenders, structured through scale_based_regulatory_framework. Every sector-specific regulatory instrument in this graph is an exercise of this single upstream RBI function.",
-    "external_plug": "rbi-functions-domain.json" },
+    "external_plug": "india-macro-domain.json" },
     { "id": "scale_based_regulatory_framework", "label": "Scale-based regulatory framework (imported)", "category": "external_plug", "definition": "The generic mechanism through which nbfc_regulation applies proportionate rather than uniform rules by entity size.",
-    "external_plug": "rbi-functions-domain.json" },
+    "external_plug": "india-macro-domain.json" },
     { "id": "prompt_corrective_action_framework", "label": "Prompt Corrective Action framework (imported)", "category": "external_plug", "definition": "The generic rules-based escalation from supervisory findings into mandatory restrictions once an entity crosses a defined threshold.",
-    "external_plug": "rbi-functions-domain.json" }
+    "external_plug": "india-macro-domain.json" }
   ],
 
   "edges": [

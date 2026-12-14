@@ -116,9 +116,9 @@
       "id": "rbi_policy_rate",
       "label": "RBI policy rate (imported)",
       "category": "external_plug",
-      "proxy": "imported from rbi-functions-domain.json",
+      "proxy": "imported from india-macro-domain.json",
       "definition": "The RBI repo rate.",
-      "external_plug": "rbi-functions-domain.json"
+      "external_plug": "india-macro-domain.json"
     },
     {
       "id": "net_interest_margin",

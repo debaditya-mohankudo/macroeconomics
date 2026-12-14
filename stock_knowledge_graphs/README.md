@@ -358,7 +358,7 @@ finance / housing finance / infra-PSU / microfinance), not mechanism-first
 like `indian-banking-sector-signal-domain.json`, because "NBFC" is not one
 business. Core structural difference from banks: mostly non-deposit-funded
 → `alm_mismatch_risk` has no banking-graph analogue. Regulatory nodes wired
-to `../ontology/rbi-functions-domain.json` via `external_plug` imports
+to `../ontology/india-macro-domain.json` via `external_plug` imports
 (`nbfc_regulation`, `scale_based_regulatory_framework`,
 `prompt_corrective_action_framework`). Terminal node
 `nbfc_sector_prospect` = `nbfc_earnings_growth` × `nbfc_valuation_multiple`,
@@ -874,7 +874,7 @@ import `fcnr_b_deposit` / `nonparticipating_bank_spillover` from
 `../ontology/nri-deposit-reserve-route-domain.json`;
 `indian-nbfc-sector-signal-domain.json` imports `nbfc_regulation` /
 `scale_based_regulatory_framework` / `prompt_corrective_action_framework`
-from `../ontology/rbi-functions-domain.json`;
+from `../ontology/india-macro-domain.json`;
 `hindustan-copper-growth-prospects-domain.json` imports `metal_sector_prospect`
 / `sector_pe_rerating` / `lme_base_metal_prices` from
 `indian-metal-sector-signal-domain.json` (a company graph plugging into a
@@ -990,7 +990,7 @@ arm reuses `accounting-fundamentals-domain.json` ids (`total_debt`,
 `segment_reporting_transparency`) and imports `fundamental_accounting_value`
 as an `external_plug` into `debt_servicing_capacity`; `gsec_yield_level`
 plugs from `../ontology/large-cap-bank-domain.json` and `nbfc_regulation`
-from `../ontology/rbi-functions-domain.json`. EFSL-specific nodes: CRISIL
+from `../ontology/india-macro-domain.json`. EFSL-specific nodes: CRISIL
 downgrade triggers (`rating_downgrade_trigger`, `gearing_headroom` to 4.0x),
 ARC/AMC profit concentration, `refinancing_dependence`, `security_cover`
 (unverified). Living `watch_next` (issue close 2026-10-05, Q2 FY27 results,
@@ -1028,7 +1028,7 @@ sessions, so compare net positions, not day-on-day changes). Imports
 `india_equity_valuation` / `india_earnings_growth` / `earnings_revisions` /
 `fii_index_futures_positioning` / `crude_oil_price` from
 `fii-flows-domain.json`, `us_treasury_yields` / `inr_strength` from
-`us-macro-domain.json`, `rbi_policy_rate` from `rbi-functions-domain.json`
+`us-macro-domain.json`, `rbi_policy_rate` from `india-macro-domain.json`
 and `mf_sip_flows` / `passive_index_flows` / `etf_creation_data` from `index-inflows-domain.json`
 as `external_plug`. Living `watch_next` (regime, per-node reads) fed by the
 participant-wise OI in `~/project-companion/data/fii_dii.db`; the sibling

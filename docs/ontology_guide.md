@@ -26,13 +26,13 @@ git; an update needs its own commit like any other change, and every
 `us-macro-domain.json`, `fed-rate-hike-signal-domain.json`,
 `ecb-policy-domain.json`, `boj-policy-domain.json`; India-specific --
 `fii-flows-domain.json`, `large-cap-bank-domain.json`,
-`india-macro-domain.json`, `nri-deposit-reserve-route-domain.json`,
+`india-macro-domain.json` (includes the RBI functions graph), `nri-deposit-reserve-route-domain.json`,
 `upi-mdr-policy-domain.json`; event/classifier graphs --
 `equity-drawdown-classifier-domain.json`,
 `india-market-open-signal-domain.json`,
 `kospi-open-signal-domain.json`; theme graphs --
 `ai-capex-cycle-domain.json`; plus `gold-price-domain.json`,
-`india-gdp-controversy-domain.json`, `rbi-functions-domain.json`) is
+`india-gdp-controversy-domain.json`) is
 indexed with its own summary in **`ontology/README.md`** -- read that
 file rather than this one for what each graph covers, its terminal
 node(s), living `watch_next` sections, and its `external_plug` links to

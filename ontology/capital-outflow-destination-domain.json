@@ -174,7 +174,7 @@
       "category": "external_plug",
       "proxy": "RBI spot/forward USD sales, weekly reserves",
       "definition": "RBI buying or selling dollars from its reserves to manage the rupee.",
-      "external_plug": "rbi-functions-domain.json"
+      "external_plug": "india-macro-domain.json"
     },
     {
       "id": "retail_risk_appetite",

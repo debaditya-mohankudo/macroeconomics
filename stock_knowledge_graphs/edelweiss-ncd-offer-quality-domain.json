@@ -2,7 +2,7 @@
  "meta": {
   "title": "Edelweiss Financial Services Sep-2026 NCD -- offer quality ontology graph",
   "as_of": "2026-09-29",
-  "frame": "Standalone graph, same schema as ../ontology graphs, specialised to EFSL's 21st public NCD issue (Rs150cr base + Rs150cr green shoe, CRISIL A+/Stable, open 21-Sep to 5-Oct-2026, BSE-listed, 8.65-10.00% coupons over 24/36/60/120 months). Terminal node edelweiss_ncd_offer_quality is risk_adjusted_carry (coupon spread over G-sec) net of default_risk, secondary_liquidity_risk and holdco_structural_subordination. Credit arm reuses accounting-fundamentals-domain.json ids (total_debt, debt_to_equity, net_worth, net_income, interest_coverage_ratio, equity_multiplier, return_on_equity, earnings_quality, segment_reporting_transparency) and imports fundamental_accounting_value as an external_plug into debt_servicing_capacity; gsec_yield_level plugs in from ../ontology/large-cap-bank-domain.json and nbfc_regulation from ../ontology/rbi-functions-domain.json. Debt-instrument (bond) graph, not an equity valuation graph: no valuation_multiple. Reference material only -- nothing in the codebase consumes it; tracked in git, an update needs its own commit.",
+  "frame": "Standalone graph, same schema as ../ontology graphs, specialised to EFSL's 21st public NCD issue (Rs150cr base + Rs150cr green shoe, CRISIL A+/Stable, open 21-Sep to 5-Oct-2026, BSE-listed, 8.65-10.00% coupons over 24/36/60/120 months). Terminal node edelweiss_ncd_offer_quality is risk_adjusted_carry (coupon spread over G-sec) net of default_risk, secondary_liquidity_risk and holdco_structural_subordination. Credit arm reuses accounting-fundamentals-domain.json ids (total_debt, debt_to_equity, net_worth, net_income, interest_coverage_ratio, equity_multiplier, return_on_equity, earnings_quality, segment_reporting_transparency) and imports fundamental_accounting_value as an external_plug into debt_servicing_capacity; gsec_yield_level plugs in from ../ontology/large-cap-bank-domain.json and nbfc_regulation from ../ontology/india-macro-domain.json. Debt-instrument (bond) graph, not an equity valuation graph: no valuation_multiple. Reference material only -- nothing in the codebase consumes it; tracked in git, an update needs its own commit.",
   "how_to_read": {
    "compensation": "coupon_yield -> credit_spread_over_gsec -> risk_adjusted_carry",
    "credit_safety": "debt_servicing_capacity, gearing_headroom and liquidity_buffer against debt_to_equity, gross_stage3_ratio and earnings_lumpiness -> default_risk",
@@ -301,7 +301,7 @@
    "category": "external_plug",
    "signal": "context",
    "definition": "RBI's oversight of non-bank lenders under the scale-based framework; sets capital, provisioning and governance norms EFSL's NBFC subsidiaries must meet.",
-   "external_plug": "rbi-functions-domain.json"
+   "external_plug": "india-macro-domain.json"
   }
  ],
  "edges": [

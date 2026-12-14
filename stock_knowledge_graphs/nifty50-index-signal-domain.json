@@ -6,7 +6,7 @@
     "external_plugs_from": [
       "fii-flows-domain.json",
       "us-macro-domain.json",
-      "rbi-functions-domain.json",
+      "india-macro-domain.json",
       "index-inflows-domain.json"
     ],
     "how_to_read": {
@@ -201,7 +201,7 @@
       "label": "RBI policy rate",
       "category": "external_plug",
       "definition": "Repo rate and the RBI's reaction to inflation and currency.",
-      "external_plug": "rbi-functions-domain.json"
+      "external_plug": "india-macro-domain.json"
     },
     {
       "id": "mf_sip_flows",

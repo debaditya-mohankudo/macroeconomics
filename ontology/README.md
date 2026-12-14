@@ -162,15 +162,19 @@ PMI, IIP), the fiscal channel (GST collections, tax buoyancy) and the
 external channel (exports/imports). Imports `india_gdp_growth`,
 `india_cpi_inflation`, `india_current_account_deficit`,
 `india_fiscal_deficit` and `political_policy_stability` from
-`fii-flows-domain.json`, `rbi_policy_rate` from `rbi-functions-domain.json`,
-`crude_oil_price` / `inr_strength` from
+`fii-flows-domain.json`, `crude_oil_price` / `inr_strength` from
 `us-macro-domain.json`, `us_manufacturing_data` from
 `us-activity-domain.json`, and `gsec_yield_level` (the 10y G-sec, added
 2026-11-01: repo / CPI / fiscal / rupee in, `bank_credit_growth` out) from
 `large-cap-bank-domain.json`, plus its two market legs added 2026-11-05 --
-`open_market_operations` (RBI net G-sec sales, from `rbi-functions-domain.json`)
 and `fpi_india_debt_flows` (foreign G-sec demand, from
-`capital-outflow-destination-domain.json`) -- as `external_plug` nodes, per the cross-graph reuse convention below. Has
+`capital-outflow-destination-domain.json`) -- as `external_plug` nodes, per the cross-graph reuse convention below.
+**2026-12-14: the former `rbi-functions-domain.json` was merged into this file** (62 nodes / 85 edges: RBI mandates, policy
+instruments, banking and NBFC regulation, currency, payments oversight, financial stability, banker-to-government; terminal
+`financial_system_and_monetary_conditions`; map under `meta.how_to_read.rbi_functional_map`). `rbi_policy_rate` and
+`open_market_operations` are now native here, so the old plug nodes are gone; the `external_plug` fields in every other graph
+that named the RBI file now name this one. Three `us-macro-domain.json` plugs (`fed_funds_rate`, `us_dollar_index`,
+`global_risk_sentiment`) came with it, and `exchange_rate_intervention -> inr_strength` still feeds back out. 92 nodes / 141 edges. Has
 a living `watch_next` section (regime / net_read / broadening_now /
 fragile_now / cross_graph_ecb_boj / triggers), overwritten per run from a
 live data pull. Reference material only — nothing in the codebase
@@ -443,7 +447,7 @@ consumes it.
 
 ## weekly-india-signal-domain.json
 
-A **weekly signal graph**, run Saturday or Sunday by `/weekly-india-signal` over the last five NSE sessions. Terminal node `india_weekly_signal`: whether the week's move was backed by cash flow, breadth and the outside world, and which way it leans into the next. Seven checks feed it -- Brent, FII positioning, DII positioning, Nifty Bank, Nifty IT, the AI-rotation trade and the rupee -- through native weekly nodes (`brent_weekly_move`, `fii_weekly_cash_net`, `fii_weekly_futures_net_change`, `dii_weekly_cash_net`, `nifty_bank_weekly_return`, `nifty_it_weekly_return`, `ai_hardware_weekly_move`, `usd_inr_weekly_move`) and four syntheses (`external_backdrop_weekly`, `domestic_flow_balance_weekly`, `foreign_conviction_weekly`, `leadership_breadth_weekly`). Mostly plugs: `fii_dii_cash_flow_today`, `fii_dii_flow_trend`, `fii_derivative_positioning`, `it_sector_open_beta` and `bank_rate_sensitivity` from `india-market-open-signal-domain.json`; `domestic_dii_flows`, `fii_equity_flows`, `ai_trade_rotation` and `india_vix` from `fii-flows-domain.json`; `crude_oil_price`, `inr_strength`, `us_treasury_yields` and `global_risk_sentiment` from `us-macro-domain.json`; `rbi_policy_rate` from `rbi-functions-domain.json`; `narrative_pessimism_crowding` from the IT sector graph. Two edges carry the lessons of the first week: `fii_weekly_futures_net_change masks fii_weekly_cash_net` (a derivatives-led lift) and `fii_weekly_cash_net contradicts ai_trade_rotation` (no rotation into India without cash buying). 34 nodes / 49 edges, created 2026-10-18; validates clean merged with its plug owners. `meta.checks` maps each check to its nodes. Living `watch_next` in the store; first row 2026-10-18. Run log goes to `Market/weekly-india-signal/` in the vault.
+A **weekly signal graph**, run Saturday or Sunday by `/weekly-india-signal` over the last five NSE sessions. Terminal node `india_weekly_signal`: whether the week's move was backed by cash flow, breadth and the outside world, and which way it leans into the next. Seven checks feed it -- Brent, FII positioning, DII positioning, Nifty Bank, Nifty IT, the AI-rotation trade and the rupee -- through native weekly nodes (`brent_weekly_move`, `fii_weekly_cash_net`, `fii_weekly_futures_net_change`, `dii_weekly_cash_net`, `nifty_bank_weekly_return`, `nifty_it_weekly_return`, `ai_hardware_weekly_move`, `usd_inr_weekly_move`) and four syntheses (`external_backdrop_weekly`, `domestic_flow_balance_weekly`, `foreign_conviction_weekly`, `leadership_breadth_weekly`). Mostly plugs: `fii_dii_cash_flow_today`, `fii_dii_flow_trend`, `fii_derivative_positioning`, `it_sector_open_beta` and `bank_rate_sensitivity` from `india-market-open-signal-domain.json`; `domestic_dii_flows`, `fii_equity_flows`, `ai_trade_rotation` and `india_vix` from `fii-flows-domain.json`; `crude_oil_price`, `inr_strength`, `us_treasury_yields` and `global_risk_sentiment` from `us-macro-domain.json`; `rbi_policy_rate` from `india-macro-domain.json`; `narrative_pessimism_crowding` from the IT sector graph. Two edges carry the lessons of the first week: `fii_weekly_futures_net_change masks fii_weekly_cash_net` (a derivatives-led lift) and `fii_weekly_cash_net contradicts ai_trade_rotation` (no rotation into India without cash buying). 34 nodes / 49 edges, created 2026-10-18; validates clean merged with its plug owners. `meta.checks` maps each check to its nodes. Living `watch_next` in the store; first row 2026-10-18. Run log goes to `Market/weekly-india-signal/` in the vault.
 
 ## ai-capex-cycle-domain.json
 
@@ -727,7 +731,7 @@ divided by FII selling). It imports as `external_plug` nodes:
 rate, dollar, gold, crude, INR, geopolitical-risk and risk-sentiment nodes
 from `us-macro-domain.json`; `dash_for_cash`, `forced_deleveraging` and
 `dollar_tightening_regime` from `equity-drawdown-classifier-domain.json`;
-`forex_reserves_management` from `rbi-functions-domain.json`; and
+`forex_reserves_management` from `india-macro-domain.json`; and
 `retail_risk_appetite` from `index-inflows-domain.json`. Three signal
 nodes (`us_mmf_assets`, `epfr_country_flows`, `nsdl_fpi_split`) name the
 series to pull. Reference material only.
@@ -754,9 +758,8 @@ A **topology graph** on the same schema, with a living `watch_next` of placement
 
 ## Not yet indexed here
 
-`gold-price-domain.json`, `india-gdp-controversy-domain.json` and
-`rbi-functions-domain.json` exist under this directory but don't have a
-summary above yet — read their `meta.frame` directly. (`taxonomy.json`
+`gold-price-domain.json` and `india-gdp-controversy-domain.json` exist
+under this directory but don't have a summary above yet — read their `meta.frame` directly. (`taxonomy.json`
 is the shared vocabulary file, not a content graph; see the section on
 it below.)
 
@@ -767,7 +770,7 @@ e.g. `stock_knowledge_graphs/paytm-fintech-growth-prospects-domain.json`'s
 `earnings_power` imports `stock_knowledge_graphs/accounting-fundamentals-domain.json`'s
 `fundamental_accounting_value` as an external plug node, and
 `nri-deposit-reserve-route-domain.json`'s `sterilisation_response` imports
-four instrument nodes from `rbi-functions-domain.json`, and
+four instrument nodes from `india-macro-domain.json`, and
 `ecb-policy-domain.json` imports `fed_funds_rate`, `us_treasury_yields`,
 `us_dollar_index`, `crude_oil_price`, `global_risk_sentiment` and
 `geopolitical_risk` from `us-macro-domain.json` while feeding back into it
@@ -801,7 +804,7 @@ that starts `External plug (<source>-domain.json).` naming the file that
 defines the id natively, and a
 `determines`/`calibrates`/`gates` edge into whatever local node needs it.
 Each shared concept has one id and one native owner — e.g. the RBI repo
-rate is `rbi_policy_rate`, owned by `rbi-functions-domain.json`; the
+rate is `rbi_policy_rate`, owned by `india-macro-domain.json`; the
 current-account deficit is `india_current_account_deficit`, owned by
 `fii-flows-domain.json`. Don't coin a local id for a concept another
 graph already defines (`dxy` for `us_dollar_index`); import the plug

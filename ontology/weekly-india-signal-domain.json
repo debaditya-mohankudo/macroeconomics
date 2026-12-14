@@ -9,7 +9,7 @@
       "fii-flows-domain.json",
       "india-market-open-signal-domain.json",
       "indian-it-services-sector-signal-domain.json",
-      "rbi-functions-domain.json",
+      "india-macro-domain.json",
       "us-macro-domain.json"
     ],
     "checks": {
@@ -321,8 +321,8 @@
       "label": "RBI policy rate",
       "category": "external_plug",
       "proxy": "RBI repo rate",
-      "definition": "External plug (rbi-functions-domain.json). Weekly reading in watch_next.",
-      "external_plug": "rbi-functions-domain.json"
+      "definition": "External plug (india-macro-domain.json). Weekly reading in watch_next.",
+      "external_plug": "india-macro-domain.json"
     }
   ],
   "edges": [
