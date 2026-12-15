@@ -64,7 +64,16 @@ mac graph_metrics load_us_open      # Nikkei/HSI/Kospi, DAX/Stoxx/FTSE, ES/NQ se
   search, then `record` with a **timestamped source** (e.g. `cme:ES 07:45ET`)
   so the pre- and post-8:30 levels are separate rows. Never substitute cash
   `^VIX` for `vix_futures`.
-- Still search: the 8:30 ET print, Fed speak, the sector betas.
+- Still search: Fed speak and the sector betas.
+- **The 8:30 ET print: look in the stores before fetching.** (1) `mac graph_metrics get
+  <node> [metric]` (e.g. `us_inflation`, `us_jobs_data`), then (2) the owner's
+  watch_next, `uv run python -m stock_tracker.utils.watch_next_store show
+  <owner>.json --brief | grep -i <print>` (`fed-rate-hike-signal-domain.json` for
+  US data prints, `us-macro-domain.json` for shared series). Another run often
+  read the print hours earlier and kept it only in its row, not the metric store
+  (Nov PPI, 12-15: in the fed row at 19:08 IST, absent from `us_inflation`).
+  Fetch only if both are empty, and say which store you checked. Quote a
+  store-sourced print as "via <owner> row", not as read from the primary.
 - `record` a no-feed figure with `--graph-file ontology/us-market-open-signal-domain.json`.
 
 ## The two gates, which run opposite ways

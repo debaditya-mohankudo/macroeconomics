@@ -46,6 +46,17 @@ silver-specific.
 
 ## Numbers
 
+**Macro prints: look in the stores before fetching.** For every print (PPI, CPI,
+PCE, jobs, retail sales, hike odds): (1) `mac graph_metrics get <node> [metric]`
+(e.g. `us_inflation`, `us_jobs_data`, `fed_funds_rate`), then (2) the owner's
+watch_next, `uv run python -m stock_tracker.utils.watch_next_store show
+<owner>.json --brief | grep -i <print>` (`fed-rate-hike-signal-domain.json` for
+US data prints, `us-macro-domain.json` for shared series). Another run often
+read the print hours earlier and kept it only in its row, not the metric store
+(Nov PPI, 12-15: in the fed row at 19:08 IST, absent from `us_inflation`).
+Fetch only if both are empty, and say which store you checked. Quote a
+store-sourced print as "via <owner> row", not as read from the primary.
+
 - Trend: 50d/200d, Wilder RSI(14), drawdown from the 2026 high, from `SI=F`.
   State that it is futures, not spot.
 - Cross-asset: gold/silver ratio (`GC=F`/`SI=F`) with its 1y and 5y percentile;
