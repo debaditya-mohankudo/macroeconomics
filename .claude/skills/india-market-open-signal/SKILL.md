@@ -2,8 +2,8 @@
 name: india-market-open-signal
 description: Refresh ontology/india-market-open-signal-domain.json for today's NSE pre-open -- what last night's US close, Asia, crude, the rupee, FII/DII cash and the F&O tape imply for the Nifty opening gap. Use when asked to "run the India open signal", "what's the Nifty open look like", "india market open graph", or when invoked on a market morning before 09:15 IST.
 user-invocable: true
-allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
-updated: 2026-12-06
+allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *), Bash(uv run python ${CLAUDE_PROJECT_DIR}/scripts/overnight_headlines.py*)
+updated: 2026-12-15
 ---
 
 # India market-open signal
@@ -33,9 +33,25 @@ freshness lists only stale rows.
 
 !`${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh india-market-open-signal "India Open Signal_" 'india-open|nifty|gift'`
 
+!`uv run python ${CLAUDE_PROJECT_DIR}/scripts/overnight_headlines.py`
+
 Same-day footing: the `as_of` **expires at the next session**. A second pass
 later the same morning is normal and should say which fields it replaced and
 which are carried.
+
+## Headlines first, then the arithmetic
+
+Read the headline block above before writing any call. It searches no topic,
+so it can show what nobody was looking for. Any item that could move the whole
+index (trade, tariff, war, policy, regulator, election) gets opened and named
+in `regime`.
+
+**An unexplained GIFT premium is a question, not noise.** When GIFT-implied
+cash sits more than ~0.3% from where the other reads point, find the cause
+(rerun `scripts/overnight_headlines.py`, then an **extended** WebSearch or the
+DuckDuckGo news page) before discounting it. A standard-mode search that finds
+nothing is not evidence of no news. Precedent: 2026-12-15, the US-India interim
+trade deal.
 
 ## The gap arithmetic — get this right or the call inverts
 
