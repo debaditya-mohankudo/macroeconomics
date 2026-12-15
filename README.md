@@ -31,8 +31,7 @@ This is a personal learning project, not investment advice.
 
 ## Setup
 
-Needs [uv](https://docs.astral.sh/uv/) and Python 3.15 (a stable release: numpy fails to import
-on 3.15.0a3).
+Needs [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer.
 
 ```bash
 git clone https://github.com/debaditya-mohankudo/macroeconomics.git ~/workspace/stock-tracker-mcp

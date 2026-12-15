@@ -2,7 +2,7 @@
 name = "wyckoff-anlayzer"
 version = "0.1.0"
 description = "Add your description here"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "jinja2>=3.1.6",
     "numpy>=2.4.2",
