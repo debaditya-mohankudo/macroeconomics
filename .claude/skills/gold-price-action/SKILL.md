@@ -46,6 +46,18 @@ Then split the rise in the nominal yield: `DFII10` (real) vs `T10YIE`
 
 ## Numbers
 
+**Look in the stores before fetching anything.** For every macro print (PPI, CPI,
+PCE, jobs, retail sales, hike odds): (1) `mac graph_metrics get <node> [metric]`
+(e.g. `us_inflation`, `us_jobs_data`, `fed_funds_rate`), then (2) the owner's
+watch_next, `uv run python -m stock_tracker.utils.watch_next_store show
+<owner>.json --brief | grep -i <print>` (`fed-rate-hike-signal-domain.json` for
+US data prints, `us-macro-domain.json` for shared series). Another run often
+read the print hours earlier and kept it only in its row, not the metric store
+(Nov PPI, 12-15: in the fed row at 19:08 IST, absent from `us_inflation`; this
+skill flagged it "not read"). Fetch only if both are empty, and say which
+store you checked. Quote a store-sourced print as "via <owner> row", not as read
+from the primary.
+
 - Real yield, breakeven, 10y: FRED `DFII10`, `T10YIE`, `DGS10` via
   `curl -s -m 20 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>&cosd=<date>"`.
   **Bare curl only: never `-A "Mozilla/5.0"`.** FRED stalls browser User-Agents
