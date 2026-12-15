@@ -1,4 +1,5 @@
 import json
+from datetime import date
 
 import pytest
 
@@ -30,3 +31,16 @@ def test_unknown_ticker_raises(monkeypatch):
     _serve(monkeypatch, {})
     with pytest.raises(ValueError):
         update_run.fetch_nasdaq_current("ZZZZ")
+
+
+def test_settled_ohlc_asks_one_day_past_the_target(monkeypatch):
+    """Nasdaq can leave the `todate` session out (ANT 2026-12-14)."""
+    def serve(url):
+        row = {"date": "12/14/2026", "close": "$123.21", "volume": "153,819,200",
+               "open": "$117.55", "high": "$131.18", "low": "$117.25"}
+        rows = [row] if "todate=2026-12-15" in url else []
+        return json.dumps({"data": {"tradesTable": {"rows": rows}}})
+
+    monkeypatch.setattr(update_run, "_fetch_via_curl", serve)
+    bar = update_run.fetch_nasdaq_settled_ohlc("ANT", date(2026, 12, 14))
+    assert (bar["close"], bar["volume"]) == (123.21, 153819200)

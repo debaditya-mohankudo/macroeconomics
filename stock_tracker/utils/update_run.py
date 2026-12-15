@@ -157,12 +157,13 @@ def fetch_nasdaq_settled_ohlc(ticker: str, target_date: date) -> dict:
     quote API (keyless; works for NYSE names too). Used by `update_price`
     when yfinance hands back a NaN OHLC bar for a session it hasn't ingested
     yet (seen on NET 2026-10-06). Raises ValueError when the row isn't
-    published yet.
+    published yet. `todate` is one day past the target because Nasdaq can
+    leave the `todate` session out (ANT 2026-12-14).
     """
     start = (target_date - timedelta(days=7)).isoformat()
     url = (
         f"https://api.nasdaq.com/api/quote/{ticker}/historical?assetclass=stocks"
-        f"&fromdate={start}&todate={target_date.isoformat()}&limit=10"
+        f"&fromdate={start}&todate={(target_date + timedelta(days=1)).isoformat()}&limit=10"
     )
     payload = json.loads(_fetch_via_curl(url))
     rows = ((payload.get("data") or {}).get("tradesTable") or {}).get("rows") or []
