@@ -92,6 +92,16 @@ trade deal.
 
 ## Where each live node comes from
 
+**Database first, live fetch second.** The FII/DII capture (the
+`fii-dii-flow-outlook` skill, ~18:00 IST) usually stored the prior session
+already, and NSE/nseix return 403 / Access Denied to scripted fetches. Before
+any `fii_dii refresh` / `fii_dii oi` or Safari pull, read the store:
+`sqlite3 -header ~/project-companion/data/fii_dii.db "select * from fii_dii_daily order by date_iso desc limit 4; select * from participant_oi where client_type='FII' order by date_iso desc limit 3;"`
+and `mac graph_metrics get nifty_futures_basis` / `get option_chain_positioning pcr_oi`
+(newest row = newest bhavcopy loaded). If the newest `date_iso` is the prior
+NSE session, use it and cite the DB; fetch live only for a missing date. A 403
+on a live fetch is not "data unavailable" until the DB has been checked.
+
 - `us_overnight_equity_close`, `us_treasury_yields`, `us_dollar_index`,
   `crude_oil_price`, `gold_price`, `global_risk_sentiment`,
   `em_capital_flows` — `external_plug` from `ontology/us-macro-domain.json`
