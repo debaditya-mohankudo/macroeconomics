@@ -2,7 +2,7 @@
 name: index-inflows
 description: Refresh ontology/index-inflows-domain.json -- where money entering Indian equity lands (large/mid/small cap tier and sector), from AMFI's monthly category flows, NSDL's fortnightly sector-wise FPI file and the investor_matrix. Use when asked "run the index inflows", "where is the money going", "which tier/sector is taking inflow", "AMFI flows", "NSDL sector FPI", or when the AMFI monthly report (~10th) or an NSDL fortnightly file (~5th and ~20th) lands.
 user-invocable: true
-allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
+allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(mac schedule *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
 updated: 2026-11-03
 ---
 
@@ -39,7 +39,7 @@ the loaders and `series`, calendar `--full` notes, and deleting any reminder
 marked DELETE. Memory hits are names only (`mac memory get <name>`) and
 freshness lists only stale rows.
 
-!`${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh index-inflows "FII-DII Report_" 'inflow|amfi|nsdl'`
+!`${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh index-inflows "FII-DII Report_" 'inflow|amfi|nsdl' --schedule=index-inflows`
 
 ## 0. What is due
 
@@ -159,8 +159,19 @@ graph -- which tier and sector take the inflow by node id, the edge sign and mec
 2. Calendar: the next AMFI and NSDL events, with the new baseline and the
    named test in the notes.
 
-## 6. Cadence
+## 6. Cadence and the schedule
 
-AMFI monthly (~10th). NSDL twice a month: the fortnight ending the 15th
-lands ~21st, the one ending month-end lands ~5th. The exchange-cash matrix
-rows refresh with `/fii-dii-flow-outlook` after any NSE session.
+The pre-flight's Schedule step lists this skill's jobs (`index-inflows-amfi`,
+`index-inflows-nsdl`) with their state; the dates live in `mac schedule`, not
+here. AMFI is monthly (~10th); NSDL lands ~5th and ~21st. The exchange-cash
+matrix rows refresh with `/fii-dii-flow-outlook` after any NSE session.
+
+- No job runnable and none waiting: there is no new release. Stop unless the
+  user asks for the cash rows only.
+- A job on a `confirm` gate: ask the user whether the input is out; only
+  after they say yes run `mac schedule confirm <key>`.
+- `index-inflows-nsdl` is browser-dependent: never start it unprompted.
+- Close-out, after the vault note is written and only if a release newer than
+  the prior `as_of` was scored: `mac schedule done --result "<one line: what
+  was refreshed or found>" <key>`. A run that stopped early, or found no newer
+  release, never calls `done`, so the job stays due or waiting.

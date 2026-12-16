@@ -1,17 +1,25 @@
 #!/bin/bash
 # Pre-flight (writes only the vault_log index) for a living-graph run (docs/graph_run_card.md §0-§1),
 # injected into a SKILL.md.
-# Usage: graph_preflight.sh <stem[,stem2]> <vault-note-pattern> <topic-regex> [--plug-heads]
+# Usage: graph_preflight.sh <stem[,stem2]> <vault-note-pattern> <topic-regex> [--plug-heads] [--schedule=<skill>]
 #   stem         graph file stem(s) without -domain.json; a two-graph skill passes both, comma-separated
 #   topic-regex  matched against memory slugs and reminder text, e.g. 'gold|metals'
 #   --plug-heads prints only the plug-status dates (for plug mentions that run to many KB)
+#   --schedule=<skill> adds a step listing that skill's `mac schedule` jobs (runnable / waiting / not due)
 # Always exits 0: a failed step prints FAILED so the skill still loads.
 cd "$(dirname "$0")/.." || exit 0
 . scripts/preflight_lib.sh
 IFS=, read -ra STEMS <<< "$1"
 PATTERN="$2"
 TOPIC="$3"
-HEADS="$4"
+HEADS=""
+SCHEDULE_SKILL=""
+for flag in "${@:4}"; do
+  case "$flag" in
+    --plug-heads) HEADS=--plug-heads ;;
+    --schedule=*) SCHEDULE_SKILL="${flag#--schedule=}" ;;
+  esac
+done
 notes() {
   mac vault_log scan >/dev/null || return
   local out
@@ -38,6 +46,7 @@ reminders() {
   out=$(mac reminders list --list market-watch-reminders) || return
   printf '%s' "$out" | fmt reminders "$TOPIC"
 }
+[ -n "$SCHEDULE_SKILL" ] && step "Schedule: jobs for $SCHEDULE_SKILL (due, waiting or not yet due)" fmt schedule "$SCHEDULE_SKILL"
 step "Vault notes, last 7 days (none listed = no note)" notes
 step "Question: what this run answers (score the prior falsifier against it first)" fmt question "${STEMS[@]}"
 for s in "${STEMS[@]}"; do

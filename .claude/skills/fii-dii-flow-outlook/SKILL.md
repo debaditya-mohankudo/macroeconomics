@@ -2,7 +2,7 @@
 name: fii-dii-flow-outlook
 description: Capture the day's FII/DII cash and participant F&O open interest, then refresh ontology/fii-flows-domain.json (the odds of foreign buying in Indian equity) and index-inflows-domain.json's investor_matrix (who bought how much, and into which tier/sector). Use when asked "run the FII/DII flow outlook", "what are FIIs doing", "fii flows graph", "update the investor matrix", or after ~18:00 IST on an NSE session.
 user-invocable: true
-allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
+allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(mac schedule *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
 updated: 2026-10-04
 ---
 
@@ -33,7 +33,7 @@ the loaders and `series`, calendar `--full` notes, and deleting any reminder
 marked DELETE. Memory hits are names only (`mac memory get <name>`) and
 freshness lists only stale rows.
 
-!`${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh fii-flows,index-inflows "FII-DII Report_" 'fii|dii|flows'`
+!`${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh fii-flows,index-inflows "FII-DII Report_" 'fii|dii|flows' --schedule=fii-dii-flow-outlook`
 
 ## Numbers: query the store first, fetch only the gap
 
@@ -125,9 +125,13 @@ the reads.
 **Qualitative part (using nodes and edges):** the judgment, built from the
 graph -- the buy and sell drivers by node id, the edge sign and mechanism, the three series that disagree on purpose and which one you trust, and whether the reads agree with the edge signs. End with the verdict and the falsifier.
 
-## 4. Cadence
+## 4. Cadence and the schedule
 
-Daily capture is manual and has **no scheduler** — the daily `refresh` is
-the part that cannot be recovered later. The `watch_next` refresh is
+The job `fii-dii-daily` (daily after the NSE session) is listed by the
+pre-flight's Schedule step. It never starts a run: ask the user first. The
+capture is the part that cannot be recovered later. Close-out, after the
+vault note is written and the day's capture is stored:
+`mac schedule done --result "<one line: what was refreshed or found>" fii-dii-daily`.
+A run that stopped early never calls `done`, so the job stays due. The `watch_next` refresh is
 worthwhile daily on the flows graph and monthly on `index-inflows` (AMFI
 releases ~the 10th, NSDL fortnightly).

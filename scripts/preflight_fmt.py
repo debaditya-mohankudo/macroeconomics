@@ -10,6 +10,8 @@ not dumps (docs/review/2026-12-06-graph-runs-review.md, items 1 and 3):
   memory TOPIC             memory hits whose slug matches TOPIC (a regex); one search per term
   reminders TOPIC          stdin: `mac reminders list` JSON -> due within 30 days or overdue;
                            TOPIC matches print with notes; others only when >48h overdue (marked DELETE)
+  schedule SKILL           this skill's jobs from `mac schedule due --no-probe` / `list`: runnable, waiting
+                           (with the reason) or not yet due (with next_due)
 
 Run through `uv run python` (project rule: never the system interpreter).
 """
@@ -144,8 +146,33 @@ def reminders(topic: str) -> None:
     print("Delete id: mac reminders delete x-apple-reminder://<id>")
 
 
+def _mac_json(*args: str) -> list[dict]:
+    out = subprocess.run(["mac", *args], capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+def schedule(skill: str) -> None:
+    """One line per job of SKILL. --no-probe: the amfi_file gate is not probed here."""
+    due = {j["key"]: j for j in _mac_json("schedule", "due", "--no-probe")}
+    jobs = [j for j in _mac_json("schedule", "list") if j["skill"] == skill and j["status"] == "active"]
+    if not jobs:
+        print(f"no schedule job for {skill}")
+        return
+    for j in jobs:
+        d = due.get(j["key"])
+        if d is None:
+            state = f"not due until {j['next_due']}"
+        else:
+            state = f"{d['state']} ({d['reason']})"
+        last = f"last run {j['last_run']}: {j['last_result']}" if j["last_run"] else "never recorded"
+        flags = " [browser: never start unprompted]" if j["browser"] else ""
+        print(f"{j['key']}  {state}; gate={j['gate']}; {last}{flags}")
+    print("Nothing runnable = no new release; stop unless the user asks for the cash rows only. "
+          "Waiting on a confirm gate: ask the user, then `mac schedule confirm <key>`.")
+
+
 def main(argv: list[str]) -> None:
-    cmds = {"day": day, "events": events, "freshness": freshness, "question": question, "memory": memory, "reminders": reminders}
+    cmds = {"schedule": schedule, "day": day, "events": events, "freshness": freshness, "question": question, "memory": memory, "reminders": reminders}
     if not argv or argv[0] not in cmds:
         sys.exit(f"usage: preflight_fmt.py {{{'|'.join(cmds)}}} ...")
     cmds[argv[0]](*argv[1:])
