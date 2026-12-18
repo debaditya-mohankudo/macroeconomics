@@ -1,0 +1,571 @@
+{
+  "meta": {
+    "title": "Multi Commodity Exchange of India (MCX) — growth prospects ontology graph",
+    "as_of": "2026-12-18",
+    "frame": "A company graph for MCX, India's commodity-derivatives exchange. Volume (options and futures turnover on bullion and energy) times fee yield sets revenue, a fixed-cost platform turns it into margin, and the market sets a multiple on that. Terminal node: mcx_stock_price. Facts come from secondary press and results coverage dated 2026-09 to 2026-12; MCX's own filings were not read, so figures marked in `metric` should be checked against them. Reference material, not a live feed. Tracked in git, an update is its own commit.",
+    "seed_terms": [
+      "options_adt_notional",
+      "bullion_turnover",
+      "options_fee_take_rate",
+      "sebi_commodity_derivative_oversight",
+      "nse_bse_commodity_competition",
+      "earnings_cyclicality_risk",
+      "mcx_earnings_growth",
+      "mcx_pe_multiple",
+      "mcx_stock_price"
+    ],
+    "how_to_read": {
+      "convention": "Each node has a `signal` (growth_driver / tailwind / headwind / overhang / consensus_risk / context). Three arms feed mcx_stock_price: VOLUME (gold_price, silver_price, crude_oil_price, commodity_price_volatility, retail_derivative_participation -> bullion_turnover / energy_turnover -> options_adt_notional), YIELD AND MARGIN (options_fee_take_rate with revenue -> ebitda_margin -> net_income, with tax_rate and gst_show_cause_notice as drains), and VALUATION (mcx_earnings_growth re_rates mcx_pe_multiple against earnings_cyclicality_risk, valuation_stretch_crowding and nse_bse_commodity_competition). Read growth through options_adt_notional: it is notional, while fees are charged on premium, so notional growth overstates the revenue effect.",
+      "growth_prospect_up": [
+        "commodity_price_volatility staying high in bullion and energy",
+        "options_adt_notional holding Q2's level",
+        "retail_derivative_participation staying elevated",
+        "ebitda_margin holding ~75%+ as turnover grows",
+        "new_product_launches adding contracts"
+      ],
+      "growth_prospect_down": [
+        "SEBI repricing fees or curbing contracts (sebi_commodity_derivative_oversight)",
+        "a turnover drop once volatility calms (earnings_cyclicality_risk)",
+        "an NSE/BSE share gain (nse_bse_commodity_competition)",
+        "a platform outage (tech_platform_resilience)",
+        "the FY23 GST notice becoming a charge",
+        "a higher tax_rate persisting"
+      ],
+      "reflexive_loops": [
+        "volatility -> turnover -> earnings beat -> multiple expands -> crowded long -> beat priced in (positive then fragile)"
+      ],
+      "sources": [
+        "https://www.kotakneo.com/news/stocks/mcx-reports-130-percent-profit-growth-in-q2-fy27-as-total-income-doubles",
+        "https://www.multibagg.ai/market-pulse/articles/mcx-h1-revenue-margin-ppt-cmw35ir53008c2gtav0co4opc",
+        "https://www.equitybulls.com/news/378459/mcx-delivers-strong-h1fy27-results",
+        "https://legalsuvidha.com/latest-updates/mcx-faces-103-crore-gst-bill-for-fy23-011026",
+        "https://www.bajajbroking.in/blog/mcx-unveils-new-transaction-fees-post-sebi-directive",
+        "https://businessworld.in/article/mcx-tech-transition-the-battle-is-afoot-for-nse-and-bse-494214"
+      ]
+    }
+  },
+  "relation_types": {
+    "amplifies": "source scales the target's response to its other drivers (e.g. a fixed-cost / operating-leverage base) rather than pushing the target directly",
+    "constrains": "source sets a cost, ceiling or floor on the target",
+    "crowds": "source raises how concentrated and one-directional positioning or narrative belief has become around the target, in either direction — the consensus-risk channel",
+    "determines": "source is a formal, arithmetic or definitional input to the target's value",
+    "exposes": "source creates or widens a structural vulnerability in the target that need not fire immediately but can trigger sharply",
+    "gates": "source is an enabling precondition or veto — it does not push the target by itself, but its state decides whether the target's other drivers can move it at all",
+    "lowers": "an increase in the source pushes the target down (inverse)",
+    "obscures": "source makes the target harder to read accurately from filed statements, independent of the target's true level",
+    "overhangs": "source imposes a structural ceiling or standing discount on the target, independent of current cash flows, until the source resolves",
+    "pressures": "directional but lagged or conditional push; see sign + mechanism",
+    "raises": "an increase in the source pushes the target up",
+    "re_rates": "source moves the valuation multiple the market applies to the target, not the underlying cash flows",
+    "signals": "source is data / evidence that informs a reading of the target; no direct mechanism",
+    "threatens": "source is a new, not-yet-realised competitive force whose materialisation would degrade the target"
+  },
+  "nodes": [
+    {
+      "id": "mcx_stock_price",
+      "label": "Multi Commodity Exchange of India (MCX.NS) share price",
+      "category": "outcome",
+      "signal": "context",
+      "definition": "The outcome node: mcx_earnings_growth times mcx_pe_multiple, net of regulatory, competitive and cyclicality overhangs. MCX is India's dominant commodity-derivatives exchange, so its earnings track traded volume rather than a steady compounder.",
+      "metric": "Close Rs4,053 on 2026-12-17 (tracker DB); fell ~6% on Q2 FY27 results day despite a PAT doubling (DSIJ headline, not re-verified)"
+    },
+    {
+      "id": "mcx_earnings_growth",
+      "label": "MCX earnings growth",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "Forward growth in MCX's profit after tax, set by exchange volume and fee yield net of tax and one-off charges.",
+      "metric": "Q1 FY27 PAT Rs413cr (+103% YoY); Q2 FY27 PAT ~Rs455cr (+131% YoY, +10% QoQ); H1 FY27 PAT Rs868cr (+116%). Secondary sources, 2026-11/12; company filing not read"
+    },
+    {
+      "id": "mcx_pe_multiple",
+      "label": "MCX P/E multiple",
+      "category": "valuation",
+      "signal": "context",
+      "definition": "The multiple the market pays for a rupee of MCX earnings; a peak-cycle exchange can carry a high multiple on trailing earnings that compresses if volume normalises.",
+      "metric": "Trailing P/E ~68 on 2026-12-17 (yfinance via tracker DB)"
+    },
+    {
+      "id": "revenue",
+      "label": "Revenue from operations",
+      "category": "earnings",
+      "signal": "growth_driver",
+      "definition": "Reuse of accounting-fundamentals-domain.json `revenue`: for MCX, mostly transaction fees on futures and options turnover.",
+      "metric": "Q2 FY27 ~Rs800cr (+114% YoY, +14% QoQ); Q1 FY27 Rs702cr (+88%); H1 FY27 ~Rs1,502cr (+101%). Secondary sources"
+    },
+    {
+      "id": "ebitda_margin",
+      "label": "EBITDA margin",
+      "category": "earnings",
+      "signal": "tailwind",
+      "definition": "Reuse of accounting-fundamentals-domain.json `ebitda_margin`: operating profit before depreciation as a share of revenue.",
+      "metric": "H1 FY27 75.2%; Q2 FY27 reported as 76.4% by one source and 77.87% by another (definition gap)"
+    },
+    {
+      "id": "operating_leverage",
+      "label": "Operating leverage",
+      "category": "earnings",
+      "signal": "tailwind",
+      "definition": "Reuse of accounting-fundamentals-domain.json `operating_leverage`: an exchange platform is largely a fixed-cost base, so extra turnover drops through to profit at a high rate."
+    },
+    {
+      "id": "tax_rate",
+      "label": "Effective tax rate",
+      "category": "earnings",
+      "signal": "context",
+      "definition": "Reuse of accounting-fundamentals-domain.json `tax_rate`.",
+      "metric": "Q2 FY27 ~28.9%, a ~790bps QoQ step-up (one analyst source; unverified)"
+    },
+    {
+      "id": "net_income",
+      "label": "Net income (PAT)",
+      "category": "earnings",
+      "signal": "context",
+      "definition": "Reuse of accounting-fundamentals-domain.json `net_income`: consolidated profit after tax."
+    },
+    {
+      "id": "options_adt_notional",
+      "label": "Options average daily turnover (notional)",
+      "category": "growth",
+      "signal": "growth_driver",
+      "definition": "MCX's largest volume line: the notional value of options contracts traded per day. Fees are charged on premium, not notional, so notional overstates revenue exposure.",
+      "metric": "Q2 FY27 Rs12.00 lakh cr/day (+225% YoY); H1 FY27 Rs10.97 lakh cr/day (+242%). Secondary sources"
+    },
+    {
+      "id": "futures_adt",
+      "label": "Futures average daily turnover",
+      "category": "growth",
+      "signal": "context",
+      "definition": "The notional value of futures contracts traded per day on MCX; the older, slower-growing line.",
+      "metric": "Q2 FY27 Rs62,819cr/day (+51% YoY); H1 FY27 Rs61,280cr/day (+49%)"
+    },
+    {
+      "id": "bullion_turnover",
+      "label": "Bullion F&O turnover",
+      "category": "demand",
+      "signal": "growth_driver",
+      "definition": "Combined futures and options turnover in gold, silver and related contracts; the largest MCX segment.",
+      "metric": "Q2 FY27 combined F&O ADT Rs8.45 lakh cr/day, vs energy Rs3.98 lakh cr/day (secondary source)"
+    },
+    {
+      "id": "energy_turnover",
+      "label": "Energy F&O turnover",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "Combined futures and options turnover in crude oil, natural gas and power contracts.",
+      "metric": "Q2 FY27 Rs3.98 lakh cr/day (secondary source)"
+    },
+    {
+      "id": "commodity_price_volatility",
+      "label": "Commodity price volatility",
+      "category": "demand",
+      "signal": "growth_driver",
+      "definition": "How violently bullion and energy prices move; hedgers and speculators trade more when prices swing."
+    },
+    {
+      "id": "gold_price",
+      "label": "Gold price",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "External plug (gold-price-domain.json). The gold price level and trend; both the demand for hedging and retail speculation in MCX bullion contracts depend on it.",
+      "external_plug": "gold-price-domain.json"
+    },
+    {
+      "id": "silver_price",
+      "label": "Silver price",
+      "category": "external_plug",
+      "signal": "context",
+      "definition": "External plug (capital-outflow-destination-domain.json). The silver price level and trend, a second bullion driver of MCX turnover.",
+      "external_plug": "capital-outflow-destination-domain.json"
+    },
+    {
+      "id": "crude_oil_price",
+      "label": "Crude oil price",
+      "category": "price",
+      "signal": "context",
+      "definition": "Reuse of fii-flows-domain.json `crude_oil_price`: the benchmark for MCX's crude contracts and the main energy volatility source."
+    },
+    {
+      "id": "retail_derivative_participation",
+      "label": "Retail participation in commodity derivatives",
+      "category": "demand",
+      "signal": "tailwind",
+      "definition": "The share of turnover from individual traders, who drive options volumes and respond to price momentum rather than hedging need."
+    },
+    {
+      "id": "new_product_launches",
+      "label": "New contract and product launches",
+      "category": "growth",
+      "signal": "context",
+      "definition": "Index, mini or weekly options and new underlyings that add turnover; an analyst projection in secondary sources, specific launches unverified."
+    },
+    {
+      "id": "options_fee_take_rate",
+      "label": "Transaction fee yield",
+      "category": "unit_economics",
+      "signal": "context",
+      "definition": "What MCX earns per unit of turnover: a fixed fee per lakh of notional for futures and per lakh of premium for options.",
+      "metric": "Fixed fees since 2024-10-01: Rs2.10/lakh futures, Rs41.80/lakh options premium (broker-page secondary sources; confirm in MCX circular)"
+    },
+    {
+      "id": "sebi_fee_directive",
+      "label": "SEBI fixed-fee directive (Oct 2024)",
+      "category": "policy_action",
+      "signal": "headwind",
+      "definition": "SEBI's instruction that market infrastructure institutions replace tiered transaction fees with one flat fee for all members.",
+      "metric": "Effective 2024-10-01; MCX moved to fixed fees (news reports, 2024-09)"
+    },
+    {
+      "id": "sebi_commodity_derivative_oversight",
+      "label": "SEBI oversight of commodity derivatives",
+      "category": "compliance",
+      "signal": "overhang",
+      "definition": "SEBI's power to approve contracts, set position limits, curb speculation or reprice exchange fees; MCX's product set and fee income exist at its discretion."
+    },
+    {
+      "id": "commodity_transaction_tax",
+      "label": "Commodity transaction tax (CTT)",
+      "category": "policy",
+      "signal": "headwind",
+      "definition": "A tax on non-agricultural futures and options trades, a direct cost to the trader that reduces trading at the margin.",
+      "metric": "Rate not verified in this build"
+    },
+    {
+      "id": "nse_bse_commodity_competition",
+      "label": "NSE and BSE commodity derivatives competition",
+      "category": "competition",
+      "signal": "overhang",
+      "definition": "Rival exchanges with bullion and energy futures and options that could draw turnover away from MCX.",
+      "metric": "MCX share >98% of commodity derivatives in 2023 (Businessworld, stale); NSE got approval for crude and natural gas options and BSE launched gold and silver options on futures in Oct 2023"
+    },
+    {
+      "id": "tech_platform_resilience",
+      "label": "Trading platform resilience",
+      "category": "moat",
+      "signal": "context",
+      "definition": "Whether the trading and clearing platform (a TCS-built Commodity Derivatives Platform planned for Oct 2023) handles volume peaks without outage; a halt stops fee income and invites SEBI action.",
+      "metric": "Go-live approved by SEBI 2023-10-08, date announced 2023-10-16; actual cutover and current stability not verified in this build"
+    },
+    {
+      "id": "gst_show_cause_notice",
+      "label": "GST show-cause notice (FY23)",
+      "category": "risk",
+      "signal": "overhang",
+      "definition": "A tax department notice proposing tax, interest and penalty for FY23 that MCX has not provided for.",
+      "metric": "Rs103.31cr combined per MCX filing coverage (2026-09-30); another report splits it as tax Rs54.08cr + interest Rs43.82cr"
+    },
+    {
+      "id": "contingent_liabilities",
+      "label": "Contingent liabilities",
+      "category": "balance_sheet",
+      "signal": "overhang",
+      "definition": "Reuse of accounting-fundamentals-domain.json `contingent_liabilities`: obligations that crystallise only if a dispute is lost."
+    },
+    {
+      "id": "margin_reporting_gap",
+      "label": "Margin definition gap across sources",
+      "category": "earnings_quality",
+      "signal": "context",
+      "definition": "Different publishers report different EBITDA margins for the same quarter, so the margin level is uncertain until read from the company's own filing.",
+      "metric": "Q2 FY27 76.4% vs 77.87%; H1 FY27 75.2%"
+    },
+    {
+      "id": "earnings_cyclicality_risk",
+      "label": "Volume-cycle earnings risk",
+      "category": "risk",
+      "signal": "consensus_risk",
+      "definition": "The chance that turnover falls back once commodity volatility calms or retail interest fades, taking peak earnings with it.",
+      "metric": "Q1 FY27 profit fell 22% QoQ from Q4 FY26 (inkl headline), then rose 10% QoQ in Q2"
+    },
+    {
+      "id": "valuation_stretch_crowding",
+      "label": "Valuation stretch and crowded long",
+      "category": "positioning",
+      "signal": "consensus_risk",
+      "definition": "Positioning and sentiment that expect the earnings surge to persist, so a beat is already in the price.",
+      "metric": "Stock fell ~6% on Q2 results day (DSIJ headline); price ~43% above volume-point of control (tracker DB)"
+    },
+    {
+      "id": "fii_holding_change",
+      "label": "FII shareholding change",
+      "category": "positioning",
+      "signal": "overhang",
+      "definition": "Foreign institutional ownership of MCX, a marginal-flow indicator.",
+      "metric": "Sep-2026 quarter FII ~27.1% vs 29.8% (-2.8pp), unverified against the BSE filing (tracker note 2026-12-17)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gold_price",
+      "to": "bullion_turnover",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A larger gold price and bigger moves lift the notional value traded and draw hedgers and speculators."
+    },
+    {
+      "from": "silver_price",
+      "to": "bullion_turnover",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Silver price moves add turnover in the second bullion contract."
+    },
+    {
+      "from": "crude_oil_price",
+      "to": "energy_turnover",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Crude swings are the main source of energy contract trading."
+    },
+    {
+      "from": "commodity_price_volatility",
+      "to": "bullion_turnover",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Volatility raises both hedging demand and speculative turnover."
+    },
+    {
+      "from": "commodity_price_volatility",
+      "to": "energy_turnover",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Volatility raises hedging and speculation in energy contracts."
+    },
+    {
+      "from": "bullion_turnover",
+      "to": "options_adt_notional",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Bullion is the largest share of combined F&O turnover, most of which is options."
+    },
+    {
+      "from": "energy_turnover",
+      "to": "options_adt_notional",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Energy is the second-largest share of combined F&O turnover."
+    },
+    {
+      "from": "retail_derivative_participation",
+      "to": "options_adt_notional",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Retail traders buy short-dated options, adding notional turnover that hedging alone would not."
+    },
+    {
+      "from": "new_product_launches",
+      "to": "options_adt_notional",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "New contracts add turnover, though specific launches are not verified."
+    },
+    {
+      "from": "options_adt_notional",
+      "to": "revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Fees accrue on options premium turnover; the YoY surge in options volume is what doubled revenue."
+    },
+    {
+      "from": "futures_adt",
+      "to": "revenue",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Futures notional turnover is charged a fixed fee."
+    },
+    {
+      "from": "options_fee_take_rate",
+      "to": "revenue",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Revenue is turnover multiplied by fee yield, so any change in the fee is an arithmetic change in revenue."
+    },
+    {
+      "from": "sebi_fee_directive",
+      "to": "options_fee_take_rate",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A flat mandated fee caps how MCX can price volume tiers."
+    },
+    {
+      "from": "sebi_commodity_derivative_oversight",
+      "to": "options_fee_take_rate",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "SEBI can reprice or cap exchange fees; the take rate exists at its discretion."
+    },
+    {
+      "from": "sebi_commodity_derivative_oversight",
+      "to": "options_adt_notional",
+      "relation": "constrains",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "SEBI can set position limits or restrict contracts, capping volume."
+    },
+    {
+      "from": "commodity_transaction_tax",
+      "to": "options_adt_notional",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A tax on the trade raises the trader's cost, reducing trading at the margin; its size is not verified."
+    },
+    {
+      "from": "nse_bse_commodity_competition",
+      "to": "options_adt_notional",
+      "relation": "threatens",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "Rival bullion and energy options could divert turnover; MCX share was still >98% in 2023."
+    },
+    {
+      "from": "nse_bse_commodity_competition",
+      "to": "mcx_pe_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "A credible rival ends MCX's near-monopoly premium, which the multiple prices in."
+    },
+    {
+      "from": "tech_platform_resilience",
+      "to": "options_adt_notional",
+      "relation": "gates",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "An outage stops all trading; stability is a precondition for volume rather than a driver."
+    },
+    {
+      "from": "revenue",
+      "to": "ebitda_margin",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "On a fixed-cost platform each extra rupee of revenue converts to profit at a high rate."
+    },
+    {
+      "from": "operating_leverage",
+      "to": "ebitda_margin",
+      "relation": "amplifies",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The fixed cost base scales the margin response to volume growth."
+    },
+    {
+      "from": "margin_reporting_gap",
+      "to": "ebitda_margin",
+      "relation": "obscures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Conflicting margin figures make the true margin harder to read until the filing is checked."
+    },
+    {
+      "from": "ebitda_margin",
+      "to": "net_income",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "A higher operating margin lifts profit after tax."
+    },
+    {
+      "from": "tax_rate",
+      "to": "net_income",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "A higher tax rate cuts profit after tax; Q2's step-up held PAT growth below revenue growth."
+    },
+    {
+      "from": "net_income",
+      "to": "mcx_earnings_growth",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Earnings growth is the change in profit after tax."
+    },
+    {
+      "from": "gst_show_cause_notice",
+      "to": "contingent_liabilities",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "An unprovided demand sits as a contingent liability until resolved."
+    },
+    {
+      "from": "contingent_liabilities",
+      "to": "net_income",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "If the notice is upheld MCX takes a one-off charge; size is up to ~Rs103cr against quarterly PAT of ~Rs455cr."
+    },
+    {
+      "from": "earnings_cyclicality_risk",
+      "to": "mcx_earnings_growth",
+      "relation": "exposes",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Earnings rise and fall with turnover, so growth reverses if volatility or retail interest fades."
+    },
+    {
+      "from": "earnings_cyclicality_risk",
+      "to": "mcx_pe_multiple",
+      "relation": "overhangs",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A peak-cycle earnings base deserves a lower multiple than a steady compounder."
+    },
+    {
+      "from": "mcx_earnings_growth",
+      "to": "mcx_pe_multiple",
+      "relation": "re_rates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Sustained earnings beats justify a higher multiple; the Q2 reaction shows the market already expected them."
+    },
+    {
+      "from": "valuation_stretch_crowding",
+      "to": "mcx_pe_multiple",
+      "relation": "crowds",
+      "sign": "-",
+      "confidence": "low",
+      "mechanism": "When the long is crowded a beat does not lift the multiple and a miss compresses it."
+    },
+    {
+      "from": "fii_holding_change",
+      "to": "valuation_stretch_crowding",
+      "relation": "signals",
+      "sign": "±",
+      "confidence": "low",
+      "mechanism": "A fall in foreign ownership would signal selling into strength, but the figure is unverified."
+    },
+    {
+      "from": "mcx_earnings_growth",
+      "to": "mcx_stock_price",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Price is earnings growth times multiple, net of overhangs."
+    },
+    {
+      "from": "mcx_pe_multiple",
+      "to": "mcx_stock_price",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Price is earnings times multiple."
+    }
+  ]
+}

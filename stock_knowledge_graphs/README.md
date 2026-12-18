@@ -17,7 +17,8 @@ Two shapes:
   `siemens-energy-india-growth-prospects-domain.json`, `nvidia-growth-prospects-domain.json`,
   `amd-growth-prospects-domain.json`, `broadcom-growth-prospects-domain.json`, `micron-growth-prospects-domain.json`,
   `fico-growth-prospects-domain.json`, `microsoft-growth-prospects-domain.json`,
-  `ltts-growth-prospects-domain.json`, `coreweave-growth-prospects-domain.json`)
+  `ltts-growth-prospects-domain.json`, `coreweave-growth-prospects-domain.json`,
+  `mcx-growth-prospects-domain.json`)
   -- one company's terminal stock-value/prospect node, its own mechanics.
 - **Sector graphs** (`indian-banking-`, `indian-nbfc-`, `indian-fmcg-`,
   `indian-realty-`, `indian-metal-`, `indian-it-services-`,
@@ -1077,3 +1078,23 @@ and `equity_issuance_ai` from `../ontology/ai-capex-cycle-domain.json` as
 `customer_concentration` / `market_sentiment` / `price_momentum` by id.
 Living `watch_next` (lock-up overhang, OpenAI exclusivity). Tracker config:
 `stock_tracker/configs/cbrs.json`.
+
+## mcx-growth-prospects-domain.json
+
+A **company graph** for **Multi Commodity Exchange of India** (MCX.NS), the
+commodity-derivatives exchange. Terminal node `mcx_stock_price`. Volume
+(gold, silver and crude prices, commodity volatility and retail participation
+-> bullion and energy turnover -> options/futures ADT) times fee yield
+(`options_fee_take_rate`) gives revenue; operating leverage turns it into
+EBITDA margin and net income. The multiple (`mcx_pe_multiple`) is pressed by
+`earnings_cyclicality_risk`, a crowded long, a possible FII exit (unverified)
+and NSE/BSE competition; `sebi_commodity_derivative_oversight` overhangs both
+fee yield and volume. Reuses `revenue`, `ebitda_margin`, `operating_leverage`,
+`tax_rate`, `net_income`, `contingent_liabilities` from
+`accounting-fundamentals-domain.json` and `crude_oil_price` from the FII-flows
+graph; `gold_price` and `silver_price` plug in from `gold-price-domain.json`
+and `capital-outflow-destination-domain.json`. Distinctive node:
+`margin_reporting_gap` (Q2 FY27 EBITDA margin 76.4% vs 77.87% across sources).
+Figures are from secondary press, not MCX's filings. Tracker config:
+`stock_tracker/configs/mcx.json`. Reference material only; tracked in git, an
+update is its own commit.
