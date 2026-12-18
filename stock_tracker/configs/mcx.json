@@ -1,0 +1,37 @@
+{
+  "slug": "mcx",
+  "display_name": "Multi Commodity Exchange of India Ltd",
+  "yf_ticker": "MCX.NS",
+  "exchange": "NSE",
+  "nse_url": "https://www.nseindia.in/get-quotes/equity?symbol=MCX",
+  "bse_scrip_code": "534091",
+  "isin": "INE745G01035",
+  "fno": true,
+  "db_path": "~/project-companion/data/mcx.db",
+  "wyckoff_period": "1y",
+  "news_queries": [
+    "Multi Commodity Exchange MCX share price OR shares",
+    "MCX results OR quarterly OR earnings",
+    "MCX block deal OR bulk deal OR promoter OR FII holding",
+    "MCX SEBI OR new platform OR CTCL OR options volumes",
+    "MCX bullion OR crude OR electricity futures volumes OR revenue"
+  ],
+  "thesis_mode": "accumulation_watch",
+  "watch_level": 3481.4,
+  "watch_level_label": "Sep-Oct 2026 range top (weekly highs 3,481 w/e 09-27, 3,415 w/e 10-18), cleared by the SOS week ending 2026-11-08 (close 3,528, volume ~2.1x the prior weeks). Now the breakout-retest floor.",
+  "invalidation_trigger": "TWO TIERS, price-only, no volume qualifier. (1) SOFT, breakout failed: two consecutive weekly closes below 3,481 (back inside the Sep-Oct range). (2) HARD, thesis-dead: any weekly close below 2,985, the Oct-25 range low / last LPS (Aug low 2,559 is the deeper Spring).",
+  "baseline_notes": {
+    "wyckoff": {
+      "read": "2026-12-18 manual chart read; overrides the analyzer's 'Distribution-B' label, which fits no volume evidence (no buying climax, no upthrust on volume).",
+      "structure": "Dec-25 low ~1,985 -> May-26 peak 3,471 (w/e 05-24) -> Aug-26 higher low 2,559 (w/e 08-09, above the Dec low) -> Sep-Oct range 2,985-3,481 on drying volume (44 lakh sh/wk w/e 10-25 = LPS) -> SOS w/e 11-08 on 208 lakh sh, close 3,528 -> markup to 4,179 (w/e 12-13).",
+      "phase": "E (markup), re-accumulation base 2026-08 to 2026-10",
+      "score_note": "analyzer score 50 conf 65 not used for phase",
+      "caveats": [
+        "Weekly volume has faded on each new high (122, 118, 91, 90 lakh sh) -- weak confirmation, no distribution evidence yet",
+        "Price ~10% above 50DMA, ~43% above VPOC (2,838), P/E ~68, ~2x the Dec-25 low: extension, not a base -- drag-only per hard rules",
+        "12-15 -3.9% to 3,963 (4,127 prior) not yet attributed (index/sector check pending)"
+      ]
+    }
+  },
+  "perspective": "Exchange with a commodity-derivatives franchise: volumes/revenue track commodity volatility (bullion, crude, power) and SEBI product rules, so the price is cyclical on trading activity, not a steady compounder. Delivery % and F&O data were unavailable (NSE 403) on first run."
+}
