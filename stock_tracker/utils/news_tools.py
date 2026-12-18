@@ -15,6 +15,9 @@ import os
 import re
 import sqlite3
 import sys
+from datetime import date, timedelta
+
+NEWS_RETENTION_DAYS = 60
 
 _STOPWORDS = {
     "that", "with", "from", "this", "have", "been", "will", "into", "also",
@@ -90,7 +93,33 @@ def insert_news_events(db_path: str, display_name: str, items: list[dict], slug:
     return results
 
 
+def prune_news_events(db_path: str, days: int = NEWS_RETENTION_DAYS, slug: str | None = None,
+                      today: date | None = None) -> int:
+    """Delete news_events rows dated before `today - days`. Returns rows deleted.
+
+    With `slug`, first backfills the seen-URL log from news_events, so a pruned
+    article's URL stays known and web search doesn't re-fetch and re-insert it.
+    Rows with a NULL/empty date are kept (cannot be aged)."""
+    if slug:
+        from stock_tracker.utils.news_seen import backfill_from_db
+        backfill_from_db(slug)
+    cutoff = ((today or date.today()) - timedelta(days=days)).isoformat()
+    db = sqlite3.connect(os.path.expanduser(db_path))
+    try:
+        n = db.execute("DELETE FROM news_events WHERE date IS NOT NULL AND date != '' AND date < ?",
+                       (cutoff,)).rowcount
+        db.commit()
+    finally:
+        db.close()
+    return n
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "prune":  # news_tools prune <db_path> [slug] [days]
+        n = prune_news_events(sys.argv[2], slug=sys.argv[3] if len(sys.argv) > 3 else None,
+                              days=int(sys.argv[4]) if len(sys.argv) > 4 else NEWS_RETENTION_DAYS)
+        print(f"{n} news_events row(s) pruned")
+        sys.exit(0)
     db_path, display_name = sys.argv[1], sys.argv[2]
     slug = sys.argv[3] if len(sys.argv) > 3 else None
     items = json.loads(sys.stdin.read())

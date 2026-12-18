@@ -327,6 +327,13 @@ print('\n'.join(load_seen('{{cfg.slug}}').keys()))
 "
 ```
 
+**Retention: `news_events` keeps 60 days.** After the insert, prune older rows
+(the seen-URL log is backfilled first, so pruned URLs are not re-fetched):
+
+```bash
+uv run python -m stock_tracker.utils.news_tools prune <db_path> {{cfg.slug}}
+```
+
 **Pass -1 — Broad-market-sentiment cascade (ALWAYS run, before Pass 0 or
 any news search).** A stock's own price move is only interpretable once
 you know how much of it is market structure vs. idiosyncratic. Read the
