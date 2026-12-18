@@ -29,9 +29,9 @@
       "caveats": [
         "Weekly volume has faded on each new high (122, 118, 91, 90 lakh sh) -- weak confirmation, no distribution evidence yet",
         "Price ~10% above 50DMA, ~43% above VPOC (2,838), P/E ~68, ~2x the Dec-25 low: extension, not a base -- drag-only per hard rules",
-        "12-15 -3.9% to 3,963 (4,127 prior) not yet attributed (index/sector check pending)"
+        "12-15 -3.9% to 3,963 (4,127 prior) is stock-specific, not an index or sector move (peer check 2026-12-17)"
       ]
     }
   },
-  "perspective": "Exchange with a commodity-derivatives franchise: volumes/revenue track commodity volatility (bullion, crude, power) and SEBI product rules, so the price is cyclical on trading activity, not a steady compounder. Delivery % and F&O data were unavailable (NSE 403) on first run."
+  "perspective": "Exchange with a commodity-derivatives franchise: volumes/revenue track commodity volatility (bullion, crude, power) and SEBI product rules, so the price is cyclical on trading activity, not a steady compounder. Delivery % and F&O rows were captured on the first run (2026-12-17); the delivery 10d baseline is still building."
 }
