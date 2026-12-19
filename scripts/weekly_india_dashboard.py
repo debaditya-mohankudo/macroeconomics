@@ -11,8 +11,8 @@ def hist(t):
     return {str(i.date()):float(r.Close) for i,r in h.iterrows() if r.Close==r.Close}
 Y={k:hist(t) for k,t in [('nifty','^NSEI'),('brent','BZ=F'),('sox','^SOX'),('spx','^GSPC'),('kospi','^KS11'),('us10y','^TNX')]}
 def fred(s):
-    o=subprocess.run(['curl','-s','-m','40',f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd=2026-07-27'],capture_output=True,text=True).stdout
-    return {r[0]:float(r[1]) for r in list(csv.reader(io.StringIO(o)))[1:] if len(r)>1 and r[1] not in('','.')}
+    o=subprocess.run(['curl','-s','-m','40',f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}'],capture_output=True,text=True).stdout
+    return {r[0]:float(r[1]) for r in list(csv.reader(io.StringIO(o)))[1:] if len(r)>1 and r[0]>='2026-07-27' and r[1] not in('','.')}
 hy=fred('BAMLH0A0HYM2'); inr=fred('DEXINUS')
 # FRED posts a week late: pass the newest close as YYYY-MM-DD:rate arguments
 for a in sys.argv[2:]:

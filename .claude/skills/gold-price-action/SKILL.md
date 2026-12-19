@@ -59,7 +59,8 @@ store you checked. Quote a store-sourced print as "via <owner> row", not as read
 from the primary.
 
 - Real yield, breakeven, 10y: FRED `DFII10`, `T10YIE`, `DGS10` via
-  `curl -s -m 20 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>&cosd=<date>"`.
+  `curl -s -m 20 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>" | tail -5`.
+  **No `&cosd=`**: FRED answers 403 to it since 2026-12-19.
   **Bare curl only: never `-A "Mozilla/5.0"`.** FRED stalls browser User-Agents
   (2026-11-06; repeated 2026-11-18, two empty reads before the bare curl worked).
   Details in `docs/graph_run_protocol.md` §4. The newest session is usually

@@ -471,3 +471,17 @@ def test_krx_flows_without_the_table_writes_nothing(tmp_path, monkeypatch):
     sqlite3.connect(fd).close()
     monkeypatch.setattr(gm, "FII_DII_DB", fd)
     assert gm.load_krx_flows(gm.init_db(tmp_path / "m.db")) == 0
+
+
+def test_fred_csv_sends_no_start_date_and_filters_the_full_history(monkeypatch):
+    """FRED's edge answers 403 to `cosd=`, so the window is applied here."""
+    urls = []
+
+    def get(url, *, timeout, headers=None):
+        urls.append(url)
+        return b"observation_date,DGS10\n2026-12-15,4.84\n2026-12-16,.\n2026-12-17,4.99\n2026-12-18,5.01\n"
+
+    monkeypatch.setattr("stock_tracker.utils.fetch.http_get", get)
+    assert gm._fred_csv("DGS10", "2026-12-17") == [("2026-12-17", 4.99), ("2026-12-18", 5.01)]
+    assert urls == ["https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"]
+    assert "cosd" not in gm.fred_safari_js({"DGS10": "2026-12-17"})

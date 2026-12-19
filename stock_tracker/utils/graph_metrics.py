@@ -769,13 +769,17 @@ def _fred_csv(series_id: str, start: str, retries: int = 1) -> list[tuple[str, f
     """One FRED series as [(date, value)]; FRED sometimes serves the CSV zipped."""
     from stock_tracker.utils.fetch import http_get
     import io
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start}"
+    # No cosd=: since 2026-12-19 FRED's edge answers 403 to a start date, from
+    # curl and Python alike, and 200 to the bare id. The full history comes back
+    # and `start` is applied below.
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
     last = None
     for i in range(retries):
         try:
             # No browser User-Agent: FRED stalls "Mozilla/5.0" until the read
-            # times out, but answers a library default UA in under 1s.
-            raw = http_get(url, timeout=8)
+            # times out, but answers a library default UA. 10-12s is normal
+            # (2026-12-19), so the timeout leaves room above that.
+            raw = http_get(url, timeout=30)
             if raw[:2] == b"PK":
                 with zipfile.ZipFile(io.BytesIO(raw)) as z:
                     name = next(n for n in z.namelist() if n.startswith("daily") and n.endswith(".csv")
@@ -783,7 +787,6 @@ def _fred_csv(series_id: str, start: str, retries: int = 1) -> list[tuple[str, f
                     raw = z.read(name)
             out = []
             for r in csv.reader(raw.decode().splitlines()[1:]):
-                # with nothing after cosd, FRED ignores it and sends the full history
                 if len(r) >= 2 and r[0] >= start and r[1] not in ("", "."):
                     out.append((r[0], float(r[1])))
             return out
@@ -802,7 +805,7 @@ def fred_safari_js(starts: dict[str, str]) -> str:
     write the result to a file, then `ingest-fred <file>`. For when Python can't
     reach FRED but Safari can."""
     return ("(async()=>{const o={};for(const [id,st] of Object.entries(" + json.dumps(starts)
-            + ")){const t=await (await fetch('/graph/fredgraph.csv?id='+id+'&cosd='+st)).text();"
+            + ")){const t=await (await fetch('/graph/fredgraph.csv?id='+id)).text();"
             "o[id]=t.trim().split('\\n').slice(1).map(l=>l.split(','))"
             ".filter(r=>r[0]>=st&&r[1]&&r[1]!='.')}window.__fred=JSON.stringify(o)})(); 'started'")
 

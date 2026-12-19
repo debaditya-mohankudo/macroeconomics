@@ -120,8 +120,8 @@ and the stored `watch_next` row (`show <graph>.json --brief`).
    user's, so open with `mac browser open --new-window <url>`, pass
    `--expect-host <host>` to every front-tab verb, and close only your own
    (`mac browser close_tab --expect-host <host>`).
-   Try `curl` / `WebFetch` first -- FRED's `fredgraph.csv` answers `curl`
-   when Python times out (see the skill).
+   Try `curl` / `WebFetch` first. For FRED use the bare `fredgraph.csv?id=<ID>`
+   (§4: no `&cosd=`, no browser UA).
 
 ## 2. Sourcing discipline
 
@@ -210,7 +210,11 @@ Only where a graph's skill says the store covers it:
   sent with a browser UA (`Mozilla/5.0`) and answers curl's or urllib's default in ~0.2s
   (found 2026-11-06, fixed in `_fred_csv`; repeated 2026-11-18 with a hand-written
   `curl -A "Mozilla/5.0"`, which returned empty twice before a bare `curl -s -m 20` worked).
-  Never add `-A "Mozilla/5.0"` to a FRED call; try the bare curl before opening Safari. The
+  Never add `-A "Mozilla/5.0"` to a FRED call; try the bare curl before opening Safari.
+  **Never add `&cosd=` either** (2026-12-19): FRED answers 403 to a start date, and 200 in
+  10-12s to the bare id; take the full CSV and filter it. Some series (DGS30, DFII10, DEXJPUS,
+  DCOILWTICO, PCEPILFE that day) were 403 even bare. curl and the Python client gave the same
+  answer on all ten series, so a 403 is a blocked series: switching client will not help. The
   reads in the JSON cite these; the series is a query, not a sibling JSON key.
   **Run `freshness` first** (`mac graph_metrics freshness [--graph-file F] [--stale-only] [--node SUBSTR]`):
   newest `as_of` against the last NSE session (`expected`), so a Safari/FRED
