@@ -37,6 +37,13 @@ A crisis needs a `private_credit_trigger_event`: a gate cascade, an AI tenant
 lease non-renewal, a bank credit-line pullback or insurer forced selling.
 Say which, and if no trigger fired, say that.
 
+**An early warning is not a trigger.** `meta.how_to_read.early_warnings` pairs
+each trigger with the step before it. Funds paying pro rata at their 5% cap is
+`redemption_gating`; `fund_gate_cascade` needs a suspension, a payout under the
+cap, or loans sold at a discount to pay a tender. Banks selling AI construction
+loans is `ai_project_loan_discount`; `bank_credit_line_pullback` is about lines
+to funds. Report the step and say the trigger has not fired.
+
 Keep three things apart:
 
 - **Private vs public credit.** Public HY/IG (`corporate_credit_spreads`,
@@ -74,7 +81,24 @@ Store both and mark `contested`.
 Prefer primaries over the wire: BDC 10-Qs and 8-Ks (non-accruals, PIK,
 redemptions), Fitch and KBRA default reports, BIS and BoE FSR, Fed H.8
 (loans to nondepository financial institutions), IMF GFSR, Treasury par.
-Every figure in the seed row was secondary.
+
+Where the primaries answer:
+
+- **Fund ratios:** `https://data.sec.gov/api/xbrl/companyfacts/CIK<10 digits>.json`
+  (curl, generic User-Agent) has NAV per share, PIK income, total investment
+  income and asset coverage. Debt/equity = 1/(coverage - 1). Quarterly PIK is the
+  nine-month figure less the six-month one. CIKs: BCRED 1803498, OCIC 1812554,
+  OTIC 1869453, OBDC 1655888, ARCC 1287750, FSK 1422183, ADS 1837532,
+  ASIF 1918712, HLEND 1838126.
+
+- **Filing text:** `www.sec.gov/Archives` refuses bare curl; use the `web-fetch`
+  agent. List filings with `https://data.sec.gov/submissions/CIK<10 digits>.json`.
+  The final SC TO-I/A gives shares tendered and accepted; the tender letter
+  (8-K or SC TO-I/A exhibit) gives the estimate weeks earlier.
+
+- **Bank lending:** Fed H.8 line 26, `https://www.federalreserve.gov/releases/h8/current/default.htm`.
+
+- **Listed BDC P/NAV:** yfinance close over the XBRL NAV per share.
 
 ## Name sweep: search these every run, before judging triggers
 
@@ -97,18 +121,21 @@ since the last `watch_next` row.
 ## What the numbers are, per lens
 
 - **Liquidity** -- `bdc_redemption_requests` (vs the 5% gate), `redemption_gating`,
-  `bdc_discount_to_nav`, `private_mark_opacity`. `redemption_gating` and requests
+  `bdc_discount_to_nav`, `private_mark_opacity`, `fund_liquidity_buffer` (multiple
+  of the quarterly tender), `semi_liquid_fund_inflows`. `redemption_gating` and requests
   loop on each other: a gate raises next quarter's queue.
 - **Credit quality** -- `private_credit_default_rate`, `nonaccrual_rate`,
   `pik_income_share` (PIK masks non-accruals), `borrower_negative_fcf_share`,
-  `software_borrower_exposure`, `recovery_rate`.
+  `software_borrower_exposure`, `recovery_rate`, `amend_and_extend_share`,
+  `small_borrower_default_rate`, `bdc_dividend_coverage`.
 - **AI exposure** -- `ai_datacenter_credit_concentration`,
-  `datacenter_bond_spreads`, `neocloud_refinancing_risk`, plus the plugs
+  `datacenter_bond_spreads`, `neocloud_refinancing_risk`, `ai_project_loan_discount`
+  (sold vs only marketed), `ai_tenant_payment_deferral`, plus the plugs
   `ai_counterparty_cds` and `ai_credit_stress_breadth` (counterparty-only
   widening is contained; a hyperscaler-basket widening is systemic).
   **Attribute a CDS or spread print to the right issuer.**
 - **Transmission** -- `bank_lending_to_private_credit`,
-  `insurer_private_credit_holdings`, `fund_leverage`.
+  `insurer_private_credit_holdings`, `fund_leverage`, `insurer_rating_pressure`.
 - **Macro** -- plugs `fed_funds_rate`, `us_treasury_yields`,
   `corporate_credit_spreads`, `us_jobs_data`.
 

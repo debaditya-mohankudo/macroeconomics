@@ -12,7 +12,9 @@
           "bdc_redemption_requests",
           "redemption_gating",
           "bdc_discount_to_nav",
-          "private_mark_opacity"
+          "private_mark_opacity",
+          "fund_liquidity_buffer",
+          "semi_liquid_fund_inflows"
         ],
         "2_credit_quality": [
           "private_credit_default_rate",
@@ -20,19 +22,25 @@
           "pik_income_share",
           "borrower_negative_fcf_share",
           "software_borrower_exposure",
-          "recovery_rate"
+          "recovery_rate",
+          "amend_and_extend_share",
+          "small_borrower_default_rate",
+          "bdc_dividend_coverage"
         ],
         "3_ai_exposure": [
           "ai_datacenter_credit_concentration",
           "datacenter_bond_spreads",
           "neocloud_refinancing_risk",
           "ai_counterparty_cds",
-          "ai_credit_stress_breadth"
+          "ai_credit_stress_breadth",
+          "ai_project_loan_discount",
+          "ai_tenant_payment_deferral"
         ],
         "4_transmission": [
           "bank_lending_to_private_credit",
           "insurer_private_credit_holdings",
-          "fund_leverage"
+          "fund_leverage",
+          "insurer_rating_pressure"
         ],
         "5_macro": [
           "fed_funds_rate",
@@ -47,6 +55,7 @@
         "bank_credit_line_pullback",
         "insurer_forced_selling"
       ],
+      "early_warnings": "Each trigger has a step before it. Report the step, do not count it as the trigger: redemption_gating -> fund_gate_cascade; ai_tenant_payment_deferral -> ai_tenant_lease_nonrenewal; ai_project_loan_discount -> bank_credit_line_pullback; insurer_rating_pressure -> insurer_forced_selling.",
       "regimes": {
         "contained": "redemptions inside gates, defaults flat, spreads stable",
         "sector_stress": "gating and wider defaults/spreads in software and AI-project credit, no trigger and no bank/insurer forced selling",
@@ -54,7 +63,8 @@
       },
       "reflexive_loops": [
         "redemption_gating -> bdc_redemption_requests -> redemption_gating: the queue induces the next run",
-        "pik_income_share masks nonaccrual_rate -> NAV overstated -> larger markdown when it surfaces"
+        "pik_income_share masks nonaccrual_rate -> NAV overstated -> larger markdown when it surfaces",
+        "bdc_redemption_requests -> fund_leverage up and fund_liquidity_buffer down -> fund_gate_cascade: paying the queue weakens the fund that pays it"
       ],
       "heuristics": "Dollar figures on exposure differ by definition ($56B to ~$1.4T bank exposure); quote the definition. Proxy numbers are secondary-source readings, not backtested thresholds."
     }
@@ -77,26 +87,34 @@
     {"id": "stress_fragility", "label": "Private-credit fragility", "category": "risk", "definition": "The accumulated stock of weak credits, liquidity mismatch and opaque marks, before any trigger. A fragile base with no trigger reads as sector stress, not a crisis."},
     {"id": "systemic_spillover", "label": "Systemic spillover", "category": "risk", "definition": "Whether private-credit losses reach regulated balance sheets: bank credit lines to funds, insurer annuity portfolios. Needs a trigger event with fragility as the amplifier."},
     {"id": "private_credit_trigger_event", "label": "Private-credit trigger event", "category": "trigger", "definition": "The set that converts fragility into a crisis: a gate cascade across large managers, an AI tenant lease non-renewal, a bank credit-line pullback or insurer forced selling."},
-    {"id": "bdc_redemption_requests", "label": "BDC redemption requests", "category": "flow", "proxy": "Requests as % of shares/NAV (Blue Owl OTIC ~39-41%, OCIC 5-17%); sector tally of requests vs honoured", "definition": "Quarterly repurchase requests against non-traded BDC and semi-liquid fund NAV; the 5% gate is the reference."},
-    {"id": "redemption_gating", "label": "Redemption gating", "category": "state", "proxy": "Unmet $ of requests; funds breaching the 5% gate", "definition": "Funds paying out less than requested (5% quarterly limit hit, pro-rata, or suspension). Gating protects the fund and feeds the queue it creates."},
+    {"id": "bdc_redemption_requests", "label": "BDC redemption requests", "category": "flow", "proxy": "Requests as % of shares outstanding, per fund and quarter (final SC TO-I/A, else the tender letter): BCRED, HLEND, OCIC, OTIC, ADS, ASIF", "definition": "Quarterly repurchase requests against non-traded BDC and semi-liquid fund NAV; the 5% gate is the reference."},
+    {"id": "redemption_gating", "label": "Redemption gating", "category": "state", "proxy": "Share of tendered shares paid (final SC TO-I/A); unmet $ of requests; share of requests that are resubmissions", "definition": "Funds paying out less than requested (5% quarterly limit hit, pro-rata, or suspension). Gating protects the fund and feeds the queue it creates."},
     {"id": "bdc_discount_to_nav", "label": "BDC discount to NAV", "category": "price", "proxy": "Listed BDC index P/NAV (e.g. BIZD vs NAV)", "definition": "Traded BDC price against reported NAV: the public market's mark on private loans, ahead of the quarterly NAV."},
-    {"id": "private_credit_default_rate", "label": "Private-credit default rate", "category": "asset_quality", "proxy": "Fitch US private credit default rate (5.6% Q4 2025 per sources); Proskauer/KBRA series; verify against the primary", "definition": "Share of private-debt borrowers in payment or covenant default."},
-    {"id": "nonaccrual_rate", "label": "BDC non-accrual rate", "category": "asset_quality", "proxy": "BDC 10-Q non-accruals % of cost and of fair value (BCRED 2.2% / 1.1% Q2 2026)", "definition": "Loans a BDC has stopped accruing interest on, at cost and fair value; the audited tell, but lagged and gameable through PIK."},
-    {"id": "pik_income_share", "label": "PIK income share", "category": "earnings_quality", "proxy": "PIK income % of total investment income, BDC 10-Qs", "definition": "Interest paid in kind rather than cash; keeps a stressed loan accruing and off the non-accrual list."},
+    {"id": "private_credit_default_rate", "label": "Private-credit default rate", "category": "asset_quality", "proxy": "Fitch US Private Credit Default Rate, trailing 12 months, counts PIK deferrals and extensions (5.8% Nov 2026); Proskauer counts payment, covenant and bankruptcy defaults only (2.41% Q3 2026). Never mix the two", "definition": "Share of private-debt borrowers in payment or covenant default."},
+    {"id": "nonaccrual_rate", "label": "BDC non-accrual rate", "category": "asset_quality", "proxy": "Non-accruals % of cost and of fair value, quarterly (BCRED 2.7% / 1.7% at 30 Sep 2026)", "definition": "Loans a BDC has stopped accruing interest on, at cost and fair value; the audited tell, but lagged and gameable through PIK."},
+    {"id": "pik_income_share", "label": "PIK income share", "category": "earnings_quality", "proxy": "PIK interest and dividends / total investment income, from SEC XBRL company facts", "definition": "Interest paid in kind rather than cash; keeps a stressed loan accruing and off the non-accrual list."},
     {"id": "borrower_negative_fcf_share", "label": "Borrowers with negative free cash flow", "category": "cash_flow", "proxy": "IMF GFSR reading: ~40% of private-credit borrowers negative FOCF; verify", "definition": "Share of private-credit borrowers whose operating cash flow does not cover interest and capex."},
     {"id": "software_borrower_exposure", "label": "Software borrower exposure", "category": "risk", "proxy": "Software % of BDC portfolios; software loan marks", "definition": "Concentration of direct lending in software and SaaS borrowers whose revenue and terminal value AI disruption threatens; the stress that hit the tech-focused BDCs first."},
     {"id": "recovery_rate", "label": "Recovery rate on defaulted loans", "category": "asset_quality", "proxy": "~65% on private-credit CLOs vs ~25% on 2008 subprime (LSEG); verify", "definition": "What lenders get back after default; senior first-lien structure is the main cushion against 2008-style loss severity."},
     {"id": "private_mark_opacity", "label": "Private mark opacity", "category": "earnings_quality", "proxy": "Gap between NAV and traded BDC prices; valuation disputes", "definition": "Level-3 marks set by the manager, not a market: NAV lags reality and stress shows first in redemptions."},
-    {"id": "fund_leverage", "label": "Fund leverage", "category": "debt", "proxy": "Debt/equity of BDCs; NAV-loan volume", "definition": "Borrowing layered on the funds: NAV facilities, subscription lines, bank credit to BDCs and CLO-like structures."},
+    {"id": "fund_leverage", "label": "Fund leverage", "category": "debt", "proxy": "Debt/equity, or 1/(asset coverage - 1) from SEC XBRL company facts; NAV-loan volume", "definition": "Borrowing layered on the funds: NAV facilities, subscription lines, bank credit to BDCs and CLO-like structures."},
     {"id": "ai_datacenter_credit_concentration", "label": "AI datacenter credit concentration", "category": "risk", "proxy": "Largest single-project financings; % of manager AUM tied to AI datacenters", "definition": "Size of private-credit and project-bond exposure to a few large datacenter SPVs whose rent rests on one or two tenants (Meta Hyperion ~$27B via Blue Owl; Oracle/OpenAI-linked bonds)."},
     {"id": "ai_tenant_lease_nonrenewal", "label": "AI tenant lease non-renewal", "category": "trigger", "proxy": "Residual-value guarantee, lease terms, renewal dates", "definition": "An anchor tenant (Meta, Oracle, OpenAI, a neocloud) declining to renew, defaulting or re-trading a datacenter lease that backs private financing; accounting treatment may invite litigation."},
     {"id": "datacenter_bond_spreads", "label": "Datacenter project bond spreads", "category": "price", "proxy": "Median widening ~118bp in 3 months vs ~18bp for big cloud (Reuters/LSEG via Forbes); verify", "definition": "Credit spread on datacenter project bonds and ABS over Treasuries; widens first on weaker tenants."},
     {"id": "neocloud_refinancing_risk", "label": "Neocloud refinancing risk", "category": "financing", "proxy": "Neocloud bond yields, CDS, maturity wall", "definition": "Whether CoreWeave-type GPU clouds can roll debt at survivable prices when collateral (GPUs) depreciates and rental prices fall."},
-    {"id": "bank_lending_to_private_credit", "label": "Bank lending to private credit", "category": "banking", "proxy": "Fed H.8 loans to NDFIs; estimates range from $56B (LSEG, direct vehicles) to ~$1.2-1.4T (broad); definition differs", "definition": "Bank loans and credit lines to non-bank lenders: the channel by which private-credit losses reach deposit-funded balance sheets."},
-    {"id": "insurer_private_credit_holdings", "label": "Insurer private-credit holdings", "category": "balance_sheet", "proxy": "Insurer privates % of invested assets; BIS: insurers ~18% of AI debt", "definition": "Annuity and life-insurer holdings of private credit and structured paper, carried without market marks; the second contagion channel."},
-    {"id": "fund_gate_cascade", "label": "Fund gate cascade", "category": "trigger", "proxy": "Count of large funds gating; secondary-market loan discounts", "definition": "Several large managers gating, suspending or selling loans at a discount in the same quarter, so selling is forced rather than orderly."},
-    {"id": "bank_credit_line_pullback", "label": "Bank credit-line pullback", "category": "trigger", "proxy": "Bank AI-datacenter loan sales, significant risk transfers", "definition": "Banks cutting or repricing lines to private-credit funds and AI developers, removing the liquidity that lets funds meet redemptions."},
+    {"id": "bank_lending_to_private_credit", "label": "Bank lending to private credit", "category": "banking", "proxy": "Fed H.8 line 26, loans to nondepository financial institutions, weekly ($2,151B SA, week to 9 Dec 2026): all non-bank lenders, wider than private credit. Other estimates run from $56B (LSEG, direct vehicles) to ~$1.2-1.4T; quote the definition", "definition": "Bank loans and credit lines to non-bank lenders: the channel by which private-credit losses reach deposit-funded balance sheets."},
+    {"id": "insurer_private_credit_holdings", "label": "Insurer private-credit holdings", "category": "balance_sheet", "proxy": "NAIC: ~$1.2T, ~13% of cash and invested assets at end-2025; Moody's ~35% on a definition that adds private placements and mortgages", "definition": "Annuity and life-insurer holdings of private credit and structured paper, carried without market marks; the second contagion channel."},
+    {"id": "fund_gate_cascade", "label": "Fund gate cascade", "category": "trigger", "proxy": "Count of large funds paying under their 5% cap, suspending, or selling loans below ~97 cents to pay a tender, in one quarter", "definition": "Several large managers suspending, paying less than the 5% cap, or selling loans at a discount in the same quarter, so selling is forced rather than orderly. Pro-rata payment at the 5% cap is redemption_gating, not this: most large funds did that through 2026 with no forced sale."},
+    {"id": "bank_credit_line_pullback", "label": "Bank credit-line pullback", "category": "trigger", "proxy": "BDC facility amendments (8-K Item 1.01/2.03): size, spread, advance rate; a fall in H.8 line 26. Loan sales belong to ai_project_loan_discount", "definition": "Banks cutting or repricing lines to private-credit funds and AI developers, removing the liquidity that lets funds meet redemptions."},
     {"id": "insurer_forced_selling", "label": "Insurer forced selling", "category": "trigger", "proxy": "Insurer regulator actions, downgrades, rated-note sales", "definition": "Insurers or pensions selling private paper to meet capital or liquidity needs, which gives private marks a market price."},
+    {"id": "fund_liquidity_buffer", "label": "Fund liquidity buffer", "category": "balance_sheet", "proxy": "Available liquidity (cash + undrawn facilities) as a multiple of the quarterly tender, from tender letters and 10-Qs", "definition": "What a semi-liquid fund can pay redemptions from before it must sell loans. Most of it is undrawn bank credit, so it is only as good as the bank lines behind it."},
+    {"id": "semi_liquid_fund_inflows", "label": "Semi-liquid fund inflows", "category": "flow", "proxy": "New subscriptions plus DRIP per quarter against repurchases paid (tender letters, 8-K Item 3.02)", "definition": "New money entering non-traded BDCs. When it falls below the 5% repurchase, redemptions are paid from loan repayments and borrowing."},
+    {"id": "amend_and_extend_share", "label": "Amend-and-extend share of defaults", "category": "earnings_quality", "proxy": "Fitch: share of trailing-12-month default events that are interest deferral/PIK or maturity extensions, vs missed payments", "definition": "Stressed borrowers given more time or PIK instead of being called in default. Counted by Fitch, not by covenant or payment indices, which is why published default rates differ."},
+    {"id": "small_borrower_default_rate", "label": "Small-borrower default rate", "category": "asset_quality", "proxy": "KBRA lower-middle-market default-or-near share; Fitch rate for EBITDA under $25M vs over $100M", "definition": "Defaults among lower-middle-market borrowers, who have the least cash cushion. A leading read on the headline rate, and a separate one: it can rise while the headline falls."},
+    {"id": "bdc_dividend_coverage", "label": "BDC dividend coverage", "category": "earnings_quality", "proxy": "Net investment income per share / declared dividend, listed BDC quarterly results", "definition": "Whether a BDC earns its payout. Under 1.0x the dividend is paid from spillover income or capital, and a cut usually follows."},
+    {"id": "ai_tenant_payment_deferral", "label": "AI tenant payment deferral", "category": "state", "proxy": "Force majeure or delay notices on datacenter leases; permit and power milestones against the rent start date", "definition": "An anchor tenant moving the rent start because the campus is late, with the lease still in force. An early-warning step short of ai_tenant_lease_nonrenewal, not a trigger by itself."},
+    {"id": "ai_project_loan_discount", "label": "AI project loan discount", "category": "price", "proxy": "Secondary price of syndicated datacenter construction loans, cents on the dollar (Oracle Project Jupiter)", "definition": "What buyers pay banks for AI datacenter construction loans. Under 90 cents the arranging banks are stuck with paper they meant to distribute. Keep completed sales apart from loans only being marketed."},
+    {"id": "insurer_rating_pressure", "label": "Insurer rating pressure", "category": "state", "proxy": "Rating actions on life insurers with large related-party or private holdings; distributors halting sales", "definition": "Downgrades and lost distribution at insurers heavy in private credit. The step before insurer_forced_selling: it hurts sales and raises surrenders before any asset has to be sold."},
     {"id": "gfc_2008_benchmark", "label": "2008 subprime benchmark", "category": "reference", "proxy": "Recovery, leverage, funding structure side by side", "definition": "Calibration only: 2008 had deposit-funded banks levered on opaque mortgage derivatives, ~25% recoveries and a run on wholesale funding; private credit today has equity-funded, mostly senior, low-levered BDCs, 65% recoveries, but opaque marks and insurer holdings."},
     {"id": "hyperscaler_capex", "label": "Hyperscaler capex", "category": "external_plug", "definition": "External plug (ai-capex-cycle-domain.json). Combined capital expenditure of Microsoft, Alphabet, Amazon and Meta; the anchor tenants' appetite behind datacenter leases.", "external_plug": "ai-capex-cycle-domain.json"},
     {"id": "private_credit_datacenter_lending", "label": "Private-credit datacenter lending", "category": "external_plug", "definition": "External plug (ai-capex-cycle-domain.json). Non-bank lending (Blue Owl, Apollo, PIMCO and peers) into datacenter projects and SPVs, often floating-rate and secured on the asset and its lease.", "external_plug": "ai-capex-cycle-domain.json"},
@@ -155,6 +173,24 @@
     {"from": "stress_fragility", "to": "systemic_spillover", "relation": "amplifies", "sign": "+", "confidence": "high", "mechanism": "A fragile base scales the response to any trigger."},
     {"from": "private_credit_trigger_event", "to": "systemic_spillover", "relation": "collapses_to", "sign": "+", "confidence": "high", "mechanism": "A fired trigger switches the regime from queue to forced selling; without one, fragility stays sector stress."},
     {"from": "stress_fragility", "to": "private_credit_verdict", "relation": "raises", "sign": "+", "confidence": "high", "mechanism": "The state of the base sets the sector-stress read."},
-    {"from": "systemic_spillover", "to": "private_credit_verdict", "relation": "raises", "sign": "+", "confidence": "high", "mechanism": "Spillover into banks or insurers is what makes it systemic."}
+    {"from": "systemic_spillover", "to": "private_credit_verdict", "relation": "raises", "sign": "+", "confidence": "high", "mechanism": "Spillover into banks or insurers is what makes it systemic."},
+    {"from": "fund_liquidity_buffer", "to": "fund_gate_cascade", "relation": "lowers", "sign": "-", "confidence": "high", "mechanism": "A fund that can pay the tender from cash and undrawn lines does not have to sell loans."},
+    {"from": "bdc_redemption_requests", "to": "fund_liquidity_buffer", "relation": "lowers", "sign": "-", "confidence": "medium", "mechanism": "Each quarter's repurchase draws cash or facilities unless inflows and loan repayments cover it."},
+    {"from": "semi_liquid_fund_inflows", "to": "fund_liquidity_buffer", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "New subscriptions pay departing holders without new borrowing or sales."},
+    {"from": "redemption_gating", "to": "semi_liquid_fund_inflows", "relation": "lowers", "sign": "-", "confidence": "medium", "mechanism": "Advisers stop allocating to a fund their clients cannot leave."},
+    {"from": "bank_credit_line_pullback", "to": "fund_liquidity_buffer", "relation": "lowers", "sign": "-", "confidence": "high", "mechanism": "Undrawn bank facilities are most of the buffer; repricing or cutting them removes it."},
+    {"from": "bdc_redemption_requests", "to": "fund_leverage", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "Repurchases shrink equity while loans stay on the book, so debt-to-equity rises."},
+    {"from": "amend_and_extend_share", "to": "nonaccrual_rate", "relation": "masks", "sign": "-", "confidence": "medium", "mechanism": "An extended or PIK-amended loan keeps accruing, so non-accruals understate stress."},
+    {"from": "amend_and_extend_share", "to": "recovery_rate", "relation": "obscures", "sign": "+", "confidence": "low", "mechanism": "Losses not yet taken leave recovery statistics resting on the loans that resolved early."},
+    {"from": "small_borrower_default_rate", "to": "private_credit_default_rate", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "Small borrowers run out of cash first and feed the headline rate with a lag."},
+    {"from": "bdc_dividend_coverage", "to": "bdc_discount_to_nav", "relation": "lowers", "sign": "-", "confidence": "medium", "mechanism": "A covered dividend supports the price; coverage under 1.0x widens the discount ahead of a cut."},
+    {"from": "nonaccrual_rate", "to": "bdc_dividend_coverage", "relation": "lowers", "sign": "-", "confidence": "high", "mechanism": "Loans that stop accruing take income straight out of NII."},
+    {"from": "ai_tenant_payment_deferral", "to": "ai_project_loan_discount", "relation": "raises", "sign": "+", "confidence": "high", "mechanism": "Construction loans are sized on the rent start date; moving it cuts what buyers will pay."},
+    {"from": "ai_tenant_payment_deferral", "to": "ai_tenant_lease_nonrenewal", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "A long delay gives the tenant grounds to re-trade or leave."},
+    {"from": "ai_project_loan_discount", "to": "datacenter_bond_spreads", "relation": "corroborates", "sign": "+", "confidence": "medium", "mechanism": "Loans and bonds on the same campuses price the same tenant and completion risk."},
+    {"from": "ai_project_loan_discount", "to": "bank_credit_line_pullback", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "Banks holding unsold paper at a loss have less room and appetite for new lines."},
+    {"from": "ai_project_loan_discount", "to": "stress_fragility", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "A market price under par puts a mark on similar loans still carried near par."},
+    {"from": "insurer_private_credit_holdings", "to": "insurer_rating_pressure", "relation": "exposes", "sign": "+", "confidence": "medium", "mechanism": "Illiquid and related-party assets are what the rating agencies cite when they cut."},
+    {"from": "insurer_rating_pressure", "to": "insurer_forced_selling", "relation": "raises", "sign": "+", "confidence": "medium", "mechanism": "Lost sales and surrenders drain liquidity; at lower ratings capital needs can force sales."}
   ]
 }
