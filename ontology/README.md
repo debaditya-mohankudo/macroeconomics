@@ -29,6 +29,7 @@ reference, and each has a user-invocable skill that drives the run
 | `/fed-rate-hike-odds` | `fed-rate-hike-signal-domain.json` |
 | `/dxy-rise-odds-signals` | `dxy-rise-signal-domain.json` |
 | `/ai-capex-cycle-n-bubble` | `ai-capex-cycle-domain.json` + `ai-capex-bubble-domain.json` |
+| `/private-credit-analysis` | `private-credit-stress-domain.json` |
 | `/fii-dii-flow-outlook` | `fii-flows-domain.json` + `index-inflows-domain.json` |
 | `/weekly-india-signal` | `weekly-india-signal-domain.json` |
 
@@ -928,3 +929,7 @@ SQLite store). Reads a Democratic Congress, and the Iran war, into gold and
 the AI cycle. Central node `ai_gold_link_regime`, terminal node
 `midterm_gold_ai_state`; see the graph's own `meta.frame` and
 `meta.how_to_read`. 41 nodes / 58 edges, created 2026-11-04. Reference only.
+
+## private-credit-stress-domain.json
+
+A **diagnostic graph** with a living `watch_next` (regime / net_read nodes+events / would_escalate_to_systemic / would_ease_to_contained / flags), driven by `/private-credit-analysis`. Terminal node `private_credit_verdict` (contained / sector stress / systemic), fed by `stress_fragility` and `systemic_spillover`; `systemic_spillover` needs a `private_credit_trigger_event` (`collapses_to`) with fragility as the `amplifies` term, so a fragile base with no trigger reads as sector stress, not a crisis. Five lenses: liquidity (`bdc_redemption_requests`, `redemption_gating`, `bdc_discount_to_nav`, `private_mark_opacity`), credit quality (`private_credit_default_rate`, `nonaccrual_rate`, `pik_income_share`, `software_borrower_exposure`, `recovery_rate`), AI-datacenter exposure (`ai_datacenter_credit_concentration`, `datacenter_bond_spreads`, `neocloud_refinancing_risk`), transmission (`bank_lending_to_private_credit`, `insurer_private_credit_holdings`, `fund_leverage`) and the rate/credit macro. `gfc_2008_benchmark` calibrates the 2008 comparison. Imports 11 ids as `external_plug` from `ai-capex-cycle-domain.json`, `ai-capex-bubble-domain.json`, `us-macro-domain.json`, `us-rates-fiscal-domain.json` and `us-labor-domain.json`. 36 nodes / 45 edges, created 2026-12-19; validates clean merged with its owners. Reference material only. Seed `watch_next` 2026-12-19 from secondary sources: sector stress, no trigger fired.
