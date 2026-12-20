@@ -214,7 +214,7 @@
       "label": "Anthropic IPO",
       "category": "corporate_action",
       "definition": "Anthropic's public listing (Nasdaq: ANT, trading since 2026-11-19) and the capital it raised.",
-      "proxy": "priced at $83 on 2026-11-18: 980M shares, $81.3B, ~$1.10T on issued shares, well under the ~$2T first targeted; net proceeds ~$104.8B with the $26.0B Google placement (filing analysis); ~$2.07T at the 2026-12-18 close of $155.07; $15B revolver signed Sept 2026, undrawn at 2026-09-30 (424B4)"
+      "proxy": "priced at $83 on 2026-11-18: 980M shares, $81.3B, ~$1.10T on issued shares, well under the ~$2T first targeted; net proceeds ~$104.8B with the $26.0B concurrent placement to seven suppliers: AMD, Broadcom, Google, Micron, Microsoft, Nvidia and TSMC Partners (filing analysis; buyers from the prospectus, 2026-11-11); ~$2.07T at the 2026-12-18 close of $155.07; $15B revolver signed Sept 2026, undrawn at 2026-09-30 (424B4)"
     },
     {
       "id": "anthropic_credit_rating",
@@ -764,7 +764,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "The $81.3B offering plus the $26.0B Google placement added ~$105B net of AI equity in one month."
+      "mechanism": "The $81.3B offering plus the $26.0B supplier placement added ~$105B net of AI equity in one month."
     },
     {
       "from": "anthropic_ipo",
