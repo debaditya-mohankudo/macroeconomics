@@ -3,6 +3,7 @@
     "title": "US frontier AI labs -- comparative ontology graph",
     "as_of": "2026-09-28",
     "frame": "Compares the five US frontier labs (OpenAI, Anthropic, Google, Meta, xAI) on distribution, revenue model, compute sourcing and funding. The organising split is lab_funding_model_split, with three funding types: self-funded from a core business (Google, Meta: ad cash flow), parent-funded (xAI: SpaceX cash plus SPCX equity), and externally funded (OpenAI, Anthropic: equity/debt raised against future revenue). Terminal node us_frontier_lab_landscape; each lab's position feeds it and feeds back into ai-capex-cycle-domain.json via model_lab_compute_commitments and hyperscaler_capex. Frontier models only. Reference material only.",
+    "caveats": "as_of covers the five-lab comparison. The Anthropic nodes were refreshed on 2026-12-20 from the 424B4 prospectus and anthropic-growth-prospects-domain.json, which owns the detail; the other labs' figures are still from September and October 2026, so do not compare run rates or commitments across labs as if they shared a date.",
     "how_to_read": {
       "convention": "An edge says how an INCREASE in the source moves the target; sign and mechanism are on the edge.",
       "lenses": {
@@ -179,14 +180,14 @@
       "label": "Anthropic annualized revenue",
       "category": "earnings",
       "definition": "Anthropic's annualized revenue run rate across API, enterprise and Claude subscriptions.",
-      "proxy": "$9B end-2025 -> $47B May 2026 -> $65B Jul 2026; first positive adjusted operating profit"
+      "proxy": "$9B end-2025 -> $47B May 2026 -> $65B Jul 2026 -> $71B Sep -> $81B at 2026-10-31 (424B4); Q3-26 revenue $16.96B; GAAP operating profit $974M in Q2-26, then a $567M loss in Q3-26"
     },
     {
       "id": "anthropic_enterprise_api_mix",
       "label": "Anthropic enterprise/API revenue mix",
       "category": "business_model",
       "definition": "Share of Anthropic revenue from API and enterprise contracts rather than consumer subscriptions.",
-      "proxy": "~80% API + enterprise; >1,000 customers spending >$1M/yr"
+      "proxy": "~80% API + enterprise (Sept 2026 reporting); >1,900 customers with >=$1M of trailing-year revenue and ~250 with >=$10M at 2026-09-30 (424B4)"
     },
     {
       "id": "claude_coding_share",
@@ -200,7 +201,7 @@
       "label": "Anthropic compute commitments",
       "category": "debt",
       "definition": "Multi-year compute contracts Anthropic has signed across Google TPU, AWS Trainium, Microsoft/Nvidia and others.",
-      "proxy": "~$517B locked (09-2026 reporting); Akamai $11.6B/7y (09-25-2026)"
+      "proxy": "$900.9B aggregate committed spend, $451.6B of it before end-2030 (424B4, 2026-11-18); was ~$517B in 09-2026 reporting; Akamai $11.6B/7y (09-25-2026)"
     },
     {
       "id": "anthropic_multicloud_compute",
@@ -212,8 +213,8 @@
       "id": "anthropic_ipo",
       "label": "Anthropic IPO",
       "category": "corporate_action",
-      "definition": "Anthropic's planned public listing and the capital it raises.",
-      "proxy": "~$2T target valuation, up to ~$100B raise, marketing mid-Oct, listing before Nov midterms; $15B revolver being finalized"
+      "definition": "Anthropic's public listing (Nasdaq: ANT, trading since 2026-11-19) and the capital it raised.",
+      "proxy": "priced at $83 on 2026-11-18: 980M shares, $81.3B, ~$1.10T on issued shares, well under the ~$2T first targeted; net proceeds ~$104.8B with the $26.0B Google placement (filing analysis); ~$2.07T at the 2026-12-18 close of $155.07; $15B revolver signed Sept 2026, undrawn at 2026-09-30 (424B4)"
     },
     {
       "id": "anthropic_credit_rating",
@@ -731,7 +732,7 @@
       "relation": "justifies",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "~$517B commitments need continued hyper-growth from a $65B run rate."
+      "mechanism": "$900.9B of commitments is ~11x the $81B run rate, so it needs years of continued fast growth."
     },
     {
       "from": "anthropic_compute_commitments",
@@ -739,7 +740,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "Anthropic is the second-largest component of lab compute commitments."
+      "mechanism": "Anthropic's $900.9B is one of the two largest components of lab compute commitments, alongside OpenAI (~$1.4T signed headline, ~$600B plan to 2030)."
     },
     {
       "from": "anthropic_multicloud_compute",
@@ -763,7 +764,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "A ~$100B raise would be the largest AI equity issuance."
+      "mechanism": "The $81.3B offering plus the $26.0B Google placement added ~$105B net of AI equity in one month."
     },
     {
       "from": "anthropic_ipo",
@@ -771,7 +772,7 @@
       "relation": "funds",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "IPO proceeds and the $15B revolver pay for committed compute."
+      "mechanism": "~$105B of net proceeds and the undrawn $15B revolver pay for committed compute, against $451.6B due before end-2030."
     },
     {
       "from": "anthropic_credit_rating",
@@ -819,7 +820,7 @@
       "relation": "exposes",
       "sign": "-",
       "confidence": "medium",
-      "mechanism": "Externally funded: the IPO has to land."
+      "mechanism": "Externally funded: the IPO landed, but brokers forecast ~$125B to ~$179B of cash burn before it funds itself (Goldman, JPMorgan, press), so access to capital still matters."
     },
     {
       "from": "google_tpu_vertical_integration",

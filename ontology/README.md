@@ -566,6 +566,9 @@ as `external_plug`, and feeds back into them through
 `model_lab_compute_commitments`, `hyperscaler_capex`, `custom_silicon_share`
 and `lab_revenue_growth`. 56 nodes / 77 edges, created 2026-09-28 (xAI added the same day);
 validates clean merged with both AI-capex graphs.
+2026-12-20: the Anthropic nodes read as post-IPO (ANT, listed 2026-11-19), with
+figures from the 424B4; `anthropic-growth-prospects-domain.json` owns the detail.
+The other four labs still carry September-October 2026 figures.
 
 ## ai-capex-bubble-domain.json
 
