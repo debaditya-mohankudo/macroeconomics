@@ -135,7 +135,7 @@
       "label": "Commitment to revenue ratio",
       "category": "signal",
       "definition": "Model-lab take-or-pay compute commitments divided by their annualised revenue.",
-      "proxy": "e.g. reported ~$517B Anthropic commitments vs ~$65B run-rate (Sep 2026, reported not audited); OpenAI ~$600B commitments vs ~$50B end-Sep annualized revenue = ~12x (FT 10-08, read via relays; the earlier ~$68-70B base included cloud-partner gross revenue, which would give ~8.5x -- the two labs are not counted like-for-like)",
+      "proxy": "Anthropic $900.9B aggregate committed spend (incl. leases, running to 2045) vs ~$81B run-rate at 2026-10-31 = ~11x, or ~5.6x on the $451.6B due before end-2030 (424B4, read 2026-12-20; was ~8x on Sep 2026 press figures of ~$517B / ~$65B, not the same definition); OpenAI ~$600B commitments through 2030 vs ~$50B end-Sep annualized revenue = ~12x (FT 10-08, read via relays; the earlier ~$68-70B base included cloud-partner gross revenue, which would give ~8.5x -- the two labs are not counted like-for-like)",
       "bubble_if": "rising while revenue growth slows (heuristic)"
     },
     {

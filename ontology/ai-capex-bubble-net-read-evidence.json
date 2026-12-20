@@ -1,7 +1,7 @@
 {
   "_note": "Snapshot mapping of ai-capex-bubble-domain.json watch_next.net_read to binary evidence for scripts/factor_graph.py. 1 = node HIGH/elevated (in the node's own defined direction), 0 = LOW. Hand-judged; regenerate when watch_next is overwritten -- it goes stale with it. First run 2026-09-25 -- companion to ontology/ai-capex-net-read-evidence.json (ai-capex-cycle-domain.json), same convention.",
   "as_of": "2026-12-04",
-  "source": "Re-judged 2026-12-04 on that day's watch_next rows. US 12-04 session LIVE and unscored; FRED HY 3.48 / IG 0.93 for 12-03. ADDED lab_revenue_growth=0 (OpenAI, press/anonymous); refreshed reasons for counterparty_creditworthiness, ai_investor_sentiment, corporate_credit_spreads_ai, equity_issuance_ai. Other states carried from earlier dates.",
+  "source": "Re-judged 2026-12-04 on that day's watch_next rows. US 12-04 session LIVE and unscored; FRED HY 3.48 / IG 0.93 for 12-03. ADDED lab_revenue_growth=0 (OpenAI, press/anonymous); refreshed reasons for counterparty_creditworthiness, ai_investor_sentiment, corporate_credit_spreads_ai, equity_issuance_ai. Other states carried from earlier dates. 2026-12-20: the Anthropic figures in commitment_to_revenue_ratio were refreshed from the 424B4; no state changed, so as_of stays.",
   "evidence": {
     "counterparty_creditworthiness": {
       "state": 0,
@@ -17,7 +17,7 @@
     },
     "commitment_to_revenue_ratio": {
       "state": 1,
-      "why": "Anthropic ~$65B run-rate (Jul) vs ~$517B take-or-pay commitments (~8x); OpenAI reset upward 09-26 -- ~$600B by 2030 (Feb guidance) vs ~$856B (July internal presentation) vs a separate ~$665B all-in purchase-commitment figure, against OpenAI's own ~$40B ARR (Aug 2026) run-rate (~$13B in 2025) -- ~15-20x cumulative-commitment-to-current-revenue, worse than Anthropic's ~8x though not a like-for-like ratio (multi-year total vs one year of revenue) -- HIGH = overcommitted relative to current revenue"
+      "why": "[12-20, Anthropic half only] Anthropic ~$81B run-rate (10-31) vs $900.9B committed spend running to 2045 (~11x), or $451.6B due before end-2030 (~5.6x), both 424B4; OpenAI reset upward 09-26 -- ~$600B by 2030 (Feb guidance) vs ~$856B (July internal presentation) vs a separate ~$665B all-in purchase-commitment figure, against OpenAI's own ~$40B ARR (Aug 2026) run-rate (~$13B in 2025) -- ~15-20x cumulative-commitment-to-current-revenue, worse than Anthropic's ~5.6x on the same through-2030 horizon, though still not like-for-like (multi-year total vs one year of revenue; Anthropic counts cloud-partner sales in its run rate, OpenAI does not) -- HIGH = overcommitted relative to current revenue"
     },
     "capex_to_operating_cash_flow": {
       "state": 1,
