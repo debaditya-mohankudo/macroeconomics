@@ -86,7 +86,7 @@ mode if `standard` returns nothing dated inside that window.
 | NVIDIA | guidance and orders, vendor financing and equity stakes in customers, receivables / inventory / supply commitments, export limits |
 | Oracle | capex and FCF, debt raises, rating actions, CDS and bond spreads, RPO concentration on OpenAI |
 | CoreWeave | loan and bond pricing, CDS, refinancing, backlog conversion, delivery delays, customer changes |
-| Anthropic (ANT) | revenue run-rate and growth against plan, compute commitments and campus financings (Nscale pause, the $30B financing), ANT lock-up tranches / index joins / results date (close vs the 100 and 83 lines, 1.5x volume), model-withholding or safety slowdowns, funding or valuation changes |
+| Anthropic (ANT) | revenue run-rate and growth against plan, compute commitments and campus financings (Nscale pause, the $30B financing), loans and chip-backed debt (the ~$17B Nvidia chip loan: size, Nvidia backstop share, signed or lapsed), ANT lock-up tranches / index joins / results date (close vs the 100 and 83 lines, 1.5x volume), model-withholding or safety slowdowns, funding or valuation changes |
 
 - Report one line per name, including "nothing new since <date>".
 - Mark anonymous-source press figures as such; `record` them `--confidence contested`.
