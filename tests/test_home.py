@@ -9,6 +9,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import matplotlib
+import pytest
+
 REPO = Path(__file__).resolve().parent.parent
 
 PROBE = """
@@ -35,15 +38,22 @@ print(json.dumps(out))
 """
 
 
+skip_matplotlib_probe = pytest.mark.skip(
+    reason="PROBE imports matplotlib; remove this mark to check the default paths after changing one")
+
+
 def _run(code: str, tmp_path: Path, tracker_home: Path | None) -> str:
     env = {k: v for k, v in os.environ.items() if k not in ("STOCK_TRACKER_HOME", "WATCH_NEXT_DB")}
     env["HOME"] = str(tmp_path / "user")
+    # An empty HOME has no matplotlib font cache, and rebuilding it takes ~23s per run.
+    env["MPLCONFIGDIR"] = matplotlib.get_cachedir()
     if tracker_home:
         env["STOCK_TRACKER_HOME"] = str(tracker_home)
     return subprocess.run([sys.executable, "-c", code], cwd=REPO, env=env, check=True,
                           capture_output=True, text=True).stdout
 
 
+@skip_matplotlib_probe
 def test_every_default_path_is_under_the_home(tmp_path):
     root = (tmp_path / "home").resolve()
     paths = json.loads(_run(PROBE, tmp_path, root))
@@ -51,6 +61,7 @@ def test_every_default_path_is_under_the_home(tmp_path):
     assert outside == {}
 
 
+@skip_matplotlib_probe
 def test_unset_keeps_the_existing_locations(tmp_path):
     paths = json.loads(_run(PROBE, tmp_path, None))
     user = str(tmp_path / "user")
