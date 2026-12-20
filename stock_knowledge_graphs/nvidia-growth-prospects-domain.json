@@ -400,7 +400,7 @@
       "id": "nvidia_customer_investments",
       "label": "Nvidia investments / financing in its own customers",
       "category": "balance_sheet",
-      "metric": "reported talks to backstop $100B+ of OpenAI obligations; equity stakes in CoreWeave, xAI and others",
+      "metric": "maximum guarantees $118.0B, of which $105.0B backs an OpenAI affiliate's Ohio leases (10-Q, 2026-10-25); in talks, unsigned (2026-12-16): backstop of up to 25% of a ~$17B loan for Anthropic to buy Nvidia chips, reported as the first deal under its $500B financing platform; equity stakes in Anthropic, CoreWeave, xAI and others",
       "proxy": "equity stakes, prepayments, debt backstops and purchase-commitment guarantees Nvidia extends to model labs and neoclouds",
       "definition": "Nvidia recycling free_cash_flow into the customers that buy its chips -- stakes in CoreWeave and xAI, a reported OpenAI backstop, neocloud prepayments. Raises near-term nvidia_datacenter_revenue and neocloud_offtake, but is precisely the mechanism of circular_ai_financing and raises customer_concentration_risk: the same dollars show up as both investment and revenue."
     },
