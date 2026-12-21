@@ -65,6 +65,27 @@ def test_gdpnow_revision_overwrites_the_quarters_row(tmp_path):
     assert [r["value"] for r in gm.series(con, "gdp_nowcast", "gdpnow")] == [2.0, 1.6, 3.27]
 
 
+def test_core_pce_rerun_rereads_every_stored_month(tmp_path):
+    """BEA revises months back; only-the-gap kept Aug at 130.455 while FRED said
+    130.505 (2026-12-22), so a yoy could divide two vintages."""
+    con = gm.init_db(tmp_path / "m.db")
+    fred = {"PCEPILFE": [("2025-08-01", 126.6), ("2026-08-01", 130.455), ("2026-09-01", 130.902)],
+            "DGS10": [("2026-08-03", 4.1), ("2026-09-30", 4.2)]}
+    starts = {}
+
+    def fetch(sid, start):
+        starts[sid] = start
+        return [p for p in fred.get(sid, []) if p[0] >= start]
+    kw = dict(fetch_yf=fake_yf({}), fetch_fred=fetch, fetch_acm=lambda st: [])
+    gm.load_us_macro(con, start="2025-08-01", **kw)
+    fred["PCEPILFE"] = [("2025-07-01", 126.4), ("2025-08-01", 126.7), ("2026-08-01", 130.505),
+                        ("2026-09-01", 130.929), ("2026-10-01", 131.312)]
+    gm.load_us_macro(con, **kw)
+    got = [(r["as_of"], r["value"]) for r in gm.series(con, "us_inflation", "core_pce_index")]
+    assert got == fred["PCEPILFE"][:0:-1]  # every stored month, one vintage; nothing older
+    assert starts["DGS10"] == "2026-10-01"  # a daily series still fetches only the gap
+
+
 def test_live_ticker_never_stores_todays_bar(tmp_path):
     con = gm.init_db(tmp_path / "m.db")
     spec = {"^GDAXI": ("european_equity_session", "dax_close", "index", False),

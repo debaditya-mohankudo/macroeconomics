@@ -762,6 +762,10 @@ FED_HIKE_FRED = {
 # rewrites its value at every update. Resuming the day after it would freeze the
 # quarter's first estimate, so these resume ON the newest stored date.
 FRED_REVISED_IN_PLACE = frozenset({"GDPNOW"})
+# BEA revises core PCE months back, and yoy is derived by dividing two stored
+# rows, so every stored month must be of one vintage: these re-read from the
+# EARLIEST stored date.
+FRED_REVISED_HISTORY = frozenset({"PCEPILFE"})
 
 FII_FLOWS_TICKERS = {
     "^INDIAVIX": ("india_vix", "india_vix_close", "index", False),
@@ -841,6 +845,13 @@ def latest_as_of(con, graph_file: str, node_id: str, metric: str,
     return r["a"] if r else None
 
 
+def earliest_as_of(con, node_id: str, metric: str, source: str) -> str | None:
+    """Oldest stored as_of for one metric from one source."""
+    r = con.execute("SELECT MIN(as_of) a FROM node_metrics WHERE node_id=? AND metric=? AND source=?",
+                    (node_id, canonical_metric(node_id, metric), source)).fetchone()
+    return r["a"] if r else None
+
+
 def _yf_fetch(tickers: list[str], since: str) -> dict[str, list[tuple]]:
     """{ticker: [(date, close, volume | None)]} from yfinance."""
     import yfinance as yf
@@ -912,9 +923,10 @@ def load_market(con, graph_file: str, tickers: dict | None = None, fred: dict | 
     Incremental: with no `start`, each metric resumes from the day after its
     newest stored as_of (60 days back on a cold store), so a re-run fetches
     only what is missing. A FRED_REVISED_IN_PLACE series resumes on that date
-    instead, so its current row is overwritten with the revised value.
-    Closes are source `yfinance`, FRED rows `fred:<id>` -- FRED lags the close by a day, so a missing latest FRED date is
-    expected, not an error. `live` tickers are still trading when the loader
+    instead, so its current row is overwritten with the revised value, and a
+    FRED_REVISED_HISTORY series re-reads from its earliest stored as_of.
+    Closes are source `yfinance`, FRED rows `fred:<id>` -- FRED lags the close
+    by a day, so a missing latest FRED date is expected, not an error. `live` tickers are still trading when the loader
     runs, so today's bar is dropped rather than stored as a close. A failed
     leg, or a ticker yfinance returned nothing for, is reported, never
     silently dropped. A bar dated after the ticker's last settled session
@@ -929,11 +941,13 @@ def load_market(con, graph_file: str, tickers: dict | None = None, fred: dict | 
     today = _wall_date(now)
     tickers, fred, fred_fallback = tickers or {}, fred or {}, fred_fallback or {}
 
-    def resume(node, metric, source=None, revised=False):
+    def resume(node, metric, source=None, sid=None):
         if start:
             return start
         last = latest_as_of(con, graph_file, node, metric, source)
-        if last and revised:
+        if last and sid in FRED_REVISED_HISTORY:
+            return earliest_as_of(con, node, metric, source)
+        if last and sid in FRED_REVISED_IN_PLACE:
             return last
         return (_d(last) + timedelta(days=1)).isoformat() if last else (today - timedelta(days=60)).isoformat()
 
@@ -979,7 +993,7 @@ def load_market(con, graph_file: str, tickers: dict | None = None, fred: dict | 
 
         # resume() reads the sqlite connection, which is bound to this thread --
         # resolve every start date here, before the workers run
-        starts = {sid: resume(node, metric, f"fred:{sid}", sid in FRED_REVISED_IN_PLACE)
+        starts = {sid: resume(node, metric, f"fred:{sid}", sid)
                   for sid, (node, metric, _) in fred.items()}
 
         def fetch(item):
