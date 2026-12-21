@@ -758,6 +758,10 @@ FED_HIKE_FRED = {
     "MORTGAGE30US": ("us_mortgage_rate", "pmms30", "pct"),
     "GDPNOW": ("gdp_nowcast", "gdpnow", "pct"),
 }
+# FRED keeps one row per quarter for GDPNow, dated the quarter's first day, and
+# rewrites its value at every update. Resuming the day after it would freeze the
+# quarter's first estimate, so these resume ON the newest stored date.
+FRED_REVISED_IN_PLACE = frozenset({"GDPNOW"})
 
 FII_FLOWS_TICKERS = {
     "^INDIAVIX": ("india_vix", "india_vix_close", "index", False),
@@ -907,8 +911,9 @@ def load_market(con, graph_file: str, tickers: dict | None = None, fred: dict | 
 
     Incremental: with no `start`, each metric resumes from the day after its
     newest stored as_of (60 days back on a cold store), so a re-run fetches
-    only what is missing. Closes are source `yfinance`, FRED rows `fred:<id>`
-    -- FRED lags the close by a day, so a missing latest FRED date is
+    only what is missing. A FRED_REVISED_IN_PLACE series resumes on that date
+    instead, so its current row is overwritten with the revised value.
+    Closes are source `yfinance`, FRED rows `fred:<id>` -- FRED lags the close by a day, so a missing latest FRED date is
     expected, not an error. `live` tickers are still trading when the loader
     runs, so today's bar is dropped rather than stored as a close. A failed
     leg, or a ticker yfinance returned nothing for, is reported, never
@@ -924,10 +929,12 @@ def load_market(con, graph_file: str, tickers: dict | None = None, fred: dict | 
     today = _wall_date(now)
     tickers, fred, fred_fallback = tickers or {}, fred or {}, fred_fallback or {}
 
-    def resume(node, metric, source=None):
+    def resume(node, metric, source=None, revised=False):
         if start:
             return start
         last = latest_as_of(con, graph_file, node, metric, source)
+        if last and revised:
+            return last
         return (_d(last) + timedelta(days=1)).isoformat() if last else (today - timedelta(days=60)).isoformat()
 
     report = {"rows": 0, "failed": [], "safari": {}}
@@ -972,7 +979,8 @@ def load_market(con, graph_file: str, tickers: dict | None = None, fred: dict | 
 
         # resume() reads the sqlite connection, which is bound to this thread --
         # resolve every start date here, before the workers run
-        starts = {sid: resume(node, metric, f"fred:{sid}") for sid, (node, metric, _) in fred.items()}
+        starts = {sid: resume(node, metric, f"fred:{sid}", sid in FRED_REVISED_IN_PLACE)
+                  for sid, (node, metric, _) in fred.items()}
 
         def fetch(item):
             sid, _ = item

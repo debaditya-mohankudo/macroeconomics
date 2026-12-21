@@ -43,6 +43,28 @@ def test_incremental_resume_fetches_only_the_gap(tmp_path):
     assert yf2.calls[0][1] == "2026-10-01"
 
 
+def test_gdpnow_revision_overwrites_the_quarters_row(tmp_path):
+    """FRED rewrites the quarter's single GDPNOW row; resuming a day later kept
+    3.44 in the store while FRED said 1.47 (2026-12-22)."""
+    con = gm.init_db(tmp_path / "m.db")
+    fred = {"GDPNOW": [("2026-07-01", 3.27), ("2026-10-01", 3.44)], "T10YIE": [("2026-10-01", 2.2)]}
+    starts = {}
+
+    def fetch(sid, start):
+        starts[sid] = start
+        return [p for p in fred.get(sid, []) if p[0] >= start]
+    gm.load_fed(con, start="2026-07-01", fetch_fred=fetch)
+    fred["GDPNOW"][1] = ("2026-10-01", 1.47)
+    gm.load_fed(con, fetch_fred=fetch)
+    got = [(r["as_of"], r["value"]) for r in gm.series(con, "gdp_nowcast", "gdpnow")]
+    assert got == [("2026-10-01", 1.47), ("2026-07-01", 3.27)]
+    assert starts["T10YIE"] == "2026-10-02"  # an ordinary series still fetches only the gap
+    # the first run of a new quarter also picks up the old quarter's last revision
+    fred["GDPNOW"][1:] = [("2026-10-01", 1.6), ("2027-01-01", 2.0)]
+    gm.load_fed(con, fetch_fred=fetch)
+    assert [r["value"] for r in gm.series(con, "gdp_nowcast", "gdpnow")] == [2.0, 1.6, 3.27]
+
+
 def test_live_ticker_never_stores_todays_bar(tmp_path):
     con = gm.init_db(tmp_path / "m.db")
     spec = {"^GDAXI": ("european_equity_session", "dax_close", "index", False),
