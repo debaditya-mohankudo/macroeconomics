@@ -197,3 +197,118 @@ def test_brief_does_not_mutate_and_full_read_unchanged(env):
 
 def test_brief_of_small_body_has_no_omitted():
     assert wn.brief({"updated": "d", "flags": []}) == {"updated": "d", "flags": []}
+
+
+# --- patch writes and partial reads -----------------------------------------
+
+def _dxy(gdir):
+    (gdir / "d.json").write_text(json.dumps({"nodes": [{"id": i} for i in ("eur", "jpy", "cot", "new")]}))
+    body = {"updated": "2026-12-01", "as_of": "12-01", "regime": "r1",
+            "net_read": {"nodes": {"eur": "e1", "jpy": "j1", "cot": "c1"}, "verdict": "v1"},
+            "flags": {"eur": "f1", "cot": "f2"}, "next": {"2026-12-02": "x"},
+            "events": [{"date": f"2026-11-{d}", "event": str(d)} for d in range(30, 20, -1)]}
+    return body, wn.put("d.json", body, backup=False)
+
+
+def _patch(**kw):
+    return {"updated": "2026-12-02", "as_of": "12-02", "checked": [], **kw}
+
+
+def test_patch_stores_a_complete_body_and_leaves_the_base_row_alone(env):
+    old, row = _dxy(env)
+    r = wn.put_patch("d.json", _patch(
+        checked=["jpy"], next={"2026-12-05": "y"}, net_read={"nodes": {"eur": "e2"}},
+        flags={"eur": None, "jpy": "f3"}, events=[{"date": "2026-12-02", "event": "n"}]),
+        base=row, backup=False)
+    new = wn.read("d.json")
+    assert new["net_read"] == {"nodes": {"eur": "e2", "jpy": "j1", "cot": "c1"}, "verdict": "v1"}
+    assert new["flags"] == {"cot": "f2", "jpy": "f3"}
+    assert new["next"] == {"2026-12-05": "y"}  # replaced whole, so no stale dates pile up
+    assert new["regime"] == "r1" and r["carried"] == ["regime"]
+    assert "checked" not in new
+    assert [e["event"] for e in new["events"]] == ["n", "30", "29", "28", "27"]
+    assert wn.history("d.json", 2)[1]["body"] == old
+
+
+def test_patch_tells_a_skipped_node_from_a_checked_one(env):
+    _dxy(env)
+    r = wn.put_patch("d.json", _patch(checked=["jpy"], net_read={"nodes": {"eur": "e2"}}), backup=False)
+    assert r["unchecked"] == {"cot": {"set": "2026-12-01", "checked": "2026-12-01"}}
+    m = wn.node_meta("d.json")
+    assert m["eur"] == {"set": "2026-12-02", "checked": "2026-12-02"}
+    assert m["jpy"] == {"set": "2026-12-01", "checked": "2026-12-02"}
+    wn.put_patch("d.json", _patch(updated="2026-12-03", checked=["cot", "eur", "jpy"]), backup=False)
+    assert wn.skipped_nodes(wn.node_meta("d.json")) == {}
+
+
+@pytest.mark.parametrize("patch, base, msg", [
+    ({"updated": "u", "as_of": "a"}, None, "checked"),
+    ({"updated": "u", "checked": []}, None, "must send as_of"),
+    (_patch(net_read={"nodes": {"typo": "x"}}), None, "not nodes of"),
+    (_patch(checked=["new"]), None, "no read in the body"),
+    (_patch(), 999, "another run wrote"),
+])
+def test_bad_patch_writes_nothing(env, patch, base, msg):
+    _dxy(env)
+    with pytest.raises(wn.WatchNextError, match=msg):
+        wn.put_patch("d.json", patch, base=base, backup=False)
+    assert len(wn.history("d.json", 9)) == 1
+
+
+def test_patch_needs_a_row_and_accepts_a_body_without_nodes(env):
+    with pytest.raises(wn.NoRowError):
+        wn.put_patch("a.json", {"checked": []}, backup=False)
+    wn.put("a.json", {"updated": "u1", "net_read": "prose"}, backup=False)
+    wn.put_patch("a.json", {"updated": "u2", "checked": []}, backup=False)
+    assert wn.read("a.json") == {"updated": "u2", "net_read": "prose"}
+    assert wn.node_meta("a.json") == {}
+
+
+def test_full_put_is_stored_verbatim_with_no_event_cap_or_skip_marks(env):
+    body, _ = _dxy(env)
+    body = {**body, "updated": "2026-12-04"}
+    wn.put("d.json", body, backup=False)
+    assert wn.read("d.json") == body
+    assert wn.node_meta("d.json")["eur"] == {"set": "2026-12-01", "checked": "2026-12-01"}
+
+
+def test_partial_reads(env):
+    _, row = _dxy(env)
+    wn.put_patch("d.json", _patch(net_read={"nodes": {"eur": "e2"}}, flags={"cot": None},
+                                  events=[{"date": "2026-12-02", "event": "n"}]), backup=False)
+    assert wn.pick("d.json", ["regime", "net_read.nodes.eur"]) == {
+        "_row": row + 1, "regime": "r1", "net_read.nodes.eur": "e2"}
+    with pytest.raises(wn.WatchNextError, match="no `nope`"):
+        wn.pick("d.json", ["nope"])
+    assert wn.since("d.json", row) == {
+        "_row": row + 1, "_since": row, "updated": "2026-12-02", "as_of": "12-02",
+        "net_read": {"nodes": {"eur": "e2"}}, "flags": {},
+        "events": [{"date": "2026-12-02", "event": "n"}], "_removed": ["flags.cot"]}
+    with pytest.raises(wn.WatchNextError, match="not a row"):
+        wn.since("d.json", 999)
+    assert [(h["row"], h["read"]) for h in wn.node_history("d.json", "eur")] == [(row + 1, "e2"), (row, "e1")]
+    assert len(wn.node_history("d.json", "jpy")) == 1
+
+
+def test_old_db_gains_node_meta_and_set_dates_survive_prune(env, tmp_path):
+    import sqlite3
+    (tmp_path / "backup").mkdir()
+    con = sqlite3.connect(tmp_path / "wn.db")
+    con.execute("CREATE TABLE watch_next (id INTEGER PRIMARY KEY AUTOINCREMENT, graph TEXT NOT NULL,"
+                " updated TEXT, recorded_at TEXT NOT NULL, body TEXT NOT NULL)")
+    for day, eur in (("2026-01-01", "e1"), ("2026-01-02", "e1"), ("2026-01-03", "e2")):
+        con.execute("INSERT INTO watch_next(graph, updated, recorded_at, body) VALUES ('d.json',?,?,?)",
+                    (day, day + "T00:00:00+00:00",
+                     json.dumps({"updated": day, "net_read": {"nodes": {"eur": eur, "jpy": "j"}}})))
+    con.commit(); con.close()
+    assert wn.node_meta("d.json")["jpy"]["set"] == "2026-01-01"
+    for day in ("2026-12-01", "2026-12-02"):
+        wn.put_patch("d.json", {"updated": day, "checked": ["eur"]}, backup=False)
+    wn.prune(30, apply=True)
+    assert len(wn.history("d.json", 9)) == 2
+    m = wn.node_meta("d.json")
+    assert m["eur"] == {"set": "2026-01-03", "checked": "2026-12-02"}
+    assert m["jpy"] == {"set": "2026-01-01", "checked": "2026-01-01", "skipped": True}
+    (tmp_path / "wn.db").unlink()
+    wn.restore()
+    assert wn.node_meta("d.json") == m

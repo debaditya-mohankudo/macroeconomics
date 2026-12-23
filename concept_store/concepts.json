@@ -884,10 +884,12 @@
         "a graph with no watch_next has an explicit {} row (written by import); a new graph needs a first put before readers accept it",
         "put always INSERTs and then copies the DB to iCloud Databases/watch_next_backup.sqlite via the sqlite backup API; restore rebuilds a missing DB from it",
         "watch_next_status.py and merge_graphs.py --plug-status read through read(); graph JSON files carry no watch_next key",
-        "show --brief (brief()) is derived on read, never stored: it keeps top-level run-state keys, the newest 2 date-keyed entries per dict (a key carrying a full date anywhere, dashed or underscored: 2026-10-21, event_2026-10-21, run_2026_10_10; sorted by that date) and clipped node reads; in a list it keeps every undated item (open tests), clipped, and only the newest 2 dates of '[MM-DD ...]'-stamped day-log items; anything left out is named under `_omitted`. It does not mutate the body. The graph-run pre-flight in docs/graph_run_card.md uses it."
+        "show --brief (brief()) is derived on read, never stored: it keeps top-level run-state keys, the newest 2 date-keyed entries per dict (a key carrying a full date anywhere, dashed or underscored: 2026-10-21, event_2026-10-21, run_2026_10_10; sorted by that date) and clipped node reads; in a list it keeps every undated item (open tests), clipped, and only the newest 2 dates of '[MM-DD ...]'-stamped day-log items; anything left out is named under `_omitted`. It does not mutate the body. The graph-run pre-flight in docs/graph_run_card.md uses it.",
+        "put --patch (put_patch) assembles a complete body onto the latest row in one BEGIN IMMEDIATE transaction: net_read/current_reads (and nodes) and flags merge by entry, null deletes, other keys are replaced whole, events are added in front and capped at EVENT_CAP. It refuses a patch without `checked`, one missing a PATCH_STAMPS key the base has, an unknown node id, or a stale --base.",
+        "The node_meta column (not part of the body) holds {node: {set, checked, skipped?}}; every write carries it forward, so set dates survive prune. A patch marks unlisted nodes `skipped`, and show --brief lists them under `_unchecked`; a full put never sets the mark. Without stored meta it is derived from history, so `set` is a lower bound."
       ],
       "created_at": "2026-10-12T13:57:49.732652+00:00",
-      "description": "Append-only SQLite store (~/project-companion/data/watch_next.db, override WATCH_NEXT_DB) for every graph's watch_next. The graph JSON in ontology/ and stock_knowledge_graphs/ holds nodes, edges and meta only; a refresh is `put`, so a watch_next-only run needs no git commit. Keyed by graph file basename, body is the full JSON. CLI: put / show [--brief] / history [--diff] / status / import / strip / backup / restore / prune.",
+      "description": "Append-only SQLite store (~/project-companion/data/watch_next.db, override WATCH_NEXT_DB) for every graph's watch_next. The graph JSON in ontology/ and stock_knowledge_graphs/ holds nodes, edges and meta only; a refresh is `put`, so a watch_next-only run needs no git commit. Keyed by graph file basename; the stored body is always the full JSON, whichever way it was written. CLI: put [--patch [--base ROW]] / show [--brief | --keys | --since ROW | --dates] / history [--diff | --node ID] / status / import / strip / backup / restore / prune.",
       "evidence": [
         "stock_tracker/utils/watch_next_store.py:read",
         "stock_tracker/utils/watch_next_store.py:put",
@@ -897,13 +899,17 @@
         "scripts/merge_graphs.py:load_watch_next",
         "tests/test_watch_next_store.py",
         "stock_tracker/utils/watch_next_store.py:brief",
-        "tests/test_watch_next_store.py:test_brief_never_drops_silently"
+        "tests/test_watch_next_store.py:test_brief_never_drops_silently",
+        "stock_tracker/utils/watch_next_store.py:put_patch",
+        "stock_tracker/utils/watch_next_store.py:since",
+        "tests/test_watch_next_store.py:test_patch_tells_a_skipped_node_from_a_checked_one"
       ],
       "invariants": [
         "strip_all removes the key only when the DB holds an identical body, and only if the text-spliced file parses to the original minus watch_next; layouts vary (1- or 2-space indent, key may be last)",
-        "put only INSERTs; the sole DELETE path is `prune` (dry run by default, backs up first, always spares each graph's newest 2 rows), so a refresh cannot lose history"
+        "put only INSERTs; the sole DELETE path is `prune` (dry run by default, backs up first, always spares each graph's newest 2 rows), so a refresh cannot lose history",
+        "A full put stores the body verbatim: no event cap, no skip marks. Only graphs whose skill says so use --patch (DXY since 2026-12-24; Fed not before the ledger pilot ends 2027-01-27)."
       ],
-      "last_validated": "2026-11-06T07:06:13.680126+00:00",
+      "last_validated": "2026-12-23T23:36:20.351329+00:00",
       "module": "stock_tracker/utils/watch_next_store.py",
       "name": "watch-next-store",
       "related": [
@@ -932,6 +938,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-20T12:26:47.436823+00:00"
+    "updated_at": "2026-12-23T23:36:20.351928+00:00"
   }
 }

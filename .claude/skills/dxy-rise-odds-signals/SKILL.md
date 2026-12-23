@@ -3,7 +3,7 @@ name: dxy-rise-odds-signals
 description: Refresh ontology/dxy-rise-signal-domain.json -- the odds the US dollar index (DXY) rises over the next ~month, read off the rate differential (Fed vs ECB vs BoJ), US growth lead, haven and funding-stress flow, foreign demand for US assets and speculative positioning. Use when asked "what are the odds the dollar goes up/down", "DXY outlook", "run the dxy signal", or around an NFP/CPI print, an FOMC/ECB/BoJ meeting, or a dollar-moving geopolitical shock.
 user-invocable: true
 allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
-updated: 2026-12-02
+updated: 2026-12-24
 ---
 
 # DXY rise odds
@@ -24,7 +24,12 @@ falsifier (§0.5), the live plug owners' reads (a DEAD owner is not a source),
 the loaders and `series`, calendar `--full` notes, and deleting any reminder
 marked DELETE. Memory hits are names only (`mac memory get <name>`) and
 freshness lists only stale rows.
-Resolving the prior call needs the `_omitted` `next` and `verdict` keys: `show` them.
+The row below is the prior row; never load the full body. For what `_omitted` lists, load only that part:
+`uv run python -m stock_tracker.utils.watch_next_store show dxy-rise-signal-domain.json --keys next,verdict`
+(resolving the prior call needs those two; `tile,plain` before rewriting them; a clipped
+read is `net_read.nodes.<id>`). It prints `_row`, the row number to patch onto. `history
+dxy-rise-signal-domain.json --node <id>` gives one node's past reads. `_unchecked` lists
+reads the last run carried without looking: treat them as old, not as current.
 
 !`${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh dxy-rise-signal DXY_OUTLOOK 'dxy|dollar'`
 
@@ -51,7 +56,7 @@ Three traps, each of which has already flipped a read:
 Plug owners hold the live prints; read them before any search:
 
 ```
-uv run python -m stock_tracker.utils.watch_next_store show fed-rate-hike-signal-domain.json
+uv run python -m stock_tracker.utils.watch_next_store show fed-rate-hike-signal-domain.json --keys as_of,regime,net_read
 mac graph_metrics load_us_macro     # funds rate, 2/10/30y, real 10y, dollar, Brent, gold
 mac graph_metrics get us_dollar_index
 ```
@@ -68,8 +73,8 @@ Fetch only if both are empty, and say which store you checked. Quote a
 store-sourced print as "via <owner> row", not as read from the primary.
 
 - `fed_hike_probability`, `fed_communication`: Fed graph `watch_next`.
-- `ecb_policy_decision`, `eur_usd`: `ecb-policy-domain.json` `watch_next`.
-- `boj_hike_probability`, `usd_jpy`: `boj-policy-domain.json` `watch_next`.
+- `ecb_policy_decision`, `eur_usd`: `ecb-policy-domain.json` `watch_next`, same `--keys`.
+- `boj_hike_probability`, `usd_jpy`: `boj-policy-domain.json` `watch_next`, same `--keys`.
 - `us_treasury_yields`, `us_real_interest_rate`, `crude_oil_price`,
   `gold_price`, `us_fiscal_deficit`: us-macro store copy.
 - DXY has two feeds that disagree (store 101.31 vs Yahoo history 101.87 for
@@ -135,6 +140,19 @@ graph -- the rise and fall columns by node id, the edge sign and mechanism (rate
 
 ## Close-out specifics
 
+- **Write a patch, not a full body** (this replaces the card's §3 `put` line; the
+  rest of §3 holds): `uv run python -m stock_tracker.utils.watch_next_store put
+  dxy-rise-signal-domain.json <scratch file> --patch --base <_row>`. The file holds:
+  - `updated`, `as_of`, `session`, `vault`: always.
+  - `checked`: every node you looked at and left as it was. Never list one you did not
+    look at; the command prints those as NOT CHECKED, and the summary names them.
+  - `net_read.nodes` and `flags`: only the entries that changed; `null` deletes one
+    (a resolved flag). A changed `net_read.verdict` goes in too.
+  - `events`: this run's event only. The store puts it in front and keeps the newest 5.
+  - `regime`, `verdict`, `next`, `tile`, `tile_funding`, `plain`: replaced whole, so send
+    each one complete if it changed. Check the printed `carried forward` list: anything
+    there still states the prior run's numbers.
+  If it refuses because another run wrote in between, `show ... --since <_row>` and redo.
 - Tile fields: set top-level `tile_funding` in the watch_next row (one line: JPY/EUR basis vs lines, FRED clear or not); `scripts/fill_market_tiles.py` shows it on the DXY tile.
   Also set a top-level `tile` object (shape in `dashboards/market-signals/templates/README.md`: dir, arrow, label, big, chg, bar, stats, watch, meta) for the published artifact's tile.
 - Resolve the prior run's call explicitly ("11-05 lean-lower resolved: DXY

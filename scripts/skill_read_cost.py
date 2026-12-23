@@ -35,8 +35,9 @@ DOCS = {
     "claude_md_read": r"CLAUDE\.md",
     "ontology_readme": r"ontology/README\.md",
 }
-WN_BUCKETS = ("watch_next_full", "watch_next_brief")
-WATCH_NEXT = re.compile(r"watch_next_store\s+show\b")
+WN_BUCKETS = ("watch_next_full", "watch_next_brief", "watch_next_partial")
+WATCH_NEXT = re.compile(r"watch_next_store\s+(show\b|history\b.*--node\b)")
+WN_PARTIAL = re.compile(r"--(keys|since|dates|node)\b")
 READ_CMD = re.compile(r"\b(cat|sed|head|tail|less|bat)\b")
 LINE_MARKERS = ('"tool_use"', '"tool_result"', "command-name")  # cheap pre-filter before json.loads
 START_CMD = re.compile(r"<command-name>/([\w:-]+)</command-name>")
@@ -51,7 +52,9 @@ def _bucket_read(path: str) -> str | None:
 
 def _bucket_bash(cmd: str) -> str | None:
     if WATCH_NEXT.search(cmd):
-        return WN_BUCKETS["--brief" in cmd]
+        if "--brief" in cmd:
+            return "watch_next_brief"
+        return "watch_next_partial" if WN_PARTIAL.search(cmd) else "watch_next_full"
     if not READ_CMD.search(cmd):
         return None
     return _bucket_read(cmd)
