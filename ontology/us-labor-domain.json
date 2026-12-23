@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "US labour market — ontology graph",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-23",
     "frame": "US employment, labour demand and pay. Owns these nodes and the edges among them; us-macro-domain.json, fed-rate-hike-signal-domain.json and dxy-rise-signal-domain.json import what they use as external_plug and hold the edges to their own nodes. Merge with those files for the drivers (activity, housing, AI build-out, inflation expectations) and the effects on inflation, spending and policy."
   },
   "relation_types": {
@@ -80,6 +80,13 @@
       "category": "macro_data",
       "proxy": "BLS nonfarm business output per hour and unit labour costs, quarterly",
       "definition": "Output per hour worked; faster productivity lets us_wage_growth run higher without raising unit labour costs."
+    },
+    {
+      "id": "us_labor_supply_growth",
+      "label": "US labour supply growth",
+      "category": "macro_data",
+      "proxy": "household-survey labour force growth, net immigration estimates, breakeven payrolls (jobs a month that hold unemployment steady)",
+      "definition": "How fast the pool of available workers grows, from population, net immigration and us_participation_rate. It sets the breakeven for us_payrolls: weak payrolls with a steady us_unemployment_rate mean few new workers, while weak payrolls with a rising rate mean weak demand."
     }
   ],
   "edges": [
@@ -178,6 +185,38 @@
       "sign": "+",
       "confidence": "low",
       "mechanism": "Higher output per hour gives employers room to raise real pay, with a long and loose lag."
+    },
+    {
+      "from": "us_participation_rate",
+      "to": "us_labor_supply_growth",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "More of the population working or looking enlarges the labour force."
+    },
+    {
+      "from": "us_labor_supply_growth",
+      "to": "us_payrolls",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Fewer new workers cap monthly hiring even when demand is firm, lowering breakeven payrolls."
+    },
+    {
+      "from": "us_labor_supply_growth",
+      "to": "us_unemployment_rate",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "For a given pace of hiring, more entrants raise the unemployment rate and fewer hold it down."
+    },
+    {
+      "from": "us_labor_supply_growth",
+      "to": "us_wage_growth",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "More available workers ease hiring competition; a shrinking supply props up pay."
     }
   ]
 }

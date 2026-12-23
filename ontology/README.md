@@ -66,8 +66,8 @@ tracked in git, an update needs its own commit.
 
 The **owner of the US inflation nodes**: `us_inflation`, `us_headline_cpi`,
 `us_core_cpi`, `us_core_pce`, `us_shelter_inflation`,
-`us_core_services_ex_housing`, `us_ppi`, `us_import_prices` and
-`inflation_expectations`, with the edges among them. `us-macro-domain.json`
+`us_core_services_ex_housing`, `us_core_goods_prices`, `us_tariff_rate`,
+`us_ppi`, `us_import_prices` and `inflation_expectations`, with the edges among them. `us-macro-domain.json`
 and `fed-rate-hike-signal-domain.json` import what they use as
 `external_plug` and keep the edges from their own nodes (oil, wages, the
 dollar, house prices) and into them (policy, real rates, gold). Merge with
@@ -78,7 +78,8 @@ those to trace a driver through to policy. Stored CPI / PCE series stay on
 
 The **owner of the US labour nodes**: `us_jobs_data`, `us_wage_growth`,
 `us_jobless_claims`, `us_payrolls`, `us_unemployment_rate`,
-`us_participation_rate`, `us_job_openings`, `us_quits_rate`, `us_eci` and
+`us_participation_rate`, `us_labor_supply_growth`, `us_job_openings`,
+`us_quits_rate`, `us_eci` and
 `us_productivity`, with the edges among them. `us-macro-domain.json` and
 `fed-rate-hike-signal-domain.json` import `us_jobs_data` and
 `us_wage_growth` as `external_plug` (`dxy-rise-signal-domain.json` only
@@ -221,7 +222,9 @@ decision-signal nodes the parent graph folds away: `fed_hike_probability`
 `market_policy_path` (OIS curve; its near-meeting slice *is* the hike
 odds), `gdp_nowcast` and `us_consumer_spending` (both imported from
 `us-activity-domain.json`), and
-`fed_balance_sheet_runoff` (QT as the second lever). `meta.how_to_read`
+`fed_balance_sheet_runoff` (the balance sheet as the second lever, runoff or
+reserve purchases), `neutral_real_rate`, `fomc_voter_composition` and
+`bank_lending_standards`. `meta.how_to_read`
 splits drivers into `hawkish_signals` vs `dovish_offsets` and names the
 self-damping loop `fed_hike_probability → market_policy_path →
 us_treasury_yields → us_mortgage_rate → housing_activity → jobs / GDP →

@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "US Fed rate-hike signal — ontology graph",
-    "as_of": "2026-09-25",
-    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), of the terms that set the odds of a rate HIKE at the next FOMC meeting. Derived from us-macro-domain.json but re-centred on the policy decision itself: the India / rupee branch (inr_strength, india_current_account_deficit, em_capital_flows) is dropped as out of scope, and a US household-transmission block is added — us_mortgage_rate, housing_activity, us_house_prices, us_shelter_inflation — because the 30-year mortgage rate is the main channel by which a rate move reaches the real economy and, via shelter, the largest single component of core inflation. us_inflation, us_shelter_inflation and inflation_expectations are imported from us-inflation-domain.json, which holds the edges among them (shelter into inflation, inflation into expectations); read the two files merged to trace those paths. us_jobs_data and us_wage_growth are likewise imported from us-labor-domain.json, which holds the edge between them and the payroll, unemployment, JOLTS and ECI detail. Every term is defined only in terms of other terms in this graph; bridge terms were added where the seed concepts could not be connected without an undefined one. Nothing in the codebase consumes this file — it is reference material for reading the rate-decision regime, tracked in git, and an update needs its own commit.",
+    "as_of": "2026-12-23",
+    "frame": "A standalone graph, in the same schema as us-macro-domain.json (meta / relation_types / nodes / edges), of the terms that set the odds of a rate HIKE at the next FOMC meeting. Derived from us-macro-domain.json but re-centred on the policy decision itself: the India / rupee branch (inr_strength, india_current_account_deficit, em_capital_flows) is dropped as out of scope, and a US household-transmission block is added — us_mortgage_rate, housing_activity, us_house_prices, us_shelter_inflation — because the 30-year mortgage rate is the main channel by which a rate move reaches the real economy and, via shelter, the largest single component of core inflation. us_inflation, us_shelter_inflation and inflation_expectations are imported from us-inflation-domain.json, which holds the edges among them (shelter into inflation, inflation into expectations); read the two files merged to trace those paths. us_jobs_data and us_wage_growth are likewise imported from us-labor-domain.json, which holds the edge between them and the payroll, unemployment, JOLTS and ECI detail. Tariffs, core goods and services ex housing come from us-inflation-domain.json, labour supply from us-labor-domain.json, services activity from us-activity-domain.json and term premium from us-rates-fiscal-domain.json. Every term is defined only in terms of other terms in this graph; bridge terms were added where the seed concepts could not be connected without an undefined one. Nothing in the codebase consumes this file — it is reference material for reading the rate-decision regime, tracked in git, and an update needs its own commit.",
     "seed_terms": [
       "fed_funds_rate",
       "fed_dual_mandate",
@@ -28,7 +28,9 @@
       "hawkish_signals": [
         "core us_inflation above target or re-accelerating; us_shelter_inflation slow to roll over",
         "rising inflation_expectations or any sign of de-anchoring",
-        "a taylor_rule_prescription far above the current fed_funds_rate",
+        "a taylor_rule_prescription far above the current fed_funds_rate, on stated inputs; a higher neutral_real_rate raises it",
+        "firm us_core_services_ex_housing and us_services_activity; weak payrolls explained by low us_labor_supply_growth rather than weak demand",
+        "an fomc_voter_composition that turns more hawkish at the January rotation",
         "a low or negative us_real_interest_rate — policy is not actually restrictive",
         "tight us_jobs_data, firm us_wage_growth, gdp_nowcast above potential, strong us_consumer_spending",
         "loose us_financial_conditions — equities up, tight corporate_credit_spreads, soft us_dollar_index",
@@ -40,7 +42,9 @@
         "falling housing_activity feeding weaker us_jobs_data and gdp_nowcast",
         "a carry_trade_positioning unwind or risk-off global_risk_sentiment shock",
         "an already-high, clearly restrictive us_real_interest_rate",
-        "us_manufacturing_data (ISM) below 50; dovish fed_communication"
+        "us_manufacturing_data (ISM) below 50; dovish fed_communication",
+        "tightening bank_lending_standards; a us_treasury_yields rise that is us_term_premium rather than market_policy_path, which tightens without a hike",
+        "above-target inflation that is mostly us_tariff_rate pass-through, if the committee looks through it"
       ],
       "stabilising_loop": "fed_hike_probability -> market_policy_path -> us_treasury_yields -> us_mortgage_rate -> housing_activity -> us_jobs_data / gdp_nowcast -> fed_dual_mandate -> fed_hike_probability is negative (self-damping): pricing a hike tightens conditions, which slows the economy, which reduces the need to hike."
     }
@@ -80,8 +84,8 @@
       "id": "taylor_rule_prescription",
       "label": "Taylor-rule prescribed rate",
       "category": "rule",
-      "proxy": "i = r* + pi + 0.5(pi - 2) + 0.5*gap; inertial variant lags the actual rate at 0.85",
-      "definition": "The rule-implied policy rate given current us_inflation (or inflation_expectations) and the us_jobs_data / gdp_nowcast output gap. The quantitative benchmark the FOMC's judgement is measured against: the amount by which this sits above the current fed_funds_rate calibrates the mechanical size of the hike case and feeds fed_dual_mandate."
+      "proxy": "plain: i = r* + pi + 0.5(pi - 2) + 0.5*gap; inertial: 0.85 * current rate + 0.15 * plain",
+      "definition": "The rule-implied policy rate given neutral_real_rate, current us_inflation (or inflation_expectations) and the us_jobs_data / gdp_nowcast output gap. The plain form says where the rate should be, the inertial form how far it would move this quarter; a figure without its inputs cannot be checked. The quantitative benchmark the FOMC's judgement is measured against: the amount by which this sits above the current fed_funds_rate calibrates the mechanical size of the hike case and feeds fed_dual_mandate."
     },
     {
       "id": "fed_funds_rate",
@@ -92,10 +96,10 @@
     },
     {
       "id": "fed_balance_sheet_runoff",
-      "label": "Balance-sheet runoff (QT)",
+      "label": "Balance-sheet policy (runoff vs reserve purchases)",
       "category": "policy",
-      "proxy": "monthly cap on maturing Treasuries + MBS not reinvested; reserve balances",
-      "definition": "The pace at which the Fed shrinks its holdings — the second policy lever alongside the fed_funds_rate. Faster runoff tightens us_financial_conditions, adds term premium to us_treasury_yields and widens the MBS spread inside us_mortgage_rate; a pause or end to runoff is an easing at the margin independent of the rate decision."
+      "proxy": "monthly change in SOMA holdings: runoff caps, reinvestment rules, reserve management purchases; reserve balances",
+      "definition": "The net pace at which the Fed drains or adds to its holdings — the second policy lever alongside the fed_funds_rate. An increase means faster runoff; zero is full reinvestment; a negative value is net buying, including reserve management bill purchases. Faster runoff tightens us_financial_conditions, adds us_term_premium and widens the MBS spread inside us_mortgage_rate. Bill purchases that only keep reserves ample are an operating step, not a policy easing, and take little duration out of the market; replacing maturing MBS with bills still shrinks MBS holdings."
     },
     {
       "id": "market_policy_path",
@@ -240,21 +244,14 @@
       "label": "Crude oil price",
       "category": "price",
       "proxy": "Brent / WTI USD per barrel",
-      "definition": "The USD price of crude. Lowered by us_dollar_index strength; raised by geopolitical_risk and, at the margin, electricity_demand. Passes into headline us_inflation and inflation_expectations directly, drags us_consumer_spending and us_manufacturing_data via input costs."
+      "definition": "The USD price of crude. Lowered by us_dollar_index strength; raised by geopolitical_risk. Passes into headline us_inflation and inflation_expectations directly, drags us_consumer_spending and us_manufacturing_data via input costs."
     },
     {
       "id": "ai_borrowing",
       "label": "AI capex borrowing",
       "category": "credit",
       "proxy": "hyperscaler + data-centre bond / loan issuance, AI-related capex",
-      "definition": "Debt-funded build-out of AI compute, priced off us_treasury_yields plus corporate_credit_spreads. Drives electricity_demand, us_manufacturing_data equipment orders and us_jobs_data construction, and adds to near-term us_inflation (capex and power demand) with a long-run disinflationary productivity offset."
-    },
-    {
-      "id": "electricity_demand",
-      "label": "Electricity / energy-complex demand",
-      "category": "macro_data",
-      "proxy": "grid load growth, gas burn for power",
-      "definition": "Power-consumption growth, now materially driven by ai_borrowing data centres. Tightens the broader energy complex and pressures crude_oil_price at the margin."
+      "definition": "Debt-funded build-out of AI compute, priced off us_treasury_yields plus corporate_credit_spreads. Drives us_manufacturing_data equipment orders and us_jobs_data construction, and adds to near-term us_inflation (capex and power demand) with a long-run disinflationary productivity offset."
     },
     {
       "id": "usd_jpy",
@@ -293,6 +290,75 @@
       "category": "exogenous",
       "proxy": "conflict / sanctions / supply-shock events",
       "definition": "Exogenous political shocks. Raise crude_oil_price directly, lower global_risk_sentiment, and can add a supply-side impulse to us_inflation. The effect on fed_hike_probability is two-sided: a pure supply-price shock leans hawkish, a large growth / risk-off shock leans dovish."
+    },
+    {
+      "id": "neutral_real_rate",
+      "label": "Neutral real rate (r*)",
+      "category": "rule",
+      "proxy": "SEP longer-run funds rate median minus 2; NY Fed Laubach-Williams / HLW estimates",
+      "definition": "The real policy rate that neither stimulates nor restrains. The intercept of taylor_rule_prescription and the yardstick for whether us_real_interest_rate is restrictive: a higher neutral rate means the same fed_funds_rate is looser than it looks. Unobserved, so quote the source used."
+    },
+    {
+      "id": "fomc_voter_composition",
+      "label": "FOMC voter makeup",
+      "category": "signal",
+      "proxy": "current voter roster and each voter's latest stance; Reserve Bank seats rotate each January",
+      "definition": "The hawk / dove balance of those who vote at the next meeting (an increase = more hawkish). Governors and New York always vote; four other Reserve Bank seats rotate each January. Decides how much weight a speech in fed_communication carries: a non-voter's remark signals the debate, not a vote."
+    },
+    {
+      "id": "bank_lending_standards",
+      "label": "Bank lending standards",
+      "category": "credit",
+      "proxy": "Fed Senior Loan Officer Opinion Survey, net % tightening (quarterly); H.8 loan growth",
+      "definition": "How strict banks are on new loans (an increase = tighter). Reaches households and smaller firms that corporate_credit_spreads do not cover."
+    },
+    {
+      "id": "us_term_premium",
+      "label": "US term premium (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-rates-fiscal-domain.json",
+      "definition": "The part of us_treasury_yields not explained by market_policy_path; separates a long-end rise on debt supply from one on Fed expectations.",
+      "external_plug": "us-rates-fiscal-domain.json"
+    },
+    {
+      "id": "us_services_activity",
+      "label": "US services activity (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-activity-domain.json",
+      "definition": "The larger, more domestic side of US growth; its prices sub-index is an early read on services inflation.",
+      "external_plug": "us-activity-domain.json"
+    },
+    {
+      "id": "us_core_services_ex_housing",
+      "label": "US core services ex housing (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-inflation-domain.json",
+      "definition": "The most labour-intensive, persistent part of core inflation; what the Fed watches for wage pass-through.",
+      "external_plug": "us-inflation-domain.json"
+    },
+    {
+      "id": "us_core_goods_prices",
+      "label": "US core goods prices (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-inflation-domain.json",
+      "definition": "The part of core inflation most exposed to tariffs and import costs.",
+      "external_plug": "us-inflation-domain.json"
+    },
+    {
+      "id": "us_tariff_rate",
+      "label": "US effective tariff rate (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-inflation-domain.json",
+      "definition": "Duties on imports; a one-off price-level push the Fed may look through.",
+      "external_plug": "us-inflation-domain.json"
+    },
+    {
+      "id": "us_labor_supply_growth",
+      "label": "US labour supply growth (imported)",
+      "category": "external_plug",
+      "proxy": "imported from us-labor-domain.json",
+      "definition": "Sets the breakeven for payrolls; tells weak hiring from few new workers.",
+      "external_plug": "us-labor-domain.json"
     }
   ],
   "edges": [
@@ -913,22 +979,6 @@
       "mechanism": "The spread over Treasuries sets the marginal cost and feasibility of debt-funded capex."
     },
     {
-      "from": "ai_borrowing",
-      "to": "electricity_demand",
-      "relation": "raises",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Data-centre build-out is power-intensive and drives grid load and gas burn."
-    },
-    {
-      "from": "electricity_demand",
-      "to": "crude_oil_price",
-      "relation": "pressures",
-      "sign": "+",
-      "confidence": "low",
-      "mechanism": "Energy-complex demand (mostly gas and power, crude at the margin) tightens the broader energy market."
-    },
-    {
       "from": "us_dollar_index",
       "to": "crude_oil_price",
       "relation": "lowers",
@@ -991,6 +1041,166 @@
       "sign": "±",
       "confidence": "low",
       "mechanism": "A carry unwind forces JGB-repatriation UST sales and a term-premium / volatility spike, even as the front end rallies on cut pricing."
+    },
+    {
+      "from": "neutral_real_rate",
+      "to": "taylor_rule_prescription",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "r* is the rule's intercept, so each 0.1pp on r* moves the plain prescription 0.1pp."
+    },
+    {
+      "from": "neutral_real_rate",
+      "to": "fed_dual_mandate",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A higher neutral rate means current policy restrains less, leaning the reaction function hawkish."
+    },
+    {
+      "from": "fomc_voter_composition",
+      "to": "fed_dual_mandate",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "The committee's setting is the balance of those who vote; the January rotation can shift it with no new data."
+    },
+    {
+      "from": "fomc_voter_composition",
+      "to": "fed_communication",
+      "relation": "calibrates",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Voting status sets how much a given speaker's remark should move the read."
+    },
+    {
+      "from": "us_inflation",
+      "to": "fed_communication",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Officials respond to the prints; above-target inflation turns speeches, minutes and dots hawkish."
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "fed_communication",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A tight labour market removes the main reason for officials to sound cautious; a deterioration supplies it."
+    },
+    {
+      "from": "us_inflation",
+      "to": "market_policy_path",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Futures reprice on CPI and PCE prints directly, before any official speaks."
+    },
+    {
+      "from": "us_jobs_data",
+      "to": "market_policy_path",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Payrolls and unemployment surprises reprice the expected path on the day."
+    },
+    {
+      "from": "us_financial_conditions",
+      "to": "market_policy_path",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "A sharp tightening leads markets to price fewer hikes or earlier cuts."
+    },
+    {
+      "from": "global_risk_sentiment",
+      "to": "corporate_credit_spreads",
+      "relation": "lowers",
+      "sign": "-",
+      "confidence": "high",
+      "mechanism": "Risk-on narrows the premium for default risk; risk-off widens it."
+    },
+    {
+      "from": "fed_funds_rate",
+      "to": "bank_lending_standards",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Higher funding costs and weaker borrower coverage make banks stricter."
+    },
+    {
+      "from": "bank_lending_standards",
+      "to": "us_financial_conditions",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Less bank credit is a tightening that bond spreads can miss."
+    },
+    {
+      "from": "bank_lending_standards",
+      "to": "gdp_nowcast",
+      "relation": "pressures",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Tighter credit cuts small-firm investment and household borrowing over the following quarters."
+    },
+    {
+      "from": "fed_balance_sheet_runoff",
+      "to": "us_term_premium",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Runoff hands duration back to private holders, who want paying for it; bill purchases do little here."
+    },
+    {
+      "from": "us_term_premium",
+      "to": "us_financial_conditions",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "A term-premium rise lifts long borrowing costs without any change in the expected policy path."
+    },
+    {
+      "from": "us_services_activity",
+      "to": "fed_dual_mandate",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Services is most of the economy; strength there argues against slack even when manufacturing is weak."
+    },
+    {
+      "from": "us_core_services_ex_housing",
+      "to": "fed_dual_mandate",
+      "relation": "signals",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Sticky services inflation says price pressure is domestic, not a passing goods shock."
+    },
+    {
+      "from": "us_wage_growth",
+      "to": "us_core_services_ex_housing",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Labour is the main cost of these services."
+    },
+    {
+      "from": "us_tariff_rate",
+      "to": "fed_dual_mandate",
+      "relation": "pressures",
+      "sign": "±",
+      "confidence": "medium",
+      "mechanism": "Hawkish if pass-through lifts expectations; neutral to dovish if treated as a one-off price rise that also slows growth."
+    },
+    {
+      "from": "us_labor_supply_growth",
+      "to": "fed_dual_mandate",
+      "relation": "calibrates",
+      "sign": "-",
+      "confidence": "medium",
+      "mechanism": "Low supply growth means weak payrolls are not slack, so the same print is less dovish; ample supply makes it more so."
     }
   ]
 }

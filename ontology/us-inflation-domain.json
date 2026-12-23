@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "US inflation — ontology graph",
-    "as_of": "2026-12-10",
-    "frame": "US consumer, producer and import prices and the expectations that follow them. Owns these nodes and the edges among them; us-macro-domain.json and fed-rate-hike-signal-domain.json import what they use as external_plug and hold the edges to their own nodes. Merge with those files for the drivers (oil, wages, the dollar, house prices) and the policy effects."
+    "as_of": "2026-12-23",
+    "frame": "US consumer, producer and import prices, the tariffs on them and the expectations that follow them. Owns these nodes and the edges among them; us-macro-domain.json and fed-rate-hike-signal-domain.json import what they use as external_plug and hold the edges to their own nodes. Merge with those files for the drivers (oil, wages, the dollar, house prices) and the policy effects."
   },
   "relation_types": {
     "raises": "an increase in the source pushes the target up",
@@ -73,6 +73,20 @@
       "category": "price",
       "proxy": "5y and 5y5y breakevens, Michigan 1y / 5-10y, Cleveland Fed, SPF",
       "definition": "The expected future path of us_inflation held by markets and households; follows realised us_inflation. Any de-anchoring is a policy problem in its own right, even when us_inflation is flat."
+    },
+    {
+      "id": "us_core_goods_prices",
+      "label": "US core goods prices",
+      "category": "macro_data",
+      "proxy": "CPI commodities less food and energy; PCE core goods, YoY and 3-month annualised",
+      "definition": "Prices of consumer goods outside food and energy; the part of us_core_cpi and us_core_pce most exposed to us_tariff_rate and us_import_prices, and least to domestic wages."
+    },
+    {
+      "id": "us_tariff_rate",
+      "label": "US effective tariff rate",
+      "category": "exogenous",
+      "proxy": "customs duties / goods imports; Yale Budget Lab effective rate; Fed-staff pass-through estimates",
+      "definition": "Average duty paid on imported goods. A rise lifts the level of us_core_goods_prices over several quarters: it adds to measured us_inflation while it passes through and then drops out, unless inflation_expectations move with it."
     }
   ],
   "edges": [
@@ -187,6 +201,46 @@
       "sign": "+",
       "confidence": "low",
       "mechanism": "Imported consumer goods pass into core goods prices with a lag; retailer margins absorb part."
+    },
+    {
+      "from": "us_tariff_rate",
+      "to": "us_core_goods_prices",
+      "relation": "raises",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Importers and retailers pass duties into shelf prices with a lag of months; margins absorb part."
+    },
+    {
+      "from": "us_tariff_rate",
+      "to": "inflation_expectations",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "low",
+      "mechanism": "A visible one-off price rise can lift household expectations; if it does, the level shift stops being one-off."
+    },
+    {
+      "from": "us_import_prices",
+      "to": "us_core_goods_prices",
+      "relation": "pressures",
+      "sign": "+",
+      "confidence": "medium",
+      "mechanism": "Pre-tariff import costs feed goods prices with a lag."
+    },
+    {
+      "from": "us_core_goods_prices",
+      "to": "us_core_cpi",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Core goods is a component of core CPI by construction."
+    },
+    {
+      "from": "us_core_goods_prices",
+      "to": "us_core_pce",
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "Core goods is a component of core PCE by construction."
     }
   ]
 }
