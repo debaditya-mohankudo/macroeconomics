@@ -14,6 +14,7 @@ This is a personal learning project, not investment advice.
 | Skill | What it asks |
 |---|---|
 | `/fed-rate-hike-odds` | Odds of a hike at the next FOMC meeting: inflation, jobs and Fed communication |
+| `/fed-odds-ledger` | Pilot: Fed forecasts scored against Kalshi, judged only when something moves |
 | `/dxy-rise-odds-signals` | Will the dollar index rise over the next month? |
 | `/ai-capex-cycle-n-bubble` | Will AI infrastructure spend expand, stall or shrink, and what could trigger it? |
 | `/gold-price-action` | Why gold is moving: real yields, dollar, positioning, ETFs, central banks |
