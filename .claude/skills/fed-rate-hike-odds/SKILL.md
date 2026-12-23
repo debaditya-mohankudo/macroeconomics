@@ -3,7 +3,7 @@ name: fed-rate-hike-odds
 description: Refresh ontology/fed-rate-hike-signal-domain.json -- the odds of a rate HIKE at the next FOMC meeting, read off hawkish signals vs dovish offsets (core PCE/CPI, jobs, Taylor-rule gap, Fed communication, the OIS path, mortgage/housing transmission). Use when asked "what are the odds of a Fed hike", "run the fed rate hike signal", "fed odds graph", or around an FOMC, a CPI/PCE print, or notable Fed speak.
 user-invocable: true
 allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
-updated: 2026-10-04
+updated: 2026-12-23
 ---
 
 # Fed rate-hike odds
@@ -85,13 +85,46 @@ odds more often than a print. Search
 for dated speaker remarks explicitly, and respect the blackout window —
 inside it, no new communication is the expected state.
 
+## Taylor rule: recompute from inputs, show both versions
+
+Never carry the figure forward or adjust the prior run's range. Each run,
+write one line in `net_read.nodes.taylor_rule_prescription` with the inputs,
+each dated and sourced, then both results:
+
+- Inputs: `pi` = core PCE y/y; `r*` = SEP longer-run median minus 2
+  (`neutral_real_rate`); `gap` = output gap, with its source, or 0 marked as
+  an assumption; EFFR.
+
+- Plain: `r* + pi + 0.5(pi - 2) + 0.5*gap`, and its gap to EFFR. This is the
+  size of the hike case.
+
+- Inertial: `0.85*EFFR + 0.15*plain`, and its gap to EFFR. This is the pace.
+
+Worked example: pi 3.4, r* 1.4, gap 0, EFFR 4.14 gives plain 5.50 (+136bp)
+and inertial 4.34 (+20bp). If another r* or gap is also plausible, show the
+range and say which input makes it.
+
+## Required reads
+
+Every run has its own `net_read.nodes` entry for each of these; if nothing new
+printed, give the last value with its date, and if it was not found, say so:
+
+- `us_wage_growth` (average hourly earnings, ECI) -- its own entry, not a
+  mention under `us_jobs_data`.
+
+- `us_core_services_ex_housing` -- name CPI or PCE.
+
+- `us_term_premium` -- when the 10y moved, say how much was term premium and
+  how much the expected path. Only the path part is a hike signal.
+
 ## Summary format
 
 Close every run's summary in two labelled parts, in this order:
 
 **Quantitative part:** the numbers read from outside, each dated and sourced
 -- venue odds (CME, Kalshi, Polymarket, each on its own line), EFFR, 2y/10y,
-core PCE/CPI (name the measure), the Taylor-rule prescription and its gap.
+core PCE/CPI (name the measure), the Taylor-rule inputs, both prescriptions and
+their gaps (see **Taylor rule** above).
 No judgment here; the graph computes nothing, so these are only the reads.
 
 **Qualitative part (using nodes and edges):** the judgment, built from the
@@ -134,8 +167,26 @@ agree with the edge signs. End with the verdict and the falsifier.
   holds the jobs → wage edge and the payrolls / unemployment / participation /
   JOLTS / ECI / productivity nodes; read it merged with the Fed graph) — BLS /
   ADP.
-- `fed_balance_sheet_runoff` — QT as the second lever; don't let it drop out
-  of the read just because the rate decision dominates coverage.
+- `fed_balance_sheet_runoff` — the balance sheet as the second lever, in
+  either direction: runoff, full reinvestment, or reserve management
+  purchases. State the current regime from the latest implementation note;
+  bill purchases to keep reserves ample are not an easing signal.
+- `neutral_real_rate` — SEP longer-run median minus 2; NY Fed HLW as a
+  cross-check. Changes only with a new SEP or estimate.
+- `fomc_voter_composition` — the Fed's FOMC page. Tag every quoted speaker as
+  voter or non-voter **at the next meeting** (seats rotate each January) and
+  lead with the voters.
+- `us_tariff_rate`, `us_core_goods_prices` (owned by
+  `us-inflation-domain.json`) — BLS core goods CPI, BEA core goods PCE, Fed
+  pass-through estimates. Say how much of the inflation overshoot is tariffs,
+  and whether officials say they look through it.
+- `us_labor_supply_growth` (owned by `us-labor-domain.json`) — labour force
+  growth and breakeven payrolls. Read a weak payrolls print against it before
+  calling it dovish: with steady unemployment it may be few new workers.
+- `bank_lending_standards` — the Fed's quarterly SLOOS, with weekly H.8 loan
+  growth between surveys.
+- `us_services_activity` (owned by `us-activity-domain.json`) — ISM services,
+  including prices paid.
 
 ## Close-out specifics
 
