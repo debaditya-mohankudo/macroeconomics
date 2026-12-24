@@ -101,7 +101,7 @@ clear this fundamentals check before the score can call itself informed.
 
 `mac stock update_run <slug>`'s `confidence_signals` result
 pre-computes the four purely mechanical rows below (fib×Wyckoff confluence,
-Wyckoff phase, DMA stacking/crossover, VPOC — each already carrying
+Wyckoff phase (zero weight, see below), DMA stacking/crossover, VPOC — each already carrying
 `weight`/`lean`/`thesis_lean`/`note`, with `lean: null` meaning "no
 read, omit from scoring, never average in as neutral") — use it as the starting fill for
 those rows rather than re-deriving them from the raw wyckoff/fib/dma/
@@ -126,6 +126,18 @@ it's the same table maintained in `stock_tracker/utils/update_run.py`'s
 `SIGNAL_WEIGHT_TABLE`, so this doc doesn't drift from what the tool
 returns. Bullish-lean readings are for `accumulation_watch`; invert for
 `distribution_watch`.
+
+**The Wyckoff phase does not move the score.** `wyckoff_phase` stays in the
+table with weight `zero` and no lean: it describes the chart and supplies the
+support/resistance levels. A replay on 92 large NSE stocks (2018-2026, 10,183
+readings) found that neither its bullish nor its bearish read separated winners
+from losers, so do not raise or lower the score for a phase, a phase change or
+the analyzer's own score. `Structure-Violated` is the exception as a *warning*,
+not as a score input: it still raises its `ALERT` (Step 6), and the row then
+carries a `warning` to state in the run output as a downside risk. The replay's
+weak evidence for it (these stocks lagged by 2.68% over 120 trading days) may be
+chance. When a score moves on the first run after 2026-12-24 because this input
+was dropped, say so in `confidence_breakdown`; it is not a change in the stock.
 
 **Score direction.** The score measures corroboration of the *current
 thesis*. It never measures how bullish the stock looks. Under

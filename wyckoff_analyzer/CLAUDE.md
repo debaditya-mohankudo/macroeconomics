@@ -3,22 +3,13 @@
 Rules-based Wyckoff phase detector for NSE/BSE stocks. Fetches OHLCV via yfinance,
 runs deterministic event detectors, emits a self-contained HTML report.
 
-## Layout
-
-- [wyckoff_accumulation_analyzer.py](wyckoff_accumulation_analyzer.py) — the entire
-  program (~1700 lines): cache, detectors, scoring, HTML template, CLI.
-- [main.py](main.py) — thin shim that calls `main()` in the above.
-- [seed_cache.py](seed_cache.py) — bulk-populate the OHLCV cache.
-- `.wyckoff_cache.db` — SQLite OHLCV cache, keyed `(ticker, period, date)`. Gitignored.
-- `wyckoff_*.html` — generated reports, written to repo root. Gitignored.
-
 ## Running
 
 ```bash
-.venv/bin/python main.py HAPPSTMNDS.NS --period 2y      # cache served if < 1 day old
-.venv/bin/python main.py HAPPSTMNDS.NS --refresh        # force re-download
-.venv/bin/python main.py HAPPSTMNDS.NS --max-cache-age -1   # accept any age (offline)
-.venv/bin/python main.py HAPPSTMNDS.NS --walk-forward 5  # replay history, see stability
+uv run python main.py HAPPSTMNDS.NS --period 2y      # cache served if < 1 day old
+uv run python main.py HAPPSTMNDS.NS --refresh        # force re-download
+uv run python main.py HAPPSTMNDS.NS --max-cache-age -1   # accept any age (offline)
+uv run python main.py HAPPSTMNDS.NS --walk-forward 5  # replay history, see stability
 ```
 
 `--walk-forward` is the tool for validating a detector change: it re-runs the chain
@@ -29,15 +20,10 @@ historical sequence noisier is an overfit, and this is how you see that.
 Use **HAPPSTMNDS.NS** as the standard test ticker — its 2y cache is kept current and
 it exercises every branch (SC, AR, 6 STs, spring, and a stale distribution structure).
 
-`uv run` also works, but `.venv/bin/python` avoids a resolve step.
-
 ## Pipeline
 
 `fetch_data` → `compute_metrics` → detectors → `classify_phase` + `accumulation_score`
-→ `generate_html`. Orchestrated by `analyze()` (line ~1495).
-
-Accumulation and distribution are detected by **two independent passes** over the same
-dataframe and are never reconciled against each other.
+→ `generate_html`. Orchestrated by `analyze()`.
 
 ## Things to know before changing detector logic
 
@@ -46,11 +32,7 @@ needs the SC index to end its window — otherwise post-SC markup corrupts the
 decline measurement. Most downstream detectors take `search_from` indices derived
 from the SC/AR, so re-anchoring the SC silently re-derives everything.
 
-**`vol_ratio` and `range_avg` include the current bar.** `compute_metrics` uses a
-plain `.rolling(VOL_WINDOW).mean()` with no `.shift(1)`, so a climax bar inflates its
-own denominator. On HAPPSTMNDS the SC reads 12.3× when the excluding-self figure is
-30.8×. Every volume threshold in the CONSTANTS block is calibrated against the
-deflated number — changing to `.shift(1)` requires re-tuning all of them together.
+**`vol_ratio` and `range_avg` exclude the current bar** (`.shift(1)`).
 
 **Verify changes walk-forward, not just on the latest bar.** Re-running detectors on
 `df.iloc[:end]` for increasing `end` is the only way to see whether a change makes the
@@ -88,6 +70,16 @@ either bound. The price bases differ deliberately: `detect_spring` tests each ba
 **low** (did a shakeout pierce support?), the violation check tests the latest
 **close** (is the structure broken now?).
 
+**A read expires when price contradicts it.** A close above the BC high turns the
+distribution phase to `!` (Distribution Invalidated, score 0): at once after a SOW,
+and past the spring depth/time allowance before one, since it may still be an
+upthrust. An SOS whose latest close is more than `RANGE_TOLERANCE` below the AR high
+moves to `events["failed_sos"]`, so neither phase nor score counts it.
+
+**The phase has no measured predictive edge.** A replay on 92 large NSE stocks,
+2018-2026, found none (task:080aada9), so the tracker gives it zero weight. These
+fixes make the description accurate; they are not evidence of an edge.
+
 **`result["phase"]` is a published contract.** The `happiest-minds-tracker` skill
 imports `analyze()` and writes the phase into a SQLite table, alerting on changes.
 `phase`/`score` deliberately remain the *accumulation* reading for backward
@@ -104,7 +96,7 @@ re-tune to, so the ladder stayed at 5.0/8.0 and the SC anchor was verified unmov
 ## Testing
 
 ```bash
-uv run pytest tests/ -q          # 63 tests, ~10s
+uv run pytest tests/ -q          # ~10s
 ```
 
 `tests/fixtures/HAPPSTMNDS_NS_2y.csv` is a frozen 526-bar slice, committed

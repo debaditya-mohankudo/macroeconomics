@@ -65,6 +65,7 @@ SOS_VOL_THRESH      = 1.5   # SOS volume ≥ 1.5× average (150 %)
 SC_WICK_RATIO       = 0.25  # lower wick ≥ 25 % of total range
 SPRING_MAX_BREAK    = 0.08  # spring breaks SC low by at most 8 %
 SPRING_RECOVER_BARS = 5     # spring must recover within 5 bars
+SOS_CONFIRM_BARS    = 5     # closes that must hold above the AR high before an SOS counts
 SOS_RANGE_MULT      = 0.5   # SOS candle range ≥ 0.5× avg range
                              # (volume + sustained breakout are the primary signals)
 SWING_ORDER         = 5     # half-window for local extrema
@@ -555,9 +556,12 @@ def detect_sos(df: pd.DataFrame,
     • Bullish close above AR high
     • Volume ≥ 150 % of average
     • Wide candle range (≥ 1.2× avg range)
-    • Next 5 bars do NOT close back inside the range
+    • Next SOS_CONFIRM_BARS bars exist and do NOT close back inside the range
+
+    A breakout too recent to have those bars is not reported yet: 9 of 53 such
+    breakouts vanished within 5 bars on the 92-stock replay (task:080aada9).
     """
-    for i in range(search_from, len(df)):
+    for i in range(search_from, len(df) - SOS_CONFIRM_BARS):
         row = df.iloc[i]
         if not row["is_bull"]:
             continue
@@ -568,9 +572,9 @@ def detect_sos(df: pd.DataFrame,
         if (not pd.isna(row["range_avg"])
                 and row["range"] < row["range_avg"] * SOS_RANGE_MULT):
             continue
-        # Sustained break — next 5 bars must stay above ar_high
-        future = df.iloc[i + 1: i + 6]
-        if not future.empty and (future["Close"] < ar_high).any():
+        # Sustained break — the confirming bars must stay above ar_high
+        future = df.iloc[i + 1: i + 1 + SOS_CONFIRM_BARS]
+        if (future["Close"] < ar_high).any():
             continue
         return {
             "idx":          i,
@@ -582,6 +586,16 @@ def detect_sos(df: pd.DataFrame,
             "breakout_pct": (row["Close"] - ar_high) / ar_high * 100,
         }
     return None
+
+
+def breakout_failed(df: pd.DataFrame, ar_high: float) -> bool:
+    """
+    True when the latest close is back inside the range after an SOS.
+
+    A pullback to within RANGE_TOLERANCE of the AR high is a normal back-up
+    (LPS / BUEC use the same band), so only a close below that band counts.
+    """
+    return float(df["Close"].iloc[-1]) < ar_high * (1 - RANGE_TOLERANCE)
 
 
 def detect_lps(df: pd.DataFrame,
@@ -934,14 +948,16 @@ def classify_phase(events: Dict,
     if sos:
         conf = 70 + (10 if lps else 0) + (10 if buec else 0)
         return ("D", "Phase D — Sign of Strength / Markup Transition", min(conf, 90))
+    failed = events.get("failed_sos")
+    note = f" (breakout of {_d(failed['date'])} failed)" if failed else ""
     if spring:
-        return ("C", "Phase C — Spring / Shakeout Detected", 75)
+        return ("C", f"Phase C — Spring / Shakeout Detected{note}", 75)
     if sc and ar:
         if len(sts) >= 2:
-            return ("B", "Phase B — Building the Cause (Multiple STs)", 70)
+            return ("B", f"Phase B — Building the Cause (Multiple STs){note}", 70)
         if len(sts) == 1:
-            return ("B", "Phase B — Building the Cause (Early)", 55)
-        return ("A", "Phase A — Stopping the Downtrend (AR confirmed)", 65)
+            return ("B", f"Phase B — Building the Cause (Early){note}", 55)
+        return ("A", f"Phase A — Stopping the Downtrend (AR confirmed){note}", 65)
     if sc:
         return ("A", "Phase A — Selling Climax detected, awaiting AR", 50)
     return ("?", "No clear Wyckoff Accumulation pattern detected", 15)
@@ -1010,10 +1026,17 @@ def accumulation_score(events: Dict,
 # ══════════════════════════════════════════════════════════════
 # 11. DISTRIBUTION PHASE CLASSIFICATION + SCORE
 # ══════════════════════════════════════════════════════════════
-def classify_dist_phase(dist_events: Dict) -> Tuple[str, str, int]:
+def classify_dist_phase(dist_events: Dict,
+                        df: Optional[pd.DataFrame] = None) -> Tuple[str, str, int]:
     """
     Determine the current Wyckoff Distribution phase and confidence.
     Returns (phase_letter, description, confidence_pct).
+
+    With `df`, the latest close is checked against the BC high and the phase is
+    "!" (Distribution Invalidated) once price has broken out above it. Before any
+    SOW a close above the BC high may still be an upthrust, so it gets the same
+    depth and time allowance a spring gets below the SC low. After a SOW the read
+    is a markdown, which a close above the BC high contradicts outright.
     """
     bc   = dist_events.get("bc")
     ar   = dist_events.get("ar")
@@ -1024,6 +1047,19 @@ def classify_dist_phase(dist_events: Dict) -> Tuple[str, str, int]:
 
     if not bc:
         return ("?", "No distribution pattern detected", 10)
+
+    if df is not None:
+        bc_high = bc["price_high"]
+        closes  = df["Close"].to_numpy(dtype=float)
+        if closes[-1] > bc_high:
+            rise_pct = (closes[-1] - bc_high) / bc_high * 100
+            inside   = np.flatnonzero(closes <= bc_high)
+            bars_above = len(closes) - 1 - (inside[-1] if len(inside) else -1)
+            if (sow or rise_pct > SPRING_MAX_BREAK * 100
+                    or bars_above > SPRING_RECOVER_BARS):
+                return ("!", f"Distribution Invalidated — Price {rise_pct:.1f}% "
+                             f"above BC high ({bc_high:.2f})", 0)
+
     if sow and lpsy:
         return ("E", "Phase E — Confirmed Markdown / Downtrend", 90)
     if sow:
@@ -1039,9 +1075,13 @@ def classify_dist_phase(dist_events: Dict) -> Tuple[str, str, int]:
     return ("A", "Phase A — Buying Climax Only (AR pending)", 40)
 
 
-def distribution_score(dist_events: Dict, has_uptrend: bool) -> Dict:
+def distribution_score(dist_events: Dict, has_uptrend: bool,
+                       phase_letter: Optional[str] = None) -> Dict:
     """
     Composite 0-100 distribution risk score based on confirmed distribution events.
+
+    `phase_letter` is classify_dist_phase()'s letter for the same events; "!"
+    zeroes the total, as accumulation_score() does for a violated structure.
     """
     score     = 0
     breakdown = {}
@@ -1069,9 +1109,14 @@ def distribution_score(dist_events: Dict, has_uptrend: bool) -> Dict:
         add("Last Point of Supply (LPSY)", 10)
 
     score = min(score, 100)
-    label = ("High distribution risk"     if score >= 60
-             else "Moderate distribution risk" if score >= 35
-             else "Low distribution risk")
+    if phase_letter == "!":
+        breakdown["Distribution Invalidated (score zeroed)"] = -score
+        score = 0
+        label = "Distribution Invalidated -- historical score no longer valid"
+    else:
+        label = ("High distribution risk"     if score >= 60
+                 else "Moderate distribution risk" if score >= 35
+                 else "Low distribution risk")
     return {"total": score, "breakdown": breakdown, "label": label}
 
 
@@ -1182,7 +1227,7 @@ def generate_html(ticker: str, df: pd.DataFrame, events: Dict,
     # ── Score breakdown rows ──────────────────────────────────
     score_rows = "".join(
         f"<tr><td>{k}</td>"
-        f"<td style='text-align:right'><strong>+{v}</strong></td></tr>"
+        f"<td style='text-align:right'><strong>{v:+d}</strong></td></tr>"
         for k, v in score_info["breakdown"].items()
     )
 
@@ -1213,7 +1258,10 @@ def generate_html(ticker: str, df: pd.DataFrame, events: Dict,
         chk(phase_b.get("vol_contraction", False),
             "Volume contraction on down moves (Phase B)"),
         chk(bool(spring), f"Spring — {_d(spring['date']) if spring else 'Not yet detected'}"),
-        chk(bool(sos),    f"Sign of Strength — {_d(sos['date']) if sos else 'Not yet detected'}"),
+        chk(bool(sos),    "Sign of Strength — " + (
+            _d(sos["date"]) if sos
+            else f"{_d(events['failed_sos']['date'])} breakout failed" if events.get("failed_sos")
+            else "Not yet detected")),
         chk(bool(lps),    f"Last Points of Support — {len(lps)} detected"),
         chk(bool(buec),   f"BUEC — {_d(buec['date']) if buec else 'Not yet detected'}"),
     ])
@@ -1335,7 +1383,7 @@ def generate_html(ticker: str, df: pd.DataFrame, events: Dict,
 
         d_score_rows = "".join(
             f"<tr><td>{k}</td>"
-            f"<td style='text-align:right'><strong>+{v}</strong></td></tr>"
+            f"<td style='text-align:right'><strong>{v:+d}</strong></td></tr>"
             for k, v in ds.get("breakdown", {}).items()
         )
         d_event_block = (
@@ -1748,6 +1796,10 @@ def run_detectors(df: pd.DataFrame) -> Dict:
 
             d_from = spring["idx"] + 1 if spring else s_from
             sos = detect_sos(acc_frame, ar_high, d_from)
+            # A breakout that fell back into the range is history, not a live SOS:
+            # keep it apart so neither the phase nor the score counts it.
+            if sos and breakout_failed(acc_frame, ar_high):
+                events["failed_sos"], sos = sos, None
             events["sos"] = sos
             if sos:
                 events["lps"] = detect_lps(acc_frame, sos["idx"], ar_high)
@@ -1797,8 +1849,8 @@ def run_detectors(df: pd.DataFrame) -> Dict:
     # accumulation phase read either.
     phase_info      = classify_phase(events, acc_frame)
     score_info      = accumulation_score(events, phase_b, has_dt, phase_letter=phase_info[0])
-    dist_phase_info = classify_dist_phase(dist_events)
-    dist_score_info = distribution_score(dist_events, has_ut)
+    dist_phase_info = classify_dist_phase(dist_events, dist_frame)
+    dist_score_info = distribution_score(dist_events, has_ut, phase_letter=dist_phase_info[0])
 
     return {
         "events":       events,
@@ -1928,6 +1980,8 @@ def analyze(ticker: str, period: str = "2y",
         print(f"  ✔ {len(events['lps'])} LPS detected")
         if events.get("buec"):
             print(f"  ✔ BUEC {events['buec']['date'].date()}")
+    elif events.get("failed_sos"):
+        print(f"  ⚠ Breakout of {events['failed_sos']['date'].date()} failed — price is back in the range")
 
     phase_info  = res["phase_info"]
     score_info  = res["score_info"]

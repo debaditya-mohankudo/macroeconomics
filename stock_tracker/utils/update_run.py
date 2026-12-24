@@ -78,6 +78,7 @@ PHASE_LABELS = {
 }
 
 DIST_PHASE_LABELS = {
+    "!": "Distribution-Invalidated",
     "?": "No-Distribution-Pattern",
 }
 
@@ -104,6 +105,8 @@ def _event_notes(events: dict) -> str:
     if events.get("sos"):
         s = events["sos"]
         parts.append(f"SOS {s['date'].date()} close={s['price_close']:.2f}")
+    if events.get("failed_sos"):
+        parts.append(f"Failed breakout {events['failed_sos']['date'].date()}")
     if events.get("lps"):
         parts.append(f"{len(events['lps'])} LPS detected")
     if events.get("buec"):
@@ -702,8 +705,8 @@ SIGNAL_WEIGHT_TABLE = {
         "bullish_lean": "close within 1% of a fib level that's also within ~1% of Wyckoff support/resistance",
     },
     "wyckoff_phase": {
-        "weight": "medium-high",
-        "bullish_lean": "note explicitly if the analyzer's own structure read and its headline verdict disagree -- that disagreement caps how high this input can score, it doesn't average out to neutral",
+        "weight": "zero",
+        "bullish_lean": "none -- describes the chart and supplies support/resistance only; never raises or lowers the score. On 92 large NSE stocks, 2018-2026, neither its bullish nor its bearish read separated winners from losers (task:080aada9). Structure-Violated is still reported as a risk warning and an ALERT flag",
     },
     "quarterly_beat_miss": {
         "weight": "medium-high",
@@ -808,22 +811,17 @@ def confidence_signals(price: dict, wyckoff: dict, fib: dict, dma: dict, vpoc: d
             confluence_note = f"close within 1% of {f_res.get('nearest_level')} fib, which is also within 1% of a Wyckoff level"
     signals["fib_wyckoff_confluence"] = {"weight": "high", "lean": confluence_lean, "note": confluence_note}
 
-    # Wyckoff phase/verdict
+    # Wyckoff phase: no measured predictive edge, so it carries no lean (task:080aada9)
     phase = w_res.get("phase")
-    if phase and "Accumulation" in phase:
-        phase_lean = "bullish"
-    elif phase and (
-        (phase.startswith("Distribution-") and phase != "No-Distribution-Pattern")
-        or phase == "Structure-Violated"
-    ):
-        phase_lean = "bearish"
-    else:
-        phase_lean = None
     signals["wyckoff_phase"] = {
-        "weight": "medium-high",
-        "lean": phase_lean,
-        "note": f"phase={phase}, score={w_res.get('score')}, confidence={w_res.get('confidence')}",
+        "weight": "zero",
+        "lean": None,
+        "note": f"phase={phase}, score={w_res.get('score')} -- description only, excluded from scoring",
     }
+    if phase == "Structure-Violated":
+        signals["wyckoff_phase"]["warning"] = (
+            "price is below the selling-climax low; report as a downside risk, do not score it"
+        )
 
     # DMA stacking/crossover
     dma_lean = None

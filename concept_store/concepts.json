@@ -824,7 +824,7 @@
         "fno_positioning is the 13th SIGNAL_WEIGHT_TABLE entry (task:9f87a362), a manual-step signal fed by the STANDALONE update_fno() tool -- never by confidence_signals() and never by update_run(). Asymmetric like price_extension: 'zero unless a fresh counter-thesis near-month futures buildup exists this run; then a drag, never a boost'."
       ],
       "created_at": "2026-08-10T03:02:03.036469+00:00",
-      "description": "update_run(slug) computes and writes the mechanical half of the Step 6b confidence signal table each run: Wyckoff phase, fib/Wyckoff confluence, DMA stacking/crossover, and VPOC price relationship. Each signal's write_*() only inserts a new row on meaningful change (except delivery_data, one new point per run). A separate non-run-dependent SIGNAL_WEIGHT_TABLE constant holds the full 13-signal Step 6b reference table (weight + bullish-lean text, including the 9 manual-step signals confidence_signals() cannot compute), exposed read-only via signal_weight_table() / the MCP tool -- SKILL.md points at the tool instead of duplicating the table so the two can't drift.",
+      "description": "update_run(slug) computes and writes the mechanical half of the Step 6b confidence signal table each run: Wyckoff phase (zero weight, description only), fib/Wyckoff confluence, DMA stacking/crossover, and VPOC price relationship. Each signal's write_*() only inserts a new row on meaningful change (except delivery_data, one new point per run). A separate non-run-dependent SIGNAL_WEIGHT_TABLE constant holds the full 13-signal Step 6b reference table (weight + bullish-lean text, including the 9 manual-step signals confidence_signals() cannot compute), exposed read-only via signal_weight_table() / the MCP tool -- SKILL.md points at the tool instead of duplicating the table so the two can't drift.",
       "evidence": [
         "stock_tracker/utils/update_run.py:compute_vpoc",
         "stock_tracker/utils/update_run.py:fetch_vpoc",
@@ -833,16 +833,18 @@
         "stock_tracker/utils/update_run.py:signal_weight_table",
         "stock_tracker/mcp_server.py:signal_weight_table",
         "schema/schema.sql:vpoc_state",
-        "stock_tracker/utils/update_run.py:SIGNAL_WEIGHT_TABLE"
+        "stock_tracker/utils/update_run.py:SIGNAL_WEIGHT_TABLE",
+        "tests/test_confidence_wyckoff_weight.py"
       ],
       "invariants": [
         "No sector/cap-tier divergence check exists for VPOC (unlike the Elliott Wave signal it replaced, which compared largest zigzag leg % against a benchmark) -- VPOC has no natural analogue to leg size, so that check was dropped rather than reimplemented.",
         "vpoc_state occupies the exact schema.sql slot elliott_wave_state used to; old elliott_wave_state rows on existing DBs are left in place, unread and unwritten, rather than migrated or dropped.",
         "SIGNAL_WEIGHT_TABLE is the single source of truth for Step 6b's weight/lean text -- SKILL.md (both ~/.claude/skills and the repo-mirrored copy) must reference the tool rather than re-transcribing the table, or the two will drift the next time a weight changes.",
         "SIGNAL_WEIGHT_TABLE's signal count is mirrored in docs/methodology/30-confidence.md ('N signals: ...') and in the SignalWeightTable / DMAStacking / PriceExtension term definitions in skills/stock-tracker/stock-tracker-domain.json -- bump all of them together (currently 13).",
-        "confidence_signals() stays the 4 mechanical rows only; every other weighted signal including fno_positioning is folded in by the skill's qualitative Step 6b synthesis, not computed in code."
+        "confidence_signals() stays the 4 mechanical rows only; every other weighted signal including fno_positioning is folded in by the skill's qualitative Step 6b synthesis, not computed in code.",
+        "wyckoff_phase always has weight 'zero' and lean None (task:080aada9): a replay on 92 large NSE stocks found no predictive edge. Structure-Violated adds a 'warning' key to that row and still raises its ALERT in diff_and_flag(), but never a lean."
       ],
-      "last_validated": "2026-09-09T07:59:21.947134+00:00",
+      "last_validated": "2026-12-24T14:54:54.526055+00:00",
       "module": "stock_tracker/utils/update_run.py",
       "name": "update-run-confidence-signals",
       "related": []
@@ -944,6 +946,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-24T14:42:15.785900+00:00"
+    "updated_at": "2026-12-24T14:54:54.526160+00:00"
   }
 }

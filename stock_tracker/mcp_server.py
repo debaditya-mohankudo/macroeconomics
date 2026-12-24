@@ -47,6 +47,7 @@ ACCUMULATION_PHASE_LABELS = {
 }
 
 DISTRIBUTION_PHASE_LABELS = {
+    "!": "Distribution-Invalidated",
     "?": "No-Distribution-Pattern",
 }
 

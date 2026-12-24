@@ -16,6 +16,13 @@ fallback for this step — the standalone `wyckoff_anlayzer` project this
 skill used to fall back to is no longer maintained; if the tool errors,
 stop and investigate rather than hand-rolling the analyzer call.
 
+**Reads that expire.** `Distribution-Invalidated` means price has closed above
+the buying-climax high, so the old distribution call is dead (score 0). It is
+not a bullish signal. A breakout that falls more than 3% back below the range
+top leaves Phase D and appears in the notes as `Failed breakout <date>`. An SOS
+is reported only after five closes have held above the range, so a fresh
+breakout shows up five sessions late by design.
+
 **`cfg["thesis_mode"]` matters here.** The analyzer is built to detect
 *accumulation* structures (SC → AR → ST → Spring → SOS → LPS). For a config
 with `"thesis_mode": "accumulation_watch"` (e.g. `happiest_minds`), its
