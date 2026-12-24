@@ -1208,6 +1208,9 @@ COT_LATEST_URL = "https://www.cftc.gov/dea/futures/deacmxlf.htm"
 COT_DATED_URL = ("https://www.cftc.gov/sites/default/files/files/dea/cotarchives/"
                  "{year}/futures/deacmxlf{mmddyy}.htm")
 COT_SRC = "cftc_cot_futures_only"
+# First as-of date of the twice-weekly report: Monday data out Wednesday, Wednesday
+# data out Friday. Reports before it carry Tuesday data, one a week.
+COT_SEMIWEEKLY_FROM = "2026-12-14"
 COT_GOLD_HEADER = "GOLD - COMMODITY EXCHANGE INC."  # not MICRO GOLD, a different contract
 COT_NODE = "comex_futures_positioning"
 COT_GRAPH = "ontology/gold-price-domain.json"
@@ -1215,8 +1218,9 @@ COT_GRAPH = "ontology/gold-price-domain.json"
 
 def _cot_fetch(as_of: str | None = None) -> str:
     """The CFTC futures-only COMEX report: newest posted, or the dated archive file
-    for one Tuesday as-of date. Released Friday 15:30 ET, so before then the
-    newest file is still last week's."""
+    for one as-of date (see COT_SEMIWEEKLY_FROM for which weekdays exist). Released
+    15:30 ET two days after the as-of date (three before the switch), later around
+    holidays."""
     from stock_tracker.utils.fetch import http_get
     if as_of:
         d = _d(as_of)
@@ -1248,12 +1252,23 @@ def parse_cot_gold(text: str) -> dict:
             "open_interest": nums[0], "long": nums[1], "short": nums[2], "spreading": nums[3]}
 
 
+def _cot_as_of_dates(newest: str, weeks: int) -> list[str]:
+    """Regular report dates before `newest`, back to `weeks` weeks earlier, newest
+    first. A holiday can move a real as-of date; that one then fails to load."""
+    out = []
+    for k in range(1, 7 * weeks + 1):
+        d = _d(newest) - timedelta(days=k)
+        if d.weekday() in ((0, 2) if d >= _d(COT_SEMIWEEKLY_FROM) else (1,)):
+            out.append(d.isoformat())
+    return out
+
+
 def load_cot(con, weeks: int = 0, fetch=_cot_fetch) -> dict:
     """CFTC COMEX gold positioning onto the comex_futures_positioning node.
 
     Futures-only non-commercial net = long minus short (it is NOT managed money;
     that needs the disaggregated report). Takes the newest posted report, then
-    `weeks` earlier Tuesdays from the dated archive for a backfill. Re-running is
+    every report of the `weeks` weeks before it from the dated archive. Re-running is
     harmless: rows are keyed by as-of date.
     """
     report = {"rows": 0, "failed": [], "latest": {}}
@@ -1264,8 +1279,7 @@ def load_cot(con, weeks: int = 0, fetch=_cot_fetch) -> dict:
         report["failed"].append(f"cot latest: {e}")
         return report
     reports.append(first)
-    for k in range(1, weeks + 1):
-        d = (_d(first["as_of"]) - timedelta(days=7 * k)).isoformat()
+    for d in _cot_as_of_dates(first["as_of"], weeks):
         try:
             got = parse_cot_gold(fetch(d))
             if got["as_of"] != d:
@@ -1499,7 +1513,7 @@ def main(argv=None):
     p.add_argument("--start", help="YYYY-MM-DD; default resumes from the newest par_10y")
 
     p = sub.add_parser("load-cot", help="CFTC COMEX gold futures-only non-commercial positioning onto comex_futures_positioning")
-    p.add_argument("--weeks", type=int, default=0, help="also backfill this many earlier weeks from the dated archive")
+    p.add_argument("--weeks", type=int, default=0, help="also backfill every report from this many earlier weeks, from the dated archive")
 
     p = sub.add_parser("record-amfi-overseas", help="one month of AMFI overseas FoF/ETF flow + AUM (Rs crore)")
     p.add_argument("month", help="YYYY-MM")

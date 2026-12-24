@@ -38,3 +38,18 @@ def test_load_cot_net_backfill_and_idempotent(tmp_path):
     assert gm.load_cot(con, weeks=2, fetch=fetch)["rows"] == 10
     pts = gm.series(con, gm.COT_NODE, "noncomm_net")
     assert len(pts) == 2
+
+
+def test_backfill_crosses_the_switch_to_twice_weekly(tmp_path):
+    """Mondays and Wednesdays from 2026-12-14, Tuesdays before it."""
+    con = gm.init_db(tmp_path / "m.db")
+    asked = []
+
+    def fetch(d):
+        asked.append(d)
+        return REPORT.format(d=gm._d(d or "2026-12-21").strftime("%B %d, %Y"))
+
+    r = gm.load_cot(con, weeks=3, fetch=fetch)
+    assert asked == [None, "2026-12-16", "2026-12-14", "2026-12-08", "2026-12-01"]
+    assert r["failed"] == []
+    assert len(gm.series(con, gm.COT_NODE, "noncomm_net")) == 5

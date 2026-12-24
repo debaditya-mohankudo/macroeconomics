@@ -84,7 +84,7 @@ No feed (search once, `record` with `--graph-file ontology/dxy-rise-signal-domai
 
 | node | source | cadence |
 |---|---|---|
-| `cftc_usd_positioning` | CFTC IMM futures-only COT (EUR, JPY, GBP, CAD, CHF net) | Fri, data as of Tue |
+| `cftc_usd_positioning` | CFTC IMM futures-only COT (EUR, JPY, GBP, CAD, CHF net) | Wed (data as of Mon) and Fri (data as of Wed), 15:30 ET |
 | `dollar_funding_stress` | EUR/USD and USD/JPY 3M cross-currency basis (implied, see below), FRED funding gauges | daily |
 | `us_dollar_demand_for_treasuries` | TIC (monthly, ~18th), Treasury auction bid-to-cover and indirect share | per auction |
 | `ex_us_growth_surprise` | euro-area flash PMI, German Ifo / ZEW, Japan Tankan | monthly |
@@ -157,8 +157,8 @@ graph -- the rise and fall columns by node id, the edge sign and mechanism (rate
   Also set a top-level `tile` object (shape in `dashboards/market-signals/templates/README.md`: dir, arrow, label, big, chg, bar, stats, watch, meta) for the published artifact's tile.
 - Resolve the prior run's call explicitly ("11-05 lean-lower resolved: DXY
   101.5 -> X on 11-12") -- that is what makes `flags` history worth keeping.
-- Calendar (`market-watch`): NFP, CPI, FOMC / ECB / BoJ dates and the Friday
-  COT release, each with its node in the notes.
+- Calendar (`market-watch`): NFP, CPI, FOMC / ECB / BoJ dates and the next
+  COT release (Wednesday or Friday), each with its node in the notes.
 - Vault: `Market/Macro/DXY_OUTLOOK_<YYYY-MM-DD>.md`, one note per day; a later
   pass appends a `##` section (card step 0). Not memory.
 - Reminder: the standing test is "did the priced Fed path move against the

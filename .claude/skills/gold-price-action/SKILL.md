@@ -74,7 +74,10 @@ from the primary.
   `mac graph_metrics get comex_futures_positioning noncomm_net` reads the series.
   By hand instead: parse the primary file, futures-only non-commercial net = long minus short, from
   `cftc.gov/sites/default/files/files/dea/cotarchives/2026/futures/deacmxlf<MMDDYY>.htm`
-  (Tuesday as-of date; released Friday 15:30 ET; follow the 301). Look under
+  (follow the 301). Since 2026-12-16 it comes out twice a week at 15:30 ET: Wednesday
+  with Monday's data, Friday with Wednesday's (before that, Friday with Tuesday's).
+  Holidays shift it; dates are at `cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm`.
+  Date every change by its as-of dates: report-to-report is now 2-5 days, not a week. Look under
   `GOLD - COMMODITY EXCHANGE INC.`, not Micro Gold. The as-of date precedes
   the price move you are explaining: if the break is after it, say the unwind
   is not yet in the data (11-10 net +190k was read against a break on 11-12).
@@ -116,7 +119,7 @@ graph -- which regime broke the trend (rates/real-yield leg, cross-asset delever
 
 ## Close-out specifics
 
-Put the next COT (Friday 15:30 ET = Saturday 02:00 IST; 01:00 IST during US
+Put the next COT (Wednesday or Friday 15:30 ET = Thursday or Saturday 02:00 IST; 01:00 IST during US
 daylight time), FOMC minutes and the next CPI/PCE print on `market-watch`, each with the baseline number and the test in the notes.
 Resolve the prior row's falsifier explicitly. A watch_next-only run commits
 nothing.
