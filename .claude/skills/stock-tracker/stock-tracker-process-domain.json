@@ -315,7 +315,7 @@
     "step_6b": {
       "type": "step",
       "label": "Composite confidence score",
-      "mcp_tool": "signal_weight_table() (weights) + update_run's confidence_signals (4 mechanical rows: fib x Wyckoff, Wyckoff phase, DMA, VPOC)",
+      "mcp_tool": "signal_weight_table() (weights) + update_run's confidence_signals (4 mechanical rows: fib x Wyckoff, Wyckoff phase at zero weight, DMA, VPOC)",
       "note": "Qualitative weighted synthesis, not a formula -- everything beyond the 4 mechanical rows (delivery, shareholding, quarterly, sector forecast, management, news, price extension) is manual.",
       "refers_to_term": ["SignalWeightTable", "ConfidenceScore", "ConfidenceBreakdown", "ContextOnlySignal"],
       "doc_ref": "docs/methodology/30-confidence.md#step-6b"

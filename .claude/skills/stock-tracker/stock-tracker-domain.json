@@ -51,7 +51,7 @@
     "WyckoffPhase": {
       "bounded_context": "Wyckoff Method",
       "form": "classification",
-      "definition": "The stage letter A-E assigned to current price structure -- A around the climax, B building cause inside the range, C the shakeout, D the markup transition, E out of the range -- plus the out-of-band value Structure-Violated. It is what changes run-to-run and a change is always an ALERT.",
+      "definition": "The stage letter A-E assigned to current price structure -- A around the climax, B building cause inside the range, C the shakeout, D the markup transition, E out of the range -- plus the out-of-band values Structure-Violated and Distribution-Invalidated (price closed above the Buying Climax high, so the distribution read is dead). It describes the chart and carries no weight in the ConfidenceScore. It is what changes run-to-run and a change is always an ALERT.",
       "evidence": "wyckoff_analyzer/wyckoff_accumulation_analyzer.py:classify_phase"
     },
     "WyckoffScore": {
@@ -123,7 +123,7 @@
     "StructureViolated": {
       "bounded_context": "Wyckoff Method",
       "form": "classification",
-      "definition": "The phase value the analyzer emits when price action has broken the structure it was tracking -- e.g. a supposed accumulation base losing its Selling Climax low decisively. Always an ALERT, and distinct from an ordinary A-E letter.",
+      "definition": "The phase value the analyzer emits when price action has broken the structure it was tracking -- e.g. a supposed accumulation base losing its Selling Climax low decisively. Always an ALERT, and distinct from an ordinary A-E letter. A risk warning to state in the run, never a ConfidenceScore input.",
       "evidence": "docs/methodology/30-confidence.md:Structure-Violated"
     },
 
@@ -575,7 +575,7 @@
     {"subject": "Confluence", "predicate": "part-of", "object": "SignalWeightTable",
      "note": "Row 'fib_wyckoff_confluence' -- two independent level methods agreeing carries more than either alone."},
     {"subject": "WyckoffPhase", "predicate": "part-of", "object": "SignalWeightTable",
-     "note": "Row 'wyckoff_phase' -- the core structural read, weighted by WyckoffScore via the analyzer's own confidence."},
+     "note": "Row 'wyckoff_phase' -- zero weight: a replay on 92 large NSE stocks found no predictive edge, so it describes structure and supplies levels but never moves the score."},
     {"subject": "BeatMiss", "predicate": "part-of", "object": "SignalWeightTable",
      "note": "Row 'quarterly_beat_miss' -- reported results versus estimate; high weight because it is filed data."},
     {"subject": "RelativeStrength", "predicate": "part-of", "object": "SignalWeightTable",
