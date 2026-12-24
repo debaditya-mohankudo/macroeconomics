@@ -36,7 +36,7 @@ ENTRY_MODULES = [
     *(f"stock_tracker.utils.{m}" for m in (
         "db_init", "live_store", "price_tools", "news_seen", "news_tools", "ddg_news",
         "run_walker", "trading_date", "trading_calendar", "quarter_format", "home",
-        "company_graph")),
+        "company_graph", "investor_view")),
 ]
 SKILL = "skills/stock-tracker"
 VERBATIM = {  # output path -> source path

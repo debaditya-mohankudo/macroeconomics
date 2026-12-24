@@ -42,6 +42,7 @@
   ],
   "watch_level": 681.9,
   "watch_level_label": "2026-09-11 Spring low -- the real structural backstop. Demoted Rs715 from watch_level on 2026-10-05: it has been closed below on a weekly basis twice (w/e 09-04 Rs712.10, w/e 09-11 Rs708.25) and breached intraday on 09-29/09-30/10-01 and 10-05, so it is a stress zone, not a floor.",
+  "hard_level": 681.90,
   "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05; the old 'weekly close below Rs715 on volume > 2x avg' was unfirable -- weekly volume exceeded 2x the 20wk average once in 85 weeks, a ~1% base rate, while the price leg fired twice and was waved off both times). (1) HARD, thesis-dead: any weekly close below Rs681.90, the Spring low -- no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below Rs715. Tier 2 was already met on 09-04/09-11 and later reclaimed.",
   "baseline_date": "2026-08-04",
   "baseline_notes": {

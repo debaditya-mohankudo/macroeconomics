@@ -38,6 +38,8 @@ for a stock with no clean sector peers to compare to.
 - Do not write an intraday (9:15 AM-3:30 PM IST) price read to `price_history` — a live quote is not the settled close; only persist once the session has closed and the real close is fetchable. Report an intraday price inline if asked, but never call `update_run`/`price_tools write` with it.
 - Do not flag ordinary price noise (<3% moves) as alerts.
 - Do not issue buy/sell recommendations.
+- Do not lead a report with the confidence score or present it as a reason to act: it is a footnote marked "not predictive" (Step 6b). The investor block leads.
+- Do not move the hard tier in `invalidation_trigger` without moving `hard_level` in the same edit.
 - Do not insert duplicate news rows — check URL and headline against prior state before inserting.
 - Do not write a new `wyckoff_state` row if nothing meaningful changed.
 - Do not write a new `fib_levels` row unless the swing high/low or nearest-level distance actually moved; do not claim confluence with Wyckoff support/resistance unless the levels are genuinely within ~1% of each other.

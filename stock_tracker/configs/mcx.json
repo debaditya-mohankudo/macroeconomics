@@ -20,6 +20,7 @@
   "knowledge_graph": "stock_knowledge_graphs/mcx-growth-prospects-domain.json",
   "watch_level": 3481.4,
   "watch_level_label": "Sep-Oct 2026 range top (weekly highs 3,481 w/e 09-27, 3,415 w/e 10-18), cleared by the SOS week ending 2026-11-08 (close 3,528, volume ~2.1x the prior weeks). Now the breakout-retest floor.",
+  "hard_level": 2985,
   "invalidation_trigger": "TWO TIERS, price-only, no volume qualifier. (1) SOFT, breakout failed: two consecutive weekly closes below 3,481 (back inside the Sep-Oct range). (2) HARD, thesis-dead: any weekly close below 2,985, the Oct-25 range low / last LPS (Aug low 2,559 is the deeper Spring).",
   "baseline_notes": {
     "wyckoff": {

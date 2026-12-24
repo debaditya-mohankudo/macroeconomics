@@ -17,7 +17,8 @@ Diagnostic only: this never recommends buying or selling.
 
 ## Pre-flight (already run)
 
-The output below is the prior state, a first `next_step` and the `live` block.
+The output below is the investor block (open the report with it; the
+confidence score is only a "not predictive" footnote), the prior state, a first `next_step` and the `live` block.
 `update_run` has not run.
 
 !`${CLAUDE_PLUGIN_ROOT}/scripts/preflight.sh "$ARGUMENTS"`

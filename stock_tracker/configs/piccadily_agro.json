@@ -10,6 +10,7 @@
   "thesis_mode": "accumulation_watch",
   "watch_level": null,
   "watch_level_label": null,
+  "hard_level": 573,
   "invalidation_trigger": "Weekly close below Wyckoff support (573 as of 2026-08-17) invalidates the accumulation thesis; a weekly close below the Aug-12 2026 selling-climax low (638.70) on volume > 2x the 20-week average is the earlier warning that the LPS/markup structure may be failing [TRIGGER AUDIT 2026-10-05 -- NOT YET REWRITTEN. This config has never been run (no live.bull_case_intact), so no level judgement was made for it. The 'volume > 2x avg' conjunct above is a KNOWN-BAD gate and must NOT be carried into the first run: 2x-average weeks run 0-15% of weeks on these names, and for a distribution read the requirement is backwards outright because a markdown runs on CONTRACTING volume. The first run must replace this with the two-tier form in docs/methodology/30-confidence.md -- a hard tier (any weekly close below a named structural level, no qualifier) and a soft tier (two consecutive weekly closes below watch_level) -- and read volume as evidence of the break's character instead. update_run's own flag already works this way and will disagree with this text until it is rewritten.]",
   "management": {
     "promoter_group": "Piccadily Group (Punj family)",

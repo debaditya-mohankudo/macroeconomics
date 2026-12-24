@@ -32,6 +32,7 @@
   ],
   "watch_level": 6660.5,
   "watch_level_label": "2026-09-29 swing low, with the 200DMA (~6597) just beneath. Set 2026-10-05: this config previously carried no watch_level at all, only a dynamic re-derive instruction.",
+  "hard_level": 6171.50,
   "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below the current Wyckoff support level on volume > 2x avg' could not fire -- 2x-average weeks ran 12/138 = 9% and the max since the 2026-08-20 baseline was 0.61x -- never once satisfiable in the life of this thesis; the level was also carried only as dynamic prose with no number in watch_level. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 6171.50, the 2026-05-12 swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 6660.50, the 2026-09-29 swing low (the 200DMA ~6597 sits just under it). NOT MET -- spot 6894.50 on 2026-10-05, but that is below the 50DMA (7361.96) and only 3.5% above this tier. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
   "fib_confluence": {
     "fib_distance_pct": 1.0,

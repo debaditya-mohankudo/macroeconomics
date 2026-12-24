@@ -36,6 +36,7 @@
   ],
   "watch_level": 3970,
   "watch_level_label": "VPOC (~3970 as of 2026-12-24, 18% of 1y volume); raised from 3301.55 on 2026-12-24",
+  "hard_level": 2976.44,
   "invalidation_trigger": "Hard tier: any weekly close below 2976.44 (Wyckoff support = the 52w swing low) breaks the structure. Soft tier: two consecutive weekly closes below watch_level 3970 hands the breakout back. Read volume as the break's character, not as a gate.",
   "fib_confluence": {
     "fib_distance_pct": 1.0,

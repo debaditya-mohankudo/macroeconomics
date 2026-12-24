@@ -39,6 +39,7 @@ notes() {
   return 0
 }
 
+step "Investor block (the report opens with this)" uv run python -m stock_tracker.utils.investor_view "$SLUG"
 step "Prior state (--brief; covers steps 0-1)" uv run python -m stock_tracker.utils.db_init "$SLUG" --brief
 step "next_step after 0-1 (no term context; later calls carry it)" walk
 step "Live block" uv run python -m stock_tracker.utils.live_store show "$SLUG"

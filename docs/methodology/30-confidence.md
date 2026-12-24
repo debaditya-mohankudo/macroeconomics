@@ -72,6 +72,14 @@ If no flags triggered → output: **"No material change today."**
 
 ## Step 6b — Composite confidence score
 
+**The score is a footnote, not the verdict.** Tested on 2026-12-24 against later
+returns (236 stored scores, 37 names, August to December 2026), it showed no
+useful link: rank correlation -0.13 at 5 sessions, +0.05 at 20, -0.01 at 40, and
+the right direction 50% of the time at 20. It records how much of the evidence
+agrees with the tracker's framing. Never lead a report with it, never offer it as
+a reason to hold, add or exit, and always print it with "not predictive". The
+report leads with the investor block (see Output).
+
 A single 0-100 score synthesizing every signal this run touched, for the
 *current thesis direction* (`accumulation_watch` = confidence the bullish
 setup is real; `distribution_watch` = confidence the distribution/breakdown
@@ -205,11 +213,17 @@ tracker's current framing."
 
 ## Step 7 — Update thesis checkpoint
 
+**What the flag means, in both modes:** `bull_case_intact` answers "is every
+invalidation trigger still unmet?". It is not a view on the thesis. Under
+`accumulation_watch` a 0 means the bullish setup broke. Under
+`distribution_watch` a 0 means the decline is *confirmed*, so it can sit beside
+a high score. Never print it as "thesis intact"; print the `Triggers:` line of
+the output template.
+
 - **bull_case_intact = 1** if: no invalidation trigger hit, no adverse promoter news, and (mode-specific) Wyckoff not in Distribution/Markdown (`accumulation_watch`) or price holds above `cfg["watch_level"]` (`distribution_watch`)
 - **bull_case_intact = 0** if: `cfg["invalidation_trigger"]`'s condition is met, or major adverse promoter/business news
 
-For a `distribution_watch` config with an `accumulation_trigger` field, "bull
-case" here means the *distribution* thesis, not a buy signal — a confirmed
+For a `distribution_watch` config with an `accumulation_trigger` field, a confirmed
 LPS (Step 4b) doesn't flip `bull_case_intact` to 1 on its own; it means the
 tracker's current framing has been invalidated by price action, which is a
 different, more significant event than routine day-to-day noise. Note it in
@@ -245,6 +259,12 @@ is a *broken* level, not a defended one — demote it, move `watch_level` to
 the next real structural shelf below, and say so in `watch_level_label`.
 Leaving a broken level in `watch_level` is the drift the hard rules forbid.
 
+**Keep `hard_level` in step.** The config's `hard_level` is the hard tier's price
+as a number; the investor block measures downside from it. Whenever the hard tier
+in `invalidation_trigger` moves, change both together (a test checks that the
+number appears in the text). Leave it out when no hard price is set or the tier
+has fired and not been re-anchored.
+
 Set `watch_items` to the next concrete thing to monitor. Set
 `invalidation_trigger` to `cfg["invalidation_trigger"]` (or a re-derived
 version of it if the config's static level has since been superseded by a
@@ -273,8 +293,29 @@ run rather than editing the prior value.
 
 ## Output (interactive runs)
 
+Open with the investor block, printed as computed:
+
+```bash
+uv run python -m stock_tracker.utils.investor_view <slug>
 ```
-{{cfg.display_name}} ({{cfg.yf_ticker}}) — <today>
+
+The pre-flight has already run it. Run it again only if this run changed the
+price, a trigger level or the checkpoint. Then add one plain sentence: what a
+holder would lose if the hard level (or the 52-week low, when no level is set)
+were reached, and what the price already assumes. Rules for reading it:
+
+- `Price stress` describes recent price behaviour. It is an untested rule, not a
+  forecast, and "easing" does not mean cheap or safe.
+- A `STALE` read or a `BROKEN` level comes first: say that the levels need
+  re-anchoring before anything is concluded from them.
+- "n/a" stays "n/a". Do not fill a missing valuation figure from memory.
+- Name a loss-making company, or a P/E well above both peers and its own past,
+  as a risk in plain words.
+- It is still diagnostic: no buy, sell or position-size advice.
+
+```
+<investor block, verbatim>
+<one sentence: the loss if the hard level is reached, and what the price assumes>
 
 Price: ₹XXX (+X.X%)  Vol: X,XX,XXX
 
@@ -292,9 +333,10 @@ Earnings (<quarter>): Rev ₹XXXCr (+X% YoY)  PAT ₹XXCr (+X% YoY)  [BEAT/MISS/
 Next result: ~<next_earnings_date>
 Analyst consensus: ₹XXX target  X buy / X hold / X sell  (N analysts)
 
-Confidence: <confidence_score>/100 -- <confidence_breakdown>
 Next watch: <watch_items>
-Thesis: Intact | Under review  |  Invalidation: <cfg.invalidation_trigger>
+Triggers: none met | soft met | hard met <distribution_watch: "= decline confirmed">  |  <cfg.invalidation_trigger>
+
+Footnote: evidence agreement with the <accumulation|distribution> framing <confidence_score>/100, not predictive -- <confidence_breakdown>
 ```
 
 Nothing else. Don't restate the full thesis — that's what the DB

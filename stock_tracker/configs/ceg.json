@@ -25,6 +25,7 @@
   ],
   "watch_level": 247.20,
   "watch_level_label": "2026-09-30 secondary-test low (4.45M, 1.5x 20d avg) -- the higher low above the 07-01 SC 228.63; 10-05 close 267.62 is 8.3% above it",
+  "hard_level": 228.63,
   "invalidation_trigger": "TWO TIERS, volume is evidence not a gate. (1) SOFT: two consecutive weekly closes below 247.20 (09-30 ST low) = the higher low failed and the range retests the SC. (2) HARD: any weekly close below 228.63 (07-01 selling-climax low) = the 228.63-305.80 range failed, markdown from the 412.70 high resumes.",
   "accumulation_trigger": {
     "status": "phase_b",

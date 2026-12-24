@@ -3,7 +3,7 @@ name: stock-tracker
 description: Use this skill when asked to "update <ticker> tracker", "run the <ticker> daily check", or when invoked by a daily cron job for a tracked equity position. Generic thesis monitor -- one skill, one config file per stock -- maintaining a running log (price, Wyckoff phase, shareholding, news) in SQLite, with an at-a-glance `live` block held in the watch_next SQLite DB (not the config file). Requires args=<slug> naming a config in ~/workspace/stock-tracker-mcp/stock_tracker/configs/.
 user-invocable: true
 allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/stock_preflight.sh *)
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 # Stock Tracker (generic)
@@ -12,7 +12,7 @@ updated: 2026-12-05
 
 The output below covers Steps 0-1 (prior state), a first `next_step`, the
 `live` block, the `knowledge_graph` `watch_next`, the vault note listing,
-the 7-day calendar and the reminders. Don't rerun those unless a step says
+the 7-day calendar, the reminders and the investor block. Don't rerun those unless a step says
 FAILED; continue with `next_step <slug> --done step_0 step_1`. The prior state
 is brief: `_omitted` names what was left out. `update_run` has not run.
 
@@ -27,6 +27,13 @@ delivery, disclosed ownership, fundamentals, sector context), and whether
 the standing thesis (`thesis_mode` in the config) still holds. Surface only
 what *changed* since the last run — not a full re-dump. A quiet day is a
 valid result.
+
+**Lead with what a holder needs.** The report opens with the investor block
+(`uv run python -m stock_tracker.utils.investor_view <slug>`): downside
+to each trigger, valuation, next results date, price stress and the age of the
+read. The confidence score goes last, as a footnote marked "not predictive": it
+showed no link to later returns (`docs/methodology/30-confidence.md`, Step 6b and
+Output).
 
 How you get there is yours to work out each run, from two sources:
 
@@ -160,6 +167,8 @@ are in **`docs/methodology/50-hard-rules.md`**. The load-bearing ones:
 
 - Never write an intraday (9:15 AM–3:30 PM IST) price read to `price_history` — only the settled close.
 - Never issue buy/sell recommendations — every output here is diagnostic.
+- Never lead with the confidence score or offer it as a reason to act; print it as the "not predictive" footnote.
+- Never move the hard tier in `invalidation_trigger` without moving the config's `hard_level` with it.
 - Never let a config's `watch_level` / `invalidation_trigger` drift from the `thesis_checkpoints` history — update the config file when the thesis level moves.
 - Never write a recomputed-state row (`wyckoff_state`, `fib_levels`, `dma_levels`, `vpoc_state`) unless it meaningfully changed; `delivery_data` is the exception (one new point per run).
 - Never compute the Step 6b score from price/technicals alone, and never average an omitted signal in as neutral 50.

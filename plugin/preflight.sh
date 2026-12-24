@@ -26,6 +26,7 @@ r.pop("status")
 print(json.dumps(r,separators=(",",":")))' "$SLUG"
 }
 
+step "Investor block (the report opens with this)" PY -m stock_tracker.utils.investor_view "$SLUG"
 step "Prior state (steps 0-1)" PY -m stock_tracker.utils.db_init "$SLUG" --brief
 step "next_step after 0-1" walk
 step "Company graph (Step 3d)" PY -m stock_tracker.utils.company_graph status "$SLUG"

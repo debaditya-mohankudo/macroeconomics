@@ -35,6 +35,7 @@
   ],
   "watch_level": 7980,
   "watch_level_label": "Analyzer's 0.382 fib retracement (Rs7,980.02) of the Rs4,508 -> Rs10,126 up-move, confluent with the Apr-May 2026 consolidation shelf (~Rs7,900-8,200) that preceded the May 2026 breakout leg -- two independent methods in the same ~Rs7,950-8,000 zone. Waypoint above (not part of the confluence, context only): the 200 DMA at ~Rs8,300, which price closed exactly on 2026-09-04. NOTE the analyzer's own Wyckoff support/resistance (Rs4,608 / Rs5,636) is stale 2023-24 base structure and is NOT the watch level.",
+  "hard_level": 7435.50,
   "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below 7980 on volume > 2x 20-week avg' could not fire -- 2x-average weeks ran 11/138 = 8%. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 7435.50, the 2026-04-13 swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 7980. NOT MET, but spot (8070 on 2026-10-05) is only 1.1% above it, and price is already below BOTH the 50DMA (8754) and the 200DMA (8420) -- the tightest soft tier in the book. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
   "fib_confluence": {
     "fib_distance_pct": 1.0,

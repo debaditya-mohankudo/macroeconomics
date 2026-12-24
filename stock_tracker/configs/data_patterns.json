@@ -19,6 +19,7 @@
   ],
   "watch_level": 3820.0,
   "watch_level_label": "2026-04-22 SOS confirmation close -- the operative support after a 4x markup, with the 200DMA just beneath. Set 2026-10-05: previously carried in invalidation_trigger prose only, with watch_level null.",
+  "hard_level": 3186.00,
   "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05 by the trigger audit; the previous 'weekly close below ~3820 on volume > 2x avg' could not fire -- 2x-average weeks ran 21/138 = 15% -- the loosest gate in the book and still a veto -- while the max since the 2026-08-17 baseline was 1.08x; the level was also carried only in prose, with watch_level null. Volume is the wrong gate here: a markdown runs on CONTRACTING volume, so the old rule fired least often when the thesis was most right. See docs/methodology/30-confidence.md.) (1) HARD, thesis-dead: any weekly close below 3186.00, the 2026-04-13 swing low, no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below 3820.00, the 2026-04-22 SOS confirmation close (the 200DMA ~3774 sits just under it, and 3899.00, the 2026-07-21 low, just above). NOT MET -- spot 4227.20, but below the 50DMA (4524.61). The analyzer's stored wyckoff_state.support_level (2292.6) is the original SC low and is far below live price action; do not use it as this level. VOLUME IS EVIDENCE, NOT A GATE in either tier -- expanding on a break = capitulation/climax character (possible SC), contracting = an orderly bleed with no bid.",
   "price_alert_threshold": 3.0,
   "volume_spike_multiple": 2.0,
