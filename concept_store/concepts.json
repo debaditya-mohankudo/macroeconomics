@@ -708,15 +708,21 @@
     "skill-read-cost-scan": {
       "confidence": 0.8,
       "contracts": [
-        "Counts tool-result bytes as recorded in the transcript. Bash output that was truncated undercounts the real source size, so cross-check large reads such as watch_next show against the source."
+        "Counts tool-result bytes as recorded in the transcript. Bash output that was truncated undercounts the real source size, so cross-check large reads such as watch_next show against the source.",
+        "A run ends at the user's next prompt (a bare 'continue' excepted) or the next skill start; later reads go to follow_up, reported separately and not in avg_total. A run steered by a mid-run prompt therefore has part of its cost in follow_up.",
+        "Only tracked docs and watch_next reads count. Script output such as forecast_ledger.py is not tracked, so a Fed ledger run reads 0 by design, not free."
       ],
       "created_at": "2026-11-06T07:06:23.898088+00:00",
       "description": "Measures the fixed read cost of skill runs by scanning Claude Code transcripts (~/.claude/projects/*.jsonl, --since DATE): for each skill invocation, the bytes of docs, protocol and watch_next reads made through Read, cat and sed. It is the baseline and post-change method for token-cost work, so before and after are measured the same way.",
       "evidence": [
-        "scripts/skill_read_cost.py"
+        "scripts/skill_read_cost.py",
+        "tests/test_skill_read_cost.py"
       ],
-      "invariants": [],
-      "last_validated": "2026-11-06T07:06:23.898107+00:00",
+      "invariants": [
+        "Only user and assistant rows are messages: api-request-blob rows replay whole messages without a timestamp and would count each run twice",
+        "Averages quoted before task:63565b1b (2026-12-24) are roughly halved by that double count; do not compare them with later output"
+      ],
+      "last_validated": "2026-12-24T14:42:15.785785+00:00",
       "module": "scripts/skill_read_cost.py",
       "name": "skill-read-cost-scan",
       "related": []
@@ -938,6 +944,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-23T23:36:20.351928+00:00"
+    "updated_at": "2026-12-24T14:42:15.785900+00:00"
   }
 }
