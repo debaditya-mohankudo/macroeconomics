@@ -416,7 +416,7 @@
     "ConfidenceScore": {
       "bounded_context": "Thesis & Confidence",
       "form": "measure",
-      "definition": "A 0-100 qualitative weighted synthesis of every signal a run touched, expressing how well-corroborated the current thesis is -- not a buy/sell signal. Bands: 80-100 multi-domain aligned, 60-79 price and fundamentals only, 40-59 mixed, 20-39 actively contradicted, 0-19 near-total disconfirmation. A signal with no data this run is omitted, never averaged in as neutral 50.",
+      "definition": "A 0-100 qualitative weighted synthesis of every signal a run touched, expressing how well-corroborated the current thesis is -- not a buy/sell signal and not predictive: 236 stored scores showed no useful link to later returns (2026-12-24), so a report prints it as a footnote. Bands: 80-100 multi-domain aligned, 60-79 price and fundamentals only, 40-59 mixed, 20-39 actively contradicted, 0-19 near-total disconfirmation. A signal with no data this run is omitted, never averaged in as neutral 50.",
       "evidence": ".claude/skills/stock-tracker/SKILL.md:confidence_score"
     },
     "ConfidenceBreakdown": {
@@ -434,7 +434,7 @@
     "BullCaseIntact": {
       "bounded_context": "Thesis & Confidence",
       "form": "classification",
-      "definition": "The daily 0/1 flag on the checkpoint -- 1 while no invalidation trigger is hit, no adverse promoter news, and the mode-specific structural condition holds. For a distribution_watch config 'bull case' means the distribution thesis; a confirmed accumulation LPS does not flip it, it goes to watch_items as a mode-reassessment.",
+      "definition": "The daily 0/1 flag on the checkpoint -- 1 while no invalidation trigger is hit, no adverse promoter news, and the mode-specific structural condition holds. It means 'no invalidation trigger met' in both modes: for a distribution_watch config a 0 confirms the decline. A confirmed accumulation LPS does not flip it, it goes to watch_items as a mode-reassessment.",
       "evidence": ".claude/skills/stock-tracker/SKILL.md:bull_case_intact"
     },
     "WatchItems": {
@@ -616,7 +616,7 @@
     {"subject": "ConfidenceBreakdown", "predicate": "describes", "object": "ConfidenceScore",
      "note": "The stored one-line 'why not higher, why not lower' rationale that travels with the integer."},
     {"subject": "BullCaseIntact", "predicate": "part-of", "object": "ThesisCheckpoint",
-     "note": "The daily 0/1 flag; for a distribution_watch config it tracks the distribution thesis, and a confirmed accumulation LPS is recorded in watch_items rather than flipping it."},
+     "note": "The daily 0/1 flag; for a distribution_watch config 0 means the decline is confirmed, and a confirmed accumulation LPS is recorded in watch_items rather than flipping it."},
     {"subject": "WatchItems", "predicate": "part-of", "object": "ThesisCheckpoint",
      "note": "The next concrete thing to monitor -- also where a context-only headwind, a stale-data gap, or a pending mode-reassessment is named."},
     {"subject": "InvalidationTrigger", "predicate": "determines", "object": "BullCaseIntact",
