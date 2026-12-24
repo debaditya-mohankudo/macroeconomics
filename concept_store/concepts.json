@@ -943,9 +943,36 @@
       "last_validated": "2026-08-11T07:17:16.604839+00:00",
       "module": "stock_tracker/utils/update_run.py",
       "name": "weekly-sign-of-weakness-signal"
+    },
+    "wyckoff-reads-expire-on-contradicting-price": {
+      "confidence": 0.8,
+      "contracts": [
+        "detect_sos() returns nothing until SOS_CONFIRM_BARS closes after the breakout have held above the AR high, so a breakout is reported five sessions late.",
+        "classify_dist_phase(events, df) can return '!' only when df is passed; distribution_score() zeroes its total only when given phase_letter '!'."
+      ],
+      "created_at": "2026-12-24T14:59:01.638938+00:00",
+      "description": "run_detectors() makes separate accumulation and distribution passes and reconcile() picks the one with the more recent climax as the live verdict. A read stops counting once the latest close contradicts it: the distribution phase becomes '!' above the BC high, and an SOS moves to events['failed_sos'] below the back-up band. The phase describes the chart and has no measured predictive edge.",
+      "evidence": [
+        "wyckoff_analyzer/wyckoff_accumulation_analyzer.py:classify_dist_phase",
+        "wyckoff_analyzer/wyckoff_accumulation_analyzer.py:breakout_failed",
+        "wyckoff_analyzer/wyckoff_accumulation_analyzer.py:detect_sos",
+        "wyckoff_analyzer/wyckoff_accumulation_analyzer.py:reconcile",
+        "wyckoff_analyzer/tests/test_stale_reads.py"
+      ],
+      "invariants": [
+        "Letter '!' means Structure-Violated for accumulation and Distribution-Invalidated for distribution; a label lookup needs the bias as well as the letter.",
+        "Before a SOW, a close above the BC high gets the spring's SPRING_MAX_BREAK / SPRING_RECOVER_BARS allowance; after a SOW it invalidates at once.",
+        "An SOS fails only when the latest close is more than RANGE_TOLERANCE below the AR high; a shallower pullback is a normal back-up (LPS/BUEC)."
+      ],
+      "last_validated": "2026-12-24T14:59:01.638962+00:00",
+      "module": "wyckoff_analyzer/wyckoff_accumulation_analyzer.py",
+      "name": "wyckoff-reads-expire-on-contradicting-price",
+      "related": [
+        "update-run-confidence-signals"
+      ]
     }
   },
   "meta": {
-    "updated_at": "2026-12-24T14:54:54.526160+00:00"
+    "updated_at": "2026-12-24T14:59:01.639025+00:00"
   }
 }
