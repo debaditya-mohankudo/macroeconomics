@@ -907,7 +907,7 @@
       "invariants": [
         "strip_all removes the key only when the DB holds an identical body, and only if the text-spliced file parses to the original minus watch_next; layouts vary (1- or 2-space indent, key may be last)",
         "put only INSERTs; the sole DELETE path is `prune` (dry run by default, backs up first, always spares each graph's newest 2 rows), so a refresh cannot lose history",
-        "A full put stores the body verbatim: no event cap, no skip marks. Only graphs whose skill says so use --patch (DXY since 2026-12-24; Fed not before the ledger pilot ends 2027-01-27)."
+        "A full put stores the body verbatim: no event cap, no skip marks. Only graphs whose skill says so use --patch (DXY and gold since 2026-12-24; Fed not before the ledger pilot ends 2027-01-27)."
       ],
       "last_validated": "2026-12-23T23:36:20.351329+00:00",
       "module": "stock_tracker/utils/watch_next_store.py",

@@ -186,7 +186,7 @@ and the stored `watch_next` row (`show <graph>.json --brief`).
   `uv run python -m stock_tracker.utils.watch_next_store put <graph>.json <file.json>`
   (`-` reads stdin). Rows are append-only, so the previous run stays as
   history. `put --patch` records a complete row from only what changed; use it
-  only where the graph's skill says so (DXY since 2026-12-24).
+  only where the graph's skill says so (DXY and gold since 2026-12-24).
   The graph JSON no longer carries a `watch_next` key; never add one
   back. A brand-new graph needs a first `put` (use `{}` if it has none)
   before any reader will accept it. The graph files are still

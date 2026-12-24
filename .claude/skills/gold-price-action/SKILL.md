@@ -3,7 +3,7 @@ name: gold-price-action
 description: Refresh ontology/gold-price-action-domain.json -- why gold is moving and what state its trend is in (rates-and-real-yield leg vs cross-asset deleveraging vs failed haven), read off settled GC=F bars, real yields, the dollar, CFTC COMEX positioning, ETF holdings and central-bank buying. Use when asked "why is gold falling", "run the gold price action graph", "gold at the lows", "refresh the gold read", or after a CPI/FOMC print, a break of a round number, or a COT release.
 user-invocable: true
 allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
-updated: 2026-11-18
+updated: 2026-12-24
 ---
 
 # Gold price action
@@ -25,6 +25,12 @@ falsifier (§0.5), the live plug owners' reads (a DEAD owner is not a source),
 the loaders and `series`, calendar `--full` notes, and deleting any reminder
 marked DELETE. Memory hits are names only (`mac memory get <name>`) and
 freshness lists only stale rows.
+The row below is the prior row; never load the full body. One load covers what it clips or omits:
+`uv run python -m stock_tracker.utils.watch_next_store show gold-price-action-domain.json --keys regime,net_read.verdict,tile,plain`
+(`regime` holds the falsifier to score; `tile` and `plain` are rewritten every run). It prints
+`_row`, the row number to patch onto. A clipped read is `net_read.nodes.<id>`, a clipped flag
+`flags.<key>`; `history gold-price-action-domain.json --node <id>` gives one node's past reads.
+`_unchecked` lists reads the last run carried without looking: treat them as old, not as current.
 
 !`${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh gold-price-action GOLD_PRICE_ACTION 'gold|metals'`
 
@@ -91,7 +97,9 @@ from the primary.
   are a percent of notional, so a price fall does not raise dollar margin.
   Check the CME advisory list in Safari before citing one; a search negative
   is weaker than reading the list, and says so in `flags`.
-- Hike odds: owned by `/fed-rate-hike-odds`. Quote its row, don't re-derive.
+- Hike odds: owned by `/fed-rate-hike-odds`. Quote its row, don't re-derive. Load only the parts used, not the owner's `--brief`:
+  `show fed-rate-hike-signal-domain.json --keys as_of,net_read.verdict,net_read.nodes.fed_hike_probability`;
+  for the dollar, `show dxy-rise-signal-domain.json --keys as_of,verdict,net_read.nodes.us_dollar_index`.
 
 ## Traps
 
@@ -119,6 +127,21 @@ graph -- which regime broke the trend (rates/real-yield leg, cross-asset delever
 
 ## Close-out specifics
 
+**Write a patch, not a full body** (this replaces the card's §3 `put` line; the rest of §3
+holds): `uv run python -m stock_tracker.utils.watch_next_store put gold-price-action-domain.json
+<scratch file> --patch --base <_row>`. The file holds:
+
+- `updated`, `as_of`, `session`, `vault`: always.
+- `checked`: every node you looked at and left as it was (`[]` if none). Never list one you did
+  not look at; the command prints those as NOT CHECKED, and the summary names them.
+- `net_read.nodes` and `flags`: only the entries that changed; `null` deletes one (a resolved
+  flag). `flags.prior_call_scored` changes every run. Changed `net_read.verdict` and
+  `net_read.cross_read` go in too: the `carried forward` list does not show those two.
+- `regime`, `tile`, `plain`: replaced whole, so send each one complete if it changed. Check the
+  printed `carried forward` list: anything there still states the prior run's numbers.
+
+If it refuses because another run wrote in between, `show ... --since <_row>` and redo.
+
 Put the next COT (Wednesday or Friday 15:30 ET = Thursday or Saturday 02:00 IST; 01:00 IST during US
 daylight time), FOMC minutes and the next CPI/PCE print on `market-watch`, each with the baseline number and the test in the notes.
 Resolve the prior row's falsifier explicitly. A watch_next-only run commits
@@ -127,10 +150,10 @@ nothing.
 ## Dashboard (every run)
 
 The page is a plain-language read, no numbers (user, 2026-11-20: "too many numbers, we need the
-perspective"). After the `put`, set a top-level `plain` object in the row: `scale` (5 words, bottoming
+perspective"). Send a top-level `plain` object in the patch (not a second `put`): `scale` (5 words, bottoming
 to falling hard), `level` (index), `headline`, `story` (3 sentences), `signals` [[name, tag, one
 sentence, {numbers}]] (the dict becomes hidden `data-*` attributes on that row, never shown), `data` (page-level numbers, same way) with tag in Pushing down / Holding up / Supporting / No clear read, `better`, `worse`,
-`next`. Then `PYTHONPATH=. uv run python scripts/fill_plain_dashboard.py gold`, call Artifact
+`next`. After the `put`, run `PYTHONPATH=. uv run python scripts/fill_plain_dashboard.py gold`, call Artifact
 `action=read` on the URL below (an unread republish is refused; never resend refused content unchanged) and publish
 `dashboards/plain/gold.html` with Artifact `url=https://claude.ai/artifact/EJvwemxyMFGv2J3oCDES8q`.
 Template: `dashboards/plain/templates/page.tmpl`, shared with ai-capex, dxy and fed; tags and scale are a closed set in `ONT` in the script (vault copy in `Artifacts/Gold Price Action Dashboard/`).
