@@ -54,13 +54,13 @@
     "chart-tools-sr-charting": {
       "confidence": 0.8,
       "contracts": [
-        "draw_sr_chart(plt_target, df, levels, ticker) is the shared drawing sequence, parameterized on any plotext-compatible target (the plain plotext module, or a textual-plotext widget's .plt) -- both render_terminal_chart (MCP path) and tui.py (TUI path) call it rather than duplicating candlestick/hline/title/theme calls",
+        "draw_sr_chart(plt_target, df, levels, ticker) is the shared drawing sequence, parameterized on any plotext-compatible target (the plain plotext module, or a textual-plotext widget's .plt) -- tui.py calls it; the MCP path only saves a PNG, because stdout there is the JSON-RPC channel",
         "analyze_sr_chart(ticker, period, interval, db_path) computes levels/phase/narrative and persists to chart_analysis.db but does not render or save an image -- for callers (the TUI) that draw the chart themselves via draw_sr_chart onto their own plt-like target",
         "S/R levels are auto-detected bands, never manually overridden",
         "Persists to ~/project-companion/data/chart_analysis.db (index_price_history, index_sr_levels, index_chart_analysis tables), not the per-stock schema.sql DBs"
       ],
       "created_at": "2026-08-22T05:50:09.616029+00:00",
-      "description": "Generic S/R-annotated candlestick chart + narrative generator for any yfinance ticker/index, backed by a shared cross-ticker DB (schema/chart_analysis_schema.sql), separate from per-stock position DBs. Has two callers: the one-shot MCP tool (plot_sr_chart, prints+saves PNG) and stock_tracker/tui.py's interactive Textual app (analyze_sr_chart + draw_sr_chart, no PNG, renders into a textual-plotext widget for retype-and-rerun iteration).",
+      "description": "Generic S/R-annotated candlestick chart + narrative generator for any yfinance ticker/index, backed by a shared cross-ticker DB (schema/chart_analysis_schema.sql), separate from per-stock position DBs. Has two callers: the one-shot MCP tool (plot_sr_chart, saves a PNG and prints nothing) and stock_tracker/tui.py's interactive Textual app (analyze_sr_chart + draw_sr_chart, no PNG, renders into a textual-plotext widget for retype-and-rerun iteration).",
       "evidence": [
         "stock_tracker/utils/chart_tools.py:classify_phase",
         "stock_tracker/utils/chart_tools.py:build_narrative",

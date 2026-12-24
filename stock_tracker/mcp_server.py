@@ -163,7 +163,7 @@ def get_support_resistance(ticker: str, period: str = "1y") -> dict:
 @mcp.tool()
 def plot_sr_chart(ticker: str, period: str = "3y", interval: str = "1wk") -> dict:
     """
-    Draw an S/R-annotated weekly candlestick chart (terminal + saved image)
+    Draw an S/R-annotated weekly candlestick chart (saved as a PNG)
     and a textual price-action narrative for a ticker or index.
 
     Auto-detects support/resistance bands via swing-high/low clustering

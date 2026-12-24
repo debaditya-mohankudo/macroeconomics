@@ -44,3 +44,13 @@ def test_no_data_is_an_error(monkeypatch):
     monkeypatch.setattr(C.yf, "download", lambda t, **kw: pd.DataFrame())
     with pytest.raises(ValueError, match="TEST.NS"):
         C.fetch_weekly_ohlc("TEST.NS")
+
+
+def test_plot_prints_nothing(tmp_path, monkeypatch, capfd):
+    """The MCP server speaks JSON-RPC on stdout, so a printed chart breaks the client."""
+    monkeypatch.setattr(C.yf, "download", lambda t, **kw: _bars("2026-01-05", 10, 100.0))
+    monkeypatch.setattr(C.home, "data_path", lambda rel: str(tmp_path / rel))
+    result = C.plot_sr_chart("TEST.NS", db_path=str(tmp_path / "chart.db"))
+    assert (tmp_path / "charts/TEST.NS_sr_chart.png").stat().st_size > 0
+    assert result["status"] == "success"
+    assert capfd.readouterr().out == ""

@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "plugin"
 NAME = "stock-tracker"
-VERSION = "0.2.8"
+VERSION = "0.2.9"
 DESCRIPTION = ("Thesis monitor for NSE/BSE and US stocks that judges each one through its own company knowledge "
                "graph, beside its Wyckoff price structure. Logged to local SQLite. Diagnostic only.")
 AUTHOR = {"name": "debaditya-mohankudo"}
@@ -57,7 +57,7 @@ VERBATIM = {  # output path -> source path
 # an install gets what was tested; only what the shipped modules import is kept.
 DEPENDENCIES = {
     "httpx2": "", "matplotlib": "", "mcp": "[cli]", "mplfinance": "", "numpy": "", "pandas": "",
-    "plotext": "", "requests": "", "six": "", "xlrd": "", "yfinance": "",
+    "requests": "", "six": "", "xlrd": "", "yfinance": "",
 }
 FORBIDDEN = re.compile(
     r"\bmac [a-z_]+|(?i:\bvault\b|obsidian|\breminders?\b|calendar (?:add|list|--)|market.calendar)|[Ss]afari|claude_for_mac|cli-graph|market-watch|osascript|/Users/|~/workspace|"

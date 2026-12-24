@@ -4,7 +4,7 @@ S/R-annotated candlestick chart + narrative for indexes/tickers (task:b73edc1f).
 Distinct from stock_tracker/utils/update_run.py's per-position Wyckoff
 pipeline: this is a stateless, ad-hoc "chart <ticker>" tool -- swing-high/low
 clustering for multi-band S/R (not Wyckoff SC/AR event detection), rendered
-as a plotext terminal candlestick + saved image, with a markdown narrative
+as a saved PNG (or drawn in the TUI), with a markdown narrative
 matching docs/niftyIT-chart-analsyis.md's structure. Persists to a dedicated
 chart_analysis.db (schema/chart_analysis_schema.sql), separate from the
 per-stock position DBs.
@@ -18,7 +18,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import mplfinance as mpf
-import plotext as plt
 import yfinance as yf
 
 from stock_tracker.utils import home
@@ -165,17 +164,6 @@ def draw_sr_chart(plt_target, df, levels, ticker: str, size: tuple[int, int] | N
     plt_target.theme("clear")
 
 
-def render_terminal_chart(df, levels, ticker: str, image_path: str | None = None):
-    draw_sr_chart(plt, df, levels, ticker)
-    chart_text = plt.build()
-    print(chart_text)
-    plt.clear_figure()
-
-    if image_path:
-        save_png_chart(df, levels, ticker, image_path)
-    return chart_text
-
-
 def save_png_chart(df, levels, ticker: str, image_path: str):
     """Render an actual raster PNG via mplfinance -- plotext.save_fig() only
     dumps the ANSI/text terminal render, not a real image, so it can't be
@@ -298,6 +286,7 @@ def analyze_sr_chart(ticker: str, period: str = "3y", interval: str = "1wk",
 
 def plot_sr_chart(ticker: str, period: str = "3y", interval: str = "1wk",
                    save_image: bool = True, db_path: str = DEFAULT_DB_PATH) -> dict:
+    """Runs inside the MCP server, whose stdout carries JSON-RPC: print nothing here."""
     df = fetch_weekly_ohlc(ticker, period, interval)
     levels, current_price = build_levels(df)
     phase = classify_phase(df, current_price)
@@ -307,8 +296,7 @@ def plot_sr_chart(ticker: str, period: str = "3y", interval: str = "1wk",
         safe_ticker = ticker.replace("^", "").replace("/", "_")
         image_path = os.path.expanduser(home.data_path(f"charts/{safe_ticker}_sr_chart.png"))
         os.makedirs(os.path.dirname(image_path), exist_ok=True)
-
-    render_terminal_chart(df, levels, ticker, image_path)
+        save_png_chart(df, levels, ticker, image_path)
     narrative_md = build_narrative(ticker, df, levels, current_price, phase)
 
     db = init_chart_db(db_path)
