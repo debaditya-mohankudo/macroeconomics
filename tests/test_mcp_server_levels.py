@@ -63,3 +63,8 @@ def test_failed_breakout_reaches_both_event_reports(monkeypatch):
     events = mcp_server.analyze_accumulation("FAKE.NS")["events"]
     assert "Failed breakout 2026-02-03" in events
     assert update_run.fetch_wyckoff("FAKE.NS", "1y")["notes"].split("; ") == events
+
+
+def test_phase_labels_have_one_definition():
+    """A second copy could name the same phase differently in the two reports."""
+    assert mcp_server._phase_label is update_run._phase_label

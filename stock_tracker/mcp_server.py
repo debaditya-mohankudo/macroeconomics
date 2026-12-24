@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'wyckoff_analyz
 from stock_tracker.utils.db_init import init_db, load_config, read_prior_state
 from stock_tracker.utils.run_walker import next_step as _next_step
 from stock_tracker.utils.update_run import update_run as _update_run
-from stock_tracker.utils.update_run import event_note_parts
+from stock_tracker.utils.update_run import _phase_label, event_note_parts
 from stock_tracker.utils.update_run import update_delivery as _update_delivery
 from stock_tracker.utils.update_run import update_fno as _update_fno
 from stock_tracker.utils.update_run import update_short_volume as _update_short_volume
@@ -39,24 +39,6 @@ from stock_tracker.utils.update_run import analyze
 
 
 mcp = MCPServer("wyckoff-analyzer")
-
-
-ACCUMULATION_PHASE_LABELS = {
-    "!": "Structure-Violated",
-    "C?": "Accumulation-C-Unconfirmed",
-    "?": "No-Pattern",
-}
-
-DISTRIBUTION_PHASE_LABELS = {
-    "!": "Distribution-Invalidated",
-    "?": "No-Distribution-Pattern",
-}
-
-
-def _phase_label(letter: str, bias: str) -> str:
-    if bias == "distribution":
-        return DISTRIBUTION_PHASE_LABELS.get(letter, f"Distribution-{letter}")
-    return ACCUMULATION_PHASE_LABELS.get(letter, f"Accumulation-{letter}")
 
 
 @mcp.tool()
