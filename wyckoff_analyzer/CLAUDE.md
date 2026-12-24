@@ -80,11 +80,14 @@ moves to `events["failed_sos"]`, so neither phase nor score counts it.
 2018-2026, found none (task:080aada9), so the tracker gives it zero weight. These
 fixes make the description accurate; they are not evidence of an edge.
 
-**`result["phase"]` is a published contract.** The `happiest-minds-tracker` skill
-imports `analyze()` and writes the phase into a SQLite table, alerting on changes.
+**`result["phase"]` is a published contract.** `stock_tracker/utils/update_run.py`
+imports `analyze()`, writes the labelled phase into each stock's SQLite DB and alerts
+on changes; `stock_tracker/mcp_server.py` and `stock_tracker/tui.py` read it too.
 `phase`/`score` deliberately remain the *accumulation* reading for backward
 compatibility; `verdict` is the reconciled answer and is what new code should read.
-Adding a phase letter means updating that skill's `PHASE_LABELS` in the same change.
+A new phase code falls back to `Accumulation-<code>` / `Distribution-<code>`. If that
+label is wrong for it, add it to `PHASE_LABELS` or `DIST_PHASE_LABELS` in
+`update_run.py` in the same change, and check the alerts there that match on labels.
 
 **Volume thresholds were not re-tuned after the `.shift(1)` fix, on purpose.** The
 correction moves extreme bars a lot and ordinary bars barely at all (median vol_ratio
