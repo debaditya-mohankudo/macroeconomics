@@ -15,6 +15,7 @@ import pandas as pd
 import pytest
 
 from stock_tracker import mcp_server
+from stock_tracker.utils import update_run
 import wyckoff_accumulation_analyzer as W
 
 FIXTURE = Path(W.__file__).parent / "tests/fixtures/HAPPSTMNDS_NS_2y.csv"
@@ -44,3 +45,21 @@ def test_wyckoff_tools_succeed_and_serialize(tool):
     out = getattr(mcp_server, tool)("HAPPSTMNDS.NS")
     assert out["status"] == "success", out
     json.dumps(out)
+
+
+def test_failed_breakout_reaches_both_event_reports(monkeypatch):
+    """analyze_accumulation and update_run's wyckoff notes report the same events."""
+    result = {
+        "phase": "C", "score": 40, "confidence": 40,
+        "events": {
+            "spring": {"date": pd.Timestamp("2026-01-02"), "price_low": 90.0},
+            "failed_sos": {"date": pd.Timestamp("2026-02-03")},
+        },
+        "verdict": {"bias": "accumulation", "phase": "C", "score": 40, "confidence": 40},
+    }
+    monkeypatch.setattr(mcp_server, "analyze", lambda *a, **k: result)
+    monkeypatch.setattr(update_run, "analyze", lambda *a, **k: result)
+
+    events = mcp_server.analyze_accumulation("FAKE.NS")["events"]
+    assert "Failed breakout 2026-02-03" in events
+    assert update_run.fetch_wyckoff("FAKE.NS", "1y")["notes"].split("; ") == events

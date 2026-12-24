@@ -97,7 +97,9 @@ def _phase_label(phase_code: str, bias: str = "accumulation") -> str:
     return PHASE_LABELS.get(phase_code, f"Accumulation-{phase_code}")
 
 
-def _event_notes(events: dict) -> str:
+def event_note_parts(events: dict) -> list[str]:
+    """One note per detected Wyckoff event. Every caller that reports events
+    uses this list, so a new event type reaches all of them."""
     parts = []
     if events.get("spring"):
         s = events["spring"]
@@ -111,7 +113,11 @@ def _event_notes(events: dict) -> str:
         parts.append(f"{len(events['lps'])} LPS detected")
     if events.get("buec"):
         parts.append(f"BUEC {events['buec']['date'].date()}")
-    return "; ".join(parts) if parts else "No Spring/SOS/BUEC yet"
+    return parts
+
+
+def _event_notes(events: dict) -> str:
+    return "; ".join(event_note_parts(events)) or "No Spring/SOS/BUEC yet"
 
 
 def _ohlc_missing(quote: dict) -> bool:

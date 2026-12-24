@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'wyckoff_analyz
 from stock_tracker.utils.db_init import init_db, load_config, read_prior_state
 from stock_tracker.utils.run_walker import next_step as _next_step
 from stock_tracker.utils.update_run import update_run as _update_run
+from stock_tracker.utils.update_run import event_note_parts
 from stock_tracker.utils.update_run import update_delivery as _update_delivery
 from stock_tracker.utils.update_run import update_fno as _update_fno
 from stock_tracker.utils.update_run import update_short_volume as _update_short_volume
@@ -110,18 +111,6 @@ def analyze_accumulation(ticker: str, period: str = "1y") -> dict:
         support = round(sc["price_low"], 2) if sc else None
         resistance = round(ar["price_high"], 2) if ar else None
 
-        event_notes = []
-        if events.get("spring"):
-            spring = events["spring"]
-            event_notes.append(f"Spring on {spring['date'].date()}")
-        if events.get("sos"):
-            sos = events["sos"]
-            event_notes.append(f"SOS on {sos['date'].date()}")
-        if events.get("lps"):
-            event_notes.append(f"{len(events['lps'])} LPS events")
-        if events.get("buec"):
-            event_notes.append(f"BUEC on {events['buec']['date'].date()}")
-
         return {
             "status": "success",
             "ticker": ticker,
@@ -134,7 +123,7 @@ def analyze_accumulation(ticker: str, period: str = "1y") -> dict:
             "resistance_level": resistance,
             "support_date": sc["date"].isoformat() if sc else None,
             "resistance_date": ar["date"].isoformat() if ar else None,
-            "events": event_notes,
+            "events": event_note_parts(events),
             "phase_description": phase_desc,
             "superseded": superseded_out,
             "report_file": result.get("report", None)
