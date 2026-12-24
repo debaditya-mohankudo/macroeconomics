@@ -31,7 +31,9 @@ from __future__ import annotations
 import csv
 import json
 import re
+import shutil
 import sqlite3
+import subprocess
 import sys
 import zipfile
 from datetime import date, datetime, timedelta, timezone
@@ -175,12 +177,38 @@ def init_db(path: Path | str = DEFAULT_DB) -> sqlite3.Connection:
     con.row_factory = sqlite3.Row
     has = con.execute("SELECT 1 FROM sqlite_master WHERE name='node_metrics'").fetchone()
     if has and _is_legacy(con):
-        import shutil
         shutil.copy2(path, path.with_name(path.name + ".bak-pre-node-keyed"))
         migrate_node_keyed(con)
     con.executescript(SCHEMA)
     con.commit()
     return con
+
+
+def refresh_parquet(con, changed: bool | None = None) -> str | None:
+    """Re-export node_metrics to the Parquet copy beside the live store, once per
+    process, after its writes. SQLite stays the store; the copy is for analysis.
+
+    Does nothing when `con` wrote nothing (`changed` overrides that, for a caller
+    whose writes went through other connections) or is not on DEFAULT_DB, so a
+    test's or a scratch database never spawns an export. Returns the error text,
+    or None: the rows are already committed, so a failed copy never fails a load."""
+    if not (con.total_changes > 0 if changed is None else changed):
+        return None
+    path = con.execute("PRAGMA database_list").fetchone()[2]
+    if not path or Path(path).resolve() != DEFAULT_DB.resolve():
+        return None
+    mac = shutil.which("mac") or str(Path.home() / "bin" / "mac")
+    try:
+        p = subprocess.run([mac, "sqlite", "export_parquet", str(DEFAULT_DB), "node_metrics"],
+                           capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        err = f"{type(e).__name__}: {e}"
+    else:
+        if p.returncode == 0:
+            return None
+        err = (p.stderr.strip() or p.stdout.strip() or f"exit {p.returncode}")[-300:]
+    print(f"warning: Parquet copy not refreshed: {err}", file=sys.stderr)
+    return err
 
 
 def known_metric(con, node_id: str, metric: str) -> bool:
@@ -1582,7 +1610,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     con = init_db(a.db)
     if not a.json:
-        _print_text(a, run_command(con, a))
+        try:
+            _print_text(a, run_command(con, a))
+        finally:
+            refresh_parquet(con)
         return
     # --json: exactly one line, one JSON object, last on stdout. A command that
     # raises still prints one -- {"cmd", "error"} -- and exits 1, so a caller
@@ -1590,8 +1621,11 @@ def main(argv=None):
     try:
         rep = run_command(con, a)
     except Exception as e:  # noqa: BLE001
+        refresh_parquet(con)  # a loader can commit some legs before it raises
         print(json.dumps({"cmd": a.cmd, "error": f"{type(e).__name__}: {e}"}))
         raise SystemExit(1)
+    if err := refresh_parquet(con):
+        rep["parquet_error"] = err  # `mac graph_metrics` drops stderr on success
     print(json.dumps(_jsonable(rep), default=str))
 
 

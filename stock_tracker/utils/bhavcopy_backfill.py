@@ -42,7 +42,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from .graph_metrics import DEFAULT_DB, INDIA_OPEN, init_db, load_bhavcopy
+from .graph_metrics import DEFAULT_DB, INDIA_OPEN, init_db, load_bhavcopy, refresh_parquet
 from .trading_calendar import should_skip
 
 FEED = "udiff_fno"
@@ -341,6 +341,8 @@ def main(argv=None):
         except CircuitBreakerTripped as exc:
             print(f"CIRCUIT BREAKER: {exc}", file=sys.stderr)
             return 1
+        finally:
+            refresh_parquet(con)  # once per run, also after a breaker stop or Ctrl-C
         print(json.dumps(t, indent=2))
     elif a.cmd == "status":
         for r in con.execute(

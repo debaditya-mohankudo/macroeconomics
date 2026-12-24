@@ -196,6 +196,7 @@ def collect(tickers: list[str], since: datetime, now: datetime) -> dict:
                           " ORDER BY as_of DESC LIMIT 1", (node, metric, source)).fetchone()
         if row:
             levels[metric] = [row["as_of"], row["value"]]
+    gm.refresh_parquet(con, changed=True)  # the loaders above wrote on their own connections
     con.close()
     return {"markets": {m["ticker"]: m for ms, _ in books for m in ms}, "levels": levels,
             "fed_items": [[g, w.isoformat(), t] for rows, _ in fed for g, w, t, _ in rows],
