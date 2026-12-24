@@ -389,12 +389,15 @@
         "stock_tracker/mcp_server.py:sector_relative_strength",
         "stock_tracker/mcp_server.py:signal_weight_table",
         "stock_tracker/mcp_server.py:update_fno",
-        "stock_tracker/mcp_server.py:update_short_volume"
+        "stock_tracker/mcp_server.py:update_short_volume",
+        "stock_tracker/utils/update_run.py:_progress_to_stderr",
+        "tests/test_chart_tools.py:test_plot_prints_nothing"
       ],
       "invariants": [
-        "Tool docstrings are the canonical description of what's mechanical vs manual for each step -- SKILL.md should point at these rather than duplicating the boundary in prose."
+        "Tool docstrings are the canonical description of what's mechanical vs manual for each step -- SKILL.md should point at these rather than duplicating the boundary in prose.",
+        "Nothing a tool calls may write to stdout: it carries JSON-RPC. There is no server-wide guard; the analyzer is wrapped by update_run._progress_to_stderr, so import analyze/fetch_data from update_run, never from wyckoff_accumulation_analyzer."
       ],
-      "last_validated": "2026-09-15T03:50:52.264664+00:00",
+      "last_validated": "2026-12-24T17:32:08.531334+00:00",
       "module": "stock_tracker/mcp_server.py",
       "name": "mcp-server-wraps-mechanical-steps-error-safe",
       "related": []
@@ -974,6 +977,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-24T14:59:01.639025+00:00"
+    "updated_at": "2026-12-24T17:32:08.531423+00:00"
   }
 }
