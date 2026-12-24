@@ -994,7 +994,7 @@ def fetch_delivery_pct(ticker: str, target_date: date = None) -> dict:
     }
 
 
-def update_delivery(db, ticker: str, prior_delivery_rows: list) -> dict:
+def update_delivery(db, ticker: str) -> dict:
     """
     Write today's delivery_data row from the NSE MTO archive (skill Step
     2b's primary path only -- fetch_delivery_pct() above). Unlike Wyckoff/
@@ -1002,10 +1002,10 @@ def update_delivery(db, ticker: str, prior_delivery_rows: list) -> dict:
     meaningful change: it's one new daily data point, not a recomputed
     state, so there's no no-op write to avoid.
 
-    `prior_delivery_rows` is the list of the last (up to) 10 delivery_pct
-    values, most-recent-first, used to compute the trailing 10-day average
-    -- pass `[]` for a new config (avg_10d_delivery_pct will correctly come
-    back None rather than a fabricated baseline).
+    The trailing average is the mean of the last (up to) 10 rows strictly
+    OLDER than the session being written, so re-fetching a session never
+    counts its own row. With no older row, avg_10d_delivery_pct is None
+    rather than a fabricated baseline.
 
     Returns {"written": bool, "result": {...}} on success, or
     {"written": False, "result": {"error": ...}} if the archive fetch
@@ -1018,10 +1018,14 @@ def update_delivery(db, ticker: str, prior_delivery_rows: list) -> dict:
     except Exception as e:
         return {"written": False, "result": {"error": str(e)}}
 
-    avg_10d = (
-        round(sum(prior_delivery_rows) / len(prior_delivery_rows), 2)
-        if prior_delivery_rows else None
-    )
+    prior = [
+        r[0] for r in db.execute(
+            "SELECT delivery_pct FROM delivery_data WHERE date < ? AND delivery_pct IS NOT NULL "
+            "ORDER BY date DESC LIMIT 10",
+            (quote["date"],),
+        ).fetchall()
+    ]
+    avg_10d = round(sum(prior) / len(prior), 2) if prior else None
     delta_vs_avg = round(quote["delivery_pct"] - avg_10d, 2) if avg_10d is not None else None
 
     db.execute(
@@ -1810,12 +1814,7 @@ def update_run(slug: str) -> dict:
 
     delivery = {"written": False, "result": {"error": "not an NSE-listed ticker"}}
     if ticker.endswith(".NS"):
-        prior_delivery_rows = [
-            r[0] for r in db.execute(
-                "SELECT delivery_pct FROM delivery_data ORDER BY date DESC LIMIT 10"
-            ).fetchall()
-        ]
-        delivery = update_delivery(db, ticker, prior_delivery_rows)
+        delivery = update_delivery(db, ticker)
 
     short_volume = {"written": False, "result": {"error": "not a US-listed config"}}
     if exchange in US_EXCHANGES:

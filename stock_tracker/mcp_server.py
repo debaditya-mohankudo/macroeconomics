@@ -390,12 +390,7 @@ def update_delivery(slug: str) -> dict:
     try:
         cfg = load_config(slug)
         db = init_db(cfg["db_path"])
-        prior_rows = [
-            r[0] for r in db.execute(
-                "SELECT delivery_pct FROM delivery_data ORDER BY date DESC LIMIT 10"
-            ).fetchall()
-        ]
-        result = _update_delivery(db, cfg["yf_ticker"], prior_rows)
+        result = _update_delivery(db, cfg["yf_ticker"])
         db.commit()
         db.close()
         return {"status": "success", "slug": slug, **result}
