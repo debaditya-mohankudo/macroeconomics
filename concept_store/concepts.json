@@ -723,22 +723,30 @@
       "contracts": [
         "quoted_close(meta, session) returns the close only when the quote is stamped on `session` and at or after the session end plus the exchange's auction lag, or when Yahoo's trading period has already moved to a later day; otherwise None.",
         "fill_missing_close(hist, meta) returns (hist, filled). Only a NaN close on the last bar is filled; earlier bars and the input frame are never changed.",
-        "fetch_live_quote reports a filled close as close_source='yahoo_quote'. In update_price the exchange file (NSE bhavcopy, Nasdaq API) is tried first after the close, and the quote is the fallback."
+        "fetch_live_quote reports a filled close as close_source='yahoo_quote'. In update_price the exchange file (NSE bhavcopy, Nasdaq API) is tried first after the close, and the quote is the fallback.",
+        "daily_closes(ticker, adjusted=, **window) returns closes with the latest filled when proven; otherwise it leaves that session out and prints a WARNING naming it on stderr.",
+        "The Wyckoff analyzer's fetch_data caches a history that lacks its latest close with an empty fetched_at, so it is never served as current; update_run adds wyckoff.warning when the read ends before the priced session."
       ],
       "created_at": "2026-12-25T01:45:51.584153+00:00",
-      "description": "After a session ends Yahoo can serve that day's bar with open, high, low and volume but no close, for hours. fill_missing_close fills the last bar from regularMarketPrice in the same response's metadata, but only when regularMarketTime proves it is that session's final price.",
+      "description": "After a session ends Yahoo can serve that day's bar with open, high, low and volume but no close, for hours. fill_missing_close fills the last bar from regularMarketPrice in the same response's metadata, but only when regularMarketTime proves it is that session's final price. Readers of daily history go through daily_closes, or fill_latest_close for a frame they already have.",
       "evidence": [
         "stock_tracker/utils/settled_close.py:quoted_close",
         "stock_tracker/utils/settled_close.py:fill_missing_close",
-        "tests/test_settled_close.py"
+        "tests/test_settled_close.py",
+        "stock_tracker/utils/settled_close.py:daily_closes",
+        "stock_tracker/utils/settled_close.py:fill_latest_close",
+        "wyckoff_analyzer/tests/test_cache.py:test_blank_latest_close",
+        "tests/test_update_run_wyckoff_as_of.py"
       ],
       "invariants": [
         "A close that cannot be proven stays NaN, and the caller must say so rather than use the older price silently.",
         "The session end comes from Yahoo's currentTradingPeriod, so early closes need no calendar entry.",
         "NSE sets the close in an auction after 15:30 IST, so a quote stamped 15:30 is not the close; AUCTION_LAG holds the margin.",
-        "A filled close belongs to its bar's session and must not be stored under a later date; update_price and price_tools.write_price both check this."
+        "A filled close belongs to its bar's session and must not be stored under a later date; update_price and price_tools.write_price both check this.",
+        "Daily history must be fetched with auto_adjust=False: with True, yfinance removes a blank bar that has no volume (every index), so the gap cannot be seen.",
+        "A bare dropna() on a daily Close loses the latest session silently; scripts/india_open_eval.py is the accepted exception (a backtest over past sessions)."
       ],
-      "last_validated": "2026-12-25T01:45:51.584168+00:00",
+      "last_validated": "2026-12-25T02:03:47.762958+00:00",
       "module": "stock_tracker/utils/settled_close.py",
       "name": "settled-close-from-yahoo-quote",
       "related": [
@@ -1033,6 +1041,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-25T01:52:55.298813+00:00"
+    "updated_at": "2026-12-25T02:03:47.763094+00:00"
   }
 }

@@ -49,6 +49,10 @@ _HOME = os.environ.get("STOCK_TRACKER_HOME")
 OUTPUT_DIR = Path(_HOME).expanduser().resolve() / "data" if _HOME else SCRIPT_DIR
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+# Appended, so this also resolves when run on its own from this directory.
+sys.path.append(str(SCRIPT_DIR.parent))
+from stock_tracker.utils.settled_close import fill_latest_close  # noqa: E402
+
 warnings.filterwarnings("ignore")
 
 
@@ -145,7 +149,7 @@ def _load_cache(ticker: str, period: str) -> Optional[Tuple[pd.DataFrame, float]
     return rows, age_days
 
 
-def _save_cache(ticker: str, period: str, df: pd.DataFrame) -> None:
+def _save_cache(ticker: str, period: str, df: pd.DataFrame, current: bool = True) -> None:
     """
     Persist an OHLCV DataFrame into the SQLite cache, replacing the whole
     (ticker, period) snapshot.
@@ -156,10 +160,13 @@ def _save_cache(ticker: str, period: str, df: pd.DataFrame) -> None:
     2025-08-07 -- and a cache-served run saw a longer history than a fresh
     download: swing high Rs625.55 (2025-08-21) vs the true 1y Rs526.54, flipping
     fib_levels run to run depending on whether the cache happened to be <1 day old.
+
+    `current=False` stores the rows with no fetch time, which _load_cache reads as
+    infinitely old: the next call downloads again, and offline use still has them.
     """
     _init_db()
     con = sqlite3.connect(DB_PATH)
-    now = datetime.now().isoformat()
+    now = datetime.now().isoformat() if current else ""
     con.execute("DELETE FROM ohlcv_cache WHERE ticker=? AND period=?", (ticker, period))
     con.executemany(
         "INSERT OR REPLACE INTO ohlcv_cache VALUES (?,?,?,?,?,?,?,?,?)",
@@ -202,8 +209,9 @@ def fetch_data(ticker: str, period: str = "2y", refresh: bool = False,
                 print(f"  ✔ Loaded from cache ({DB_PATH}, "
                       f"{age_days:.1f}d old) — use --refresh to re-download")
                 return df_cached
-            print(f"  ⚠ Cache is {age_days:.1f}d old "
-                  f"(limit {max_age_days:.1f}d) — re-downloading")
+            print("  ⚠ Cache is missing its latest close — re-downloading" if age_days == float("inf")
+                  else f"  ⚠ Cache is {age_days:.1f}d old "
+                       f"(limit {max_age_days:.1f}d) — re-downloading")
     try:
         raw = yf.download(ticker, period=period, auto_adjust=False, progress=False)
     except Exception as exc:
@@ -221,9 +229,13 @@ def fetch_data(ticker: str, period: str = "2y", refresh: bool = False,
 
     df = raw[["Open", "High", "Low", "Close", "Volume"]].copy()
     df.index = pd.to_datetime(df.index)
-    df.dropna(inplace=True)
-    df.sort_index(inplace=True)
-    _save_cache(ticker, period, df)
+    df = df.sort_index().dropna(how="all", subset=["Open", "High", "Low", "Close"])
+    df = fill_latest_close(df, ticker)
+    complete = df.empty or not pd.isna(df["Close"].iloc[-1])
+    if not complete:
+        print(f"  ⚠ No close yet for {df.index[-1].date()} — analysis stops one session earlier")
+    df = df.dropna()
+    _save_cache(ticker, period, df, current=complete)
     return df
 
 
@@ -2033,6 +2045,7 @@ def analyze(ticker: str, period: str = "2y",
 
     return {
         "ticker":      ticker,
+        "as_of":       str(df.index[-1].date()),
         # `phase`/`score` remain the ACCUMULATION reading so existing callers keep
         # working. `verdict` is the reconciled single answer — prefer it in new code.
         "phase":       phase_info[0],

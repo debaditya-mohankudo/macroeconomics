@@ -882,15 +882,19 @@ def earliest_as_of(con, node_id: str, metric: str, source: str) -> str | None:
 
 def _yf_fetch(tickers: list[str], since: str) -> dict[str, list[tuple]]:
     """{ticker: [(date, close, volume | None)]} from yfinance."""
+    import pandas as pd
     import yfinance as yf
-    df = yf.download(tickers, start=since, progress=False, auto_adjust=True)
+    from stock_tracker.utils.settled_close import fill_latest_close
+    df = yf.download(tickers, start=since, progress=False, auto_adjust=False)
     out: dict[str, list[tuple]] = {}
     for t in tickers:
         if t not in df["Close"].columns:
             continue
         vol = df["Volume"][t]
+        # High is set on a bar whose close is blank; a day this market was shut has neither
+        bars = pd.DataFrame({c: df[c][t] for c in ("High", "Close", "Adj Close")}).dropna(subset=["High"])
         rows = []
-        for ts, v in df["Close"][t].dropna().items():
+        for ts, v in fill_latest_close(bars, t)["Adj Close"].dropna().items():
             vv = vol.get(ts)
             rows.append((ts.date().isoformat(), float(v),
                          float(vv) if vv is not None and vv == vv and vv else None))

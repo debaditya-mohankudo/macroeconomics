@@ -11,9 +11,12 @@ positioning, so use it with the risk-regime-tier-allocation graph's other nodes.
 """
 import argparse
 import sys
+from pathlib import Path
 
 import pandas as pd
-import yfinance as yf
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from stock_tracker.utils.settled_close import daily_closes  # noqa: E402
 
 ASSETS = {
     "gold": "GC=F", "silver": "SI=F", "copper": "HG=F", "brent": "BZ=F",
@@ -28,7 +31,7 @@ def scan(period: str, assets: dict[str, str]) -> pd.DataFrame:
     rows = []
     for label, tk in assets.items():
         try:
-            c = yf.Ticker(tk).history(period=period, auto_adjust=True)["Close"].dropna()
+            c = daily_closes(tk, period=period, adjusted=True)
         except Exception as exc:  # noqa: BLE001 - feed errors should not stop the scan
             print(f"{label}: {exc}", file=sys.stderr)
             continue

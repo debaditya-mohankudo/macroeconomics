@@ -12,9 +12,13 @@ and `/stock-tracker` run.
 """
 import argparse
 import sys
+from pathlib import Path
 
 import pandas as pd
 import yfinance as yf
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from stock_tracker.utils.settled_close import daily_closes  # noqa: E402
 
 UNIVERSES = {
     "it": {
@@ -46,22 +50,21 @@ def ret(c: pd.Series, n: int) -> float:
 
 
 def screen(universe: dict[str, str], bench: str = BENCH) -> pd.DataFrame:
-    b = yf.Ticker(bench).history(period="2y", auto_adjust=True)["Close"].dropna()
+    b = daily_closes(bench, period="2y", adjusted=True)
     rows = []
     for name, tk in universe.items():
         try:
-            t = yf.Ticker(tk)
-            c = t.history(period="5y", auto_adjust=True)["Close"].dropna()
+            c = daily_closes(tk, period="5y", adjusted=True)
             if len(c) < 260:
                 print(f"{name}: only {len(c)} bars, skipped", file=sys.stderr)
                 continue
-            info = t.info or {}
+            info = yf.Ticker(tk).info or {}
         except Exception as exc:  # noqa: BLE001 - one bad ticker must not stop the scan
             print(f"{name}: {exc}", file=sys.stderr)
             continue
         ext = c / c.rolling(200).mean() - 1
         rows.append({
-            "stock": name, "mcap_cr": round((info.get("marketCap") or 0) / 1e7),
+            "stock": name, "asof": str(c.index[-1].date()), "mcap_cr": round((info.get("marketCap") or 0) / 1e7),
             "px": round(float(c.iloc[-1]), 1),
             "off_high_%": round(float((c.iloc[-1] / c.iloc[-252:].max() - 1) * 100), 1),
             "vs200dma_%": round(float(ext.iloc[-1] * 100), 1),

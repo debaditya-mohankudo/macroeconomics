@@ -153,8 +153,8 @@ def main(key):
                   f'<span class="why">{E(w)}</span></div>' for a, b, w, m in p["signals"])
     box = ""
     if cfg["chart"]:
-        import yfinance as yf
-        c = yf.download(cfg["chart"][0], period="1y", progress=False, auto_adjust=False)["Close"].squeeze().dropna()
+        from stock_tracker.utils.settled_close import daily_closes
+        c = daily_closes(cfg["chart"][0], period="1y").tz_localize(None)
         box = chart(c[c.index >= "2026-01-01"], cfg["chart"][1], len(cfg["chart"]) > 2)
     sub = {"TITLE": E(cfg["title"]), "ACC_L": cfg["acc"][0], "ACC_D": cfg["acc"][1], "AS_OF": E(r.get("updated", "")),
            "ROW": E(str(row)), "ONTOLOGY": ontology(key, cfg), "INTENT": intent(key, cfg), "DATA": attrs(p.get("data", {})), "HEADLINE": E(p["headline"]), "SCALE": scale,

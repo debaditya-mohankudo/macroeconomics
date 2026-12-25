@@ -204,3 +204,31 @@ def test_cache_from_an_older_version_is_dropped_once(tmp_db, sample):
     assert W._load_cache("TEST.NS", "1y") is None
     W._save_cache("TEST.NS", "1y", sample)
     assert W._load_cache("TEST.NS", "1y") is not None
+
+
+# ══════════════════════════════════════════════════════════════
+# blank latest close
+# ══════════════════════════════════════════════════════════════
+@pytest.mark.parametrize("quote_day, closes", [
+    ("2026-01-05", [1.5] * 4 + [1.7]),  # the quote proves the close
+    ("2026-01-04", [1.5] * 4),          # it does not: the bar is left out
+])
+def test_blank_latest_close(tmp_db, sample, monkeypatch, capsys, quote_day, closes):
+    """Dropping the bar and caching the rest as fresh hid the latest session for a day."""
+    from types import SimpleNamespace
+    raw = sample.copy()
+    raw.loc[raw.index[-1], "Close"] = float("nan")
+    at = pd.Timestamp(f"{quote_day} 16:00", tz="America/New_York")
+    meta = {"exchangeTimezoneName": "America/New_York", "regularMarketPrice": 1.7,
+            "regularMarketTime": at, "currentTradingPeriod": {"regular": {"end": at}}}
+    monkeypatch.setattr(W.yf, "download", lambda *a, **k: raw)
+    monkeypatch.setattr(W.yf, "Ticker",
+                        lambda t: SimpleNamespace(history=lambda **k: raw, history_metadata=meta))
+
+    assert W.fetch_data("TEST", "1y")["Close"].tolist() == closes
+    filled = len(closes) == 5
+    assert ("No close yet for 2026-01-05" in capsys.readouterr().out) is not filled
+
+    df, age = W._load_cache("TEST", "1y")
+    assert df["Close"].tolist() == closes
+    assert (age < 1.0) is filled  # a short result is kept, but never served as current

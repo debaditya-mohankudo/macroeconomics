@@ -15,6 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from stock_tracker.utils import home
+from stock_tracker.utils.settled_close import daily_closes
 
 DEFAULT_DB = home.data_path("factor_snapshots.db")
 SCHEMA_PATH = Path(__file__).resolve().parent.parent.parent / "schema" / "factor_snapshots_schema.sql"
@@ -57,9 +58,7 @@ def record_snapshot(db, *, slug, graph_file, as_of, target, p_baseline, p_target
 
 def fetch_closes(ticker: str, start: date) -> list[tuple[date, float]]:
     """Daily closes from `start` (yfinance). Split out so tests can stub it."""
-    import yfinance as yf
-    hist = yf.Ticker(ticker).history(start=start.isoformat(), auto_adjust=False)
-    return [(i.date(), float(c)) for i, c in hist["Close"].dropna().items()]
+    return [(i.date(), float(c)) for i, c in daily_closes(ticker, start=start.isoformat()).items()]
 
 
 def _returns(closes: list[tuple[date, float]], as_of: date) -> dict | None:

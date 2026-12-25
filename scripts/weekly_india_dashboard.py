@@ -3,12 +3,12 @@
 Usage: uv run python scripts/weekly_india_dashboard.py <out-dir> [DATE:USDINR ...]
 """
 import sqlite3,subprocess,os,csv,io,sys,pathlib,json,datetime as dt
-import yfinance as yf
+sys.path.append(str(pathlib.Path(__file__).resolve().parent.parent))
+from stock_tracker.utils.settled_close import daily_closes  # noqa: E402
 END=(dt.date.today()+dt.timedelta(1)).isoformat()
 os.chdir(sys.argv[1]); os.makedirs('nse',exist_ok=True)
 def hist(t):
-    h=yf.Ticker(t).history(start='2026-07-27',end=END)
-    return {str(i.date()):float(r.Close) for i,r in h.iterrows() if r.Close==r.Close}
+    return {str(i.date()):float(c) for i,c in daily_closes(t,start='2026-07-27',end=END).items()}
 Y={k:hist(t) for k,t in [('nifty','^NSEI'),('brent','BZ=F'),('sox','^SOX'),('spx','^GSPC'),('kospi','^KS11'),('us10y','^TNX')]}
 def fred(s):
     o=subprocess.run(['curl','-s','-m','40',f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}'],capture_output=True,text=True).stdout

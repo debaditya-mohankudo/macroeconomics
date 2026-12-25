@@ -376,6 +376,7 @@ def fetch_wyckoff(ticker: str, period: str) -> dict:
         "support_level": round(sc["price_low"], 2) if sc else None,
         "resistance_level": round(ar["price_high"], 2) if ar else None,
         "notes": _event_notes(events),
+        "as_of": result.get("as_of"),
     }
 
 
@@ -1828,7 +1829,11 @@ def update_run(slug: str) -> dict:
     # before fetch_wyckoff: it reads the same cache this refreshes
     df = _history_with_quote(ticker, period, price)
     df = _patch_nan_last_bar(df, price)
-    wyckoff = write_wyckoff(db, fetch_wyckoff(ticker, period), prior.get("prior_wyckoff", {}), exchange)
+    computed = fetch_wyckoff(ticker, period)
+    wyckoff = write_wyckoff(db, computed, prior.get("prior_wyckoff", {}), exchange)
+    if computed.get("as_of") and computed["as_of"] < price["date"]:
+        wyckoff["warning"] = (f"Wyckoff read ends at {computed['as_of']}: Yahoo's history has no close "
+                              f"for {price['date']} yet")
     fib = update_fib(db, df, price, prior.get("prior_fib", {}), exchange)
     dma = update_dma(db, df, price, prior.get("prior_dma", {}), exchange)
     vpoc = write_vpoc(db, fetch_vpoc(df, price), prior.get("prior_vpoc", {}), exchange)

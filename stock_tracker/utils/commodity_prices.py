@@ -30,6 +30,7 @@ from datetime import date, timedelta
 import yfinance as yf
 
 from stock_tracker.utils import home
+from stock_tracker.utils.settled_close import fill_latest_close
 
 DEFAULT_COMMODITY_DB = home.data_path("commodity_prices.db")
 DEFAULT_TICKERS = ("SI=F", "GC=F")
@@ -71,7 +72,7 @@ def refresh(tickers=DEFAULT_TICKERS, period: str = "2y",
             rows = [
                 (t, idx.date().isoformat(), float(r["Open"]), float(r["High"]),
                  float(r["Low"]), float(r["Close"]), float(r["Volume"]))
-                for idx, r in df.dropna(subset=["Close"]).iterrows()
+                for idx, r in fill_latest_close(df, t).dropna(subset=["Close"]).iterrows()
             ]
             conn.executemany(
                 "INSERT OR REPLACE INTO commodity_daily VALUES (?,?,?,?,?,?,?)", rows)

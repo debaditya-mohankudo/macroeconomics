@@ -21,6 +21,7 @@ from pathlib import Path
 
 from stock_tracker.utils import krx
 from stock_tracker.utils.graph_metrics import FII_DII_DB
+from stock_tracker.utils.settled_close import daily_closes
 # KOSPI closes come from krx (Naver), the same source as the flow session calendar
 TICKERS = {"nifty": "^NSEI", "brent": "BZ=F", "sox": "^SOX",
            "india_vix": "^INDIAVIX", "usdinr": "INR=X", "usdkrw": "KRW=X"}
@@ -41,11 +42,10 @@ def pct(a: float, b: float) -> float:
 
 def fetch_prices(period: str = "1y") -> dict[str, list[tuple[str, float]]]:
     """Daily closes per ticker, fetched concurrently (one request each)."""
-    import yfinance as yf
     from concurrent.futures import ThreadPoolExecutor
 
     def one(tk):
-        h = yf.Ticker(tk).history(period=period)["Close"].dropna()
+        h = daily_closes(tk, period=period, adjusted=True)
         return [(d.strftime("%Y-%m-%d"), float(v)) for d, v in h.items()]
 
     with ThreadPoolExecutor(len(TICKERS) + 1) as ex:

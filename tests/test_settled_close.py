@@ -7,8 +7,10 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
+from stock_tracker.utils import graph_metrics as gm
 from stock_tracker.utils import investor_view as iv
 from stock_tracker.utils import price_tools as pt
+from stock_tracker.utils import settled_close as sc
 from stock_tracker.utils import update_run as ur
 from stock_tracker.utils.db_init import init_db
 from stock_tracker.utils.settled_close import fill_missing_close, quoted_close
@@ -162,3 +164,55 @@ def test_investor_view_uses_the_quote_or_warns(monkeypatch, tmp_path, at, price,
     v = iv.build("x")
     assert (v["price"], v["missing_close"]) == (price, missing)
     assert ("WARNING: Yahoo has no 2026-12-24 close" in iv.render(v)) == bool(missing)
+
+
+# --- readers of daily history (task:b1d127d8) ---
+
+PROVEN = meta("2026-12-24 13:00:01", "2026-12-24 13:00")
+UNPROVEN = meta("2026-12-23 16:00:00", "2026-12-23 16:00")
+
+
+def stub_ticker(monkeypatch, frame, m):
+    import yfinance as yf
+    asked = []
+
+    def history(**kw):
+        asked.append(kw)
+        return frame
+    monkeypatch.setattr(yf, "Ticker", lambda t: SimpleNamespace(history=history, history_metadata=m))
+    return asked
+
+
+def test_daily_closes_fills_the_latest_session(monkeypatch, capsys):
+    frame = bars([150.0, NAN]).assign(**{"Adj Close": [149.0, NAN]})
+    asked = stub_ticker(monkeypatch, frame, PROVEN)
+    assert sc.daily_closes("ANT", period="5d").tolist() == [150.0, 157.05]
+    assert sc.daily_closes("ANT", period="5d", adjusted=True).tolist() == [149.0, 157.05]
+    assert all(kw["auto_adjust"] is False for kw in asked)  # True makes yfinance drop a blank index bar
+    assert capsys.readouterr().err == ""
+
+
+def test_daily_closes_names_the_session_it_lacks(monkeypatch, capsys):
+    stub_ticker(monkeypatch, bars([150.0, NAN]), UNPROVEN)
+    assert sc.daily_closes("ANT", period="5d").tolist() == [150.0]
+    assert "WARNING ANT: Yahoo has no close yet for 2026-12-24" in capsys.readouterr().err
+
+
+def test_no_quote_request_when_the_close_is_there(monkeypatch):
+    asked = stub_ticker(monkeypatch, bars([1.0]), PROVEN)
+    sc.fill_latest_close(bars([150.0, 151.0]), "ANT")
+    assert asked == []
+
+
+def test_graph_store_download_fills_only_the_blank_ticker(monkeypatch):
+    """A market that was shut that day has no bar, so there is nothing to fill."""
+    import yfinance as yf
+    ant = bars([150.0, NAN], tz=None).assign(**{"Adj Close": [150.0, NAN]})
+    shut = bars([10.0, 11.0], tz=None).assign(**{"Adj Close": [9.0, 11.0]})
+    shut.iloc[-1] = NAN
+    monkeypatch.setattr(yf, "download", lambda *a, **k: pd.concat({"ANT": ant, "SHUT": shut}, axis=1).swaplevel(axis=1))
+    asked = stub_ticker(monkeypatch, ant, PROVEN)
+    out = gm._yf_fetch(["ANT", "SHUT"], "2026-12-23")
+    assert out["ANT"] == [("2026-12-23", 150.0, 1000.0), ("2026-12-24", 157.05, 1000.0)]
+    assert out["SHUT"] == [("2026-12-23", 9.0, 1000.0)]
+    assert len(asked) == 1
