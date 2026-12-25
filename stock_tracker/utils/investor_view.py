@@ -28,6 +28,7 @@ import pandas as pd
 import yfinance as yf
 
 from stock_tracker.utils.db_init import load_config
+from stock_tracker.utils.settled_close import fill_missing_close
 from stock_tracker.utils.trading_date import effective_trading_date, week_is_complete
 
 STALE_DAYS = 14
@@ -194,21 +195,28 @@ def _net_income(ticker: str) -> dict:
         return {}
 
 
+def _history(ticker: str) -> pd.DataFrame:
+    tk = yf.Ticker(ticker)
+    return fill_missing_close(tk.history(period="5y", auto_adjust=False), tk.history_metadata)[0]
+
+
 def build(slug: str) -> dict:
     cfg = load_config(slug)
     ticker, exchange = cfg["yf_ticker"], cfg["exchange"]
     peer_tickers = (cfg.get("sector") or {}).get("peer_tickers") or []
     with ThreadPoolExecutor(8) as pool:
-        hist = pool.submit(lambda: yf.Ticker(ticker).history(period="5y", auto_adjust=False))
+        hist = pool.submit(_history, ticker)
         info_f, income_f = pool.submit(_info, ticker), pool.submit(_net_income, ticker)
         peers = dict(zip(peer_tickers, pool.map(lambda t: _num(_info(t).get("trailingPE")), peer_tickers)))
         df, info, income = hist.result(), info_f.result(), income_f.result()
     session = effective_trading_date(exchange=exchange)
     if df.empty:
         return {"slug": slug, "error": f"no price history for {ticker}"}
-    close = df["Close"].dropna()
+    close = df["Close"]
     close.index = close.index.tz_localize(None)
     close = close[close.index <= pd.Timestamp(session)]
+    no_close = close.index[-1].date().isoformat() if pd.isna(close.iloc[-1]) else None
+    close = close.dropna()
     price = float(close.iloc[-1])
     year = close.iloc[-252:]
     levels = downside(price, weekly_closes(close, exchange), cfg.get("watch_level"), cfg.get("hard_level"))
@@ -217,6 +225,7 @@ def build(slug: str) -> dict:
         "name": cfg.get("display_name", slug),
         "price": round(price, 2),
         "price_date": close.index[-1].date().isoformat(),
+        "missing_close": no_close,
         "thesis_mode": cfg.get("thesis_mode"),
         "downside": levels,
         "from_52w_high_pct": _pct(price, float(year.max())),
@@ -257,8 +266,10 @@ def render(v: dict) -> str:
     aged = "no checkpoint yet" if age["days"] is None else (
         f"{age['last_checkpoint']} ({age['days']}d old{', STALE: levels may need re-anchoring' if age['stale'] else ''})")
     d = v["downside"]
+    missing = [f"WARNING: Yahoo has no {v['missing_close']} close yet; every figure below uses the older price"] if v.get("missing_close") else []
     return "\n".join([
         f"INVESTOR VIEW  {v['name']}  {v['price']:,.2f} ({v['price_date']})",
+        *missing,
         f"Price stress: {r['direction']} -- {'; '.join(r['why'])}",
         f"Downside: {tier('soft', d['soft'])} | {tier('hard', d['hard'])} | 52w low close {v['low_52w']:,.2f} ({v['to_52w_low_pct']:+.1f}%)",
         f"Past year: {v['from_52w_high_pct']:+.1f}% from the high; worst fall {v['worst_1y_fall_pct']:.1f}%",

@@ -27,13 +27,18 @@ def write_price(db_path: str, quote: dict, exchange: str) -> dict:
     session hours) -- `quote` in that window is an intraday streaming read,
     not the settled close, and price_history must only ever hold settled
     closes (see update_run.py's update_price() for the same gate on the
-    primary path). Returns {"written": False, ...} instead of raising, so a
-    caller polling mid-session gets the quote back for inline reporting
-    without a crash."""
+    primary path). Also refuses a close filled from Yahoo's quote (see
+    settled_close.py) when the bar belongs to an older session: it is that
+    session's close, not this one's. Returns {"written": False, ...} instead
+    of raising, so a caller polling mid-session gets the quote back for
+    inline reporting without a crash."""
     session_dt = effective_trading_datetime(exchange=exchange)
     row = {**quote, "date": session_dt.date().isoformat()}
     if session_dt.time() < market_close(exchange):
         return {**row, "written": False, "reason": "intraday read -- session not yet closed"}
+    if quote.get("close_source") == "yahoo_quote" and quote["date"] != row["date"]:
+        return {**row, "written": False,
+                "reason": f"close is Yahoo's quote for {quote['date']}, not {row['date']}"}
 
     db = sqlite3.connect(os.path.expanduser(db_path))
     db.execute(

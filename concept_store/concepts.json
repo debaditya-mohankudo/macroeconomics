@@ -368,6 +368,31 @@
       "name": "graph-run-preflight-injection",
       "related": []
     },
+    "investor-view-block": {
+      "confidence": 0.85,
+      "contracts": [
+        "build(slug) fetches and returns the figures as a dict; render(v) turns that dict into the text block.",
+        "missing_close holds the session date when the latest bar has no close and none could be proven from Yahoo's quote, else None; render prints a WARNING line when it is set."
+      ],
+      "created_at": "2026-12-25T01:45:54.619250+00:00",
+      "description": "The computed block a /stock-tracker report leads with: distance to the trigger levels, price stress, valuation, next results date and the age of the tracker's read. It is a description, not a forecast or a buy/sell view.",
+      "evidence": [
+        "stock_tracker/utils/investor_view.py:build",
+        "stock_tracker/utils/investor_view.py:render",
+        "tests/test_settled_close.py:test_investor_view_uses_the_quote_or_warns"
+      ],
+      "invariants": [
+        "Read-only: it writes nothing to the tracker database.",
+        "The price-stress rule has not been tested against later returns and says nothing about valuation.",
+        "It never falls back to an older close without the warning."
+      ],
+      "last_validated": "2026-12-25T01:45:54.619265+00:00",
+      "module": "stock_tracker/utils/investor_view.py",
+      "name": "investor-view-block",
+      "related": [
+        "settled-close-from-yahoo-quote"
+      ]
+    },
     "mcp-server-wraps-mechanical-steps-error-safe": {
       "confidence": 0.75,
       "contracts": [
@@ -583,19 +608,22 @@
       "contracts": [
         "fetch (no DB) and write (no yfinance) are independent CLI subcommands -- a bad/empty quote can be inspected between the two steps before it's committed.",
         "write_price() always stamps the row with effective_trading_date().isoformat(), never the quote dict's own `date` key, which can be stale in the pre-open window.",
-        "INSERT OR REPLACE semantics mean re-running write for the same date overwrites rather than duplicating the price_history row."
+        "INSERT OR REPLACE semantics mean re-running write for the same date overwrites rather than duplicating the price_history row.",
+        "write_price() returns written=False with a reason, and stores nothing, while the session is live or when close_source is 'yahoo_quote' and the quote's date is not the session it would be stored under."
       ],
       "created_at": "2026-08-11T00:00:00.000000+00:00",
       "description": "price_tools.py is Step 2's manual fallback path for when mcp__wyckoff-analyzer__update_run(slug) itself errors or is unavailable -- `fetch` gets a live quote via yfinance, `write` inserts an already-fetched quote dict into price_history, kept as two separate CLI commands rather than one combined step.",
       "evidence": [
-        "stock_tracker/utils/price_tools.py:write_price"
+        "stock_tracker/utils/price_tools.py:write_price",
+        "tests/test_settled_close.py:test_manual_write_refuses_a_filled_close_from_an_older_session"
       ],
       "invariants": [
         "write_price must use trading_date-canonicalized dates, never the raw quote date, or price_history rows can be mislabeled in the pre-open window (see trading-date-close-carries-forward)"
       ],
-      "last_validated": "2026-08-11T00:00:00.000000+00:00",
+      "last_validated": "2026-12-25T01:45:56.976708+00:00",
       "module": "stock_tracker/utils/price_tools.py",
-      "name": "price-tools-fetch-write-split"
+      "name": "price-tools-fetch-write-split",
+      "related": []
     },
     "quarter-format-canonicalization": {
       "confidence": 0.8,
@@ -687,6 +715,33 @@
       "name": "sector-relative-strength-benchmark",
       "related": [
         "update-run-confidence-signals"
+      ]
+    },
+    "settled-close-from-yahoo-quote": {
+      "confidence": 0.9,
+      "contracts": [
+        "quoted_close(meta, session) returns the close only when the quote is stamped on `session` and at or after the session end plus the exchange's auction lag, or when Yahoo's trading period has already moved to a later day; otherwise None.",
+        "fill_missing_close(hist, meta) returns (hist, filled). Only a NaN close on the last bar is filled; earlier bars and the input frame are never changed.",
+        "fetch_live_quote reports a filled close as close_source='yahoo_quote'. In update_price the exchange file (NSE bhavcopy, Nasdaq API) is tried first after the close, and the quote is the fallback."
+      ],
+      "created_at": "2026-12-25T01:45:51.584153+00:00",
+      "description": "After a session ends Yahoo can serve that day's bar with open, high, low and volume but no close, for hours. fill_missing_close fills the last bar from regularMarketPrice in the same response's metadata, but only when regularMarketTime proves it is that session's final price.",
+      "evidence": [
+        "stock_tracker/utils/settled_close.py:quoted_close",
+        "stock_tracker/utils/settled_close.py:fill_missing_close",
+        "tests/test_settled_close.py"
+      ],
+      "invariants": [
+        "A close that cannot be proven stays NaN, and the caller must say so rather than use the older price silently.",
+        "The session end comes from Yahoo's currentTradingPeriod, so early closes need no calendar entry.",
+        "NSE sets the close in an auction after 15:30 IST, so a quote stamped 15:30 is not the close; AUCTION_LAG holds the margin.",
+        "A filled close belongs to its bar's session and must not be stored under a later date; update_price and price_tools.write_price both check this."
+      ],
+      "last_validated": "2026-12-25T01:45:51.584168+00:00",
+      "module": "stock_tracker/utils/settled_close.py",
+      "name": "settled-close-from-yahoo-quote",
+      "related": [
+        "price-tools-fetch-write-split"
       ]
     },
     "shared-http-get": {
@@ -977,6 +1032,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-24T17:32:08.531423+00:00"
+    "updated_at": "2026-12-25T01:45:56.976759+00:00"
   }
 }

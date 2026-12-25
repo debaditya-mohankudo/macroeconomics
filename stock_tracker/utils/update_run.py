@@ -44,6 +44,7 @@ import yfinance as yf
 
 from stock_tracker.utils.db_init import init_db, load_config, read_prior_state
 from stock_tracker.utils.fetch import http_get, http_post
+from stock_tracker.utils.settled_close import fill_missing_close
 from stock_tracker.utils.trading_date import (
     effective_trading_date,
     effective_trading_datetime,
@@ -237,10 +238,15 @@ def fetch_live_quote(ticker: str) -> dict:
     different freshness requirement than "a year of history for Wyckoff/fib
     swing detection", so it gets its own small, cheap fetch instead of
     sharing a freshness policy with the much larger cached fetch.
+
+    `close_source` is "yahoo_quote" when the daily bar had no close and it was
+    filled from Yahoo's quote (see settled_close.py), else "daily_bar".
     """
-    hist = yf.Ticker(ticker).history(period="5d", auto_adjust=False)
+    tk = yf.Ticker(ticker)
+    hist = tk.history(period="5d", auto_adjust=False)
     if hist.empty:
         raise ValueError(f"No live quote data for '{ticker}'")
+    hist, filled = fill_missing_close(hist, tk.history_metadata)
     last = hist.iloc[-1]
 
     info = {}
@@ -258,6 +264,7 @@ def fetch_live_quote(ticker: str) -> dict:
         "volume": int(last["Volume"]) if not math.isnan(float(last["Volume"])) else None,
         "pe_ratio": info.get("trailingPE"),
         "market_cap": info.get("marketCap"),
+        "close_source": "yahoo_quote" if filled else "daily_bar",
     }
 
 
@@ -284,11 +291,18 @@ def update_price(db, ticker: str, exchange: str) -> dict:
 
     # yfinance can return a bar with NaN OHLC (real volume) for a session it
     # hasn't ingested yet. Never persist that: after the close, take the
-    # settled bar from NSE's bhavcopy; if that isn't available, skip the
-    # price_history write and say so rather than store NaN.
+    # settled bar from the exchange's own file (NSE bhavcopy / Nasdaq API). If
+    # that fails, use the close fetch_live_quote took from Yahoo's quote; if
+    # there is none either, skip the price_history write and say so.
     price_source = "yfinance"
     price_warning = None
-    if _ohlc_missing(quote):
+    from_quote = quote.pop("close_source", None) == "yahoo_quote"  # price_source reports it
+    if from_quote and quote["date"] != today:
+        # an older session's bar: its close must not be stored under today
+        quote, from_quote = {**quote, "close": float("nan")}, False
+    if from_quote and not is_settled:
+        price_source = "yahoo_quote"
+    elif from_quote or _ohlc_missing(quote):
         if is_settled:
             try:
                 if exchange in US_EXCHANGES:
@@ -298,9 +312,13 @@ def update_price(db, ticker: str, exchange: str) -> dict:
                     quote = {**quote, **fetch_nse_settled_ohlc(ticker, session_dt.date())}
                     price_source = "nse_bhavcopy"
             except Exception as e:
-                is_settled = False
                 src = "Nasdaq API" if exchange in US_EXCHANGES else "NSE bhavcopy"
-                price_warning = f"yfinance OHLC is NaN and the {src} fallback failed ({e}); price_history NOT written"
+                if from_quote and not _ohlc_missing(quote):
+                    price_source = "yahoo_quote"
+                    price_warning = f"daily bar had no close and the {src} fallback failed ({e}); close taken from Yahoo's quote"
+                else:
+                    is_settled = False
+                    price_warning = f"yfinance OHLC is NaN and the {src} fallback failed ({e}); price_history NOT written"
         else:
             price_warning = "yfinance OHLC is NaN (intraday); price_history not written"
 
