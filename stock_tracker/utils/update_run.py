@@ -294,12 +294,16 @@ def update_price(db, ticker: str, exchange: str) -> dict:
     # settled bar from the exchange's own file (NSE bhavcopy / Nasdaq API). If
     # that fails, use the close fetch_live_quote took from Yahoo's quote; if
     # there is none either, skip the price_history write and say so.
+    # A bar from any other session counts as missing too, however complete:
+    # Yahoo can still be serving the previous session's bar.
     price_source = "yfinance"
     price_warning = None
     from_quote = quote.pop("close_source", None) == "yahoo_quote"  # price_source reports it
-    if from_quote and quote["date"] != today:
-        # an older session's bar: its close must not be stored under today
-        quote, from_quote = {**quote, "close": float("nan")}, False
+    problem = "yfinance OHLC is NaN"
+    if quote["date"] != today:
+        problem = f"Yahoo's latest bar is {quote['date']}, not {today}"
+        blank = dict.fromkeys(("open", "high", "low", "close"), float("nan"))
+        quote, from_quote = {**quote, **blank, "volume": None, "date": today}, False
     if from_quote and not is_settled:
         price_source = "yahoo_quote"
     elif from_quote or _ohlc_missing(quote):
@@ -318,9 +322,9 @@ def update_price(db, ticker: str, exchange: str) -> dict:
                     price_warning = f"daily bar had no close and the {src} fallback failed ({e}); close taken from Yahoo's quote"
                 else:
                     is_settled = False
-                    price_warning = f"yfinance OHLC is NaN and the {src} fallback failed ({e}); price_history NOT written"
+                    price_warning = f"{problem} and the {src} fallback failed ({e}); price_history NOT written"
         else:
-            price_warning = "yfinance OHLC is NaN (intraday); price_history not written"
+            price_warning = f"{problem} (intraday); price_history not written"
 
     live_row = {**quote, "ticker": ticker, "fetched_at": datetime.now().isoformat()}
     db.execute(

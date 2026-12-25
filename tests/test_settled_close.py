@@ -106,14 +106,44 @@ def test_update_price_never_stores_an_older_bar_under_the_new_session(monkeypatc
     assert stored == [] and math.isnan(out["close"])
 
 
+MONDAY = datetime(2026, 12, 28, 16, 0)
+FULL = [152.91, 157.05]
+
+
+@pytest.mark.parametrize("now", [MONDAY, datetime(2026, 12, 28, 9, 31)])
+def test_update_price_treats_a_complete_older_bar_as_missing(monkeypatch, tmp_path, now):
+    out, stored = run_price(monkeypatch, tmp_path, bars(FULL), EARLY, now, down)
+    assert stored == [] and not out["written_to_price_history"]
+    assert all(math.isnan(out[k]) for k in ("open", "high", "low", "close")) and out["volume"] is None
+    assert "2026-12-24, not 2026-12-28" in out["warning"]
+
+
+def test_update_price_replaces_a_complete_older_bar_from_the_exchange_file(monkeypatch, tmp_path):
+    official = {"open": 1.0, "high": 3.0, "low": 1.0, "close": 2.0, "volume": 5}
+    out, stored = run_price(monkeypatch, tmp_path, bars(FULL), EARLY, MONDAY, lambda *a: official)
+    assert stored == [2.0] and out["price_source"] == "nasdaq_api" and out["date"] == "2026-12-28"
+
+
+def test_a_pre_open_run_still_writes_the_last_session(monkeypatch, tmp_path):
+    pre_open = datetime(2026, 12, 28, 8, 0)
+    session = ur.effective_trading_datetime(pre_open, exchange="NASDAQ")
+    out, stored = run_price(monkeypatch, tmp_path, bars(FULL), EARLY, session, down)
+    assert stored == [157.05] and out["date"] == "2026-12-24" and "warning" not in out
+    monkeypatch.setattr(pt, "effective_trading_datetime", lambda exchange: session)
+    path = str(tmp_path / "manual.db")
+    init_db(path).close()
+    assert pt.write_price(path, ur.fetch_live_quote("ANT"), "NASDAQ")["written"]
+
+
 def test_update_price_before_the_clock_close_is_not_stored(monkeypatch, tmp_path):
     out, stored = run_price(monkeypatch, tmp_path, bars([152.91, NAN]), EARLY, datetime(2026, 12, 24, 14, 0), down)
     assert stored == [] and out["close"] == 157.05
 
 
-@pytest.mark.parametrize("session,stored", [(SETTLED, [157.05]), (datetime(2026, 12, 28, 16, 0), [])])
-def test_manual_write_refuses_a_filled_close_from_an_older_session(monkeypatch, tmp_path, session, stored):
-    fake_yahoo(monkeypatch, ur, bars([152.91, NAN]), EARLY)
+@pytest.mark.parametrize("closes", [[152.91, NAN], FULL])
+@pytest.mark.parametrize("session,stored", [(SETTLED, [157.05]), (MONDAY, [])])
+def test_manual_write_refuses_a_bar_from_an_older_session(monkeypatch, tmp_path, session, stored, closes):
+    fake_yahoo(monkeypatch, ur, bars(closes), EARLY)
     monkeypatch.setattr(pt, "effective_trading_datetime", lambda exchange: session)
     path = str(tmp_path / "p.db")
     db = init_db(path)

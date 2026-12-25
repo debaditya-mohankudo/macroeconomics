@@ -609,18 +609,19 @@
         "fetch (no DB) and write (no yfinance) are independent CLI subcommands -- a bad/empty quote can be inspected between the two steps before it's committed.",
         "write_price() always stamps the row with effective_trading_date().isoformat(), never the quote dict's own `date` key, which can be stale in the pre-open window.",
         "INSERT OR REPLACE semantics mean re-running write for the same date overwrites rather than duplicating the price_history row.",
-        "write_price() returns written=False with a reason, and stores nothing, while the session is live or when close_source is 'yahoo_quote' and the quote's date is not the session it would be stored under."
+        "write_price() returns written=False with a reason, and stores nothing, while the session is live or when the quote's date is not the session it would be stored under, whatever its close_source. update_price() in update_run.py treats such a bar as missing: exchange file first, otherwise no price_history write and a warning."
       ],
       "created_at": "2026-08-11T00:00:00.000000+00:00",
       "description": "price_tools.py is Step 2's manual fallback path for when mcp__wyckoff-analyzer__update_run(slug) itself errors or is unavailable -- `fetch` gets a live quote via yfinance, `write` inserts an already-fetched quote dict into price_history, kept as two separate CLI commands rather than one combined step.",
       "evidence": [
         "stock_tracker/utils/price_tools.py:write_price",
-        "tests/test_settled_close.py:test_manual_write_refuses_a_filled_close_from_an_older_session"
+        "tests/test_settled_close.py:test_manual_write_refuses_a_bar_from_an_older_session",
+        "tests/test_settled_close.py:test_update_price_treats_a_complete_older_bar_as_missing"
       ],
       "invariants": [
         "write_price must use trading_date-canonicalized dates, never the raw quote date, or price_history rows can be mislabeled in the pre-open window (see trading-date-close-carries-forward)"
       ],
-      "last_validated": "2026-12-25T01:45:56.976708+00:00",
+      "last_validated": "2026-12-25T01:52:55.298612+00:00",
       "module": "stock_tracker/utils/price_tools.py",
       "name": "price-tools-fetch-write-split",
       "related": []
@@ -1032,6 +1033,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-25T01:45:56.976759+00:00"
+    "updated_at": "2026-12-25T01:52:55.298813+00:00"
   }
 }
