@@ -18,9 +18,11 @@ hy=fred('BAMLH0A0HYM2'); inr=fred('DEXINUS')
 for a in sys.argv[2:]:
     d,v=a.split(':'); inr[d]=float(v)
 weeks={}
-for d in sorted(Y['nifty']):
-    x=dt.date.fromisoformat(d); weeks.setdefault(str(x-dt.timedelta(x.weekday())),[]).append(d)
 db=sqlite3.connect(os.path.expanduser('~/project-companion/data/fii_dii.db'))
+# Yahoo can post ^NSEI a day late: NSE flow dates after its last bar count as sessions too
+flow={r[0] for r in db.execute("select date_iso from fii_dii_daily where date_iso>?",(max(Y['nifty']),))}
+for d in sorted(set(Y['nifty'])|flow):
+    x=dt.date.fromisoformat(d); weeks.setdefault(str(x-dt.timedelta(x.weekday())),[]).append(d)
 def last(m,d,lo):
     k=[x for x in m if lo<=x<=d]; return round(m[max(k)],2) if k else ''
 rows=[]
