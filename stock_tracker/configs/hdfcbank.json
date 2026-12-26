@@ -40,10 +40,10 @@
     "HDFC Bank chairman OR governance OR compliance OR Dubai DFSA",
     "HDFC Bank MSRDC OR Chakraborty OR governance review 2026"
   ],
-  "watch_level": 681.9,
-  "watch_level_label": "2026-09-11 Spring low -- the real structural backstop. Demoted Rs715 from watch_level on 2026-10-05: it has been closed below on a weekly basis twice (w/e 09-04 Rs712.10, w/e 09-11 Rs708.25) and breached intraday on 09-29/09-30/10-01 and 10-05, so it is a stress zone, not a floor.",
-  "hard_level": 681.90,
-  "invalidation_trigger": "TWO TIERS, both able to fire (revised 2026-10-05; the old 'weekly close below Rs715 on volume > 2x avg' was unfirable -- weekly volume exceeded 2x the 20wk average once in 85 weeks, a ~1% base rate, while the price leg fired twice and was waved off both times). (1) HARD, thesis-dead: any weekly close below Rs681.90, the Spring low -- no volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below Rs715. Tier 2 was already met on 09-04/09-11 and later reclaimed.",
+  "watch_level": 798.0,
+  "watch_level_label": "November 2026 shelf low, on the 0.382 fib (798.01) and 50DMA (800.62). Raised from Rs681.90 on 2026-12-26 after six weekly closes above the Rs843 range top.",
+  "hard_level": 741.30,
+  "invalidation_trigger": "TWO TIERS (re-anchored 2026-12-26 from 681.90/715 after six weekly closes above the Rs843 range top). (1) HARD, breakout failed: any weekly close below Rs741.30, the bottom of the unfilled 2026-11-05 gap (741.30-749.10), next to the 0.236 fib 748.78 and VPOC 747.17. No volume qualifier. (2) SOFT, stress-confirmed: two consecutive weekly closes below Rs798, the November shelf low (11-13), 0.382 fib 798.01 and 50DMA 800.62. History: the old soft tier (two weekly closes below 715) was met on 10-23 and 10-30 (both 692.80) and reclaimed; the old hard tier (weekly close below 681.90) never fired, though 10-27 closed at 680.20 and 10-28 traded at 669.20.",
   "baseline_date": "2026-08-04",
   "baseline_notes": {
     "wyckoff": {
