@@ -44,3 +44,14 @@ left in the DB but no longer written. The session agent supplies the labels;
 the tool validates them, gates on confidence, inserts via `news_tools`, and
 never marks needs_review URLs seen.
 
+
+## Paper trades (gold and silver ETFs)
+
+`stock_tracker/utils/paper_trades.py` paper-trades GOLDBEES and SILVERBEES from
+2026-12-28 (buy at a session's first price, +1% net target, 3% stop, notional
+pot, no broker code) against buy and hold, into
+`~/project-companion/data/paper_trades.db`. launchd job `com.deb.paper-trades`
+runs it on weekdays at 16:15 and 20:15 IST; log in
+`~/Library/Logs/paper-trades.log`. A run logs every completed session still
+missing, so a missed day catches up within about 58 days.
+`uv run python -m stock_tracker.utils.paper_trades report` prints the results.
