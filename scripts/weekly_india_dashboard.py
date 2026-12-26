@@ -31,7 +31,7 @@ for mon,ds in sorted(weeks.items()):
     end=ds[-1]; f='nse/%s.csv'%end
     if not os.path.exists(f):
         dd=dt.date.fromisoformat(end).strftime('%d%m%Y')
-        subprocess.run(['curl','-s','-m','30','-A','Mozilla/5.0','-o',f,f'https://nsearchives.nseindia.com/content/indices/ind_close_all_{dd}.csv'])
+        subprocess.run(['curl','-s','-m','30','-A','Mozilla/5.0','-o',f,f'https://nsearchives.nseindia.in/content/indices/ind_close_all_{dd}.csv'])
     ix={}
     if os.path.exists(f):
         for r in csv.reader(open(f,errors='replace')):

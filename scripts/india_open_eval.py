@@ -65,7 +65,7 @@ def nse_day(d):
     """(open, close) of Nifty 50 from NSE's index file, or None on a non-trading day."""
     f = CACHE / f"ind_close_{d:%Y%m%d}.csv"
     if not f.exists():
-        url = f"https://nsearchives.nseindia.com/content/indices/ind_close_all_{d:%d%m%Y}.csv"
+        url = f"https://nsearchives.nseindia.in/content/indices/ind_close_all_{d:%d%m%Y}.csv"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             f.write_bytes(urllib.request.urlopen(req, timeout=20).read())
