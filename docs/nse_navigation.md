@@ -266,6 +266,13 @@ Weekend-only holidays in the live list (falls on a Saturday/Sunday) don't
 need adding to the dict — `should_skip()` already catches those via the
 weekday check — only add entries that fall on a weekday.
 
+The API can keep serving the old year until late December or later (it still
+returned 2026 on 2026-12-26). Next year's list comes out first as a
+circular, "Trading holidays for the calendar year <YEAR>", from department
+`CMTR` (2027: NSE/CMTR/78111, 2026-12-22): find it with
+`/api/circulars?dept=CMTR&from_date=DD-MM-YYYY&to_date=DD-MM-YYYY` from an
+nseindia.in tab, then read the PDF it links.
+
 ## 9. General gotchas
 
 - NSE's site is Akamai-protected — hitting internal API endpoints

@@ -20,7 +20,7 @@ from datetime import date, timedelta
 # years are also supported as long as their list is present below (needed
 # for historical backtests that walk trading days across a year boundary); a *future* year still raises, since pretending "no holidays" for an unknown year is the failure mode
 # the staleness check exists to prevent.
-YEAR = 2026
+YEAR = 2027
 
 # NSE CM-segment trading holidays for 2025. Source: NSE's own 2025 holiday
 # circular / holiday-master API (CM segment). Diwali Laxmi Pujan (2025-10-21)
@@ -98,15 +98,45 @@ NYSE_HOLIDAYS_2026 = {
     date(2026, 12, 25): "Christmas Day",
 }
 
+# NSE CM-segment trading holidays for 2027. Source: NSE circular NSE/CMTR/78111
+# (2026-12-22), weekday entries only; its weekend list is left to the weekday check.
+# Recheck against the holiday-master API, which still served 2026 on 2026-12-26.
+NSE_HOLIDAYS_2027 = {
+    date(2027, 1, 26): "Republic Day",
+    date(2027, 3, 10): "Id-Ul-Fitr (Ramadan Eid)",
+    date(2027, 3, 22): "Holi",
+    date(2027, 3, 26): "Good Friday",
+    date(2027, 4, 14): "Dr. Baba Saheb Ambedkar Jayanti",
+    date(2027, 4, 15): "Shri Ram Navami",
+    date(2027, 4, 19): "Shri Mahavir Jayanti",
+    date(2027, 5, 17): "Bakri Id",
+    date(2027, 6, 16): "Muharram",
+    date(2027, 10, 29): "Diwali Laxmi Pujan (Muhurat session only)",
+}
+
+# NYSE/NASDAQ holidays for 2027. Source: nyse.com/markets/hours-calendars, read 2026-12-26.
+NYSE_HOLIDAYS_2027 = {
+    date(2027, 1, 1): "New Year's Day",
+    date(2027, 1, 18): "Martin Luther King Jr. Day",
+    date(2027, 2, 15): "Washington's Birthday",
+    date(2027, 3, 26): "Good Friday",
+    date(2027, 5, 31): "Memorial Day",
+    date(2027, 6, 18): "Juneteenth National Independence Day (observed)",
+    date(2027, 7, 5): "Independence Day (observed)",
+    date(2027, 9, 6): "Labor Day",
+    date(2027, 11, 25): "Thanksgiving Day",
+    date(2027, 12, 24): "Christmas Day (observed)",
+}
+
 # exchange -> {year: that exchange's holiday dict for that year}. NASDAQ
 # shares NYSE's holiday calendar, same as it shares NYSE's timezone/session
 # hours in trading_date.py. Every year present here is a supported lookup
 # year in should_skip(); a year absent (and < YEAR) raises rather than being
 # treated as holiday-free.
 EXCHANGE_HOLIDAYS = {
-    "NSE": {2025: NSE_HOLIDAYS_2025, 2026: NSE_HOLIDAYS_2026},
-    "NYSE": {2025: NYSE_HOLIDAYS_2025, 2026: NYSE_HOLIDAYS_2026},
-    "NASDAQ": {2025: NYSE_HOLIDAYS_2025, 2026: NYSE_HOLIDAYS_2026},
+    "NSE": {2025: NSE_HOLIDAYS_2025, 2026: NSE_HOLIDAYS_2026, 2027: NSE_HOLIDAYS_2027},
+    "NYSE": {2025: NYSE_HOLIDAYS_2025, 2026: NYSE_HOLIDAYS_2026, 2027: NYSE_HOLIDAYS_2027},
+    "NASDAQ": {2025: NYSE_HOLIDAYS_2025, 2026: NYSE_HOLIDAYS_2026, 2027: NYSE_HOLIDAYS_2027},
 }
 
 

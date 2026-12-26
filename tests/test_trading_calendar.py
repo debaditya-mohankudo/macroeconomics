@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from stock_tracker.utils.trading_calendar import should_skip
+from stock_tracker.utils.trading_calendar import EXCHANGE_HOLIDAYS, YEAR, should_skip
 
 
 def test_weekday_non_holiday_does_not_skip():
@@ -32,7 +32,19 @@ def test_known_holiday_skips_with_named_reason():
 
 def test_future_year_raises_instead_of_silently_passing():
     with pytest.raises(ValueError, match="stale"):
-        should_skip(date(2027, 1, 1))
+        should_skip(date(YEAR + 1, 1, 3))
+
+
+def test_new_year_2027_is_a_session_on_nse_but_not_nyse():
+    assert should_skip(date(2027, 1, 1)) == (False, "")
+    assert should_skip(date(2027, 1, 1), exchange="NYSE")[0] is True
+
+
+@pytest.mark.parametrize("exchange", sorted(EXCHANGE_HOLIDAYS))
+def test_every_listed_holiday_is_a_weekday_of_its_own_year(exchange):
+    # catches a mistyped date: the exchanges' own lists name the weekday
+    for year, days in EXCHANGE_HOLIDAYS[exchange].items():
+        assert all(d.year == year and d.weekday() < 5 for d in days), year
 
 
 def test_past_year_with_a_list_is_supported():
@@ -129,5 +141,7 @@ def test_ordinary_monday_is_not_expiry():
 
 
 def test_year_end_does_not_raise_on_unknown_next_year():
-    # Thu 2026-12-31: walking forward hits 2027, which has no holiday list.
+    # The day after YEAR's last day has no holiday list.
+    is_expiry_day(date(YEAR, 12, 31))
+    # Thu 2026-12-31, across a year end that does have one.
     assert is_expiry_day(date(2026, 12, 31))["index"] == "Sensex (BSE)"
