@@ -6,10 +6,13 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from stock_tracker.utils import graph_metrics as gm
+from stock_tracker.utils.trading_calendar import should_skip
 
 TODAY = date.today().isoformat()
 _prev = date.today() - timedelta(days=1)
-while _prev.weekday() > 4:  # a bar on a weekend is never a settled close, so the loader drops it
+# On a non-trading day the loader drops any bar after the last real session, so YEST must be a
+# session on both calendars these tests use (on Sat 2026-12-26 the last weekday was Christmas).
+while any(should_skip(_prev, ex)[0] for ex in ("NSE", "NYSE")):
     _prev -= timedelta(days=1)
 YEST = _prev.isoformat()
 # Midday New York on today's date: every exchange's last bar through YEST is settled, whatever
