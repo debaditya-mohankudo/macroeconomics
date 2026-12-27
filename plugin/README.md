@@ -21,7 +21,7 @@ The graph adds no score and no price target.
 
 - macOS or Linux with `python3`, plus either Python 3.12, 3.13 or 3.14, or
   [uv](https://docs.astral.sh/uv/getting-started/installation/), which downloads
-  Python 3.13 when none of those is found. Without uv on Debian and Ubuntu,
+  Python 3.12 when none of those is found. Without uv on Debian and Ubuntu,
   install the matching `python3-venv` package too.
 - Network access. A run fetches from Yahoo Finance, the NSE archives, DuckDuckGo
   (news) and, for US stocks, FINRA and Nasdaq. Claude also uses web search and

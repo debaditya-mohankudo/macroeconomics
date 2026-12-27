@@ -3,7 +3,7 @@
 
 The first run creates a virtual environment under the tracker's home directory
 and installs requirements.txt into it. A changed requirements.txt gets a new
-one. Needs Python 3.12-3.14, or uv to fetch 3.13; `python3` itself may be any
+one. Needs Python 3.12-3.14, or uv to fetch 3.12; `python3` itself may be any
 3.x.
 
 stdout belongs to the program being run (the MCP server speaks JSON-RPC on it),
@@ -21,14 +21,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REQUIREMENTS = ROOT / "requirements.txt"
-# Preference order; the pinned packages have no prebuilt wheels outside these.
-SUPPORTED = ((3, 13), (3, 14), (3, 12))
+# Preference order, 3.12 first: the source repo tests on it. The pinned packages
+# have no prebuilt wheels outside these.
+SUPPORTED = ((3, 12), (3, 13), (3, 14))
 # An app started from the desktop may not have these on PATH.
 EXTRA_DIRS = ("/opt/homebrew/bin", "/usr/local/bin", "~/.local/bin")
 # $1 base python or empty, $2 venv, $3 requirements, $4 uv when $1 is empty
 INSTALL = """\
 if [ -n "$1" ]; then "$1" -m venv --clear "$2"
-else "$4" venv --no-project --clear --seed --python 3.13 "$2"
+else "$4" venv --no-project --clear --seed --python 3.12 "$2"
 fi &&
 "$2/bin/python" -m pip install --quiet --disable-pip-version-check --only-binary=:all: --require-hashes -r "$3" &&
 : > "$2/.installed"
@@ -83,7 +84,7 @@ def environment():
             if not uv:
                 fail("no Python 3.12, 3.13 or 3.14 found. Install uv, which fetches it "
                      "(https://docs.astral.sh/uv/getting-started/installation/), or install "
-                     "Python 3.13 (https://www.python.org/downloads/), then retry.")
+                     "Python 3.12 (https://www.python.org/downloads/), then retry.")
         print("stock-tracker: installing Python packages into %s (first run only)" % venv, file=sys.stderr)
         # Its own session and a log file, not our stderr: a start timeout can kill
         # this process, and the install must still finish and mark itself done.

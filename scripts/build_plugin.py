@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "plugin"
 NAME = "stock-tracker"
-VERSION = "0.2.9"
+VERSION = "0.2.10"
 DESCRIPTION = ("Thesis monitor for NSE/BSE and US stocks that judges each one through its own company knowledge "
                "graph, beside its Wyckoff price structure. Logged to local SQLite. Diagnostic only.")
 AUTHOR = {"name": "debaditya-mohankudo"}
@@ -171,6 +171,7 @@ def build(out: Path) -> None:
         "${CLAUDE_PLUGIN_ROOT}/scripts/run.py", "stock_tracker/mcp_server.py"]}}
     for rel, data in ((".claude-plugin/plugin.json", plugin), (".claude-plugin/marketplace.json", market)):
         texts[rel] = json.dumps(data, indent=2) + "\n"
+    texts[".python-version"] = "3.12\n"
     texts[".gitignore"] = "__pycache__/\n*.pyc\n.venv/\n*.db\n.DS_Store\n"
 
     leaks = [f"{rel}:{n}: {line.strip()[:120]}" for rel, text in sorted(texts.items())

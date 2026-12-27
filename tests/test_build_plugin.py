@@ -14,6 +14,7 @@ def test_build_produces_a_self_contained_plugin(tmp_path):
     assert "stock-tracker" in manifest["mcpServers"] and not (out / ".mcp.json").exists()
     assert manifest["mcpServers"]["stock-tracker"]["command"] == "python3"  # users may not have uv
     assert 'requires-python = ">=3.12,<3.15"' in (out / "pyproject.toml").read_text()
+    assert (out / ".python-version").read_text() == "3.12\n"
     assert [p.name for p in (out / "stock_tracker/configs").iterdir()] == ["example.json"]
     text = "\n".join(p.read_text() for p in out.rglob("*") if p.suffix in {".md", ".json", ".sh"})
     assert not re.search(r"(?i)\bvault\b|\breminders?\b|market-watch|\bmac stock\b|graph store", text)
