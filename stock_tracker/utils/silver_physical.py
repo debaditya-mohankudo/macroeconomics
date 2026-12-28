@@ -10,16 +10,20 @@
   alerts, not even when it fails. The page gives no date, so a price is stored
   under the day it was read, and a stale page would not be noticed. It does not
   say whether GST is included.
-- MMTC-PAMP 999.9: the refiner behind Paytm's silver, before GST, also for
-  reference and never alerted on. Its site refuses plain requests, so the page
-  is read in the `mac browser` daemon, until one read a day succeeds. The page
-  carries a week of dated rates, so missed days catch up and a rate read before
-  the day's last change is corrected the next day.
+- MMTC-PAMP 999.9: the refiner behind Paytm's silver, before GST. This is the
+  one with the drop alarm. Its site refuses plain requests, so the page is read
+  in the `mac browser` daemon. It carries a week of dated rates, so missed days
+  catch up.
 
 A run alerts only when an IBJA print is MOVE_PCT or more from the one before,
 when the retail gap (to the AM print, once a day) is GAP_POINTS or more from where it last alerted (so a slow
 drift still counts), or when a source fails FAILS runs in a row. The first run
 stores the history without alerting on it.
+
+The drop alarm also plays a sound SOUND_TIMES times: the MMTC-PAMP rate is
+DROP_PCT or more below its highest since the alarm was set. It is set on the
+first rate seen, and again at the new price each time it goes off, so the next
+alarm needs a further fall of the same size.
 
 CLI: uv run python -m stock_tracker.utils.silver_physical run [--notify] | report
 """
@@ -44,13 +48,15 @@ URLS = {"ibja": "https://ibjarates.com/",
         "retail": "https://www.goodreturns.in/silver-rates/",
         "augmont": "https://www.augmont.com/",
         "mmtc": "https://www.mmtcpamp.com/gold-silver-rate-today"}
-REFERENCE = {"augmont", "mmtc"}  # stored and reported, never alerted on
-ONCE_A_DAY = {"mmtc"}
+REFERENCE = {"augmont"}  # stored and reported, never alerted on
 MMTC_HOST = "mmtcpamp.com"
 MMTC_TABLE = "Silver Rate History (Exc. GST)"
 MAC = Path("~/bin/mac").expanduser()  # launchd's PATH does not include ~/bin
 MOVE_PCT = 2.0
 GAP_POINTS = 2.0
+DROP_PCT = 6.0
+SOUND = "/System/Library/Sounds/Sosumi.aiff"
+SOUND_TIMES = 4
 FAILS = 2               # one failure is often just a Mac that has no network yet
 STALE_DAYS = 6          # longer than any run of market holidays
 SANE = (20_000, 2_000_000)  # rupees per kg; outside this the unit or page changed
@@ -62,6 +68,8 @@ CREATE TABLE IF NOT EXISTS prints (
   PRIMARY KEY (source, day, session));
 CREATE TABLE IF NOT EXISTS gaps (
   day TEXT PRIMARY KEY, gap_pct REAL NOT NULL, baseline INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS drop_alarm (  -- the last row is the alarm in force
+  set_on TEXT NOT NULL, rs_per_kg INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS runs (
   ts TEXT NOT NULL, source TEXT NOT NULL, error TEXT);
 CREATE TABLE IF NOT EXISTS alerts (ts TEXT NOT NULL, text TEXT NOT NULL);
@@ -221,16 +229,38 @@ def _check_gap(con: sqlite3.Connection) -> list[str]:
     return [f"Retail gap over IBJA {base['gap_pct']:.1f}% -> {gap:.1f}% ({r['day']})"] if moved else []
 
 
+def _drop_level(con: sqlite3.Connection) -> tuple[int, float] | None:
+    """The highest MMTC-PAMP rate since the alarm was set, and the rate that sets it off."""
+    alarm = con.execute("SELECT * FROM drop_alarm ORDER BY rowid DESC LIMIT 1").fetchone()
+    if not alarm:
+        return None
+    later = con.execute("SELECT MAX(rs_per_kg) FROM prints WHERE source='mmtc' AND day>?",
+                        (alarm["set_on"],)).fetchone()[0]
+    high = max(alarm["rs_per_kg"], later or 0)
+    return high, high * (1 - DROP_PCT / 100)
+
+
+def _check_drop(con: sqlite3.Connection) -> list[str]:
+    r = con.execute("SELECT day, rs_per_kg FROM prints WHERE source='mmtc' "
+                    "ORDER BY day DESC LIMIT 1").fetchone()
+    if not r:
+        return []
+    level = _drop_level(con)
+    if level and r["rs_per_kg"] > level[1]:
+        return []
+    con.execute("INSERT INTO drop_alarm VALUES (?,?)", (r["day"], r["rs_per_kg"]))
+    if not level:
+        return []
+    return [f"MMTC-PAMP silver down {100 * (1 - r['rs_per_kg'] / level[0]):.1f}% from "
+            f"Rs {level[0]:,} to Rs {r['rs_per_kg']:,}/kg before GST ({r['day']})"]
+
+
 def run(con: sqlite3.Connection, now: datetime | None = None, fetch=fetch_page) -> dict:
     """Fetch, store and compare. One source failing does not stop the other."""
     now = now or datetime.now(IST)
     ts = now.isoformat(timespec="seconds")
     alerts, errors = [], []
     for source, parse in PARSERS.items():
-        if source in ONCE_A_DAY and con.execute(
-                "SELECT 1 FROM runs WHERE source=? AND error IS NULL AND substr(ts, 1, 10)=?",
-                (source, now.date().isoformat())).fetchone():
-            continue
         error = None
         try:
             rows = parse(fetch(source), now.date())
@@ -249,9 +279,10 @@ def run(con: sqlite3.Connection, now: datetime | None = None, fetch=fetch_page) 
         if len(recent) >= FAILS and all(recent[:FAILS]) and not (len(recent) > FAILS and recent[FAILS]):
             alerts.append(f"No price, {FAILS} runs in a row. {error}")
     with con:
-        alerts += _check_gap(con)
+        drops = _check_drop(con)
+        alerts = drops + alerts + _check_gap(con)
         con.executemany("INSERT INTO alerts VALUES (?,?)", [(ts, a) for a in alerts])
-    return {"alerts": alerts, "errors": errors}
+    return {"alerts": alerts, "errors": errors, "sound": bool(drops)}
 
 
 def report(con: sqlite3.Connection, days: int = 7) -> str:
@@ -269,6 +300,8 @@ def report(con: sqlite3.Connection, days: int = 7) -> str:
         am, pm, retail, augmont, mmtc = (f"{f'{r[k]:,}' if r[k] else '-':>10}"
                                          for k in ("am", "pm", "retail", "augmont", "mmtc"))
         lines.append(f"{r['day']:<12}{am}{pm}{retail}{gap:>8}{augmont}{mmtc}")
+    if level := _drop_level(con):
+        lines.append(f"drop alarm: MMTC at {level[1]:,.0f} or lower ({DROP_PCT:g}% below the high of {level[0]:,})")
     for r in con.execute("SELECT * FROM alerts ORDER BY rowid DESC LIMIT 5"):
         lines.append(f"alert {r['ts'][:16]}  {r['text']}")
     for r in con.execute("SELECT * FROM runs WHERE rowid IN "
@@ -285,6 +318,11 @@ def notify(alerts: list[str]) -> None:
                    check=True, timeout=15)
 
 
+def play_sound() -> None:
+    for _ in range(SOUND_TIMES):
+        subprocess.run(["/usr/bin/afplay", SOUND], check=True, timeout=15)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -298,6 +336,8 @@ def main() -> int:
         code = 1 if result["errors"] else 0
         if a.notify and result["alerts"]:
             notify(result["alerts"])
+        if a.notify and result["sound"]:
+            play_sound()
     print(report(con))
     return code
 

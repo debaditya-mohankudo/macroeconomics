@@ -71,5 +71,7 @@ nothing: `uv run python -m stock_tracker.utils.silver_physical report` prints
 the last run and the recent prices. Augmont's digital silver price is stored
 beside them for reference only: it never alerts, its page is undated, and it
 does not say whether GST is included. MMTC-PAMP's 999.9 rate (before GST, dated,
-a week of history) is a reference too. Its site refuses plain requests, so it is
-read through `mac browser`, until one read a day succeeds.
+a week of history) has a drop alarm: a notification and a sound played 4 times
+when it is 6% or more below its highest since the alarm was set. The alarm is
+set again at the new price each time it goes off; the report prints its level.
+The site refuses plain requests, so it is read through `mac browser`.

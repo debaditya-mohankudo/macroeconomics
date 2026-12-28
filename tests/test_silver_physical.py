@@ -81,7 +81,7 @@ def test_a_changed_implausible_or_stale_ibja_page_is_an_error(page):
 
 def test_the_first_run_stores_history_quietly_and_a_rerun_adds_nothing(con):
     page = ibja({"24/12/2026": 100000, "28/12/2026": 146864}, 146746, 146864)
-    assert go(con, page) == {"alerts": [], "errors": []}
+    assert go(con, page) == {"alerts": [], "errors": [], "sound": False}
     n = con.execute("SELECT COUNT(*) FROM prints").fetchone()[0]
     assert go(con, page)["alerts"] == []
     assert n == 7 == con.execute("SELECT COUNT(*) FROM prints").fetchone()[0]
@@ -151,15 +151,38 @@ def test_a_changed_stale_or_implausible_mmtc_page_is_an_error(text):
         sp.parse_mmtc(text, D29)
 
 
-def test_mmtc_is_read_until_it_succeeds_once_a_day_and_never_alerts(con):
-    page, later = ibja(CHART, 146746, 146864), mmtc([("28-12-2026", "190.00")])
-    rate = lambda: con.execute("SELECT rs_per_kg FROM prints WHERE source='mmtc' AND day='2026-12-28'").fetchone()
-    for _ in range(2):
-        result = go(con, page, mmtc_page="blocked")
-        assert result["alerts"] == [] and len(result["errors"]) == 1
-    go(con, page)
-    assert go(con, page, mmtc_page=later) == {"alerts": [], "errors": []} and rate()[0] == 152190
-    assert go(con, page, day=30, mmtc_page=later)["alerts"] == [] and rate()[0] == 190000
+def at(con, day, rate):
+    return go(con, ibja(CHART, 146746, 146864), day=day, mmtc_page=mmtc([(f"{day}-12-2026", str(rate))]))
+
+
+def test_a_six_percent_drop_sounds_once_and_the_next_needs_a_further_six(con):
+    assert not at(con, 28, 100)["sound"]
+    assert not at(con, 29, 94.1)["sound"]
+    hit = at(con, 30, 94)
+    assert hit["sound"] and hit["alerts"][0] == (
+        "MMTC-PAMP silver down 6.0% from Rs 100,000 to Rs 94,000/kg before GST (2026-12-30)")
+    assert not at(con, 30, 94)["sound"]
+    assert not at(con, 31, 89)["sound"]
+    assert at(con, 31, 88)["sound"]
+
+
+def test_the_drop_is_measured_from_the_highest_rate_since_the_alarm_was_set(con):
+    at(con, 28, 100)
+    at(con, 29, 120)
+    assert "drop alarm: MMTC at 112,800 or lower" in sp.report(con)
+    assert at(con, 30, 112)["sound"]
+
+
+def test_history_before_the_first_rate_does_not_set_off_the_alarm(con):
+    page = mmtc([("28-12-2026", "100.00"), ("24-12-2026", "130.00")])
+    assert not go(con, ibja(CHART, 146746, 146864), mmtc_page=page)["sound"]
+
+
+def test_a_broken_mmtc_page_alerts_because_the_alarm_depends_on_it(con):
+    page = ibja(CHART, 146746, 146864)
+    seen = [go(con, page, mmtc_page="blocked") for _ in range(3)]
+    assert [len(r["alerts"]) for r in seen] == [0, 1, 0]
+    assert not any(r["sound"] for r in seen)
 
 
 def test_the_browser_tab_is_closed_even_when_reading_it_fails(monkeypatch):
