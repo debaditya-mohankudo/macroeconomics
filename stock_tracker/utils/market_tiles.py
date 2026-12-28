@@ -1,4 +1,4 @@
-"""Market Signals tiles: loading and staleness, shared by the fill script, the TUI and the Mac app.
+"""Market Signals tiles: loading and staleness, read by the Market Signals Mac app.
 
     uv run python -m stock_tracker.utils.market_tiles   # JSON for ~/workspace/mac_app/market_signals
 
@@ -107,13 +107,6 @@ def staleness(day: str | None, stale_days: int, today: date) -> tuple[str, int |
     if age < 0:
         return NO_DATA, None
     return (FRESH if age <= stale_days else STALE), age
-
-
-def date_pill(day: str, state: str, age: int | None) -> str:
-    """The published pill, e.g. `11-26 · Stale 3d`."""
-    if state == NO_DATA:
-        return NO_DATA
-    return f"{day[5:]} · " + (f"{STALE} {age}d" if state == STALE else state)
 
 
 def load_tile(spec: dict, today: date, read: Callable[[str], dict] | None = None) -> Tile:

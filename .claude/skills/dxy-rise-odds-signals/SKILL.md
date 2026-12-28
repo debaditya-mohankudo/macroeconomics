@@ -153,8 +153,8 @@ graph -- the rise and fall columns by node id, the edge sign and mechanism (rate
     each one complete if it changed. Check the printed `carried forward` list: anything
     there still states the prior run's numbers.
   If it refuses because another run wrote in between, `show ... --since <_row>` and redo.
-- Tile fields: set top-level `tile_funding` in the watch_next row (one line: JPY/EUR basis vs lines, FRED clear or not); `scripts/fill_market_tiles.py` shows it on the DXY tile.
-  Also set a top-level `tile` object (shape in `dashboards/market-signals/templates/README.md`: dir, arrow, label, big, chg, bar, stats, watch, meta) for the published artifact's tile.
+- Tile fields: set top-level `tile_funding` in the watch_next row (one line: JPY/EUR basis vs lines, FRED clear or not); the Market Signals Mac app shows it on the DXY tile.
+  Also set a top-level `tile` object (shape in `dashboards/market-signals/templates/README.md`: dir, arrow, label, big, chg, bar, stats, watch, meta) for the app's tile. The app reads the row itself: nothing to publish.
 - Resolve the prior run's call explicitly ("11-05 lean-lower resolved: DXY
   101.5 -> X on 11-12") -- that is what makes `flags` history worth keeping.
 - Calendar (`market-watch`): NFP, CPI, FOMC / ECB / BoJ dates and the next

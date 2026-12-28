@@ -1,6 +1,5 @@
 {
   "dashboard": "Market Signals",
-  "takeaway": "FII still bought on 12-01 (+604 cr, fading) while Nifty fell 0.98%; a Dec-9 Fed hike is priced at 95%, and the 11-27 AI-capex read still shows credit cracking with no capex cut.",
   "tile_fields": ["label", "value", "as_of", "source", "skill"],
   "tiles": [
     {"id": "india-open", "stale_days": 1, "label": "India open", "graph": "ontology/india-market-open-signal-domain.json", "skill": "/india-market-open-signal"},

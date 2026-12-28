@@ -184,36 +184,6 @@
         "ontology-factor-graph-inference"
       ]
     },
-    "fill-market-tiles": {
-      "confidence": 0.8,
-      "contracts": [
-        "Each tile in dashboards/market-signals/templates/tiles.json maps 1:1:1 to a graph file and its watch_next row, keyed by the graph file basename.",
-        "Value, date and Fresh/Stale pill come from wn.read(<graph>); a row with no `tile` object renders 'No `tile` object in watch_next yet' rather than erroring.",
-        "dxy additionally reads the watch_next field tile_funding via the tile's `extra` spec."
-      ],
-      "created_at": "2026-11-11T06:49:34.903397+00:00",
-      "description": "Fills the Market Signals dashboard tiles from each source graph's watch_next row. Loading and the staleness rule live in stock_tracker/utils/market_tiles.py, shared with the datasheet script and the TUI.",
-      "evidence": [
-        "scripts/fill_market_tiles.py:main",
-        "ontology/market-signals-dashboard-domain.json",
-        "stock_tracker/utils/market_tiles.py:load_tile",
-        "stock_tracker/utils/market_tiles.py:staleness",
-        "stock_tracker/market_tui.py:MarketApp",
-        "tests/test_market_tiles.py"
-      ],
-      "invariants": [
-        "Only `takeaway` (tiles.json) and the artifact_page.tmpl layout are not sourced from watch_next.",
-        "Refresh cadence is not stored in tiles.json; it lives as prose in each run skill, and fed-hike and ai-rotation have no authored cadence.",
-        "Each tile has its own stale_days in tiles.json; STALE_DAYS=3 is only the default.",
-        "A date that is missing, invalid or in the future is No data, never Fresh.",
-        "The TUI renders all watch_next text with markup off and writes nothing.",
-        "Every renderer reads the watch_next `tile` object only through market_tiles.tile_data, so a malformed field never stops publishing; the fill script warns on stderr, and also when a tile is dated from updated/session instead of as_of."
-      ],
-      "last_validated": "2026-11-26T05:30:31.522094+00:00",
-      "module": "scripts/fill_market_tiles.py",
-      "name": "fill-market-tiles",
-      "related": []
-    },
     "fno-positioning-signal": {
       "confidence": 0.8,
       "contracts": [
@@ -392,6 +362,35 @@
       "related": [
         "settled-close-from-yahoo-quote"
       ]
+    },
+    "market-tiles": {
+      "confidence": 0.8,
+      "contracts": [
+        "Each tile in dashboards/market-signals/templates/tiles.json maps 1:1:1 to a graph file and its watch_next row, keyed by the graph file basename.",
+        "Figures, date and Fresh/Stale state come from wn.read(<graph>); a row with no `tile` object returns the problem 'No `tile` object in watch_next yet.' rather than raising.",
+        "dxy additionally reads the watch_next field tile_funding via the tile's `extra` spec.",
+        "The Mac app runs `.venv/bin/python -m stock_tracker.utils.market_tiles`, so the module path and the JSON keys from view() are its interface."
+      ],
+      "created_at": "2026-12-28T04:43:46.628247+00:00",
+      "description": "Loads the Market Signals tiles from each source graph's watch_next row and prints them as JSON for the Mac app (~/workspace/mac_app/market_signals), the only view of them.",
+      "evidence": [
+        "stock_tracker/utils/market_tiles.py:load_tile",
+        "stock_tracker/utils/market_tiles.py:staleness",
+        "stock_tracker/utils/market_tiles.py:view",
+        "stock_tracker/utils/market_tiles.py:export",
+        "ontology/market-signals-dashboard-domain.json",
+        "tests/test_market_tiles.py"
+      ],
+      "invariants": [
+        "Refresh cadence is not stored in tiles.json; it lives as prose in each run skill, and fed-hike and ai-rotation have no authored cadence.",
+        "Each tile has its own stale_days in tiles.json; STALE_DAYS=3 is only the default.",
+        "A date that is missing, invalid or in the future is No data, never Fresh.",
+        "The watch_next `tile` object is read only through tile_data, so a malformed field never stops the export."
+      ],
+      "last_validated": "2026-12-28T04:43:46.628263+00:00",
+      "module": "stock_tracker/utils/market_tiles.py",
+      "name": "market-tiles",
+      "related": []
     },
     "mcp-server-wraps-mechanical-steps-error-safe": {
       "confidence": 0.75,
@@ -1041,6 +1040,6 @@
     }
   },
   "meta": {
-    "updated_at": "2026-12-25T02:03:47.763094+00:00"
+    "updated_at": "2026-12-28T04:43:46.628317+00:00"
   }
 }
