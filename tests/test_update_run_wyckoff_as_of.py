@@ -5,7 +5,8 @@ import pytest
 from stock_tracker.utils import update_run as ur
 from stock_tracker.utils.db_init import init_db
 
-PRICE = {"date": "2026-12-24", "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 10}
+PRICE = {"date": "2026-12-24", "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 10,
+         "written_to_price_history": True}
 
 
 @pytest.mark.parametrize("as_of, warns", [("2026-12-23", True), ("2026-12-24", False)])

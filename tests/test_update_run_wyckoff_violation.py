@@ -44,7 +44,7 @@ def test_entering_structure_violated_always_writes_despite_zeroed_score(db):
     prior = {"phase": "Accumulation-D", "score": 80, "support_level": 1000.0,
               "resistance_level": 1200.0}
     computed = _computed("Structure-Violated", 0, support=1000.0, resistance=1200.0)
-    result = update_run.write_wyckoff(db, computed, prior, "NSE")
+    result = update_run.write_wyckoff(db, computed, prior, "NSE", True)
     assert result["written"] is True
 
 
@@ -56,7 +56,7 @@ def test_persisting_in_structure_violated_goes_quiet(db):
     prior = {"phase": "Structure-Violated", "score": 0, "support_level": 1000.0,
               "resistance_level": 1200.0}
     computed = _computed("Structure-Violated", 0, support=1000.0, resistance=1200.0)
-    result = update_run.write_wyckoff(db, computed, prior, "NSE")
+    result = update_run.write_wyckoff(db, computed, prior, "NSE", True)
     assert result["written"] is False
 
 
@@ -67,7 +67,7 @@ def test_exiting_structure_violated_always_writes_despite_score_jump(db):
     prior = {"phase": "Structure-Violated", "score": 0, "support_level": 1000.0,
               "resistance_level": 1200.0}
     computed = _computed("Accumulation-C", 75, support=1000.0, resistance=1200.0)
-    result = update_run.write_wyckoff(db, computed, prior, "NSE")
+    result = update_run.write_wyckoff(db, computed, prior, "NSE", True)
     assert result["written"] is True
 
 
@@ -75,7 +75,7 @@ def test_first_ever_row_always_writes_even_when_violated(db):
     """No prior_wyckoff (first run for a config) must always write,
     regardless of phase/score."""
     computed = _computed("Structure-Violated", 0)
-    result = update_run.write_wyckoff(db, computed, None, "NSE")
+    result = update_run.write_wyckoff(db, computed, None, "NSE", True)
     assert result["written"] is True
 
 

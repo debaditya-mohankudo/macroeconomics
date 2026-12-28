@@ -193,7 +193,10 @@ now apply this gate directly (task:1fd0c3e1) — mid-session,
 `update_price()` still stages the read into `live_quote` unconditionally
 but skips the `price_history` write (`written_to_price_history: False` in
 its result), and `write_price()` returns `{"written": False, "reason":
-"intraday read -- session not yet closed"}` instead of inserting. This
+"intraday read -- session not yet closed"}` instead of inserting.
+`update_run` holds back the `wyckoff_state`, `fib_levels`, `dma_levels` and
+`vpoc_state` rows on the same condition and adds a top-level `warning`
+(task:4f0512a1). This
 step's own manual-fallback discipline (don't call `update_run`/`price_tools
 write` mid-session) is now a backstop, not the only line of defense.
 (2026-08-20: Paytm's `price_history` row was written with an intraday

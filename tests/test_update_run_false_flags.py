@@ -45,7 +45,7 @@ def test_swing_reset_only_when_a_swing_level_moves(prior, reset):
         index=pd.to_datetime(["2026-01-01", "2026-02-02"]),
     )
     quote = {"date": "2026-03-03", "close": 100.0, "high": 101.0, "low": 99.0}
-    fib = update_fib(db, df, quote, prior, "NSE")
+    fib = update_fib(db, df, quote, prior, "NSE", True)
 
     # The distance moved in every prior-row case, so a row is written either way.
     assert fib["written"]

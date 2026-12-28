@@ -309,12 +309,14 @@ def update_run(slug: str) -> dict:
     VPOC (volume point of control) price level, and gather the
     mechanically-computable half of the Step 6b confidence signal table
     (fib x Wyckoff confluence, Wyckoff phase, DMA stacking/crossover,
-    VPOC) -- writing price_history unconditionally and
-    wyckoff_state/fib_levels/dma_levels/vpoc_state only when
+    VPOC) -- writing price_history once the session has settled and
+    wyckoff_state/fib_levels/dma_levels/vpoc_state only when also
     meaningfully changed from the prior row (per the stock-tracker skill's
-    hard rules). The DMA check needs >=200 daily bars for a 200DMA reading
-    and skips writing (returning an error in that sub-result) if even the
-    20/50 windows can't be filled from the fetched history.
+    hard rules). A mid-session run returns the computed values with a
+    top-level `warning` and saves none of those rows. The DMA check needs
+    >=200 daily bars for a 200DMA reading and skips writing (returning an
+    error in that sub-result) if even the 20/50 windows can't be filled from
+    the fetched history.
 
     Also fetches delivery % for NSE-listed configs (skill Step 2b's primary
     HTTP-archive path only -- writing delivery_data every run, since it's
@@ -339,8 +341,9 @@ def update_run(slug: str) -> dict:
     Returns:
         dict with the price row written; wyckoff/fib/dma/vpoc/
         delivery results plus whether each was actually written (False
-        means unchanged from prior, insufficient history for dma, or a
-        failed/skipped delivery fetch -- see delivery.result.error);
+        means unchanged from prior, session not settled, insufficient
+        history for dma, or a failed/skipped delivery fetch -- see
+        delivery.result.error);
         confidence_signals, the deterministic signal table to fold into
         Step 6b's manual synthesis alongside shareholding/quarterly/
         sector-forecast/management inputs (score from each signal's

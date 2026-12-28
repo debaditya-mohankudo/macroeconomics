@@ -9,9 +9,9 @@ live_quote) plus cached OHLCV history (via wyckoff_accumulation_analyzer's
 MultiIndex-safe fetch_data, fine being hours stale -- a year of past bars
 barely changes), runs the Wyckoff analyzer, computes fib retracement levels
 against the live close, and writes price_history/wyckoff_state/fib_levels
-rows -- price unconditionally, wyckoff_state and fib_levels only if
-meaningfully changed from the prior row, per the stock-tracker skill's hard
-rules.
+rows -- all only once the session has settled, and wyckoff_state and
+fib_levels only if meaningfully changed from the prior row, per the
+stock-tracker skill's hard rules.
 
 live_quote and the historical fetch_data cache are deliberately decoupled:
 "today's live number" and "a year of history for Wyckoff/fib swing
@@ -380,11 +380,12 @@ def fetch_wyckoff(ticker: str, period: str) -> dict:
     }
 
 
-def write_wyckoff(db, computed: dict, prior_wyckoff: dict, exchange: str) -> dict:
+def write_wyckoff(db, computed: dict, prior_wyckoff: dict, exchange: str, settled: bool) -> dict:
     """
     Write wyckoff_state from an already-computed fetch_wyckoff() result, only
     if phase changed, score moved >=10, or support/resistance moved >=2% from
-    the prior row. Returns {"written": bool, "result": {...}}.
+    the prior row and the session has `settled`. Returns
+    {"written": bool, "result": {...}}.
     """
     phase_label = computed["phase"]
     score = computed["score"]
@@ -409,7 +410,8 @@ def write_wyckoff(db, computed: dict, prior_wyckoff: dict, exchange: str) -> dic
         )
         changed = not (phase_same and score_same and support_same and resistance_same)
 
-    if changed:
+    written = changed and settled
+    if written:
         today = effective_trading_date(exchange=exchange).isoformat()
         db.execute(
             """INSERT OR REPLACE INTO wyckoff_state
@@ -418,14 +420,15 @@ def write_wyckoff(db, computed: dict, prior_wyckoff: dict, exchange: str) -> dic
             (today, phase_label, score, confidence, support, resistance, notes),
         )
 
-    return {"written": changed, "result": computed}
+    return {"written": written, "result": computed}
 
 
-def update_fib(db, df: pd.DataFrame, live_quote: dict, prior_fib: dict, exchange: str) -> dict:
+def update_fib(db, df: pd.DataFrame, live_quote: dict, prior_fib: dict, exchange: str, settled: bool) -> dict:
     """
     Compute fib retracement levels from the swing high/low over the fetched
-    period, and write fib_levels only if the swing high/low changed or the
-    nearest-level distance moved >=0.5pp from the prior row.
+    period, and write fib_levels only if the session has `settled` and the
+    swing high/low changed or the nearest-level distance moved >=0.5pp from
+    the prior row.
 
     Uses live_quote's close (not df's, possibly cache-stale) for the
     distance_pct calculation -- that number is only meaningful against the
@@ -481,7 +484,8 @@ def update_fib(db, df: pd.DataFrame, live_quote: dict, prior_fib: dict, exchange
         changed = not (swing_same and distance_same)
         swing_reset = not swing_same
 
-    if changed:
+    written = changed and settled
+    if written:
         today = effective_trading_date(exchange=exchange).isoformat()
         db.execute(
             """INSERT OR REPLACE INTO fib_levels
@@ -498,7 +502,7 @@ def update_fib(db, df: pd.DataFrame, live_quote: dict, prior_fib: dict, exchange
         )
 
     return {
-        "written": changed,
+        "written": written,
         "swing_reset": swing_reset,
         "result": {
             "swing_high": round(swing_high, 2),
@@ -512,14 +516,15 @@ def update_fib(db, df: pd.DataFrame, live_quote: dict, prior_fib: dict, exchange
     }
 
 
-def update_dma(db, df: pd.DataFrame, live_quote: dict, prior_dma: dict, exchange: str) -> dict:
+def update_dma(db, df: pd.DataFrame, live_quote: dict, prior_dma: dict, exchange: str, settled: bool) -> dict:
     """
     Compute 10/20/50/100/200-day moving averages from the fetched close
     series (widened with today's live close in case the cached df's last
     row is stale, same trick update_fib uses for swing high/low), and write
-    dma_levels only if the 20/50 crossover state flips or the 20-vs-50 gap
-    moved >=1pp from the prior row -- the crossover approach/cross is the
-    signal that matters, not the daily wobble of the averages themselves.
+    dma_levels only if the session has `settled` and the 20/50 crossover
+    state flips or the 20-vs-50 gap moved >=1pp from the prior row -- the
+    crossover approach/cross is the signal that matters, not the daily wobble
+    of the averages themselves.
 
     Needs >=200 daily bars for the 200DMA to be meaningful; shorter windows
     degrade gracefully (rolling mean is just None until enough data exists).
@@ -585,7 +590,8 @@ def update_dma(db, df: pd.DataFrame, live_quote: dict, prior_dma: dict, exchange
         crossover_same = crossover_state == "none"
         changed = not (gap_same and crossover_same)
 
-    if changed:
+    written = changed and settled
+    if written:
         today = effective_trading_date(exchange=exchange).isoformat()
         db.execute(
             """INSERT OR REPLACE INTO dma_levels
@@ -601,7 +607,7 @@ def update_dma(db, df: pd.DataFrame, live_quote: dict, prior_dma: dict, exchange
         )
 
     return {
-        "written": changed,
+        "written": written,
         "result": {
             "close": close,
             "dma_10": dmas[10], "dma_20": dmas[20], "dma_50": dmas[50],
@@ -683,11 +689,11 @@ def fetch_vpoc(df: pd.DataFrame, live_quote: dict) -> dict:
     return compute_vpoc(df, float(live_quote["close"]))
 
 
-def write_vpoc(db, computed: dict, prior_vpoc: dict, exchange: str) -> dict:
+def write_vpoc(db, computed: dict, prior_vpoc: dict, exchange: str, settled: bool) -> dict:
     """
-    Write vpoc_state only if vpoc_price moved by more than
-    VPOC_CHANGE_THRESHOLD_PCT from the prior row -- same "only log what
-    changed" discipline as fib/DMA.
+    Write vpoc_state only if the session has `settled` and vpoc_price moved
+    by more than VPOC_CHANGE_THRESHOLD_PCT from the prior row -- same "only
+    log what changed" discipline as fib/DMA.
 
     Returns {"written": bool, "result": {...}}.
     """
@@ -696,7 +702,8 @@ def write_vpoc(db, computed: dict, prior_vpoc: dict, exchange: str) -> dict:
         prior_price = prior_vpoc["vpoc_price"]
         changed = abs(computed["vpoc_price"] - prior_price) / prior_price > VPOC_CHANGE_THRESHOLD_PCT
 
-    if changed:
+    written = changed and settled
+    if written:
         today = effective_trading_date(exchange=exchange).isoformat()
         db.execute(
             """INSERT OR REPLACE INTO vpoc_state
@@ -710,7 +717,7 @@ def write_vpoc(db, computed: dict, prior_vpoc: dict, exchange: str) -> dict:
             ),
         )
 
-    return {"written": changed, "result": computed}
+    return {"written": written, "result": computed}
 
 
 # Static reference table -- skill Step 6b's "Weighted inputs" table, verbatim.
@@ -1814,6 +1821,9 @@ def update_run(slug: str) -> dict:
     exchange = cfg["exchange"]
 
     price = update_price(db, ticker, exchange)
+    # Mid-session the derived values are still returned, but a row built on an
+    # unfinished bar would become the next run's prior state.
+    settled = price["written_to_price_history"]
     if _ohlc_missing(price):
         # No usable settled bar: fib/DMA/VPOC/short-volume would be computed
         # from a NaN close and write NaN-distance / partial-volume rows.
@@ -1830,13 +1840,13 @@ def update_run(slug: str) -> dict:
     df = _history_with_quote(ticker, period, price)
     df = _patch_nan_last_bar(df, price)
     computed = fetch_wyckoff(ticker, period)
-    wyckoff = write_wyckoff(db, computed, prior.get("prior_wyckoff", {}), exchange)
+    wyckoff = write_wyckoff(db, computed, prior.get("prior_wyckoff", {}), exchange, settled)
     if computed.get("as_of") and computed["as_of"] < price["date"]:
         wyckoff["warning"] = (f"Wyckoff read ends at {computed['as_of']}: Yahoo's history has no close "
                               f"for {price['date']} yet")
-    fib = update_fib(db, df, price, prior.get("prior_fib", {}), exchange)
-    dma = update_dma(db, df, price, prior.get("prior_dma", {}), exchange)
-    vpoc = write_vpoc(db, fetch_vpoc(df, price), prior.get("prior_vpoc", {}), exchange)
+    fib = update_fib(db, df, price, prior.get("prior_fib", {}), exchange, settled)
+    dma = update_dma(db, df, price, prior.get("prior_dma", {}), exchange, settled)
+    vpoc = write_vpoc(db, fetch_vpoc(df, price), prior.get("prior_vpoc", {}), exchange, settled)
     confidence = confidence_signals(price, wyckoff, fib, dma, vpoc, thesis_mode=cfg.get("thesis_mode"))
 
     delivery = {"written": False, "result": {"error": "not an NSE-listed ticker"}}
@@ -1872,6 +1882,8 @@ def update_run(slug: str) -> dict:
     return {
         "status": "success",
         "slug": slug,
+        **({} if settled else {"warning": "session not settled: price, wyckoff, fib, dma and vpoc "
+                                          "are reported but not saved; re-run after the close"}),
         "price": price,
         "wyckoff": wyckoff,
         "fib": fib,
