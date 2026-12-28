@@ -10,6 +10,11 @@
   alerts, not even when it fails. The page gives no date, so a price is stored
   under the day it was read, and a stale page would not be noticed. It does not
   say whether GST is included.
+- MMTC-PAMP 999.9: the refiner behind Paytm's silver, before GST, also for
+  reference and never alerted on. Its site refuses plain requests, so the page
+  is read in the `mac browser` daemon, until one read a day succeeds. The page
+  carries a week of dated rates, so missed days catch up and a rate read before
+  the day's last change is corrected the next day.
 
 A run alerts only when an IBJA print is MOVE_PCT or more from the one before,
 when the retail gap (to the AM print, once a day) is GAP_POINTS or more from where it last alerted (so a slow
@@ -26,6 +31,7 @@ import json
 import re
 import sqlite3
 import subprocess
+import time
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -36,8 +42,13 @@ from stock_tracker.utils.home import data_path
 IST = ZoneInfo("Asia/Kolkata")
 URLS = {"ibja": "https://ibjarates.com/",
         "retail": "https://www.goodreturns.in/silver-rates/",
-        "augmont": "https://www.augmont.com/"}
-REFERENCE = {"augmont"}  # stored and reported, never alerted on
+        "augmont": "https://www.augmont.com/",
+        "mmtc": "https://www.mmtcpamp.com/gold-silver-rate-today"}
+REFERENCE = {"augmont", "mmtc"}  # stored and reported, never alerted on
+ONCE_A_DAY = {"mmtc"}
+MMTC_HOST = "mmtcpamp.com"
+MMTC_TABLE = "Silver Rate History (Exc. GST)"
+MAC = Path("~/bin/mac").expanduser()  # launchd's PATH does not include ~/bin
 MOVE_PCT = 2.0
 GAP_POINTS = 2.0
 FAILS = 2               # one failure is often just a Mac that has no network yet
@@ -128,10 +139,44 @@ def parse_augmont(page: str, today: date) -> list[Print]:
     return [(today, "DAY", _rupees(rate, grams=1))]
 
 
-PARSERS = {"ibja": parse_ibja, "retail": parse_retail, "augmont": parse_augmont}
+def parse_mmtc(text: str, today: date) -> list[Print]:
+    """The silver history table, from the page's text. The same page has one for gold."""
+    table = _find(re.escape(MMTC_TABLE) + r"\s+Date\s+Rate((?:\s+\d\d-\d\d-\d{4}\s+₹[\d,.]+)+)",
+                  text, "MMTC-PAMP silver history")
+    rows = [(datetime.strptime(d, "%d-%m-%Y").date(), "DAY", _rupees(v, grams=1))
+            for d, v in re.findall(r"(\S+)\s+₹(\S+)", table)]
+    _fresh(max(d for d, _, _ in rows), today)
+    return sorted(rows)
+
+
+PARSERS = {"ibja": parse_ibja, "retail": parse_retail, "augmont": parse_augmont, "mmtc": parse_mmtc}
+
+
+def _browser(*args: str) -> str:
+    r = subprocess.run([str(MAC), "browser", *args], capture_output=True, text=True, timeout=45)
+    if r.returncode:
+        raise RuntimeError(f"mac browser {args[0]}: {(r.stdout or r.stderr).strip()[:200]}")
+    return json.loads(r.stdout)
+
+
+def fetch_mmtc() -> str:
+    """The page's text. --expect-host makes every call refuse a tab that is not ours."""
+    _browser("open", URLS["mmtc"], "--new-window")
+    text = ""
+    try:
+        for _ in range(10):
+            time.sleep(2)
+            text = _browser("read", "text", "--expect-host", MMTC_HOST)
+            if MMTC_TABLE in text:
+                break
+        return text  # without the table, the parser reports it
+    finally:
+        _browser("close_tab", "--expect-host", MMTC_HOST)
 
 
 def fetch_page(source: str) -> str:
+    if source == "mmtc":
+        return fetch_mmtc()
     raw = http_get(URLS[source], timeout=30, headers={"User-Agent": "Mozilla/5.0"})
     return raw.decode("utf-8", errors="replace")
 
@@ -182,6 +227,10 @@ def run(con: sqlite3.Connection, now: datetime | None = None, fetch=fetch_page) 
     ts = now.isoformat(timespec="seconds")
     alerts, errors = [], []
     for source, parse in PARSERS.items():
+        if source in ONCE_A_DAY and con.execute(
+                "SELECT 1 FROM runs WHERE source=? AND error IS NULL AND substr(ts, 1, 10)=?",
+                (source, now.date().isoformat())).fetchone():
+            continue
         error = None
         try:
             rows = parse(fetch(source), now.date())
@@ -206,22 +255,24 @@ def run(con: sqlite3.Connection, now: datetime | None = None, fetch=fetch_page) 
 
 
 def report(con: sqlite3.Connection, days: int = 7) -> str:
-    lines = ["Physical silver, India, Rs per kg (IBJA 999 is before 3% GST)",
-             f"{'day':<12}{'IBJA AM':>10}{'IBJA PM':>10}{'retail':>10}{'gap':>8}{'Augmont':>10}"]
+    lines = ["Physical silver, India, Rs per kg (IBJA and MMTC-PAMP are before 3% GST)",
+             f"{'day':<12}{'IBJA AM':>10}{'IBJA PM':>10}{'retail':>10}{'gap':>8}{'Augmont':>10}{'MMTC':>10}"]
     for r in con.execute(
             "SELECT p.day, MAX(CASE WHEN session='AM' THEN rs_per_kg END) am, "
             "MAX(CASE WHEN session='PM' THEN rs_per_kg END) pm, "
             "MAX(CASE WHEN source='retail' THEN rs_per_kg END) retail, "
             "MAX(CASE WHEN source='augmont' THEN rs_per_kg END) augmont, "
+            "MAX(CASE WHEN source='mmtc' THEN rs_per_kg END) mmtc, "
             "(SELECT gap_pct FROM gaps g WHERE g.day=p.day) gap "
             "FROM prints p GROUP BY p.day ORDER BY p.day DESC LIMIT ?", (days,)):
         gap = "-" if r["gap"] is None else f"{r['gap']:.1f}%"
-        am, pm, retail, augmont = (f"{f'{r[k]:,}' if r[k] else '-':>10}"
-                                   for k in ("am", "pm", "retail", "augmont"))
-        lines.append(f"{r['day']:<12}{am}{pm}{retail}{gap:>8}{augmont}")
+        am, pm, retail, augmont, mmtc = (f"{f'{r[k]:,}' if r[k] else '-':>10}"
+                                         for k in ("am", "pm", "retail", "augmont", "mmtc"))
+        lines.append(f"{r['day']:<12}{am}{pm}{retail}{gap:>8}{augmont}{mmtc}")
     for r in con.execute("SELECT * FROM alerts ORDER BY rowid DESC LIMIT 5"):
         lines.append(f"alert {r['ts'][:16]}  {r['text']}")
-    for r in con.execute("SELECT * FROM runs ORDER BY rowid DESC LIMIT ?", (len(PARSERS),)):
+    for r in con.execute("SELECT * FROM runs WHERE rowid IN "
+                         "(SELECT MAX(rowid) FROM runs GROUP BY source) ORDER BY source"):
         lines.append(f"last run {r['ts'][:16]}  {r['source']}: {r['error'] or 'ok'}")
     return "\n".join(lines)
 

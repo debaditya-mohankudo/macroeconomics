@@ -70,4 +70,6 @@ the retail rate does not. A Mac that is off or a job that is unloaded sends
 nothing: `uv run python -m stock_tracker.utils.silver_physical report` prints
 the last run and the recent prices. Augmont's digital silver price is stored
 beside them for reference only: it never alerts, its page is undated, and it
-does not say whether GST is included.
+does not say whether GST is included. MMTC-PAMP's 999.9 rate (before GST, dated,
+a week of history) is a reference too. Its site refuses plain requests, so it is
+read through `mac browser`, until one read a day succeeds.
