@@ -253,8 +253,8 @@ dashboard itself, not a market. Terminal node `market_signals_dashboard`.
 Each of the six tiles traces upstream: `watch_next` row -> source graph ->
 run skill -> cadence node (`daily`, `weekly`, `market_morning`,
 `event_driven`), with `stale_rule` (each tile's `stale_days`) gating every
-pill. `stock_tracker/utils/market_tiles.py` loads the tiles for the fill
-script and the terminal view (`market_tui`). Structure only; live values stay in `watch_next`. The Fed and AI
+pill. `stock_tracker/utils/market_tiles.py` loads the tiles for the
+Mac app. Structure only; live values stay in `watch_next`. The Fed and AI
 rotation cadences are inferred from skill descriptions, not authored, and
 the graph says so. Records that `/fii-dii-flow-outlook` and
 `/ai-capex-cycle-n-bubble` write graphs no tile reads. Reference material

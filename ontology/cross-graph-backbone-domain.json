@@ -581,7 +581,7 @@
       "id": "market_signals_dashboard",
       "label": "Market Signals dashboard",
       "category": "external_plug",
-      "proxy": "published Artifact 'Market Signals', doc files/index.html in the artifact database",
+      "proxy": "Market Signals Mac app, ~/workspace/mac_app/market_signals",
       "definition": "External plug (market-signals-dashboard-domain.json). Market Signals dashboard.",
       "external_plug": "market-signals-dashboard-domain.json"
     },

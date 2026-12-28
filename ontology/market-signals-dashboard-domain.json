@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Market Signals dashboard — ontology graph",
-    "as_of": "2026-11-11",
+    "as_of": "2026-12-28",
     "frame": "A standalone graph, in the same schema as dxy-rise-signal-domain.json, of how the Market Signals dashboard is fed: each of its six tiles, the source graph and watch_next row it reads, the run skill that refreshes it and the cadence that skill runs on. Structure only: values live in watch_next and are not copied here. Terminal node market_signals_dashboard. Nothing in the codebase consumes this file; it is reference material for adding or changing a tile, tracked in git, and an update needs its own commit.",
     "seed_terms": [
       "market_signals_dashboard",
-      "fill_market_tiles",
+      "market_tiles",
       "stale_rule",
       "cadence_event_driven"
     ],
@@ -15,7 +15,7 @@
         "fed-hike and ai-rotation cadence is inferred from the skill description; neither SKILL.md has a cadence section.",
         "dxy mixes daily and weekly nodes, so its row can be partly fresh."
       ],
-      "to_add_a_tile": "Add an entry to tiles.json, add the tile, graph, row and skill nodes here with the cadence edge, and fix the tile count in templates/README.md."
+      "to_add_a_tile": "Add an entry to tiles.json (the app picks it up), add the tile, graph, row and skill nodes here with the cadence edge, and fix the tile count in templates/README.md."
     }
   },
   "relation_types": {
@@ -28,36 +28,15 @@
       "id": "market_signals_dashboard",
       "label": "Market Signals dashboard",
       "category": "outcome",
-      "proxy": "published Artifact 'Market Signals', doc files/index.html in the artifact database",
-      "definition": "The terminal node: the six-tile page a reader checks to see which signals are fresh and which have gone stale. Structure only -- no live values; those stay in watch_next."
-    },
-    {
-      "id": "tile_takeaway",
-      "label": "Hand-written takeaway",
-      "category": "signal",
-      "proxy": "takeaway field in dashboards/market-signals/templates/tiles.json",
-      "definition": "The one-sentence summary above the tiles. The only tile-page input that is hand-written rather than read from watch_next, so it can contradict the tiles until someone rewrites it."
-    },
-    {
-      "id": "fill_market_tiles",
-      "label": "fill_market_tiles.py",
-      "category": "process",
-      "proxy": "scripts/fill_market_tiles.py",
-      "definition": "Reads each tile's watch_next row, takes value = headline of regime, date and pill from the shared market_tiles module, and renders index.html plus artifact_index.json. Pushing artifact_index.json to the artifact database is a manual ArtifactData update with if_version."
+      "proxy": "Market Signals Mac app, ~/workspace/mac_app/market_signals",
+      "definition": "The terminal node: the six-tile app window a reader checks to see which signals are fresh and which have gone stale. Structure only -- no live values; those stay in watch_next."
     },
     {
       "id": "market_tiles",
       "label": "market_tiles.py",
       "category": "process",
       "proxy": "stock_tracker/utils/market_tiles.py",
-      "definition": "Shared loading for the fill script, datasheet and TUI: reads each watch_next row, takes the first YYYY-MM-DD in as_of, else updated, else session, applies the stale rule, and makes the tile object safe to render. Only as_of is a data date."
-    },
-    {
-      "id": "market_tui",
-      "label": "Terminal view",
-      "category": "process",
-      "proxy": "stock_tracker/market_tui.py",
-      "definition": "Terminal view of the tiles. Works out age when shown, and says whether the date is the data's or the run's. Viewing writes nothing; on confirmation it hands the terminal to Claude Code to run a tile's skill."
+      "definition": "Loads the tiles for the Mac app: reads each watch_next row, takes the first YYYY-MM-DD in as_of, else updated, else session, applies the stale rule, and makes the tile object safe to render. Only as_of is a data date."
     },
     {
       "id": "stale_rule",
@@ -279,30 +258,6 @@
   ],
   "edges": [
     {
-      "from": "market_tiles",
-      "to": "fill_market_tiles",
-      "relation": "determines",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Supplies each tile's row, date and pill state."
-    },
-    {
-      "from": "market_tiles",
-      "to": "market_tui",
-      "relation": "determines",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Supplies each tile's row, date and pill state."
-    },
-    {
-      "from": "market_tui",
-      "to": "market_signals_dashboard",
-      "relation": "determines",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "A second view of the same tiles, computed when opened."
-    },
-    {
       "from": "graph_india_open",
       "to": "row_india_open",
       "relation": "determines",
@@ -324,7 +279,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+      "mechanism": "market_tiles.py reads this row for the tile's value, date and figures."
     },
     {
       "from": "tile_india_open",
@@ -332,7 +287,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "The tile is one of the six on the page."
+      "mechanism": "The tile is one of the six in the app."
     },
     {
       "from": "cadence_market_morning",
@@ -372,7 +327,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+      "mechanism": "market_tiles.py reads this row for the tile's value, date and figures."
     },
     {
       "from": "tile_fed_hike",
@@ -380,7 +335,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "The tile is one of the six on the page."
+      "mechanism": "The tile is one of the six in the app."
     },
     {
       "from": "cadence_event_driven",
@@ -420,7 +375,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+      "mechanism": "market_tiles.py reads this row for the tile's value, date and figures."
     },
     {
       "from": "tile_fii_dii",
@@ -428,7 +383,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "The tile is one of the six on the page."
+      "mechanism": "The tile is one of the six in the app."
     },
     {
       "from": "cadence_daily",
@@ -468,7 +423,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+      "mechanism": "market_tiles.py reads this row for the tile's value, date and figures."
     },
     {
       "from": "tile_risk_regime",
@@ -476,7 +431,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "The tile is one of the six on the page."
+      "mechanism": "The tile is one of the six in the app."
     },
     {
       "from": "cadence_daily",
@@ -532,7 +487,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+      "mechanism": "market_tiles.py reads this row for the tile's value, date and figures."
     },
     {
       "from": "tile_dxy",
@@ -540,7 +495,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "The tile is one of the six on the page."
+      "mechanism": "The tile is one of the six in the app."
     },
     {
       "from": "cadence_daily",
@@ -588,7 +543,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "fill_market_tiles.py reads this row for the tile's value, date and figures."
+      "mechanism": "market_tiles.py reads this row for the tile's value, date and figures."
     },
     {
       "from": "tile_ai_rotation",
@@ -596,7 +551,7 @@
       "relation": "determines",
       "sign": "+",
       "confidence": "high",
-      "mechanism": "The tile is one of the six on the page."
+      "mechanism": "The tile is one of the six in the app."
     },
     {
       "from": "cadence_event_driven",
@@ -631,28 +586,20 @@
       "mechanism": "The skill writes more graphs than its tile reads; this one feeds no tile."
     },
     {
-      "from": "fill_market_tiles",
-      "to": "market_signals_dashboard",
-      "relation": "determines",
-      "sign": "+",
-      "confidence": "high",
-      "mechanism": "Renders the tiles into the page document pushed to the artifact database."
-    },
-    {
       "from": "stale_rule",
       "to": "market_tiles",
       "relation": "signals",
       "sign": "±",
       "confidence": "high",
-      "mechanism": "The threshold is applied in the shared module the script loads tiles through."
+      "mechanism": "The threshold is applied in the module the app loads tiles through."
     },
     {
-      "from": "tile_takeaway",
+      "from": "market_tiles",
       "to": "market_signals_dashboard",
-      "relation": "signals",
-      "sign": "±",
-      "confidence": "medium",
-      "mechanism": "Hand-written, so it can lag the tiles beneath it."
+      "relation": "determines",
+      "sign": "+",
+      "confidence": "high",
+      "mechanism": "The app runs this module and shows the JSON it prints: each tile's figures, date and state."
     }
   ]
 }
