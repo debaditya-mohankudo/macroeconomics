@@ -55,3 +55,19 @@ runs it on weekdays at 16:15 and 20:15 IST; log in
 `~/Library/Logs/paper-trades.log`. A run logs every completed session still
 missing, so a missed day catches up within about 58 days.
 `uv run python -m stock_tracker.utils.paper_trades report` prints the results.
+
+## Physical silver (India)
+
+`stock_tracker/utils/silver_physical.py` stores the IBJA 999 silver rate (AM and
+PM, before 3% GST) and the Goodreturns retail rate, both Rs per kg, in
+`~/project-companion/data/silver_physical.db`. No ETF or futures price is used.
+launchd job `com.deb.silver-physical` runs it on weekdays at 13:15, 19:15 and
+21:15 IST; log in `~/Library/Logs/silver-physical.log`. It sends a Mac
+notification only when an IBJA print is 2% or more from the one before, when
+the retail gap is 2 points or more from where it last alerted, or when a source
+fails twice in a row. IBJA's page carries history, so a missed day catches up;
+the retail rate does not. A Mac that is off or a job that is unloaded sends
+nothing: `uv run python -m stock_tracker.utils.silver_physical report` prints
+the last run and the recent prices. Augmont's digital silver price is stored
+beside them for reference only: it never alerts, its page is undated, and it
+does not say whether GST is included.
