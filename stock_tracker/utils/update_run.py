@@ -54,6 +54,7 @@ from stock_tracker.utils.trading_date import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(REPO_ROOT / "wyckoff_analyzer"))
+from wyckoff_accumulation_analyzer import CACHE_MAX_AGE_DAYS  # noqa: E402
 from wyckoff_accumulation_analyzer import analyze as _analyze  # noqa: E402
 from wyckoff_accumulation_analyzer import fetch_data as _fetch_data  # noqa: E402
 
@@ -1781,12 +1782,16 @@ def _patch_nan_last_bar(df, price: dict):
     return df
 
 
-def _history_with_quote(ticker: str, period: str, price: dict):
+def _history_with_quote(ticker: str, period: str, price: dict, exchange: str):
     """OHLCV history that agrees with `price`. The analyzer's cache is served for
     up to a day, so it can predate the quoted session (VSXY 2026-12-04: bars
     stopped at 12-03 and a false weekly close below watch_level was flagged) or
     hold that session's half-formed bar. Either way, re-download; if yfinance
-    still has no bar that new, append the quote itself."""
+    still has no bar that new, append the quote itself.
+
+    A half-formed bar's close can match the settled one while its volume, high
+    and low are partial (ANT 2026-12-28), so once the session has settled a cache
+    fetched before the close is re-downloaded whatever its close says."""
     def agrees(df):
         closes = df.loc[df.index.strftime("%Y-%m-%d") == price["date"], "Close"]
         if closes.empty:
@@ -1795,7 +1800,12 @@ def _history_with_quote(ticker: str, period: str, price: dict):
         # NaN is _patch_nan_last_bar's case, not staleness
         return math.isnan(close) or math.isclose(close, price["close"], rel_tol=0.005)
 
-    df = fetch_data(ticker, period=period)
+    max_age = CACHE_MAX_AGE_DAYS
+    if price["written_to_price_history"]:
+        closed_at = effective_trading_datetime(exchange=exchange)
+        since_close = datetime.now(closed_at.tzinfo) - closed_at
+        max_age = min(max_age, since_close / timedelta(days=1))
+    df = fetch_data(ticker, period=period, max_age_days=max_age)
     if agrees(df):
         return df
     df = fetch_data(ticker, period=period, refresh=True)
@@ -1837,7 +1847,7 @@ def update_run(slug: str) -> dict:
             or "OHLC is NaN; nothing written. Re-run once the session's bar is published.",
         }
     # before fetch_wyckoff: it reads the same cache this refreshes
-    df = _history_with_quote(ticker, period, price)
+    df = _history_with_quote(ticker, period, price, exchange)
     df = _patch_nan_last_bar(df, price)
     computed = fetch_wyckoff(ticker, period)
     wyckoff = write_wyckoff(db, computed, prior.get("prior_wyckoff", {}), exchange, settled)
