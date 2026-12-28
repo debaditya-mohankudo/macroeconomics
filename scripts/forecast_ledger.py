@@ -206,8 +206,8 @@ def collect(tickers: list[str], since: datetime, now: datetime) -> dict:
 
 # --- gate ---------------------------------------------------------------------
 
-def top_stories(press, since: datetime, seen: list[str]) -> list[dict]:
-    """Fed stories first published after `since`, carried widely, and not a rewrite of a seen one."""
+def top_stories(press, since: datetime, seen: list[str], match: re.Pattern = FED_WORDS) -> list[dict]:
+    """Stories on `match` first published after `since`, carried widely, and not a rewrite of a seen one."""
     old = [news.words(t) for t in seen]
     rows, titles = [], set()
     for when, title, outlet in press:
@@ -218,7 +218,7 @@ def top_stories(press, since: datetime, seen: list[str]) -> list[dict]:
     for g in news.cluster(rows):
         repeat = any(len(g["key"] & k) >= 3 and len(g["key"] & k) / max(1, min(len(g["key"]), len(k))) >= 0.4
                      for k in old)
-        if len(g["outlets"]) >= NEWS_OUTLETS and FED_WORDS.search(g["title"]) and not repeat:
+        if len(g["outlets"]) >= NEWS_OUTLETS and match.search(g["title"]) and not repeat:
             out.append({"title": g["title"], "outlets": len(g["outlets"])})
     return out
 

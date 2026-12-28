@@ -2,8 +2,8 @@
 name: dxy-rise-odds-signals
 description: Refresh ontology/dxy-rise-signal-domain.json -- the odds the US dollar index (DXY) rises over the next ~month, read off the rate differential (Fed vs ECB vs BoJ), US growth lead, haven and funding-stress flow, foreign demand for US assets and speculative positioning. Use when asked "what are the odds the dollar goes up/down", "DXY outlook", "run the dxy signal", or around an NFP/CPI print, an FOMC/ECB/BoJ meeting, or a dollar-moving geopolitical shock.
 user-invocable: true
-allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
-updated: 2026-12-24
+allowed-tools: Bash(${CLAUDE_PROJECT_DIR}/scripts/dxy_preflight.sh *), Bash(${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh *), Bash(mac vault_log *), Bash(mac memory search *), Bash(mac graph_metrics *), Bash(mac calendar list_events *), Bash(mac reminders list *), Bash(uv run python -m stock_tracker.utils.watch_next_store *), Bash(uv run python scripts/merge_graphs.py *)
+updated: 2026-12-28
 ---
 
 # DXY rise odds
@@ -11,6 +11,27 @@ updated: 2026-12-24
 Refreshes the `watch_next` of `ontology/dxy-rise-signal-domain.json`. Terminal
 node `dxy_rise_probability` -- P(DXY higher in ~1 month than today). "Odds of
 it getting lower" is the complement, less the flat band.
+
+## The gate comes first (task:7cb25fbc)
+
+`scripts/dxy_gate.py` has already compared live inputs with the last completed
+run; its result heads the pre-flight output below.
+
+- `unchanged`: answer from `last_read` in a few lines (the odds, the falsifier,
+  the next date, the live DXY), say nothing moved since that run, and **stop**. Read
+  nothing else; no `watch_next` row, vault note or calendar entry.
+
+- `incomplete`: nothing else moved, but an input in `errors` failed. Run
+  `scripts/dxy_preflight.sh` once more. Still incomplete: report `last_read`,
+  name what is unknown and stop. Never call it unchanged.
+
+- `open` or `GATE FAILED`: do the full run below. `reasons` says what to look at first.
+
+If the user asked for a full run, or for something `last_read` does not answer, run
+`scripts/dxy_preflight.sh --force` and continue below.
+
+Blind spots: PPI, retail sales, claims, GDPNow, TIC, auctions, PCE and basis or credit stress
+open the gate only through prices or odds.
 
 Read `docs/graph_run_card.md` first (pre-flight, sourcing, `watch_next`
 authoring, close-out). This file is only what is specific to this graph.
@@ -31,7 +52,7 @@ read is `net_read.nodes.<id>`). It prints `_row`, the row number to patch onto. 
 dxy-rise-signal-domain.json --node <id>` gives one node's past reads. `_unchecked` lists
 reads the last run carried without looking: treat them as old, not as current.
 
-!`${CLAUDE_PROJECT_DIR}/scripts/graph_preflight.sh dxy-rise-signal DXY_OUTLOOK 'dxy|dollar'`
+!`${CLAUDE_PROJECT_DIR}/scripts/dxy_preflight.sh`
 
 ## Structure to read it through
 
@@ -139,6 +160,12 @@ the reads.
 graph -- the rise and fall columns by node id, the edge sign and mechanism (rate differential, haven flow, funding stress, foreign demand, positioning), whether the reads agree with the edge signs, and the odds read. End with the verdict and the falsifier.
 
 ## Close-out specifics
+
+- **Falsifier levels:** when the falsifier changes, send the whole top-level `gate_levels`
+  in the patch, e.g. `{"dxy": ["<", 105.0], "usd_jpy": ["<", 158.0], "fed_jan": ["<", 70]}`.
+  The gate tests these. Finish the `put` within 3 hours of the gate, or the run does not
+  become the next reference. When the gate says `EVENTS ran out` or a market closed, update
+  the constants in `scripts/dxy_gate.py`.
 
 - **Write a patch, not a full body** (this replaces the card's §3 `put` line; the
   rest of §3 holds): `uv run python -m stock_tracker.utils.watch_next_store put
