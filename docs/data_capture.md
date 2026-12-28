@@ -61,8 +61,9 @@ missing, so a missed day catches up within about 58 days.
 `stock_tracker/utils/silver_physical.py` stores the IBJA 999 silver rate (AM and
 PM, before 3% GST) and the Goodreturns retail rate, both Rs per kg, in
 `~/project-companion/data/silver_physical.db`. No ETF or futures price is used.
-launchd job `com.deb.silver-physical` runs it on weekdays at 13:15, 19:15 and
-21:15 IST; log in `~/Library/Logs/silver-physical.log`. It sends a Mac
+launchd job `com.deb.silver-physical` runs it on weekdays at 09:15, 13:15, 19:15,
+21:15 and 22:45 IST (silver moves most from about 18:30 to 22:30 IST in winter, an
+hour earlier in the US summer); log in `~/Library/Logs/silver-physical.log`. It sends a Mac
 notification only when an IBJA print is 2% or more from the one before, when
 the retail gap is 2 points or more from where it last alerted, or when a source
 fails twice in a row. IBJA's page carries history, so a missed day catches up;
