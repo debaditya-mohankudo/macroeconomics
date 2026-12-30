@@ -211,6 +211,30 @@ Precedent: 2026-11-02. Reliance reported after the 10-30 close and gapped
 ~122 points because no results check existed; Reliance alone explains most
 of it.
 
+## Is there an index rejig? (answer in every run)
+
+Ask whether any index rebalance takes effect today, or did at the prior close,
+and state the answer in `regime` and the summary, "none found" included.
+Check two sources; the topic-less headline block does not reliably show it
+(missed 2026-12-30).
+
+```bash
+curl -s -m 30 -A "Mozilla/5.0" https://www.niftyindices.com/press-release | grep -o 'ind_prs[0-9]*\.pdf[^<]*' | grep -vi 'fixed income\|nifty ipo' | head -8
+curl -s -m 25 "https://news.google.com/rss/search?q=Nifty+OR+Sensex+OR+MSCI+OR+FTSE+rejig+OR+rebalancing+when:7d&hl=en-IN&gl=IN&ceid=IN:en" | grep -o '<title>[^<]*' | head -15
+```
+
+- **Dates:** an NSE notice "w.e.f. D" is traded at the **close of the session
+  before D**. NSE equity indices: last trading day of March, June, September and
+  December. MSCI, FTSE and Sensex have their own dates; take them from a dated source.
+- **Membership or weights:** open the notice PDF (`pdftotext -layout`) and say
+  whether Nifty 50 or Nifty Bank members change, or only weights and other indices.
+- **Effect on the call:** the passive flow lands in the closing auction, so it is
+  not an opening-gap term. Name the largest estimated in/outflows (broker
+  estimates, label them so) and any Nifty heavyweight among them.
+- **Next session:** the official close and the bhavcopy basis may be distorted
+  (compute the basis against the 15:00-15:30 mean too), and FII/DII cash prints
+  for that day are discounted. Put this in `flags.index_rejig`.
+
 ## Summary format
 
 Close every run's summary in two labelled parts, in this order:
